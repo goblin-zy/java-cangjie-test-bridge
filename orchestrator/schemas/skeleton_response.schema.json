@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["target_file", "cangjie_skeleton", "member_mapping"],
+  "additionalProperties": false,
+  "properties": {
+    "target_file": { "type": "string" },
+    "cangjie_skeleton": { "type": "string" },
+    "member_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_member_id",
+          "source_members_file",
+          "status",
+          "target_file",
+          "target_class",
+          "target_member",
+          "target_signature",
+          "fill_slot",
+          "slot_id",
+          "adaptation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source_member_id": { "type": ["string", "null"] },
+          "source_members_file": { "type": "string" },
+          "status": { "type": "string", "enum": ["mapped", "reused", "blocked"] },
+          "target_file": { "type": ["string", "null"] },
+          "target_class": { "type": ["string", "null"] },
+          "target_member": { "type": ["string", "null"] },
+          "target_signature": { "type": ["string", "null"] },
+          "fill_slot": { "type": ["string", "null"], "enum": ["body", "initializer", null] },
+          "slot_id": { "type": ["string", "null"] },
+          "adaptation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,52 @@
-# Java与仓颉测试项目
+# Java → 仓颉测试迁移统一架构仓库（`repo`）
 
-个人交付按分支保存：
+本仓库将团队此前分散在不同分支的工具与新增的总控、切片、运行验证及反馈重翻译模块统一收口，采用**四大纯 ASCII 根目录**标准布局，支持**一条命令端到端运行、断点续跑与分模块独立优化**。
 
-- [蔡俊杰week6：第六周材料](https://github.com/goblin-zy/java-cangjie-test-bridge/tree/%E8%94%A1%E4%BF%8A%E6%9D%B0week6)
-- [蔡俊杰week7：第七周骨架提取与参考测试](https://github.com/goblin-zy/java-cangjie-test-bridge/tree/%E8%94%A1%E4%BF%8A%E6%9D%B0week7)
-- [蒋逸舟week7：上下文查找工具、可行性验证方法执行、ReCodeAgent论文阅读](https://github.com/goblin-zy/java-cangjie-test-bridge/tree/%E8%92%8B%E9%80%B8%E8%88%9Fweek7)
-- [hzy-week7：项目约定与公共材料工具](https://github.com/goblin-zy/java-cangjie-test-bridge/tree/hzy-week7)
+---
 
-main保留团队导航；个人分支保存源码、使用说明和验证记录。误合入的个人材料已通过后续提交撤下，既有提交历史保留供追溯。
+## 一、四大根目录标准布局（`D:/cj-platform/`）
+
+```text
+D:/cj-platform/
+├── env/                        # 1. ENV_ROOT：离线执行环境（JDK 17、Cangjie 1.2.0、stdx、Python、ast_dump、JARs）
+├── repo/                       # 2. REPO_ROOT：本代码仓库（薄总控 + 新增补齐工具 + 原样复用的现有工具）
+│   ├── configs/                #    便携相对路径配置（env_profile.json + 8 组项目 task_config.json）
+│   ├── orchestrator/           #    唯一总控入口与 6 个新增补齐工具（前置门控、Batch切片、运行验证、反馈重译等）
+│   ├── tools/                  #    原样复用的 8 个现有核心工具（含各自 GitHub 原版单元测试，供成员继续优化）
+│   └── docs/                   #    架构说明、各工具接口规约与队友优化指南、SubAgent 协议规约
+├── benchmarks/                 # 3. BENCH_ROOT：只读 8 组双语评测项目输入（projects/01-jsoup ... 08-base32）
+└── runs/                       # 4. RUN_DIR：纯 ASCII 运行目录，每轮固定拆为 results/（最终结果）、work/（中间产物与断点）、logs/（日志审计）
+```
+
+> `configs/` 中全部采用**相对路径**（`../../env`、`../../benchmarks`、`../../runs`），团队成员将整个 `cj-platform` 放到任意纯英文路径下均可直接运行，无需逐个改绝对路径。
+
+---
+
+## 二、3 分钟快速运行（PowerShell）
+
+```powershell
+cd D:\cj-platform\repo
+$PY = "..\env\python\python.exe"
+
+# 1. 仅跑 Step 0 前置门控与 C03 签名自动抽取（0 Token，几秒验通环境与过滤效果）
+& $PY orchestrator\orchestrator.py preflight --config configs\task_06_caverphone.json
+
+# 2. 跑完所有纯程序备料阶段（Step 0 前置过滤 + Step 1 Java 骨架 + Step 2 上下文 v2/按需覆盖 + Step 3 Java 基准）
+& $PY orchestrator\orchestrator.py prepare --config configs\task_06_caverphone.json
+
+# 3. 全流程自动运行（含无状态 Codex SubAgent 骨架生成、Batch 翻译、编译实跑与报错单槽位重译；中断后原命令续跑）
+& $PY orchestrator\orchestrator.py run --config configs\task_06_caverphone.json
+
+# 4. 附加运行轻量变异故障检出测试 / 查看当前进度状态
+& $PY orchestrator\orchestrator.py mutate --config configs\task_06_caverphone.json
+& $PY orchestrator\orchestrator.py status --config configs\task_06_caverphone.json
+```
+
+---
+
+## 三、团队协作阅读导航（必读）
+
+1. **[01_总体架构与数据流说明.md](docs/01_总体架构与数据流说明.md)**：了解 Step 0 → Step 9 完整流水线与 `<RUN_DIR>` 输出目录约定。
+2. **[02_各工具接口规约与队友优化指南.md](docs/02_各工具接口规约与队友优化指南.md)**：**（队友开发必看）** 逐个模块写清当前调用命令、输入输出 JSON 字段、**不可破坏的接口兼容红线**以及推荐优化清单与单测命令。
+3. **[03_Codex_SubAgent协议与输出处理规约.md](docs/03_Codex_SubAgent协议与输出处理规约.md)**：了解无状态 `codex exec` / 桌面端 `chat_handoff` 调用协议、3–10 KB 切片模板与 5 道输出清洗回填规则。
+4. **[tools/README.md](tools/README.md)**：`tools/` 下 8 个原样复用工具的来源版本与单元测试回归命令。
