@@ -1,0 +1,40 @@
+{
+  "project_id": "04-chardet",
+  "env_profile": "./env_profile.json",
+  "paths": {
+    "java_project": "../../benchmarks/projects/04-chardet/input/java",
+    "cangjie_business": "../../benchmarks/projects/04-chardet/input/cangjie",
+    "cangjie_extra_deps": [
+      "../../benchmarks/projects/04-chardet/input/dependencies/charset4cj"
+    ],
+    "java_extra_jars": [],
+    "run_dir": "../../runs/04-chardet/run-01"
+  },
+  "scope": {
+    "test_files": "auto",
+    "test_support_files": [],
+    "exclude": [
+      "target/**",
+      "build/**"
+    ],
+    "java_release": 8
+  },
+  "batching": {
+    "max_methods": 12,
+    "max_lines": 250
+  },
+  "codex": {
+    "mode": "cli",
+    "concurrency": 2,
+    "draft_model": null,
+    "fix_model": null,
+    "timeout_sec": 300,
+    "max_fix_rounds": 2
+  },
+  "policy": {
+    "preflight_filter": true,
+    "coverage_mode": "on_demand",
+    "static_validation": "on_warning",
+    "retranslate_weak_warnings": false
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>迁移验证台 · Java → 仓颉</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#workbench" class="brand" aria-label="迁移验证台首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m12 10-6 6 6 6m8-12 6 6-6 6M18 7l-4 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><strong>迁移验证台</strong><small>JAVA → 仓颉</small></span>
+    </a>
+    <nav class="primary-tabs" aria-label="主要视图">
+      <a href="#workbench" data-tab-page="workbench">实时工作台</a>
+      <a href="#overview" data-tab-page="overview">项目总览</a>
+      <a href="#highlights" data-tab-page="highlights">答辩高光</a>
+    </nav>
+    <div class="top-actions">
+      <label class="project-control"><span>评测项目</span><select id="project" aria-label="评测项目" disabled><option>读取本地项目…</option></select></label>
+      <label class="project-control run-control"><span>轮次</span><select id="run-picker" aria-label="运行轮次" disabled></select></label>
+      <button class="toolbar-button" id="refresh" type="button" title="重新读取运行产物"><span data-icon="refresh"></span><span>刷新</span></button>
+      <button class="toolbar-button theme-button" id="theme" type="button" aria-pressed="false"><span data-icon="moon"></span><span id="theme-label">深色</span></button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="nav-caption">评测工作区</p>
+      <nav id="navigation" aria-label="工作区">
+        <a href="#workbench" data-page="workbench"><span data-icon="terminal"></span>实时工作台</a>
+        <a href="#overview" data-page="overview"><span data-icon="overview"></span>总览仪表盘</a>
+        <a href="#pipeline" data-page="pipeline"><span data-icon="pipeline"></span>流水线与降耗</a>
+        <a href="#cases" data-page="cases"><span data-icon="code"></span>测试代码对照</a>
+        <a href="#highlights" data-page="highlights"><span data-icon="spark"></span>答辩高光</a>
+        <a href="#runner" data-page="runner"><span data-icon="terminal"></span>现场实跑</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="local-icon" data-icon="database"></div>
+        <div><strong>隔离工作区</strong><small id="workspace-state">正在连接本地服务</small></div>
+      </div>
+    </aside>
+    <main class="main" id="main">
+      <div class="breadcrumb"><span data-icon="folder"></span><span>评测工作区</span><span class="crumb-divider">/</span><span id="breadcrumb">实时工作台</span></div>
+      <div id="view" aria-live="polite"><div class="panel empty">正在读取本地运行产物…</div></div>
+    </main>
+  </div>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
