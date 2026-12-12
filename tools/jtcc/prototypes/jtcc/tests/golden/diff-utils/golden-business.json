@@ -1,0 +1,478 @@
+{
+  "annotationMethod": "Manual B01-B06 source-reading oracle; symbolic branch trees, bound field keys and application counts; producer never reads this file",
+  "applicationCounts": {
+    "EXPECTED_EQUALS:difflib.Chunk#equals(Object)": 6,
+    "EXPLICIT_CALL:difflib.Chunk#<init>(int,List<T>)": 6,
+    "EXPLICIT_CALL:difflib.DiffUtils#diff(List<T>,List<T>)": 5,
+    "EXPLICIT_CALL:difflib.Patch#getDeltas()": 9
+  },
+  "methods": {
+    "difflib.Chunk#<init>(int,List<T>)": {
+      "body": [
+        {
+          "ExpressionStmt": [
+            "=",
+            {
+              "field": "difflib.Chunk#position:I",
+              "receiver": "this"
+            },
+            "position"
+          ]
+        },
+        {
+          "ExpressionStmt": [
+            "=",
+            {
+              "field": "difflib.Chunk#lines:Ljava/util/List;",
+              "receiver": "this"
+            },
+            "lines"
+          ]
+        }
+      ],
+      "mayWritePaths": [
+        "difflib.Chunk#lines:Ljava/util/List;",
+        "difflib.Chunk#position:I"
+      ],
+      "readPaths": [],
+      "ruleId": "ASSIGN_PARAMETERS_TO_FIELDS"
+    },
+    "difflib.Chunk#equals(Object)": {
+      "body": [
+        {
+          "else": null,
+          "if": [
+            "==",
+            "this",
+            "obj"
+          ],
+          "then": {
+            "ReturnStmt": {
+              "kind": "BOOLEAN",
+              "literal": true
+            }
+          }
+        },
+        {
+          "else": null,
+          "if": [
+            "==",
+            "obj",
+            {
+              "kind": "NULL",
+              "literal": null
+            }
+          ],
+          "then": {
+            "ReturnStmt": {
+              "kind": "BOOLEAN",
+              "literal": false
+            }
+          }
+        },
+        {
+          "else": null,
+          "if": [
+            "!=",
+            {
+              "args": [],
+              "call": "java.lang.Object.getClass()",
+              "receiver": null
+            },
+            {
+              "args": [],
+              "call": "java.lang.Object.getClass()",
+              "receiver": "obj"
+            }
+          ],
+          "then": {
+            "ReturnStmt": {
+              "kind": "BOOLEAN",
+              "literal": false
+            }
+          }
+        },
+        {
+          "ExpressionStmt": [
+            {
+              "define": "other",
+              "value": {
+                "CastExpr": "obj"
+              }
+            }
+          ]
+        },
+        {
+          "else": {
+            "else": null,
+            "if": {
+              "!": {
+                "args": [
+                  {
+                    "field": "difflib.Chunk#lines:Ljava/util/List;",
+                    "receiver": "other"
+                  }
+                ],
+                "call": "java.util.List.equals(java.lang.Object)",
+                "receiver": {
+                  "field": "difflib.Chunk#lines:Ljava/util/List;",
+                  "receiver": null
+                }
+              }
+            },
+            "then": {
+              "ReturnStmt": {
+                "kind": "BOOLEAN",
+                "literal": false
+              }
+            }
+          },
+          "if": [
+            "==",
+            {
+              "field": "difflib.Chunk#lines:Ljava/util/List;",
+              "receiver": null
+            },
+            {
+              "kind": "NULL",
+              "literal": null
+            }
+          ],
+          "then": [
+            {
+              "else": null,
+              "if": [
+                "!=",
+                {
+                  "field": "difflib.Chunk#lines:Ljava/util/List;",
+                  "receiver": "other"
+                },
+                {
+                  "kind": "NULL",
+                  "literal": null
+                }
+              ],
+              "then": {
+                "ReturnStmt": {
+                  "kind": "BOOLEAN",
+                  "literal": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "else": null,
+          "if": [
+            "!=",
+            {
+              "field": "difflib.Chunk#position:I",
+              "receiver": null
+            },
+            {
+              "field": "difflib.Chunk#position:I",
+              "receiver": "other"
+            }
+          ],
+          "then": {
+            "ReturnStmt": {
+              "kind": "BOOLEAN",
+              "literal": false
+            }
+          }
+        },
+        {
+          "ReturnStmt": {
+            "kind": "BOOLEAN",
+            "literal": true
+          }
+        }
+      ],
+      "mayWritePaths": [],
+      "readPaths": [
+        "difflib.Chunk#lines:Ljava/util/List;",
+        "difflib.Chunk#position:I"
+      ],
+      "ruleId": "GUARDED_SYMBOLIC_BODY"
+    },
+    "difflib.Chunk#getPosition()": {
+      "body": [
+        {
+          "ReturnStmt": {
+            "field": "difflib.Chunk#position:I",
+            "receiver": null
+          }
+        }
+      ],
+      "mayWritePaths": [],
+      "readPaths": [
+        "difflib.Chunk#position:I"
+      ],
+      "ruleId": "RETURN_FIELD"
+    },
+    "difflib.Delta#getOriginal()": {
+      "body": [
+        {
+          "ReturnStmt": {
+            "field": "difflib.Delta#original:Ldifflib/Chunk;",
+            "receiver": null
+          }
+        }
+      ],
+      "mayWritePaths": [],
+      "readPaths": [
+        "difflib.Delta#original:Ldifflib/Chunk;"
+      ],
+      "ruleId": "RETURN_FIELD"
+    },
+    "difflib.Delta#getRevised()": {
+      "body": [
+        {
+          "ReturnStmt": {
+            "field": "difflib.Delta#revised:Ldifflib/Chunk;",
+            "receiver": null
+          }
+        }
+      ],
+      "mayWritePaths": [],
+      "readPaths": [
+        "difflib.Delta#revised:Ldifflib/Chunk;"
+      ],
+      "ruleId": "RETURN_FIELD"
+    },
+    "difflib.DeltaComparator#compare(Delta<?>,Delta<?>)": {
+      "body": [
+        {
+          "ExpressionStmt": [
+            {
+              "define": "posA",
+              "value": {
+                "args": [],
+                "call": "difflib.Chunk.getPosition()",
+                "receiver": {
+                  "args": [],
+                  "call": "difflib.Delta.getOriginal()",
+                  "receiver": "a"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ExpressionStmt": [
+            {
+              "define": "posB",
+              "value": {
+                "args": [],
+                "call": "difflib.Chunk.getPosition()",
+                "receiver": {
+                  "args": [],
+                  "call": "difflib.Delta.getOriginal()",
+                  "receiver": "b"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "else": {
+            "else": null,
+            "if": [
+              "<",
+              "posA",
+              "posB"
+            ],
+            "then": [
+              {
+                "ReturnStmt": {
+                  "-": {
+                    "kind": "INTEGER",
+                    "literal": "1"
+                  }
+                }
+              }
+            ]
+          },
+          "if": [
+            ">",
+            "posA",
+            "posB"
+          ],
+          "then": [
+            {
+              "ReturnStmt": {
+                "kind": "INTEGER",
+                "literal": "1"
+              }
+            }
+          ]
+        },
+        {
+          "ReturnStmt": {
+            "kind": "INTEGER",
+            "literal": "0"
+          }
+        }
+      ],
+      "mayWritePaths": [],
+      "readPaths": [],
+      "ruleId": "GUARDED_SYMBOLIC_BODY"
+    },
+    "difflib.DiffUtils#diff(List<T>,List<T>)": {
+      "body": [
+        {
+          "ReturnStmt": {
+            "args": [
+              "original",
+              "revised",
+              {
+                "args": [],
+                "new": "difflib.myers.MyersDiff.<init>()",
+                "receiver": null
+              }
+            ],
+            "call": "difflib.DiffUtils.diff(java.util.List<T>,java.util.List<T>,difflib.DiffAlgorithm<T>)",
+            "receiver": "difflib.DiffUtils"
+          }
+        }
+      ],
+      "mayWritePaths": [],
+      "readPaths": [],
+      "ruleId": "GUARDED_SYMBOLIC_BODY"
+    },
+    "difflib.DiffUtils#diff(List<T>,List<T>,DiffAlgorithm<T>)": {
+      "body": [
+        {
+          "else": null,
+          "if": [
+            "==",
+            "original",
+            {
+              "kind": "NULL",
+              "literal": null
+            }
+          ],
+          "then": [
+            {
+              "ThrowStmt": {
+                "args": [
+                  {
+                    "kind": "STRING",
+                    "literal": "original must not be null"
+                  }
+                ],
+                "new": "java.lang.IllegalArgumentException.<init>(java.lang.String)",
+                "receiver": null
+              }
+            }
+          ]
+        },
+        {
+          "else": null,
+          "if": [
+            "==",
+            "revised",
+            {
+              "kind": "NULL",
+              "literal": null
+            }
+          ],
+          "then": [
+            {
+              "ThrowStmt": {
+                "args": [
+                  {
+                    "kind": "STRING",
+                    "literal": "revised must not be null"
+                  }
+                ],
+                "new": "java.lang.IllegalArgumentException.<init>(java.lang.String)",
+                "receiver": null
+              }
+            }
+          ]
+        },
+        {
+          "else": null,
+          "if": [
+            "==",
+            "algorithm",
+            {
+              "kind": "NULL",
+              "literal": null
+            }
+          ],
+          "then": [
+            {
+              "ThrowStmt": {
+                "args": [
+                  {
+                    "kind": "STRING",
+                    "literal": "algorithm must not be null"
+                  }
+                ],
+                "new": "java.lang.IllegalArgumentException.<init>(java.lang.String)",
+                "receiver": null
+              }
+            }
+          ]
+        },
+        {
+          "ReturnStmt": {
+            "args": [
+              "original",
+              "revised"
+            ],
+            "call": "difflib.DiffAlgorithm.diff(java.util.List<T>,java.util.List<T>)",
+            "receiver": "algorithm"
+          }
+        }
+      ],
+      "mayWritePaths": [],
+      "readPaths": [],
+      "ruleId": "GUARDED_SYMBOLIC_BODY"
+    },
+    "difflib.Patch#getDeltas()": {
+      "body": [
+        {
+          "ExpressionStmt": {
+            "args": [
+              {
+                "field": "difflib.Patch#deltas:Ljava/util/List;",
+                "receiver": null
+              },
+              {
+                "field": "difflib.DeltaComparator#INSTANCE:Ljava/util/Comparator;",
+                "receiver": "difflib.DeltaComparator"
+              }
+            ],
+            "call": "java.util.Collections.sort(java.util.List<T>,java.util.Comparator<? super T>)",
+            "receiver": "java.util.Collections"
+          }
+        },
+        {
+          "ReturnStmt": {
+            "field": "difflib.Patch#deltas:Ljava/util/List;",
+            "receiver": null
+          }
+        }
+      ],
+      "mayWritePaths": [
+        "difflib.Patch#deltas:Ljava/util/List;"
+      ],
+      "readPaths": [
+        "difflib.DeltaComparator#INSTANCE:Ljava/util/Comparator;",
+        "difflib.Patch#deltas:Ljava/util/List;"
+      ],
+      "ruleId": "SORT_THEN_RETURN_FIELD"
+    }
+  },
+  "schemaVersion": "jtcc-business-golden-v1",
+  "sourceHashes": {
+    "src/main/java/difflib/Chunk.java": "c042907ce257141b43697dd3381f36c05fa86ee572ef009f27937025a1e70779",
+    "src/main/java/difflib/Delta.java": "c57b0c150782c7fc7e31b68e2f821915657547ae4e30c291df2ba8965234e1ee",
+    "src/main/java/difflib/DeltaComparator.java": "b6912d99d10c8a16cd8ded6972563964aec01f288b08ba86baaf7ee2bae594e2",
+    "src/main/java/difflib/DiffUtils.java": "810115f36d48b2d178fccde8434bd8164f77690ffad1f83efd30b1d019c5410f",
+    "src/main/java/difflib/Patch.java": "3bbe7eaead43a124934bb7fa59c505e2aa6c2b88bc0786540b4f89ba64e60179"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jtcc:static-context:v1",
+  "description": "Static material files only. Paths are relative to the delivery root. No Agent response contract.",
+  "$defs": {
+    "quality": {"enum": ["AVAILABLE", "WITH_GAPS", "BLOCKED"]},
+    "span": {"type": "object", "required": ["start", "end", "unit"], "properties": {"start": {"type": ["integer", "null"]}, "end": {"type": ["integer", "null"]}, "unit": {"const": "utf16"}}},
+    "manifest": {
+      "type": "object", "required": ["schemaVersion", "deliveryId", "sourceSnapshotId", "compilerEvidenceRevision", "producerHash", "inputIndexHash", "policy", "status", "artifacts", "skeletonStage", "fragmentStage"],
+      "properties": {"schemaVersion": {"const": "jtcc-static-delivery-v1"}, "status": {"enum": ["COMPLETE", "COMPLETE_WITH_GAPS"]}, "policy": {"enum": ["members", "file"]}, "artifacts": {"type": "array", "items": {"type": "object", "required": ["path", "sha256", "bytes"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "bytes": {"type": "integer", "minimum": 0}}}}}
+    },
+    "fileContext": {
+      "type": "object", "required": ["schemaVersion", "fileId", "file", "sourceHash", "source", "environmentContext", "members", "references", "typeEdges", "memberFacts", "testContracts", "sourceNodes", "partition", "gaps", "status"],
+      "properties": {"schemaVersion": {"const": "jtcc-file-context-v1"}, "status": {"$ref": "#/$defs/quality"}, "members": {"type": "array"}, "references": {"type": "array"}, "gaps": {"type": "array"}}
+    },
+    "fragmentContext": {
+      "type": "object", "required": ["schemaVersion", "fileId", "fragmentId", "fileContext", "fileContextJson", "source", "sourceHash", "span", "byteSpan", "references", "memberFacts", "testContracts", "gaps", "status", "targetStatus"],
+      "properties": {"schemaVersion": {"const": "jtcc-fragment-context-v1"}, "status": {"$ref": "#/$defs/quality"}, "span": {"$ref": "#/$defs/span"}, "references": {"type": "array"}, "gaps": {"type": "array"}, "targetStatus": {"const": "NOT_REQUIRED"}}
+    },
+    "skeletonStage": {
+      "type": "object", "required": ["schemaVersion", "stage", "contextLevel", "files", "taskScheduling"],
+      "properties": {"stage": {"const": "SKELETON_TRANSLATION"}, "contextLevel": {"const": "FILE"}, "taskScheduling": {"const": "EXTERNAL"}, "files": {"type": "array", "items": {"type": "object", "required": ["fileId", "file", "status", "fileContext", "fileContextJson", "partition"], "properties": {"status": {"$ref": "#/$defs/quality"}}}}}
+    },
+    "fragmentStage": {
+      "type": "object", "required": ["schemaVersion", "stage", "units", "taskScheduling"],
+      "properties": {"stage": {"const": "FRAGMENT_TRANSLATION"}, "taskScheduling": {"const": "EXTERNAL"}, "units": {"type": "array", "items": {"type": "object", "required": ["fragmentId", "fileId", "contextMode", "fileContext", "fileContextJson", "fragmentContext", "fragmentContextJson", "source", "original", "status"], "properties": {"contextMode": {"enum": ["FILE_ONLY", "FILE_AND_FRAGMENT"]}, "status": {"$ref": "#/$defs/quality"}}}}}
+    }
+  }
+}

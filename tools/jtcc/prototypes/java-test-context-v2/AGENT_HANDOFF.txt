@@ -1,0 +1,24 @@
+版本：java-test-context-0.3.0，项目索引协议 java-test-context-2.1。
+
+本工具直接接受完整 Java 项目源码，不需要预处理包、context_config.json 或服务/API。
+先 build --project <项目> --output <新的项目外目录>，按需提供源码根、资源根和 --test-scope。
+然后 suite --index <索引>/project_schema.json --target <测试类型> --output <新目录>。
+
+整类翻译：先读 agent_context.json，按 tasks.json 确认任务范围。
+聚焦单条：同时读 shared.json 和 tasks.json 对应的 tests/*.json，核对 shared_ref 的摘要与 index_id。
+只读单条差异文件会丢失生命周期和初始化，不能省略共享文件。
+
+查询命令：overview 概况；search 找 key；read 读真实源码；references 查调用/字段边；
+resolve 查已保存绑定；resources 尝试定位资源；file 读源文件/配置；lookup 查可选已有材料。
+签名不能代替业务方法正文；需要理解金额检查、异常顺序等行为时再 read 正文。
+未解析、歧义、预算缺项必须保留或补查，不得把候选当成绑定。
+
+Java 侧静态声明不证明仓颉接口对应。目标包名、成员和参数必须对照实际仓颉源码或已确认映射。
+本模块不生成转换规则、公共材料或骨架，不执行被分析项目，也不决定翻译策略。
+详细参数与返回格式见 docs/接口与Agent使用.md；核心函数调用见 docs/核心流程与函数.md。
+
+当前阶段定版：先读初始视图的 test_structure，再用 analyze --id <成员> 补查内部语句、检查位置和控制区域；
+用 features --id <类型或成员> 查看需对照骨架/目标接口复核的源特征。源码顺序不是执行轨迹。
+断言候选不当作已识别检查；import 支持不当作编译器已确认；保留 lambda 延迟和 Java assert 启用条件。
+source_transformation 和 executable_test_prefix_generation 均为 UNSUPPORTED。
+独立预处理已取消：其源码接收和分析职责归入上下文，骨架/类型适配归对应模块，源转换没有隐式实现。

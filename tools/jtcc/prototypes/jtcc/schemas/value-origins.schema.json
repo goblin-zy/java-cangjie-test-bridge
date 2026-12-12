@@ -1,0 +1,10 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,
+ "required":["schemaVersion","sourceSnapshotId","compilerEvidenceRevision","tests","values","references","scope"],
+ "properties":{
+  "schemaVersion":{"const":"jtcc-value-origins-v1"},"sourceSnapshotId":{"type":"string"},"compilerEvidenceRevision":{"type":["string","null"]},"scope":{"const":"REGION_LOCAL_STATIC_PROVENANCE; NO_RUNTIME_RESULTS_OR_BUSINESS_CONTRACTS"},
+  "tests":{"type":"array","items":{"type":"object","required":["testId","classId","name","regionIds","valueIds","assertions","barriers","gaps","status","executionStatus"],"properties":{"assertions":{"type":"array"},"barriers":{"type":"array"},"gaps":{"type":"array"},"executionStatus":{"const":"NOT_EXECUTED"}}}},
+  "values":{"type":"object","additionalProperties":{"type":"object","required":["valueId","testId","classId","exprId","eventId","regionId","memberId","anchor","kind","status","type","inputs","dependencies","referenceIdentityId","stateAtEvaluation","binding","target","definitionValueId","declarationNodeId","version","operation","collection","argumentObservations","receiverObservation","reason"],"properties":{"kind":{"enum":["LITERAL","CLASS_LITERAL","LOCAL_VERSION","CALL_RESULT","CONSTRUCTOR_RESULT","SYMBOLIC","UNKNOWN"]},"dependencies":{"type":"array","items":{"type":"string"}},"inputs":{"type":"object","required":["receiver","arguments","operands"]},"referenceIdentityId":{"type":["string","null"]},"version":{"type":["integer","null"]},"stateAtEvaluation":{"type":["object","null"]}}}},
+  "references":{"type":"object","additionalProperties":{"type":"object","required":["referenceIdentityId","originValueId","eventId","regionId","identityPolicy","initialCollection"]}}
+ }
+}

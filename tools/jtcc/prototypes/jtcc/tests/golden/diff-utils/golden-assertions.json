@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "jtcc-d2-golden-v1",
+  "annotationMethod": "Human-reviewed frozen Java call syntax and JUnit signature semantics; not extracted by production interpreter",
+  "sourceHashes": {
+    "src/test/java/diffutils/DiffTest.java": "b2c3237aa7ab840c7fcd4111442c64217064ae28c2622c8f53c503bec53b4ed5"
+  },
+  "tests": [
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_Insert",
+      "assertions": [
+        {
+          "source": "assertNotNull(patch)",
+          "signature": "junit.framework.TestCase.assertNotNull(java.lang.Object)",
+          "roles": {
+            "actual": "patch"
+          },
+          "comparison": "NOT_NULL",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(1, patch.getDeltas().size())",
+          "signature": "junit.framework.TestCase.assertEquals(int,int)",
+          "roles": {
+            "expected": "1",
+            "actual": "patch.getDeltas().size()"
+          },
+          "comparison": "PRIMITIVE_EQUALS",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(InsertDelta.class, delta.getClass())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "InsertDelta.class",
+            "actual": "delta.getClass()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "EXACT_RUNTIME_CLASS"
+        },
+        {
+          "source": "assertEquals(new Chunk<String>(1, Collections.<String> emptyList()), delta.getOriginal())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "new Chunk<String>(1, Collections.<String> emptyList())",
+            "actual": "delta.getOriginal()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(new Chunk<String>(1, Arrays.asList(\"jjj\", \"kkk\")), delta.getRevised())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "new Chunk<String>(1, Arrays.asList(\"jjj\", \"kkk\"))",
+            "actual": "delta.getRevised()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_Delete",
+      "assertions": [
+        {
+          "source": "assertNotNull(patch)",
+          "signature": "junit.framework.TestCase.assertNotNull(java.lang.Object)",
+          "roles": {
+            "actual": "patch"
+          },
+          "comparison": "NOT_NULL",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(1, patch.getDeltas().size())",
+          "signature": "junit.framework.TestCase.assertEquals(int,int)",
+          "roles": {
+            "expected": "1",
+            "actual": "patch.getDeltas().size()"
+          },
+          "comparison": "PRIMITIVE_EQUALS",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(DeleteDelta.class, delta.getClass())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "DeleteDelta.class",
+            "actual": "delta.getClass()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "EXACT_RUNTIME_CLASS"
+        },
+        {
+          "source": "assertEquals(new Chunk<String>(0, Arrays.asList(\"ddd\", \"fff\")), delta.getOriginal())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "new Chunk<String>(0, Arrays.asList(\"ddd\", \"fff\"))",
+            "actual": "delta.getOriginal()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(new Chunk<String>(0, Collections.<String> emptyList()), delta.getRevised())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "new Chunk<String>(0, Collections.<String> emptyList())",
+            "actual": "delta.getRevised()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_Change",
+      "assertions": [
+        {
+          "source": "assertNotNull(patch)",
+          "signature": "junit.framework.TestCase.assertNotNull(java.lang.Object)",
+          "roles": {
+            "actual": "patch"
+          },
+          "comparison": "NOT_NULL",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(1, patch.getDeltas().size())",
+          "signature": "junit.framework.TestCase.assertEquals(int,int)",
+          "roles": {
+            "expected": "1",
+            "actual": "patch.getDeltas().size()"
+          },
+          "comparison": "PRIMITIVE_EQUALS",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(ChangeDelta.class, delta.getClass())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "ChangeDelta.class",
+            "actual": "delta.getClass()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "EXACT_RUNTIME_CLASS"
+        },
+        {
+          "source": "assertEquals(new Chunk<String>(1, Arrays.asList(\"bbb\")), delta.getOriginal())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "new Chunk<String>(1, Arrays.asList(\"bbb\"))",
+            "actual": "delta.getOriginal()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(new Chunk<String>(1, Arrays.asList(\"zzz\")), delta.getRevised())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "new Chunk<String>(1, Arrays.asList(\"zzz\"))",
+            "actual": "delta.getRevised()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_EmptyList",
+      "assertions": [
+        {
+          "source": "assertNotNull(patch)",
+          "signature": "junit.framework.TestCase.assertNotNull(java.lang.Object)",
+          "roles": {
+            "actual": "patch"
+          },
+          "comparison": "NOT_NULL",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(0, patch.getDeltas().size())",
+          "signature": "junit.framework.TestCase.assertEquals(int,int)",
+          "roles": {
+            "expected": "0",
+            "actual": "patch.getDeltas().size()"
+          },
+          "comparison": "PRIMITIVE_EQUALS",
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_EmptyListWithNonEmpty",
+      "assertions": [
+        {
+          "source": "assertNotNull(patch)",
+          "signature": "junit.framework.TestCase.assertNotNull(java.lang.Object)",
+          "roles": {
+            "actual": "patch"
+          },
+          "comparison": "NOT_NULL",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(1, patch.getDeltas().size())",
+          "signature": "junit.framework.TestCase.assertEquals(int,int)",
+          "roles": {
+            "expected": "1",
+            "actual": "patch.getDeltas().size()"
+          },
+          "comparison": "PRIMITIVE_EQUALS",
+          "observation": "NONE"
+        },
+        {
+          "source": "assertEquals(InsertDelta.class, delta.getClass())",
+          "signature": "junit.framework.TestCase.assertEquals(java.lang.Object,java.lang.Object)",
+          "roles": {
+            "expected": "InsertDelta.class",
+            "actual": "delta.getClass()"
+          },
+          "comparison": "OBJECT_EQUALS",
+          "observation": "EXACT_RUNTIME_CLASS"
+        }
+      ]
+    }
+  ]
+}

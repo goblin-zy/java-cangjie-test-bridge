@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -29,8 +30,8 @@ IMPORT_RE = re.compile(r"(?m)^\s*import\s+(?:static\s+)?([\w.]+?)(?:\.\*)?\s*;")
 PACKAGE_RE = re.compile(r"(?m)^\s*package\s+([\w.]+)\s*;")
 EXTENDS_RE = re.compile(r"\bclass\s+\w+(?:<[^>]+>)?\s+extends\s+([A-Za-z_][\w.]*)")
 TEST_MARKER_RE = re.compile(
-    r"@(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\b"
-    r"|extends\s+\w*TestCase\b|public\s+void\s+test[A-Z0-9_]\w*\s*\("
+    r"@(?:[A-Za-z_]\w*\.)*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\b"
+    r"|extends\s+(?:[A-Za-z_]\w*\.)*\w*TestCase\b|public\s+void\s+test[A-Z0-9_]\w*\s*\("
 )
 
 
@@ -149,8 +150,17 @@ def extract_cangjie_c03(
     issues: list[dict[str, Any]] = []
 
     for cj_file in cj_files:
+        # The fixed SDK dumper rejects some non-ASCII Windows argv paths. Parse an
+        # exact byte copy in RUN_DIR; retain original source identity in C03 records.
+        raw = cj_file.read_bytes()
+        input_sha = hashlib.sha256(raw).hexdigest()
+        staged_input = out_dir / "ast-input" / (input_sha[:16] + ".cj")
+        staged_input.parent.mkdir(parents=True, exist_ok=True)
+        if staged_input.exists() and staged_input.read_bytes() != raw:
+            raise ValueError("C03_AST_TRANSPORT_NAME_COLLISION")
+        staged_input.write_bytes(raw)
         proc = run_cmd(
-            [str(ast_dump), str(cj_file)],
+            [str(ast_dump), str(staged_input)],
             env=env,
             log_file=out_dir / "raw_ast" / f"{cj_file.stem}.log",
             timeout=60,
@@ -235,6 +245,10 @@ def preflight_select_tests(
         is_abstract = bool(re.search(r"\babstract\s+class\b", text))
         has_test_marker = bool(TEST_MARKER_RE.search(text))
         if is_abstract or not has_test_marker:
+            if isinstance(explicit, list) and task_config.get("context", {}).get("provider") == "jtcc":
+                # Explicit source selection is authoritative; JTCC reports SOURCE_ONLY
+                # or framework gaps rather than silently dropping a requested file.
+                selected_tests.append(rel)
             continue
 
         if not preflight_on or isinstance(explicit, list) or not cj_tokens:

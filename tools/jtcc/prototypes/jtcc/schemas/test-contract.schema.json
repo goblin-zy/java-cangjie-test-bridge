@@ -1,0 +1,13 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,
+ "required":["schemaVersion","sourceSnapshotId","compilerEvidenceRevision","parentD2ContentId","parentD3ContentId","executionStatus","scope","tests","symbols","values","events","referenceTokens","implementationSemantics"],
+ "properties":{
+  "schemaVersion":{"const":"jtcc-test-contract-v1"},"sourceSnapshotId":{"type":"string"},"compilerEvidenceRevision":{"type":["string","null"]},"parentD2ContentId":{"type":"string"},"parentD3ContentId":{"type":"string"},
+  "executionStatus":{"const":"NOT_EXECUTED"},"scope":{"const":"UNCOMPRESSED_STATIC_TEST_CONTRACT; NO_BUSINESS_RESULT_PREDICTION"},
+  "implementationSemantics":{"const":{"status":"NOT_SUMMARIZED_IN_D4","notes":[]}},
+  "tests":{"type":"array","items":{"type":"object","required":["testId","classId","symbolId","className","name","framework","sourceAnchorRef","fixtures","regions","setupInputs","projectCallCandidates","entryPolicy","calls","assertions","effects","coverageGaps","discoveryBoundaries","retainedEventSet","executionStatus","implementationSemantics"],"properties":{"executionStatus":{"const":"NOT_EXECUTED"},"implementationSemantics":{"const":"NOT_SUMMARIZED_IN_D4"},"regions":{"type":"object"},"assertions":{"type":"array"},"effects":{"type":"array"},"coverageGaps":{"type":"array"}}}},
+  "symbols":{"type":"object"},"values":{"type":"object","additionalProperties":{"type":"object","required":["valueId","testId","classId","kind","status","type","literal","classLiteralSyntax","origin","symbolRef","bindingStatus","referenceToken","historicalConstruction","stateAtEvaluation","invocationState","sourceAnchorRef"]}},
+  "events":{"type":"object","additionalProperties":{"type":"object","required":["contractEventId","testId","eventId","regionId","orderWithinRegion","predecessorRefs","eventKind","executionMode","sourceResultToken","originValueId","receiverValueId","orderedArgumentValueIds","symbolRef","bindingStatus","sourceAnchorRef"]}},
+  "referenceTokens":{"type":"object"}
+ }
+}

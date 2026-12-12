@@ -1,0 +1,15 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "type":"object","additionalProperties":false,
+ "required":["schemaVersion","sourceSnapshotId","compilerEvidenceRevision","assertions","uninterpretedCandidates","scope"],
+ "properties":{
+  "schemaVersion":{"enum":["jtcc-assertion-facts-v1","jtcc-assertion-facts-v2"]},"sourceSnapshotId":{"type":"string"},
+  "terminalCoverage":{"type":"array"},"discoveryCoverage":{"type":"object"},
+  "compilerEvidenceRevision":{"type":["string","null"]},"scope":{"type":"string"},
+  "uninterpretedCandidates":{"type":"array"},
+  "assertions":{"type":"array","items":{"type":"object","required":["assertionId","testId","testName","exprId","eventId","regionId","executionMode","orderWithinRegion","source","anchor","arguments","roles","comparison","observation","rule","binding","library","status","executionStatus"],
+   "properties":{"assertionId":{"type":"string"},"testId":{"type":"string"},"eventId":{"type":"string"},"arguments":{"type":"array","items":{"$ref":"#/$defs/argument"}},"roles":{"type":"object","additionalProperties":{"$ref":"#/$defs/argument"}},"comparison":{"type":"object","required":["kind"]},"status":{"const":"STATIC_BOUND"},"executionStatus":{"const":"NOT_EXECUTED"},"observation":{"enum":["NONE","EXACT_RUNTIME_CLASS"]},"orderWithinRegion":{"type":["integer","null"]}}
+  }}
+ },
+ "$defs":{"argument":{"type":"object","required":["exprId","nodeId","source","anchor"],"properties":{"exprId":{"type":"string"},"nodeId":{"type":"string"},"source":{"type":["string","null"]},"anchor":{"type":"object","required":["snapshotId","environmentId","fileId","path","span","sourceHash"]}}}}
+}

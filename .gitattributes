@@ -1,0 +1,15 @@
+# Source/tools use a deterministic checkout encoding; byte-addressed evidence is
+# restored exactly as committed, without platform newline conversion.
+* text=auto eol=lf
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.jar -text
+*.tiktoken -text
+样例材料/** -text
+运行记录/** -text
+tools/context-tool/tests/fixtures/** -text
+# Existing compiler proofs pin these source/resource bytes, including mixed EOL.
+tools/jtcc/** -text
+# Preserve imported, hash-pinned upstream whitespace instead of rewriting it.
+tools/jtcc/prototypes/java-test-context-v2/layout.py whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
+tools/jtcc/prototypes/jtcc/scripts/agent_context/business_preview.py whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
+tools/jtcc/prototypes/java-test-context-v2/vendor/licenses/** -whitespace

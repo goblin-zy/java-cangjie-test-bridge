@@ -137,6 +137,9 @@ def load_task_and_env(config_path: Path) -> tuple[dict[str, Any], dict[str, Any]
     paths["java_extra_jars"] = [
         str(resolve_rel(cfg_dir, p)) for p in paths.get("java_extra_jars", [])
     ]
+    for key in ("jtcc_index", "jtcc_source_links", "jtcc_release"):
+        if paths.get(key):
+            paths[key] = str(resolve_rel(cfg_dir, paths[key]))
 
     run_dir = Path(paths["run_dir"])
     ensure_ascii_path(run_dir, "paths.run_dir")

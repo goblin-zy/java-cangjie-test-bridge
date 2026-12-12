@@ -1,0 +1,14 @@
+[
+  {
+    "file": "junit-4.11.jar",
+    "coordinate": "junit:junit:4.11",
+    "url": "https://repo.maven.apache.org/maven2/junit/junit/4.11/junit-4.11.jar",
+    "sha256": "90a8e1603eeca48e7e879f3afbc9560715322985f39a274f6f6070b43f9d06fe"
+  },
+  {
+    "file": "hamcrest-core-1.3.jar",
+    "coordinate": "org.hamcrest:hamcrest-core:1.3",
+    "url": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar",
+    "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+  }
+]

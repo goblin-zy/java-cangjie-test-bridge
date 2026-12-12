@@ -3,3 +3,7 @@ __pycache__/
 .tool_cache/
 *.class
 *.log
+*.local.json
+**/.deps/
+**/analyzer-java/target/
+**/index/semantic.db

@@ -157,6 +157,16 @@ def do_preflight(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Pat
 
 
 def do_prepare(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Path, state: StateStore) -> None:
+    if task_cfg.get("context", {}).get("provider") == "jtcc":
+        do_prepare_static(task_cfg, env_cfg, run_dir, state)
+        # Full prepare/run keeps the existing orchestrator's baseline responsibility.
+        # The dedicated prepare-static entry never calls this branch.
+        layout = RunLayout(run_dir)
+        if not state.stage_done("01_java_baseline"):
+            selected = read_json(layout.preflight_dir / "selected_tests.json")
+            baseline = run_java_baseline(Path(task_cfg["paths"]["java_project"]), selected, task_cfg, env_cfg, run_dir)
+            state.mark_stage("01_java_baseline", "done", baseline_status=baseline["status"], counts=baseline.get("counts"))
+        return
     layout = RunLayout(run_dir)
     _, selected = do_preflight(task_cfg, env_cfg, run_dir, state)
     java_root = Path(task_cfg["paths"]["java_project"])
@@ -182,13 +192,47 @@ def do_prepare(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Path,
         state.mark_stage("03b_on_demand_coverage", "done", requested=cov_rep["requested"], collected=cov_rep["collected"])
 
 
+def do_prepare_static(task_cfg, env_cfg, run_dir, state):
+    from jtcc_adapter import lock_static_inputs, prepare_context, provider
+    if not provider(task_cfg):
+        raise ValueError("prepare-static requires context.provider=jtcc")
+    layout = RunLayout(run_dir)
+    if state.data["stages"] and not (layout.context_dir / "jtcc/input-lock.json").is_file():
+        raise ValueError("JTCC_NEW_RUN_DIR_REQUIRED_FOR_PROVIDER_SWITCH")
+    lock_static_inputs(task_cfg, env_cfg, run_dir)
+    c03, selected = do_preflight(task_cfg, env_cfg, run_dir, state)
+    if c03.get("issues"):
+        raise ValueError("JTCC_C03_STATIC_EXTRACTION_FAILED")
+    if not state.stage_done("02_java_skeleton"):
+        catalog = run_untouched_skeleton_extractor(Path(task_cfg["paths"]["java_project"]), selected, env_cfg, run_dir)
+        state.mark_stage("02_java_skeleton", "done", members=len(read_json(catalog)["members"]))
+    supplied = prepare_context(task_cfg, env_cfg, selected, run_dir)
+    tasks = build_skeleton_packets(run_dir, c03, selected, context_provider="jtcc", rules_file=Path(env_cfg["rules_file"]))
+    write_json(layout.context_dir / "jtcc/skeleton-packet-tasks.json",
+               [{k: str(v) if isinstance(v, Path) else v for k, v in task.items()} for task in tasks])
+    state.mark_stage("03_context", "done", context_provider="jtcc", cache=supplied["cache"])
+    state.mark_stage("04_skeleton_packets", "done", packets=len(tasks), model="NOT_RUN")
+    report = {"status": "PASS_REAL_ORCHESTRATOR_STATIC_PREPARATION", "provider": supplied,
+              "skeletonPackets": len(tasks), "modelUsage": None, "javaBusinessTests": "NOT_RUN", "cangjieTests": "NOT_RUN"}
+    write_json(layout.results_reports / "jtcc-static-preparation.json", report)
+    return report
+
+
 def do_skeleton(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Path, state: StateStore) -> dict[str, Any]:
+    if task_cfg.get("context", {}).get("provider") == "jtcc":
+        if state.data.get("protocol_fixture"):
+            raise ValueError("JTCC_PROTOCOL_FIXTURE_IS_NOT_MODEL_TRANSLATION_USE_NEW_RUN")
+        do_prepare_static(task_cfg, env_cfg, run_dir, state)
     layout = RunLayout(run_dir)
     c03, selected = do_preflight(task_cfg, env_cfg, run_dir, state)
     if state.stage_done("05_cangjie_skeleton"):
+        if task_cfg.get("context", {}).get("provider") == "jtcc":
+            from jtcc_adapter import bind_target_slots
+            bind_target_slots(run_dir)
         return read_json(layout.cangjie_skeleton_dir / "skeleton_check.json")
 
-    tasks = build_skeleton_packets(run_dir, c03, selected)
+    tasks = build_skeleton_packets(run_dir, c03, selected,
+        context_provider=task_cfg.get("context", {}).get("provider", "legacy"), rules_file=Path(env_cfg["rules_file"]))
     res = dispatch_codex_jobs(
         tasks,
         schema_path=HERE / "schemas" / "skeleton_response.schema.json",
@@ -217,18 +261,28 @@ def do_skeleton(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Path
 
 
 def do_translate(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Path, state: StateStore) -> dict[str, Any]:
+    jtcc_mode = task_cfg.get("context", {}).get("provider") == "jtcc"
+    if jtcc_mode:
+        from jtcc_adapter import lock_static_inputs, bind_target_slots
+        lock_static_inputs(task_cfg, env_cfg, run_dir)
+        if state.data.get("protocol_fixture") or bind_target_slots(run_dir)['origin'] == 'PROTOCOL_FIXTURE':
+            raise ValueError("JTCC_PROTOCOL_FIXTURE_IS_NOT_MODEL_TRANSLATION_USE_NEW_RUN")
     c03, _ = do_preflight(task_cfg, env_cfg, run_dir, state)
     rules_file = Path(env_cfg["rules_file"])
     extra_ctx: dict[str, list[dict[str, Any]]] = {}
 
-    for round_idx in range(1, 4):
+    max_rounds = len(read_json(RunLayout(run_dir).cangjie_skeleton_dir / "member_mapping.json")) + 3 if jtcc_mode else 3
+    for round_idx in range(1, max_rounds + 1):
         manifest = pack_and_slice_batches(
             run_dir, task_cfg, c03, rules_file, state, extra_context_by_slot=extra_ctx
         )
         if not manifest:
             break
+        jobs = [b for b in manifest if not b.get("depends_on")] if jtcc_mode else manifest
+        if not jobs:
+            raise ValueError("JTCC_BATCH_DEPENDENCY_BLOCKED")
         dres = dispatch_codex_jobs(
-            manifest,
+            jobs,
             schema_path=HERE / "schemas" / "batch_response.schema.json",
             run_dir=run_dir,
             env_profile=env_cfg,
@@ -238,12 +292,15 @@ def do_translate(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Pat
         if dres["mode"] == "chat_handoff":
             return dres
 
-        summary = process_batch_responses(run_dir, manifest, state)
+        summary = process_batch_responses(run_dir, jobs, state)
         if not summary["need_context"] and not summary["missing_slots"]:
+            if jtcc_mode and len(jobs) < len(manifest):
+                continue
             break
         index_dir = RunLayout(run_dir).context_dir / "index"
         for sid, queries in summary["need_context"].items():
-            extra_ctx[sid] = query_untouched_context_symbols(index_dir, queries, env_cfg)
+            extra_ctx[sid] = ([{"query": q, "id": "QUERY_UNSUPPORTED", "detail": "JTCC source-side supplementary query is deferred; existing required materials remain mandatory."} for q in queries]
+                             if jtcc_mode else query_untouched_context_symbols(index_dir, queries, env_cfg))
 
     asm = assemble_cangjie_tests(run_dir)
     state.mark_stage("07_fragment_translation", "done", **asm)
@@ -294,13 +351,47 @@ def main() -> int:
     sys.stderr.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("preflight", "prepare", "skeleton", "translate", "assemble", "verify", "mutate", "run", "status"):
+    for name in ("preflight", "prepare", "prepare-static", "batch-static", "skeleton", "translate", "assemble", "verify", "mutate", "run", "status"):
         sp = sub.add_parser(name)
         sp.add_argument("--config", required=True, type=Path, help="task_config.json 路径")
+        if name == "batch-static":
+            sp.add_argument("--responses", type=Path)
+            sp.add_argument("--response-origin", choices=["PROTOCOL_FIXTURE", "EXTERNAL_RESPONSE"], default="EXTERNAL_RESPONSE")
     args = p.parse_args()
 
     task_cfg, env_cfg, run_dir = load_task_and_env(args.config)
     state = StateStore(run_dir, task_cfg["project_id"])
+
+    if args.cmd in {"prepare-static", "batch-static"}:
+        try:
+            result = do_prepare_static(task_cfg, env_cfg, run_dir, state)
+            if args.cmd == "batch-static":
+                from jtcc_adapter import safe, seal_target_skeleton
+                from jtcc_packets import verify_packets
+                layout = RunLayout(run_dir)
+                if args.responses:
+                    tasks = read_json(layout.context_dir / "jtcc/skeleton-packet-tasks.json")
+                    for task in tasks:
+                        task["response"] = safe(args.responses, Path(task["response"]).name)
+                    apply_skeleton_responses(run_dir, tasks)
+                    seal_target_skeleton(run_dir, args.response_origin)
+                    if args.response_origin == "PROTOCOL_FIXTURE":
+                        state.data["protocol_fixture"] = True
+                        state.save()
+                c03 = read_json(layout.preflight_dir / "cangjie_symbols.json")
+                batches = pack_and_slice_batches(run_dir, task_cfg, c03, Path(env_cfg["rules_file"]), state)
+                result = verify_packets(run_dir, batches)
+                result.update(responseOrigin=read_json(layout.cangjie_skeleton_dir / "target-skeleton-identity.json")["origin"],
+                              modelUsage=None, translation="NOT_RUN")
+                state.mark_stage("06_static_batch_packets", "done", verification_status=result["status"],
+                                 **{k: v for k, v in result.items() if k != "status"})
+                write_json(layout.results_reports / "jtcc-static-batches.json", result)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        except Exception as error:
+            state.mark_stage("jtcc_static_gate", "failed", command=args.cmd, error=str(error))
+            print(json.dumps({"status": "BLOCKED_STATIC_PREPARATION", "error": str(error)}, ensure_ascii=False))
+            return 2
 
     if args.cmd == "status":
         print(json.dumps(state.data, ensure_ascii=False, indent=2))

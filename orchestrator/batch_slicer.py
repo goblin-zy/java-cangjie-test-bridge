@@ -83,6 +83,8 @@ def build_skeleton_packets(
     c03: dict[str, Any],
     selected: dict[str, Any],
     prompt_file: Path | None = None,
+    context_provider: str = "legacy",
+    rules_file: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Build per-class packets for Step 4 Cangjie skeleton & member_mapping generation."""
     layout = RunLayout(run_dir)
@@ -106,13 +108,17 @@ def build_skeleton_packets(
     packets_dir = layout.cangjie_skeleton_dir / "packets"
     tasks: list[dict[str, Any]] = []
 
-    for src_rel in selected["selected_test_files"]:
+    sources = selected["selected_test_files"] + (selected.get("test_support_files", []) if context_provider == "jtcc" else [])
+    for src_rel in sources:
         if src_rel not in file_records:
+            if context_provider == "jtcc":
+                raise ValueError("JTCC_SKELETON_PACKET_SCOPE_MISSING:" + src_rel)
             continue
         frec = file_records[src_rel]
         skel_java = (layout.java_skeleton_dir / frec["skeleton_file"]).read_text(encoding="utf-8")
         class_short = Path(src_rel).stem
-        target_cj_name = f"{class_short}_test.cj"
+        unique = "_" + sha256_text(src_rel)[:10] if context_provider == "jtcc" else ""
+        target_cj_name = f"{class_short}{unique}_test.cj"
 
         member_lines = [
             f"- `{m['id']}` | kind={m['kind']} | role={m['role']} | has_body={m.get('has_body', False)} | has_init={bool(m.get('initializer'))}"
@@ -143,8 +149,17 @@ def build_skeleton_packets(
             + inh_section
             + f"\n\n## Java 测试骨架源码（{src_rel}）\n```java\n{skel_java.strip()}\n```\n"
         )
-        pkt_path = packets_dir / f"{class_short}_skeleton_packet.md"
-        resp_path = layout.cangjie_skeleton_dir / "responses" / f"{class_short}_skeleton_response.json"
+        if context_provider == "jtcc":
+            from jtcc_adapter import skeleton_assistance
+            if rules_file is None:
+                raise ValueError("JTCC_SKELETON_RULES_REQUIRED")
+            assistance = skeleton_assistance(run_dir, src_rel)
+            body += "\n## JTCC 骨架辅助上下文（不提供第二份 Java 骨架）\n"
+            for item in assistance:
+                body += "\n来源：" + item["path"] + "; SHA256=" + item["sha256"] + "\n\n" + item["content"] + "\n"
+            body += "\n## 已选转换规则\n" + json.dumps(select_tagged_rules(skel_java, rules_file), ensure_ascii=False) + "\n"
+        pkt_path = packets_dir / f"{class_short}{unique}_skeleton_packet.md"
+        resp_path = layout.cangjie_skeleton_dir / "responses" / f"{class_short}{unique}_skeleton_response.json"
         write_text(pkt_path, body)
         tasks.append({
             "class_name": class_short,
@@ -159,14 +174,31 @@ def build_skeleton_packets(
 def apply_skeleton_responses(run_dir: Path, tasks: list[dict[str, Any]]) -> Path:
     skel_dir = RunLayout(run_dir).cangjie_skeleton_dir
     all_mappings: list[dict[str, Any]] = []
+    seen_targets = set()
     for task in tasks:
         data = read_json(Path(task["response"]))
+        from jtcc_adapter import safe
+        safe(skel_dir, data["target_file"])
+        if data["target_file"] != task["target_file"] or data["target_file"] in seen_targets:
+            raise ValueError("SKELETON_RESPONSE_FILE_IDENTITY")
+        seen_targets.add(data["target_file"])
+        if (RunLayout(run_dir).context_dir / "jtcc/provider-state.json").is_file():
+            deps = HERE.parent / "tools/jtcc/prototypes/jtcc/.deps"
+            if str(deps) not in sys.path:
+                sys.path.append(str(deps))
+            import jsonschema
+            jsonschema.validate(data, read_json(HERE / "schemas/skeleton_response.schema.json"))
+            if any(r["status"] != "blocked" and r["target_file"] != data["target_file"] for r in data["member_mapping"]):
+                raise ValueError("JTCC_CROSS_FILE_MAPPING")
         write_text(skel_dir / data["target_file"], data["cangjie_skeleton"].rstrip() + "\n")
         for row in data["member_mapping"]:
             row.setdefault("source_members_file", "02-java-skeleton/members.json")
             all_mappings.append(row)
     out = skel_dir / "member_mapping.json"
     write_json(out, all_mappings)
+    if (RunLayout(run_dir).context_dir / "jtcc/provider-state.json").is_file():
+        from jtcc_adapter import seal_target_skeleton
+        seal_target_skeleton(run_dir)
     return out
 
 
@@ -181,6 +213,11 @@ def pack_and_slice_batches(
 ) -> list[dict[str, Any]]:
     """Pack slots into Batch 0 (infra) + 10-12 method / 250-line batches and emit 3-10KB packets."""
     layout = RunLayout(run_dir)
+    if task_config.get("context", {}).get("provider") == "jtcc":
+        from jtcc_packets import pack
+        return pack(run_dir, task_config, c03, rules_file, state,
+                    prompt_file or HERE / "prompts/batch_translate_prompt.md",
+                    relevant_c03_signatures, select_tagged_rules, extra_context_by_slot)
     batch_cfg = task_config.get("batching", {})
     max_methods = int(batch_cfg.get("max_methods", 12))
     max_lines = int(batch_cfg.get("max_lines", 250))
@@ -437,6 +474,12 @@ def process_batch_responses(
                         "imports": imports,
                         "weak_assertion_flag": weak_flag,
                         "note": item.get("note", ""),
+                        **({"jtcc_context": {
+                            "bindingContentId": batch["bindingContentId"],
+                            "packetSha256": batch["packet_sha256"],
+                            "packetRelativePath": batch["packetRelativePath"],
+                            "resultCodeSha256": __import__("jtcc_adapter").digest(code),
+                        }} if "bindingContentId" in batch else {}),
                     },
                 )
                 state.update_slot(
@@ -594,6 +637,12 @@ def main() -> int:
     task_cfg, env_cfg, run_dir = load_task_and_env(args.config)
     layout = RunLayout(run_dir)
     state = StateStore(run_dir, task_cfg["project_id"])
+    if task_cfg.get("context", {}).get("provider") == "jtcc":
+        from jtcc_adapter import lock_static_inputs
+        from jtcc_packets import verify_packets
+        lock_static_inputs(task_cfg, env_cfg, run_dir)
+        if args.action == "ingest":
+            verify_packets(run_dir, read_json(layout.fragment_dir / "batch_manifest.json"))
     if args.action == "pack":
         c03 = read_json(layout.preflight_dir / "cangjie_symbols.json")
         m = pack_and_slice_batches(run_dir, task_cfg, c03, Path(env_cfg["rules_file"]), state)

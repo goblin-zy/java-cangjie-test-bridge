@@ -1,0 +1,22 @@
+[
+  {
+    "file": "junit-jupiter-api-5.10.2.jar",
+    "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc",
+    "source": "Frozen local Maven repository; no download"
+  },
+  {
+    "file": "assertj-core-3.25.3.jar",
+    "sha256": "7fbdffa1996d43cc08e2576e01008b07e57bbad2b4741aa6c3ab73ce8511130e",
+    "source": "Frozen local Maven repository; no download"
+  },
+  {
+    "file": "apiguardian-api-1.1.2.jar",
+    "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
+    "source": "Frozen local Maven repository; no download"
+  },
+  {
+    "file": "opentest4j-1.3.0.jar",
+    "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
+    "source": "Frozen local Maven repository; no download"
+  }
+]

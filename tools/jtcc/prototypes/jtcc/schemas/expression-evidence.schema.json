@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "sourceSnapshotId", "compilerEvidenceRevision", "scope", "files", "nodes", "expressions", "regions", "events", "gaps"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "jtcc-expression-evidence-v1"},
+    "sourceSnapshotId": {"type": "string", "minLength": 1},
+    "compilerEvidenceRevision": {"type": ["string", "null"]},
+    "scope": {"type": "string"},
+    "files": {"type": "object"},
+    "nodes": {"type": "object"},
+    "expressions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/expression"}},
+    "regions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/region"}},
+    "events": {"type": "object", "additionalProperties": {"$ref": "#/$defs/event"}},
+    "gaps": {"type": "array", "items": {"type": "object", "required": ["code", "anchor"]}}
+  },
+  "$defs": {
+    "anchor": {
+      "type": "object", "required": ["snapshotId", "environmentId", "fileId", "path", "sourceHash", "span"],
+      "properties": {"span": {"type": "object", "required": ["start", "end", "unit"], "properties": {"start": {"type": ["integer", "null"]}, "end": {"type": ["integer", "null"]}, "unit": {"const": "utf16"}}}}
+    },
+    "expression": {
+      "type": "object", "required": ["exprId", "nodeId", "memberId", "kind", "status", "typeStatus", "anchor", "links", "bindings", "source"],
+      "properties": {"status": {"enum": ["STRUCTURED", "UNSUPPORTED"]}, "typeStatus": {"const": "NOT_INFERRED"}, "anchor": {"$ref": "#/$defs/anchor"}, "links": {"type": "object"}, "bindings": {"type": "array"}, "source": {"type": ["string", "null"]}}
+    },
+    "region": {
+      "type": "object", "required": ["regionId", "ownerNodeId", "parentRegionId", "kind", "status", "orderPolicy", "limitations", "anchor"],
+      "properties": {"kind": {"enum": ["DIRECT", "DEFERRED"]}, "status": {"enum": ["STRUCTURED", "PARTIAL"]}, "anchor": {"$ref": "#/$defs/anchor"}}
+    },
+    "event": {
+      "type": "object", "required": ["eventId", "exprId", "resultId", "regionId", "memberId", "orderWithinRegion", "predecessors", "executionMode", "effectStatus", "eventKind", "anchor"],
+      "properties": {"orderWithinRegion": {"type": ["integer", "null"], "minimum": 0}, "predecessors": {"type": "array", "items": {"type": "string"}}, "executionMode": {"enum": ["REGION_LOCAL", "DEFERRED"]}, "anchor": {"$ref": "#/$defs/anchor"}}
+    }
+  }
+}

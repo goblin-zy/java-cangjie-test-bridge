@@ -1,0 +1,775 @@
+{
+  "schemaVersion": "jtcc-origin-golden-v1",
+  "annotationMethod": "Independent human-reviewed input and API-chain relations; static expectation, never read by production tracing",
+  "sourceHashes": {
+    "src/test/java/diffutils/DiffTest.java": "b2c3237aa7ab840c7fcd4111442c64217064ae28c2622c8f53c503bec53b4ed5"
+  },
+  "tests": [
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_Insert",
+      "entryOwner": "difflib.DiffUtils",
+      "entryName": "diff",
+      "entryArguments": [
+        {
+          "initialOrigin": {
+            "collection": "ARRAYS_AS_LIST",
+            "mutability": "FIXED_SIZE_ARRAY_VIEW",
+            "elements": [
+              {
+                "literal": "hhh",
+                "kind": "STRING"
+              }
+            ]
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        },
+        {
+          "initialOrigin": {
+            "collection": "ARRAYS_AS_LIST",
+            "mutability": "FIXED_SIZE_ARRAY_VIEW",
+            "elements": [
+              {
+                "literal": "hhh",
+                "kind": "STRING"
+              },
+              {
+                "literal": "jjj",
+                "kind": "STRING"
+              },
+              {
+                "literal": "kkk",
+                "kind": "STRING"
+              }
+            ]
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        }
+      ],
+      "callCounts": [
+        {
+          "owner": "difflib.Patch",
+          "name": "getDeltas",
+          "count": 2
+        }
+      ],
+      "assertions": [
+        {
+          "comparison": "NOT_NULL",
+          "roles": {
+            "actual": {
+              "entry": true
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "PRIMITIVE_EQUALS",
+          "roles": {
+            "expected": {
+              "literal": "1",
+              "kind": "INTEGER"
+            },
+            "actual": {
+              "call": "java.util.List.size",
+              "receiver": {
+                "call": "difflib.Patch.getDeltas",
+                "receiver": {
+                  "entry": true
+                },
+                "arguments": []
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "class": "InsertDelta"
+            },
+            "actual": {
+              "call": "java.lang.Object.getClass",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "EXACT_RUNTIME_CLASS"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "new": "difflib.Chunk",
+              "arguments": [
+                {
+                  "literal": "1",
+                  "kind": "INTEGER"
+                },
+                {
+                  "collection": "COLLECTIONS_EMPTY_LIST",
+                  "mutability": "IMMUTABLE_EMPTY",
+                  "elements": []
+                }
+              ]
+            },
+            "actual": {
+              "call": "difflib.Delta.getOriginal",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "new": "difflib.Chunk",
+              "arguments": [
+                {
+                  "literal": "1",
+                  "kind": "INTEGER"
+                },
+                {
+                  "collection": "ARRAYS_AS_LIST",
+                  "mutability": "FIXED_SIZE_ARRAY_VIEW",
+                  "elements": [
+                    {
+                      "literal": "jjj",
+                      "kind": "STRING"
+                    },
+                    {
+                      "literal": "kkk",
+                      "kind": "STRING"
+                    }
+                  ]
+                }
+              ]
+            },
+            "actual": {
+              "call": "difflib.Delta.getRevised",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_Delete",
+      "entryOwner": "difflib.DiffUtils",
+      "entryName": "diff",
+      "entryArguments": [
+        {
+          "initialOrigin": {
+            "collection": "ARRAYS_AS_LIST",
+            "mutability": "FIXED_SIZE_ARRAY_VIEW",
+            "elements": [
+              {
+                "literal": "ddd",
+                "kind": "STRING"
+              },
+              {
+                "literal": "fff",
+                "kind": "STRING"
+              },
+              {
+                "literal": "ggg",
+                "kind": "STRING"
+              }
+            ]
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        },
+        {
+          "initialOrigin": {
+            "collection": "ARRAYS_AS_LIST",
+            "mutability": "FIXED_SIZE_ARRAY_VIEW",
+            "elements": [
+              {
+                "literal": "ggg",
+                "kind": "STRING"
+              }
+            ]
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        }
+      ],
+      "callCounts": [
+        {
+          "owner": "difflib.Patch",
+          "name": "getDeltas",
+          "count": 2
+        }
+      ],
+      "assertions": [
+        {
+          "comparison": "NOT_NULL",
+          "roles": {
+            "actual": {
+              "entry": true
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "PRIMITIVE_EQUALS",
+          "roles": {
+            "expected": {
+              "literal": "1",
+              "kind": "INTEGER"
+            },
+            "actual": {
+              "call": "java.util.List.size",
+              "receiver": {
+                "call": "difflib.Patch.getDeltas",
+                "receiver": {
+                  "entry": true
+                },
+                "arguments": []
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "class": "DeleteDelta"
+            },
+            "actual": {
+              "call": "java.lang.Object.getClass",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "EXACT_RUNTIME_CLASS"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "new": "difflib.Chunk",
+              "arguments": [
+                {
+                  "literal": "0",
+                  "kind": "INTEGER"
+                },
+                {
+                  "collection": "ARRAYS_AS_LIST",
+                  "mutability": "FIXED_SIZE_ARRAY_VIEW",
+                  "elements": [
+                    {
+                      "literal": "ddd",
+                      "kind": "STRING"
+                    },
+                    {
+                      "literal": "fff",
+                      "kind": "STRING"
+                    }
+                  ]
+                }
+              ]
+            },
+            "actual": {
+              "call": "difflib.Delta.getOriginal",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "new": "difflib.Chunk",
+              "arguments": [
+                {
+                  "literal": "0",
+                  "kind": "INTEGER"
+                },
+                {
+                  "collection": "COLLECTIONS_EMPTY_LIST",
+                  "mutability": "IMMUTABLE_EMPTY",
+                  "elements": []
+                }
+              ]
+            },
+            "actual": {
+              "call": "difflib.Delta.getRevised",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_Change",
+      "entryOwner": "difflib.DiffUtils",
+      "entryName": "diff",
+      "entryArguments": [
+        {
+          "initialOrigin": {
+            "collection": "ARRAYS_AS_LIST",
+            "mutability": "FIXED_SIZE_ARRAY_VIEW",
+            "elements": [
+              {
+                "literal": "aaa",
+                "kind": "STRING"
+              },
+              {
+                "literal": "bbb",
+                "kind": "STRING"
+              },
+              {
+                "literal": "ccc",
+                "kind": "STRING"
+              }
+            ]
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        },
+        {
+          "initialOrigin": {
+            "collection": "ARRAYS_AS_LIST",
+            "mutability": "FIXED_SIZE_ARRAY_VIEW",
+            "elements": [
+              {
+                "literal": "aaa",
+                "kind": "STRING"
+              },
+              {
+                "literal": "zzz",
+                "kind": "STRING"
+              },
+              {
+                "literal": "ccc",
+                "kind": "STRING"
+              }
+            ]
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        }
+      ],
+      "callCounts": [
+        {
+          "owner": "difflib.Patch",
+          "name": "getDeltas",
+          "count": 2
+        }
+      ],
+      "assertions": [
+        {
+          "comparison": "NOT_NULL",
+          "roles": {
+            "actual": {
+              "entry": true
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "PRIMITIVE_EQUALS",
+          "roles": {
+            "expected": {
+              "literal": "1",
+              "kind": "INTEGER"
+            },
+            "actual": {
+              "call": "java.util.List.size",
+              "receiver": {
+                "call": "difflib.Patch.getDeltas",
+                "receiver": {
+                  "entry": true
+                },
+                "arguments": []
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "class": "ChangeDelta"
+            },
+            "actual": {
+              "call": "java.lang.Object.getClass",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "EXACT_RUNTIME_CLASS"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "new": "difflib.Chunk",
+              "arguments": [
+                {
+                  "literal": "1",
+                  "kind": "INTEGER"
+                },
+                {
+                  "collection": "ARRAYS_AS_LIST",
+                  "mutability": "FIXED_SIZE_ARRAY_VIEW",
+                  "elements": [
+                    {
+                      "literal": "bbb",
+                      "kind": "STRING"
+                    }
+                  ]
+                }
+              ]
+            },
+            "actual": {
+              "call": "difflib.Delta.getOriginal",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "new": "difflib.Chunk",
+              "arguments": [
+                {
+                  "literal": "1",
+                  "kind": "INTEGER"
+                },
+                {
+                  "collection": "ARRAYS_AS_LIST",
+                  "mutability": "FIXED_SIZE_ARRAY_VIEW",
+                  "elements": [
+                    {
+                      "literal": "zzz",
+                      "kind": "STRING"
+                    }
+                  ]
+                }
+              ]
+            },
+            "actual": {
+              "call": "difflib.Delta.getRevised",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_EmptyList",
+      "entryOwner": "difflib.DiffUtils",
+      "entryName": "diff",
+      "entryArguments": [
+        {
+          "initialOrigin": {
+            "collection": "ARRAYLIST_EMPTY_CONSTRUCTOR",
+            "mutability": "MUTABLE",
+            "elements": []
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        },
+        {
+          "initialOrigin": {
+            "collection": "ARRAYLIST_EMPTY_CONSTRUCTOR",
+            "mutability": "MUTABLE",
+            "elements": []
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        }
+      ],
+      "callCounts": [
+        {
+          "owner": "difflib.Patch",
+          "name": "getDeltas",
+          "count": 1
+        }
+      ],
+      "assertions": [
+        {
+          "comparison": "NOT_NULL",
+          "roles": {
+            "actual": {
+              "entry": true
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "PRIMITIVE_EQUALS",
+          "roles": {
+            "expected": {
+              "literal": "0",
+              "kind": "INTEGER"
+            },
+            "actual": {
+              "call": "java.util.List.size",
+              "receiver": {
+                "call": "difflib.Patch.getDeltas",
+                "receiver": {
+                  "entry": true
+                },
+                "arguments": []
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        }
+      ]
+    },
+    {
+      "className": "diffutils.DiffTest",
+      "name": "testDiff_EmptyListWithNonEmpty",
+      "entryOwner": "difflib.DiffUtils",
+      "entryName": "diff",
+      "entryArguments": [
+        {
+          "initialOrigin": {
+            "collection": "ARRAYLIST_EMPTY_CONSTRUCTOR",
+            "mutability": "MUTABLE",
+            "elements": []
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        },
+        {
+          "initialOrigin": {
+            "collection": "ARRAYS_AS_LIST",
+            "mutability": "FIXED_SIZE_ARRAY_VIEW",
+            "elements": [
+              {
+                "literal": "aaa",
+                "kind": "STRING"
+              }
+            ]
+          },
+          "contentAtCall": "KNOWN_INITIAL_ELEMENTS"
+        }
+      ],
+      "callCounts": [
+        {
+          "owner": "difflib.Patch",
+          "name": "getDeltas",
+          "count": 2
+        }
+      ],
+      "assertions": [
+        {
+          "comparison": "NOT_NULL",
+          "roles": {
+            "actual": {
+              "entry": true
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "PRIMITIVE_EQUALS",
+          "roles": {
+            "expected": {
+              "literal": "1",
+              "kind": "INTEGER"
+            },
+            "actual": {
+              "call": "java.util.List.size",
+              "receiver": {
+                "call": "difflib.Patch.getDeltas",
+                "receiver": {
+                  "entry": true
+                },
+                "arguments": []
+              },
+              "arguments": []
+            }
+          },
+          "observation": "NONE"
+        },
+        {
+          "comparison": "OBJECT_EQUALS",
+          "roles": {
+            "expected": {
+              "class": "InsertDelta"
+            },
+            "actual": {
+              "call": "java.lang.Object.getClass",
+              "receiver": {
+                "call": "java.util.List.get",
+                "receiver": {
+                  "call": "difflib.Patch.getDeltas",
+                  "receiver": {
+                    "entry": true
+                  },
+                  "arguments": []
+                },
+                "arguments": [
+                  {
+                    "literal": "0",
+                    "kind": "INTEGER"
+                  }
+                ]
+              },
+              "arguments": []
+            }
+          },
+          "observation": "EXACT_RUNTIME_CLASS"
+        }
+      ]
+    }
+  ]
+}

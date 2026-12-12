@@ -1,0 +1,10 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,
+ "required":["schemaVersion","parentD4ContentId","sourceSnapshotId","compilerEvidenceRevision","executionStatus","originalD4Policy","summaries","applications","dependencies","coverageGaps","newAssertions","newExecutionEvents","globalEffectClosure"],
+ "properties":{
+  "schemaVersion":{"enum":["jtcc-business-semantics-v1","jtcc-business-semantics-v2"]},"sourceLinkContentId":{"type":"string"},"applicationConditions":{"type":"object"},"parentD4ContentId":{"type":"string"},"sourceSnapshotId":{"type":"string"},"compilerEvidenceRevision":{"type":["string","null"]},
+  "executionStatus":{"const":"NOT_EXECUTED"},"originalD4Policy":{"const":"BYTE_IDENTICAL; NO_UNKNOWN_OR_BARRIER_REMOVAL"},
+  "summaries":{"type":"object"},"applications":{"type":"array"},"dependencies":{"type":"array"},"coverageGaps":{"type":"array"},
+  "newAssertions":{"const":[]},"newExecutionEvents":{"const":[]},"globalEffectClosure":{"const":"NOT_PROVEN"}
+ }
+}
