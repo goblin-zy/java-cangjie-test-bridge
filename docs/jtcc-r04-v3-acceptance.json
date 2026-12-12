@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12",
+  "status": "INTEGRATION_READY_STATIC_SCOPE",
+  "testedCodeCommit": "f29d0968f704772738514b5f46f51f8b3d031155",
+  "tests": {
+    "checkout-native": 330,
+    "checkout-legacy": 40,
+    "checkout-team-context": 42,
+    "checkout-team-fragment": 3,
+    "checkout-team-static": 18,
+    "checkout-integration": 26
+  },
+  "totalSuiteCases": 459,
+  "original360Preserved": true,
+  "newNative": 10,
+  "newOrchestrator": 26,
+  "teamOriginal": 63,
+  "realProjectFromOriginalSource": "PASS_07_BUILD_MODEL_RELEASE8_ISO8859_1",
+  "capturedProof": "PASS_REPLAYED_97_CONDITIONAL_APPLICATIONS",
+  "realBatchConsumers": "PASS_TWO_CASES_10_SLOTS_EACH",
+  "repeatPacketHashes": "PASS",
+  "modelUsage": null,
+  "javaBusinessTests": "NOT_RUN",
+  "cangjieCompileAndTests": "NOT_RUN",
+  "mappingOrigin": "PROTOCOL_FIXTURE"
+}
