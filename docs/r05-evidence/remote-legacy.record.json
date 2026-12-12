@@ -1,0 +1,17 @@
+{
+  "label": "remote-legacy",
+  "argv": [
+    "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/jtcc/prototypes/java-test-context-v2/tests",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+  "exitCode": 0,
+  "seconds": 22.67
+}

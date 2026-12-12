@@ -1,0 +1,17 @@
+{
+  "label": "remote-real-batch",
+  "argv": [
+    "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "D:\\JTCC_experiment_artifacts\\r05-remote\\orchestrator\\orchestrator.py",
+    "batch-static",
+    "--config",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\remote-commons.local.json",
+    "--responses",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\remote-real-responses",
+    "--response-origin",
+    "PROTOCOL_FIXTURE"
+  ],
+  "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+  "exitCode": 0,
+  "seconds": 15.254
+}

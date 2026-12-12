@@ -1,0 +1,53 @@
+{
+  "prepare": {
+    "label": "remote-real-prepare",
+    "argv": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "D:\\JTCC_experiment_artifacts\\r05-remote\\orchestrator\\orchestrator.py",
+      "prepare-static",
+      "--config",
+      "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\remote-commons.local.json"
+    ],
+    "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+    "exitCode": 0,
+    "seconds": 155.631
+  },
+  "batch": {
+    "label": "remote-real-batch",
+    "argv": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "D:\\JTCC_experiment_artifacts\\r05-remote\\orchestrator\\orchestrator.py",
+      "batch-static",
+      "--config",
+      "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\remote-commons.local.json",
+      "--responses",
+      "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\remote-real-responses",
+      "--response-origin",
+      "PROTOCOL_FIXTURE"
+    ],
+    "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+    "exitCode": 0,
+    "seconds": 15.254
+  },
+  "resume": {
+    "label": "remote-real-resume",
+    "argv": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "D:\\JTCC_experiment_artifacts\\r05-remote\\orchestrator\\orchestrator.py",
+      "batch-static",
+      "--config",
+      "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\remote-commons.local.json"
+    ],
+    "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+    "exitCode": 0,
+    "seconds": 13.724
+  },
+  "batches": 10,
+  "slots": 10,
+  "totalBytes": 224398,
+  "totalLocalTokens": 65643,
+  "repeatHashesEqual": true,
+  "origin": "PROTOCOL_FIXTURE",
+  "modelTranslation": "NOT_RUN",
+  "businessTests": "NOT_RUN"
+}

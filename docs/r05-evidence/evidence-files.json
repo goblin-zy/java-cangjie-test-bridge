@@ -1,8 +1,8 @@
 [
   {
     "path": "acceptance.json",
-    "bytes": 1215,
-    "sha256": "e7ac87cac1486ecb55980eef9f89b837aae7829cb9b9aa13aa7dff149ede740f"
+    "bytes": 1512,
+    "sha256": "28a6ca05f08467ade1431282634c3d66a3caa552aa112bf729d987b07d62fdbf"
   },
   {
     "path": "baseline-replay.json",
@@ -238,6 +238,16 @@
     "path": "fresh-r04-profile.stderr.txt",
     "bytes": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "git-delivery.json",
+    "bytes": 2459,
+    "sha256": "d503fa191cfe9c198e9aac21cdf99193f8fdc3c9f740535c380f1a361dd0abdb"
+  },
+  {
+    "path": "input-and-scope-inventory.json",
+    "bytes": 34993,
+    "sha256": "6b18939c5fd82e382a14d6f8c562710e2b1a80cf2e588e8817d23abeb803b709"
   },
   {
     "path": "integration.record.json",
@@ -498,6 +508,11 @@
     "path": "materials/commons-proof/task/reading-coverage.json",
     "bytes": 22683,
     "sha256": "22170eb40778e67efad9c4a1a73ce00fb73e32725b9b13a73b327d301567f042"
+  },
+  {
+    "path": "materials/README.md",
+    "bytes": 2050,
+    "sha256": "15cc5252e0474ed51a5a74cd5fb8b936d5422c47fad665cc91f67261d987196d"
   },
   {
     "path": "materials/real-07/exact/B001_packet.md",
@@ -1038,6 +1053,131 @@
     "path": "release-baseline.json",
     "bytes": 1644,
     "sha256": "134d0555499878e44adb8fc2bc52797a3f56f3926346cc2928dcac822ac42e7a"
+  },
+  {
+    "path": "remote-checkout-verification.json",
+    "bytes": 299,
+    "sha256": "bc9146a35cab5536709ca087f5347712543fdbf86f09e591ddfb272618b83649"
+  },
+  {
+    "path": "remote-clone.json",
+    "bytes": 399,
+    "sha256": "4756483fe22f5ee91b967f04715d5e4670f1588d8239c596bf106753b9ddb6b5"
+  },
+  {
+    "path": "remote-dependencies.record.json",
+    "bytes": 630,
+    "sha256": "ec0ba84b5b1543d7b8401071056296499b91747a16f635ba87300a4dc982a760"
+  },
+  {
+    "path": "remote-dependencies.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "remote-evidence-integrity.json",
+    "bytes": 61,
+    "sha256": "2e6525fe9caaa792d348cf434bf5e16d80739c2f3c4de9f56b9d7ce26d29864f"
+  },
+  {
+    "path": "remote-integration.record.json",
+    "bytes": 387,
+    "sha256": "d7f6e3e1084a6b51a311d0d9fef59a9d49c39ca0851a23b1bf214e59fde5552e"
+  },
+  {
+    "path": "remote-integration.stderr.txt",
+    "bytes": 6183,
+    "sha256": "4b1cb618637f7ed7fcbeaf2a839d207dfeb2f0be172ff2deddfced52bd67f70a"
+  },
+  {
+    "path": "remote-legacy.record.json",
+    "bytes": 410,
+    "sha256": "ed1ce911e38381951766381a893e4db131b26e08cfa9d7ccfa953e5be86dc414"
+  },
+  {
+    "path": "remote-legacy.stderr.txt",
+    "bytes": 5813,
+    "sha256": "b10f3de8e59d4fd3036cf8299000b017d3e4f0e86ce66ecf771a94c5eef16cc0"
+  },
+  {
+    "path": "remote-native.record.json",
+    "bytes": 396,
+    "sha256": "da299080e87656766abc8846288327f916e4a549b2d3b5d130703914fb89f96c"
+  },
+  {
+    "path": "remote-native.stderr.txt",
+    "bytes": 48213,
+    "sha256": "2fabc682af4cd973e9436c0ecdef026e7d9e5df98ccae99bf9a6cda97beda60a"
+  },
+  {
+    "path": "remote-real-batch.record.json",
+    "bytes": 617,
+    "sha256": "dcd36000b8fa9d90de856ff670e0b494fe97e27a57ffd1cfcf5b407f20258f5e"
+  },
+  {
+    "path": "remote-real-batch.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "remote-real-prepare.record.json",
+    "bytes": 471,
+    "sha256": "8b7d066a1314feca40575f842a87670d9bc1dd01e8c9307b6a2764928262b513"
+  },
+  {
+    "path": "remote-real-prepare.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "remote-real-result.json",
+    "bytes": 1896,
+    "sha256": "b68f191c8df3575f1c8412a376b6b28b5d1644456c89a11901324d885f087a27"
+  },
+  {
+    "path": "remote-real-resume.record.json",
+    "bytes": 467,
+    "sha256": "c0b580e298c277ba7fb8f601891698d74c639722b89f6d9cc7ec318d6aa77353"
+  },
+  {
+    "path": "remote-real-resume.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "remote-regression.json",
+    "bytes": 2986,
+    "sha256": "a1bedc42a354b6eabeede52876fd1dc7e9ef5bb6c3b79561fba7dcd670db8608"
+  },
+  {
+    "path": "remote-team-context.record.json",
+    "bytes": 395,
+    "sha256": "a659cb52688618c3e4a5990c4d723be96a5417d26b1c9b998db1a7f69b620cea"
+  },
+  {
+    "path": "remote-team-context.stderr.txt",
+    "bytes": 6081,
+    "sha256": "c5ca455a59936ef22dcea4bcb490bc1a09ba300712be9b1a8bfbb7fc17a21b99"
+  },
+  {
+    "path": "remote-team-fragment.record.json",
+    "bytes": 399,
+    "sha256": "9820f92e7ec87c132675cd4a30deb40813b4477d97121db14151ef9497c542cf"
+  },
+  {
+    "path": "remote-team-fragment.stderr.txt",
+    "bytes": 421,
+    "sha256": "b8bafbdd09acd386f766435a29b4de55ad54ecbd3b704d88cf3e93a5a532f25e"
+  },
+  {
+    "path": "remote-team-static.record.json",
+    "bytes": 401,
+    "sha256": "6e5e42e2168f5aa0909d0caa3a676c6827e0be0b23a96a07a1c764592facf309"
+  },
+  {
+    "path": "remote-team-static.stderr.txt",
+    "bytes": 2604,
+    "sha256": "80f9612659ba961149ced2e50731aa2865e225d7d40c987381c3232e0afc241c"
   },
   {
     "path": "shared-two-slot-comparison.json",

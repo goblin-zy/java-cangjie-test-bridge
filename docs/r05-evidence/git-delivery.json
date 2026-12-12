@@ -1,0 +1,99 @@
+[
+  {
+    "attempt": 1,
+    "argv": [
+      "git",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-c",
+      "http.postBuffer=524288000",
+      "push",
+      "origin",
+      "HEAD:refs/heads/蒋逸舟week13"
+    ],
+    "exitCode": 128,
+    "stdout": "",
+    "stderr": "fatal: unable to access 'https://github.com/goblin-zy/java-cangjie-test-bridge.git/': Recv failure: Connection was reset\n",
+    "seconds": 43.469
+  },
+  {
+    "attempt": 2,
+    "argv": [
+      "git",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-c",
+      "http.postBuffer=524288000",
+      "push",
+      "origin",
+      "HEAD:refs/heads/蒋逸舟week13"
+    ],
+    "exitCode": 128,
+    "stdout": "",
+    "stderr": "fatal: unable to access 'https://github.com/goblin-zy/java-cangjie-test-bridge.git/': Failed to connect to github.com port 443 after 21069 ms: Could not connect to server\n",
+    "seconds": 21.132
+  },
+  {
+    "attempt": 3,
+    "argv": [
+      "git",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-c",
+      "http.postBuffer=524288000",
+      "push",
+      "origin",
+      "HEAD:refs/heads/蒋逸舟week13"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "error: RPC failed; curl 55 Send failure: Connection was reset\nsend-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly\nEverything up-to-date\n",
+    "seconds": 20.666
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "http.version=HTTP/1.1",
+      "ls-remote",
+      "origin",
+      "refs/heads/蒋逸舟week13"
+    ],
+    "exitCode": "TIMEOUT",
+    "seconds": 14220.833
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "pack.threads=1",
+      "-c",
+      "pack.compression=9",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-c",
+      "http.postBuffer=524288000",
+      "push",
+      "origin",
+      "HEAD:refs/heads/蒋逸舟week13"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "To https://github.com/goblin-zy/java-cangjie-test-bridge.git\n   b132b3e..9a54705  HEAD -> 蒋逸舟week13\n",
+    "seconds": 5.818
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "http.version=HTTP/1.1",
+      "ls-remote",
+      "origin",
+      "refs/heads/蒋逸舟week13"
+    ],
+    "exitCode": 0,
+    "stdout": "9a547050663505e35f38253c7cacf488e44214d7\trefs/heads/蒋逸舟week13\n",
+    "stderr": "",
+    "seconds": 0.853
+  }
+]

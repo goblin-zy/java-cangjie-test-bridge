@@ -1,0 +1,114 @@
+{
+  "suites": [
+    {
+      "label": "remote-native",
+      "argv": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/jtcc/prototypes/jtcc/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+      "exitCode": 0,
+      "seconds": 294.207,
+      "tests": 330
+    },
+    {
+      "label": "remote-legacy",
+      "argv": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/jtcc/prototypes/java-test-context-v2/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+      "exitCode": 0,
+      "seconds": 22.67,
+      "tests": 40
+    },
+    {
+      "label": "remote-team-context",
+      "argv": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote\\tools\\context-tool",
+      "exitCode": 0,
+      "seconds": 22.661,
+      "tests": 42
+    },
+    {
+      "label": "remote-team-fragment",
+      "argv": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote\\tools\\fragment-translation",
+      "exitCode": 0,
+      "seconds": 2.725,
+      "tests": 3
+    },
+    {
+      "label": "remote-team-static",
+      "argv": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote\\tools\\static-validation\\src",
+      "exitCode": 0,
+      "seconds": 6.3,
+      "tests": 18
+    },
+    {
+      "label": "remote-integration",
+      "argv": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "orchestrator/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+      "exitCode": 0,
+      "seconds": 178.275,
+      "tests": 41
+    }
+  ],
+  "total": 474,
+  "allPassed": true
+}

@@ -1,0 +1,19 @@
+{
+  "label": "remote-dependencies",
+  "argv": [
+    "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "--no-index",
+    "--find-links",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r04-v3-20261212\\wheelhouse",
+    "--target",
+    "D:\\JTCC_experiment_artifacts\\r05-remote\\tools\\jtcc\\prototypes\\jtcc\\.deps",
+    "-r",
+    "D:\\JTCC_experiment_artifacts\\r05-remote\\tools\\jtcc\\prototypes\\jtcc\\requirements.txt"
+  ],
+  "cwd": "D:\\JTCC_experiment_artifacts\\r05-remote",
+  "exitCode": 0,
+  "seconds": 3.142
+}

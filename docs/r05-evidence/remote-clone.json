@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "http.version=HTTP/1.1",
+    "clone",
+    "--single-branch",
+    "--branch",
+    "蒋逸舟week13",
+    "https://github.com/goblin-zy/java-cangjie-test-bridge.git",
+    "D:/JTCC_experiment_artifacts/r05-remote"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "Cloning into 'D:/JTCC_experiment_artifacts/r05-remote'...\n",
+  "seconds": 5.233
+}

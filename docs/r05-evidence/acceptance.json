@@ -7,7 +7,7 @@
     "G2": "PASS_ACTUAL_EXTRACTOR_AND_STATIC_CLI_WITH_PROTOCOL_FIXTURE",
     "G3": "PASS_INDEPENDENT_BYTE_AND_PARENT_CONTRACT_COVERAGE_AND_MUTANTS",
     "G4": "PASS_ACTUAL_COSTS_AND_TIMINGS; RUNTIME_OPTIMIZATION_DEFERRED",
-    "G5": "PENDING_GITHUB_AND_FRESH_CHECKOUT"
+    "G5": "PASS_ACTUAL_GITHUB_PUSH_FRESH_REMOTE_CHECKOUT_474_AND_REAL_STATIC_WORKFLOW"
   },
   "modelUsage": null,
   "modelTranslation": "NOT_RUN",
@@ -31,5 +31,10 @@
     "staging identity not normalized",
     "BOM or unproved extractor partition remains blocked",
     "no actual model or target business execution"
-  ]
+  ],
+  "verifiedSourceCommit": "9a547050663505e35f38253c7cacf488e44214d7",
+  "remoteVerifiedCommit": "9a547050663505e35f38253c7cacf488e44214d7",
+  "remoteBranch": "蒋逸舟week13",
+  "remoteCheckoutTotalTests": 474,
+  "remoteRealRepeatHashesEqual": true
 }
