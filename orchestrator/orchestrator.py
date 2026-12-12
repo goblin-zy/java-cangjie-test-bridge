@@ -207,7 +207,8 @@ def do_prepare_static(task_cfg, env_cfg, run_dir, state):
         catalog = run_untouched_skeleton_extractor(Path(task_cfg["paths"]["java_project"]), selected, env_cfg, run_dir)
         state.mark_stage("02_java_skeleton", "done", members=len(read_json(catalog)["members"]))
     supplied = prepare_context(task_cfg, env_cfg, selected, run_dir)
-    tasks = build_skeleton_packets(run_dir, c03, selected, context_provider="jtcc", rules_file=Path(env_cfg["rules_file"]))
+    tasks = build_skeleton_packets(run_dir, c03, selected, context_provider="jtcc", rules_file=Path(env_cfg["rules_file"]),
+        agent_material_profile=task_cfg.get("batching", {}).get("agent_material_profile", "r04"))
     write_json(layout.context_dir / "jtcc/skeleton-packet-tasks.json",
                [{k: str(v) if isinstance(v, Path) else v for k, v in task.items()} for task in tasks])
     state.mark_stage("03_context", "done", context_provider="jtcc", cache=supplied["cache"])
@@ -232,7 +233,8 @@ def do_skeleton(task_cfg: dict[str, Any], env_cfg: dict[str, Any], run_dir: Path
         return read_json(layout.cangjie_skeleton_dir / "skeleton_check.json")
 
     tasks = build_skeleton_packets(run_dir, c03, selected,
-        context_provider=task_cfg.get("context", {}).get("provider", "legacy"), rules_file=Path(env_cfg["rules_file"]))
+        context_provider=task_cfg.get("context", {}).get("provider", "legacy"), rules_file=Path(env_cfg["rules_file"]),
+        agent_material_profile=task_cfg.get("batching", {}).get("agent_material_profile", "r04"))
     res = dispatch_codex_jobs(
         tasks,
         schema_path=HERE / "schemas" / "skeleton_response.schema.json",

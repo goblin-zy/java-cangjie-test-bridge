@@ -1,0 +1,104 @@
+[
+  {
+    "label": "native",
+    "command": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/jtcc/prototypes/jtcc/tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge",
+    "exitCode": 1,
+    "seconds": 255.924
+  },
+  {
+    "label": "legacy",
+    "command": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/jtcc/prototypes/java-test-context-v2/tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge",
+    "exitCode": 0,
+    "seconds": 16.881
+  },
+  {
+    "label": "team-context",
+    "command": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge\\tools\\context-tool",
+    "exitCode": 0,
+    "seconds": 16.965
+  },
+  {
+    "label": "team-fragment",
+    "command": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      ".",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge\\tools\\fragment-translation",
+    "exitCode": 0,
+    "seconds": 2.42
+  },
+  {
+    "label": "team-static",
+    "command": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge\\tools\\static-validation\\src",
+    "exitCode": 0,
+    "seconds": 5.039
+  },
+  {
+    "label": "integration",
+    "command": [
+      "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "orchestrator/tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge",
+    "exitCode": 0,
+    "seconds": 144.951
+  }
+]

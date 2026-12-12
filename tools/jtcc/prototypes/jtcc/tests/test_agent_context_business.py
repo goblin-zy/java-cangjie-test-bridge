@@ -68,7 +68,7 @@ class Business(unittest.TestCase):
         self.assertGreaterEqual(len(apps),2);self.assertTrue(all(a['dispatchStatus']=='DECLARED_TARGET_ONLY; OVERRIDES_NOT_EXCLUDED' for a in apps))
 
     def test_constructor_same_parameter_without_copy(self):
-        s=self.summary('<init>');self.assertEqual('ASSIGN_PARAMETERS_TO_FIELDS',s['ruleId']);self.assertEqual(2,len(s['aliasRelations']))
+        s=next(s for s in self.doc['summaries'].values() if s['signature'].startswith('probe.Model#<init>('));self.assertEqual('ASSIGN_PARAMETERS_TO_FIELDS',s['ruleId']);self.assertEqual(2,len(s['aliasRelations']))
 
     def test_equals_implicit_application_not_explicit_event(self):
         apps=[a for a in self.doc['applications'] if a['kind']=='EXPECTED_EQUALS'];self.assertEqual(1,len(apps));self.assertIsNone(apps[0]['eventRef']);self.assertEqual([],self.doc['newExecutionEvents'])

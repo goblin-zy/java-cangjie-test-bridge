@@ -9,6 +9,8 @@
 tools/context-tool/tests/fixtures/** -text
 # Existing compiler proofs pin these source/resource bytes, including mixed EOL.
 tools/jtcc/** -text
+# R05 raw packet/coverage/log bytes are hash-addressed, including source CRLF.
+docs/r05-evidence/** -text -whitespace
 # Preserve imported, hash-pinned upstream whitespace instead of rewriting it.
 tools/jtcc/prototypes/java-test-context-v2/layout.py whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
 tools/jtcc/prototypes/jtcc/scripts/agent_context/business_preview.py whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof

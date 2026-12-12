@@ -11,9 +11,8 @@ END = '\n```\n<!-- JTCC_ENVELOPE_END -->'
 
 
 def decode_packet(text):
-    if text.count(BEGIN) != 1 or text.count(END) != 1:
-        raise ValueError('JTCC_PACKET_BOUNDARIES')
-    return json.loads(text.split(BEGIN, 1)[1].split(END, 1)[0])
+    from reading_view import decode
+    return decode(text)
 
 
 def pack(run_dir, task, c03, rules_file, state, prompt_file, signatures, rules, extra=None):
@@ -23,6 +22,10 @@ def pack(run_dir, task, c03, rules_file, state, prompt_file, signatures, rules, 
     maximum, max_lines = int(config.get('max_methods', 12)), int(config.get('max_lines', 250))
     limit = int(config.get('max_packet_bytes', 10000))
     policy = config.get('oversize_policy', 'allow_complete')
+    profile = config.get('agent_material_profile', 'r04')
+    from reading_view import render, PROFILES, POLICY, throws_only
+    if profile not in PROFILES:
+        raise ValueError('JTCC_READING_PROFILE')
     if min(maximum, max_lines, limit) <= 0 or policy not in {'allow_complete', 'block'}:
         raise ValueError('JTCC_BATCH_CONFIG')
     prompt = Path(prompt_file).read_text('utf-8').strip()
@@ -105,7 +108,17 @@ def pack(run_dir, task, c03, rules_file, state, prompt_file, signatures, rules, 
             'rules': rules(java, rules_file), 'rulesSha256': file_hash(rules_file),
             'fixedHelpers': [r for r in finished if r['target_file'] == target_file], 'slots': slot_rows, 'materials': blocks,
             'executionStatus': 'NOT_EXECUTED', 'mappingOrigin': binding['origin']}
-        text = '# Batch Translation Packet: ' + bid + '\n\n' + prompt + '\n\n' + BEGIN + json.dumps(payload, ensure_ascii=False, indent=2) + END + '\n'
+        if profile == 'task':
+            projections = []
+            for block in blocks:
+                owners = [(catalogs[s['fileId']][1], r['fragmentId']) for s in slot_rows for r in s['required'] if r['blockId'] == block['blockId']]
+                if (block['type'] == 'semantic-delta' and block['content'].count(POLICY) == 1
+                        and all(throws_only(b, fid) for b, fid in owners)):
+                    block['content'] = block['content'].replace(POLICY, '')
+                    projections.append({'blockId': block['blockId'], 'fragmentIds': sorted({fid for _, fid in owners}),
+                                        'rule': 'THROWS_ONLY_IRRELEVANT_INTEGER_NULL'})
+            payload['_policyProjections'] = projections
+        text = render(payload, profile, '# Batch Translation Packet: ' + bid + '\n\n' + prompt + '\n\n')
         return text, {'rawRequiredBytes': original_bytes, 'uniqueRequiredBytes': sum(b['bytes'] for b in blocks),
                       'duplicateBlocks': duplicates, 'uniqueBlocks': len(blocks), 'slots': slot_rows}
 
@@ -156,6 +169,7 @@ def pack(run_dir, task, c03, rules_file, state, prompt_file, signatures, rules, 
             'response': str(response), 'depends_on': dependencies, 'bindingContentId': binding['contentId'],
             'budgetStatus': 'OVERSIZE_REQUIRED' if len(text.encode('utf-8')) > limit else 'MET',
             'limitBytes': limit, 'packetRelativePath': packet.relative_to(layout.fragment_dir).as_posix(), **accounting}
+        record['agentMaterialProfile'] = profile
         manifest.append(record)
     if manifest:
         costs_path = layout.fragment_dir / generation / 'local-costs.json'
@@ -168,7 +182,8 @@ def pack(run_dir, task, c03, rules_file, state, prompt_file, signatures, rules, 
         by_path = {r['path']: r for r in costs['packets']}
         for batch in manifest:
             batch.update(localTokens=by_path[batch['packet']]['localTokens'], tokenizer=costs['tokenizer'])
-    verify_packets(run_dir, manifest)
+    coverage = verify_packets(run_dir, manifest)
+    write_json(layout.fragment_dir / 'reading-coverage.json', coverage)
     write_json(layout.fragment_dir / 'batch_manifest.json', manifest)
     write_json(layout.fragment_dir / 'packet-material-map.json', {'schemaVersion': 'jtcc-packet-material-map-v1', 'batches': manifest})
     write_json(layout.fragment_dir / 'packet-preparation-report.json', {'status': 'PASS_COMPLETE_REQUIRED_CLOSURES',
@@ -211,7 +226,7 @@ def verify_packets(run_dir, manifest):
             expected_helpers.append({'source_member_id': row['source_member_id'], 'target_file': row['target_file'],
                                      'target_signature': row['target_signature'], 'code': result['code']})
     expected_slots = set(bound) - completed
-    seen, batch_ids = set(), set()
+    seen, batch_ids, coverage = set(), set(), []
     for batch in manifest:
         packet = Path(batch['packet'])
         if not packet.resolve().is_relative_to(layout.fragment_dir.resolve()) or file_hash(packet) != batch['packet_sha256']:
@@ -221,6 +236,11 @@ def verify_packets(run_dir, manifest):
             raise ValueError('JTCC_PACKET_COUNT_OR_DAG')
         batch_ids.add(batch['batch_id'])
         payload = decode_packet(raw.decode('utf-8'))
+        reading = payload.pop('_readingView', {})
+        projected = reading.get('policyProjections', [])
+        if (len({p.get('blockId') for p in projected}) != len(projected)
+                or any(p.get('blockId') not in {b['blockId'] for b in payload['materials']} for p in projected)):
+            raise ValueError('JTCC_READING_POLICY_EXTRA_OR_DUPLICATE')
         if (set(payload) != {'schemaVersion', 'batch_id', 'kind', 'bindingContentId', 'target_file', 'targetSkeleton',
                 'targetSkeletonSha256', 'c03Signatures', 'c03ContentId', 'rules', 'rulesSha256', 'fixedHelpers',
                 'slots', 'materials', 'executionStatus', 'mappingOrigin'}
@@ -270,7 +290,12 @@ def verify_packets(run_dir, manifest):
                     raise ValueError('JTCC_PACKET_MATERIAL_TYPE_OR_SCHEMA')
                 raw_content = safe(bundle, rel).read_bytes()
                 h = hashlib.sha256(raw_content).hexdigest()
-                if (block['content'].encode('utf-8') != raw_content or block['sha256'] != h
+                from reading_verify import verify_material
+                fragment_ids = [r['fragmentId'] for s in payload['slots'] for r in s['required'] if r['blockId'] == reference['blockId']]
+                row_coverage = verify_material(block, raw_content, bundle, fragment_ids, reading)
+                coverage.append({'batch_id': batch['batch_id'], 'slot_id': sid, 'fragmentId': reference['fragmentId'],
+                                 'path': rel, 'type': expected_type, 'sha256': h, **row_coverage})
+                if (block['sha256'] != h
                         or reference['sha256'] != h or native_manifest['artifacts'][rel] != h
                         or block['nativeContentId'] != native_manifest['contentId'] or block['bytes'] != len(raw_content)):
                     raise ValueError('JTCC_PACKET_REQUIRED_CONTENT')
@@ -286,4 +311,4 @@ def verify_packets(run_dir, manifest):
     if seen != expected_slots:
         raise ValueError('JTCC_PACKET_BATCH_SCOPE_MISSING_OR_EXTRA')
     return {'status': 'PASS_INDEPENDENT_REQUIRED_CLOSURE' if seen else 'NO_PENDING_FRAGMENT_SLOTS',
-            'batches': len(manifest), 'slots': len(seen), 'blockedMembers': len(binding['blocked'])}
+            'batches': len(manifest), 'slots': len(seen), 'blockedMembers': len(binding['blocked']), 'coverage': coverage}

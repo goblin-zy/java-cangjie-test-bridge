@@ -85,6 +85,7 @@ def build_skeleton_packets(
     prompt_file: Path | None = None,
     context_provider: str = "legacy",
     rules_file: Path | None = None,
+    agent_material_profile: str = "r04",
 ) -> list[dict[str, Any]]:
     """Build per-class packets for Step 4 Cangjie skeleton & member_mapping generation."""
     layout = RunLayout(run_dir)
@@ -156,7 +157,24 @@ def build_skeleton_packets(
             assistance = skeleton_assistance(run_dir, src_rel)
             body += "\n## JTCC 骨架辅助上下文（不提供第二份 Java 骨架）\n"
             for item in assistance:
-                body += "\n来源：" + item["path"] + "; SHA256=" + item["sha256"] + "\n\n" + item["content"] + "\n"
+                content = item["content"]
+                if agent_material_profile in {"exact", "task"}:
+                    from skeleton_reading import build
+                    from reading_verify import verify_skeleton_view
+                    view, coverage = build(content)
+                    result = verify_skeleton_view(content, view, coverage)
+                    # Sharing overhead can exceed savings in small files; keep the original then.
+                    if result["viewBytes"] < result["originalBytes"]:
+                        content = view
+                    else:
+                        coverage = None
+                    write_json(packets_dir / f"{class_short}{unique}_skeleton_coverage.json",
+                               {"sourcePath": src_rel, "auxiliaryPath": item["path"], "auxiliarySha256": item["sha256"],
+                                "externalSkeletonSha256": frec["skeleton_sha256"], "coverage": coverage,
+                                "result": result, "selected": "SHARED" if coverage else "ORIGINAL"})
+                elif agent_material_profile != "r04":
+                    raise ValueError("JTCC_READING_PROFILE")
+                body += "\n来源：" + item["path"] + "; SHA256=" + item["sha256"] + "\n\n" + content + "\n"
             body += "\n## 已选转换规则\n" + json.dumps(select_tagged_rules(skel_java, rules_file), ensure_ascii=False) + "\n"
         pkt_path = packets_dir / f"{class_short}{unique}_skeleton_packet.md"
         resp_path = layout.cangjie_skeleton_dir / "responses" / f"{class_short}{unique}_skeleton_response.json"

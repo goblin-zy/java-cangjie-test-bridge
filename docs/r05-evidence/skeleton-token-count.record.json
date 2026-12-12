@@ -1,0 +1,24 @@
+{
+  "label": "skeleton-token-count",
+  "command": [
+    "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge\\tools\\jtcc\\prototypes\\jtcc\\scripts\\measure_packet_cost.py",
+    "--output",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\skeleton-local-costs.json",
+    "--packet",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\materials\\real-07\\r04\\LevenshteinDistanceTest_216d9338a4_skeleton_packet.md",
+    "--packet",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\materials\\real-07\\exact\\LevenshteinDistanceTest_216d9338a4_skeleton_packet.md",
+    "--packet",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\materials\\real-07\\task\\LevenshteinDistanceTest_216d9338a4_skeleton_packet.md",
+    "--packet",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\materials\\commons-proof\\r04\\LevenshteinDistanceTest_216d9338a4_skeleton_packet.md",
+    "--packet",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\materials\\commons-proof\\exact\\LevenshteinDistanceTest_216d9338a4_skeleton_packet.md",
+    "--packet",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\materials\\commons-proof\\task\\LevenshteinDistanceTest_216d9338a4_skeleton_packet.md"
+  ],
+  "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge",
+  "exitCode": 0,
+  "seconds": 0.336
+}

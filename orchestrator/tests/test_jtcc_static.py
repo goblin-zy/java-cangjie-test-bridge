@@ -125,6 +125,43 @@ public class BridgeFeatures<T extends Number & Comparable<T>> extends Object imp
         return pack_and_slice_batches(self.run, self.task,
             read_json(self.layout.preflight_dir / 'cangjie_symbols.json'), Path(self.profile['rules_file']), self.state)
 
+    def test_readable_profiles_keep_actual_required_closures(self):
+        for profile in ('exact', 'task'):
+            task = copy.deepcopy(self.task)
+            task['batching']['agent_material_profile'] = profile
+            batches = pack_and_slice_batches(self.run, task,
+                read_json(self.layout.preflight_dir / 'cangjie_symbols.json'), Path(self.profile['rules_file']), self.state)
+            report = verify_packets(self.run, batches)
+            self.assertEqual(len(bind_target_slots(self.run)['slots']), report['slots'])
+            self.assertTrue(report['coverage'])
+            for b in batches:
+                self.assertEqual(profile, decode_packet(Path(b['packet']).read_bytes().decode('utf-8'))['_readingView']['profile'])
+
+    def test_readable_rehashed_source_and_target_mutants_rejected(self):
+        from reading_view import render
+        task = copy.deepcopy(self.task); task['batching']['agent_material_profile'] = 'task'
+        batches = pack_and_slice_batches(self.run, task,
+            read_json(self.layout.preflight_dir / 'cangjie_symbols.json'), Path(self.profile['rules_file']), self.state)
+        b = batches[0]; path = Path(b['packet']); original = path.read_bytes()
+        for field in ('source', 'signature'):
+            payload = decode_packet(original.decode('utf-8')); payload.pop('_readingView')
+            if field == 'source':
+                next(m for m in payload['materials'] if m['type'] == 'source-fragment')['content'] += 'altered'
+            else:
+                payload['slots'][0]['target_signature'] += 'altered'
+            path.write_bytes(render(payload, 'task', '').encode('utf-8'))
+            b.update(packet_bytes=path.stat().st_size, packet_sha256=file_hash(path))
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_packets(self.run, batches)
+
+    def test_actual_skeleton_auxiliary_factoring_preserves_external_skeleton(self):
+        from batch_slicer import build_skeleton_packets
+        selected = read_json(self.layout.preflight_dir / 'selected_tests.json')
+        tasks = build_skeleton_packets(self.run, read_json(self.layout.preflight_dir / 'cangjie_symbols.json'), selected,
+            context_provider='jtcc', rules_file=Path(self.profile['rules_file']), agent_material_profile='exact')
+        self.assertTrue(tasks)
+        self.assertTrue(list(self.layout.cangjie_skeleton_dir.glob('packets/*_skeleton_coverage.json')))
+
     def test_actual_extractor_links_fields_support_overloads_and_nonbmp(self):
         _, _, _, integration = context_paths(self.run)
         links = read_json(integration / 'member-link-map.json')['links']

@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "jtcc-packet-material-map-v1",
+  "batches": [
+    {
+      "batch_id": "B001",
+      "kind": "infra",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0001"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B001_packet.md",
+      "packet_bytes": 8451,
+      "packet_sha256": "e551364f6b36ad5c9a147b8a9457e3789b9156629d110395dc4a1e9cdb63c2fb",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B001_8e35193d5c3d_response.json",
+      "depends_on": [],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "MET",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B001_packet.md",
+      "rawRequiredBytes": 1729,
+      "uniqueRequiredBytes": 1729,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 3,
+      "slots": [
+        {
+          "slot_id": "PROTO_0001",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#field:UNLIMITED_DISTANCE",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "var field_0: Int64",
+          "fill_slot": "initializer",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "F21b5dbae0aa53d1fc86a",
+              "path": "expanded/fragments/F21b5dbae0aa53d1fc86a/source.java",
+              "sha256": "cd8327aab74b55a8e85ddd28be6ae627dd0e7295ae025f7f9d0e55a12f61c02e",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "F21b5dbae0aa53d1fc86a",
+              "path": "delta/fragments/F21b5dbae0aa53d1fc86a.delta.md",
+              "sha256": "ed8e18a9e2d9fe1525ce5a94000973ff124ac9822aaafc372020cc764a6577f4",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "F21b5dbae0aa53d1fc86a",
+              "path": "delta/details/F21b5dbae0aa53d1fc86a.required.md",
+              "sha256": "93f07295a272f3875056d50d16ba34c9722e0bcacfebfcbf35c338105458d969",
+              "blockId": "M3"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 2776,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B002",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0002"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B002_packet.md",
+      "packet_bytes": 23448,
+      "packet_sha256": "4b2fc844d08ed9bf152e31bb884e2a6cadee5e308540f16575aab7e3b1c7252e",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B002_ea124fb50411_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B002_packet.md",
+      "rawRequiredBytes": 15057,
+      "uniqueRequiredBytes": 15057,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 5,
+      "slots": [
+        {
+          "slot_id": "PROTO_0002",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testApplyThrowsIllegalArgumentExceptionAndCreatesLevenshteinDistanceTakingInteger()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_1(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "Fa17453c9462482220098",
+              "path": "expanded/fragments/Fa17453c9462482220098/source.java",
+              "sha256": "3f2c68ecd87679d65a1f1aac13f8da4eceea56d724be94b7ec349200d2a60af4",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "Fa17453c9462482220098",
+              "path": "delta/fragments/Fa17453c9462482220098.delta.md",
+              "sha256": "fc1ee3f33f92be3312568ff9ed17faa48a044e8762f322bcbfb6fca82c0be2ba",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "Fa17453c9462482220098",
+              "path": "delta/details/Fa17453c9462482220098.required.md",
+              "sha256": "48069f92985fe87ebce1cc7a78aa30a9625d6105f32c08b5c77aba4810c94850",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "Fa17453c9462482220098",
+              "path": "delta/details/Fa17453c9462482220098-f018b175627033ae8f1954e5d0f9b7d1.java",
+              "sha256": "024ef1a65d30cea2019c432a4ea723a210eda6ec69459a1886b5bffbc070c996",
+              "blockId": "M4"
+            },
+            {
+              "fragmentId": "Fa17453c9462482220098",
+              "path": "delta/details/Fa17453c9462482220098-8b890c9628ff27dda589896b2a36776f.java",
+              "sha256": "a932d5dcc7a088fd0e1a6b633d934a76dae386455a5e81479a3a508a9a8a9961",
+              "blockId": "M5"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 6670,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B003",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0003"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B003_packet.md",
+      "packet_bytes": 12457,
+      "packet_sha256": "7551162fca7331cfdc915712593d370a0432285ae89b211430bfef2eb1e39924",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B003_3dca57952302_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B003_packet.md",
+      "rawRequiredBytes": 5535,
+      "uniqueRequiredBytes": 5535,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 3,
+      "slots": [
+        {
+          "slot_id": "PROTO_0003",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testConstructorWithNegativeThreshold()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_2(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "F3acdff7a843cbbd3cd84",
+              "path": "expanded/fragments/F3acdff7a843cbbd3cd84/source.java",
+              "sha256": "d3d2c3130d8a289e56e60b58ba6808b09c9837f5ce64a84c5b696da553dba7f8",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "F3acdff7a843cbbd3cd84",
+              "path": "delta/fragments/F3acdff7a843cbbd3cd84.delta.md",
+              "sha256": "91f6470ecc1a865c4496dc8efb823ad4869d116c5abbbcd1fa1903b5b1532fa1",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "F3acdff7a843cbbd3cd84",
+              "path": "delta/details/F3acdff7a843cbbd3cd84.required.md",
+              "sha256": "08cd05775ddc7c84b3a9326889dc6cebff48c31df47222f17b8ccfac11ca44da",
+              "blockId": "M3"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 3884,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B004",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0004"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B004_packet.md",
+      "packet_bytes": 22543,
+      "packet_sha256": "d98036e29c08821efdea988154223654abf42ce5fbc7102e1147f9a1c3cda466",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B004_d7c6cf5bda82_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B004_packet.md",
+      "rawRequiredBytes": 14196,
+      "uniqueRequiredBytes": 14196,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 5,
+      "slots": [
+        {
+          "slot_id": "PROTO_0004",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_NullString()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_3(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "Fc82fa8ab7cd8b5f6b9ae",
+              "path": "expanded/fragments/Fc82fa8ab7cd8b5f6b9ae/source.java",
+              "sha256": "33624a84cdb0cf62d83cf30f9738f10e3cafb7bec089da96dceb2533e7453ea9",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "Fc82fa8ab7cd8b5f6b9ae",
+              "path": "delta/fragments/Fc82fa8ab7cd8b5f6b9ae.delta.md",
+              "sha256": "92d490d13fd18e185d99d487bdc8677d2470cb7cbe640210f83a095ce6717111",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "Fc82fa8ab7cd8b5f6b9ae",
+              "path": "delta/details/Fc82fa8ab7cd8b5f6b9ae.required.md",
+              "sha256": "c66371138b64d1d7e02ce80eccedff0b908a64128197d04451067e332752b9c4",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "Fc82fa8ab7cd8b5f6b9ae",
+              "path": "delta/details/Fc82fa8ab7cd8b5f6b9ae-f018b175627033ae8f1954e5d0f9b7d1.java",
+              "sha256": "024ef1a65d30cea2019c432a4ea723a210eda6ec69459a1886b5bffbc070c996",
+              "blockId": "M4"
+            },
+            {
+              "fragmentId": "Fc82fa8ab7cd8b5f6b9ae",
+              "path": "delta/details/Fc82fa8ab7cd8b5f6b9ae-8b890c9628ff27dda589896b2a36776f.java",
+              "sha256": "a932d5dcc7a088fd0e1a6b633d934a76dae386455a5e81479a3a508a9a8a9961",
+              "blockId": "M5"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 6536,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B005",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0005"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B005_packet.md",
+      "packet_bytes": 22552,
+      "packet_sha256": "d4583d7384e6e17bb05370ff038a815bf1c4d30439de8ea2bad66648ed753087",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B005_98d72983abcb_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B005_packet.md",
+      "rawRequiredBytes": 14202,
+      "uniqueRequiredBytes": 14202,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 5,
+      "slots": [
+        {
+          "slot_id": "PROTO_0005",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_NullStringInt()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_4(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "F007f9911b9ebd018c7fb",
+              "path": "expanded/fragments/F007f9911b9ebd018c7fb/source.java",
+              "sha256": "c6a3f29ee780ecb7ce880691fc1d81b921f42b658dea7baeffc0fc5edbb1ae00",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "F007f9911b9ebd018c7fb",
+              "path": "delta/fragments/F007f9911b9ebd018c7fb.delta.md",
+              "sha256": "158e2ed59fac6144fa10e057a9b621b3b009fbfd31455331307395b11b97e41a",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "F007f9911b9ebd018c7fb",
+              "path": "delta/details/F007f9911b9ebd018c7fb.required.md",
+              "sha256": "7ccc9e1c9b2f70af8cb87462df3d3515992284e6079961b2a7eec53e7a542178",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "F007f9911b9ebd018c7fb",
+              "path": "delta/details/F007f9911b9ebd018c7fb-f018b175627033ae8f1954e5d0f9b7d1.java",
+              "sha256": "024ef1a65d30cea2019c432a4ea723a210eda6ec69459a1886b5bffbc070c996",
+              "blockId": "M4"
+            },
+            {
+              "fragmentId": "F007f9911b9ebd018c7fb",
+              "path": "delta/details/F007f9911b9ebd018c7fb-8b890c9628ff27dda589896b2a36776f.java",
+              "sha256": "a932d5dcc7a088fd0e1a6b633d934a76dae386455a5e81479a3a508a9a8a9961",
+              "blockId": "M5"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 6518,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B006",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0006"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B006_packet.md",
+      "packet_bytes": 22543,
+      "packet_sha256": "cb8a5f40a53a11d1d26dd06fe40bfe09caa6f6cb549f09f41a94663bfbc6d876",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B006_50e661ee02fa_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B006_packet.md",
+      "rawRequiredBytes": 14196,
+      "uniqueRequiredBytes": 14196,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 5,
+      "slots": [
+        {
+          "slot_id": "PROTO_0006",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringNull()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_5(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "F39af089350c0f1a8e0cc",
+              "path": "expanded/fragments/F39af089350c0f1a8e0cc/source.java",
+              "sha256": "c6a3f29ee780ecb7ce880691fc1d81b921f42b658dea7baeffc0fc5edbb1ae00",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "F39af089350c0f1a8e0cc",
+              "path": "delta/fragments/F39af089350c0f1a8e0cc.delta.md",
+              "sha256": "68bc08f8f160a62ba8012dec832621ba51bfb3e9b4e9a3aea2d4f57d5a9fba96",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "F39af089350c0f1a8e0cc",
+              "path": "delta/details/F39af089350c0f1a8e0cc.required.md",
+              "sha256": "c6e0cee26395fdbf092a3c77ae29f3278c90915f9fa954ca909a0ffe1853b923",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "F39af089350c0f1a8e0cc",
+              "path": "delta/details/F39af089350c0f1a8e0cc-f018b175627033ae8f1954e5d0f9b7d1.java",
+              "sha256": "024ef1a65d30cea2019c432a4ea723a210eda6ec69459a1886b5bffbc070c996",
+              "blockId": "M4"
+            },
+            {
+              "fragmentId": "F39af089350c0f1a8e0cc",
+              "path": "delta/details/F39af089350c0f1a8e0cc-8b890c9628ff27dda589896b2a36776f.java",
+              "sha256": "a932d5dcc7a088fd0e1a6b633d934a76dae386455a5e81479a3a508a9a8a9961",
+              "blockId": "M5"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 6535,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B007",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0007"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B007_packet.md",
+      "packet_bytes": 22552,
+      "packet_sha256": "cb1f11d38be9fdfbc8abacf88a56978367822589be8e7f7fa7a19a057694ac6d",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B007_ec0ac4782cc9_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B007_packet.md",
+      "rawRequiredBytes": 14202,
+      "uniqueRequiredBytes": 14202,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 5,
+      "slots": [
+        {
+          "slot_id": "PROTO_0007",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringNullInt()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_6(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "Fa3f5843e7451263e594a",
+              "path": "expanded/fragments/Fa3f5843e7451263e594a/source.java",
+              "sha256": "33624a84cdb0cf62d83cf30f9738f10e3cafb7bec089da96dceb2533e7453ea9",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "Fa3f5843e7451263e594a",
+              "path": "delta/fragments/Fa3f5843e7451263e594a.delta.md",
+              "sha256": "04c3f031e20f143c7cf88d9e216a86490a7119e00f7d37bed61453d9c8a76e78",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "Fa3f5843e7451263e594a",
+              "path": "delta/details/Fa3f5843e7451263e594a.required.md",
+              "sha256": "87e273f2f47baf8cdeff3d8df15c00370dc47bd3b741705ff062e22fd1ca8436",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "Fa3f5843e7451263e594a",
+              "path": "delta/details/Fa3f5843e7451263e594a-f018b175627033ae8f1954e5d0f9b7d1.java",
+              "sha256": "024ef1a65d30cea2019c432a4ea723a210eda6ec69459a1886b5bffbc070c996",
+              "blockId": "M4"
+            },
+            {
+              "fragmentId": "Fa3f5843e7451263e594a",
+              "path": "delta/details/Fa3f5843e7451263e594a-8b890c9628ff27dda589896b2a36776f.java",
+              "sha256": "a932d5dcc7a088fd0e1a6b633d934a76dae386455a5e81479a3a508a9a8a9961",
+              "blockId": "M5"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 6516,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B008",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0008"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B008_packet.md",
+      "packet_bytes": 25944,
+      "packet_sha256": "4670cbde2e3ccaa08d0b6c9fa732980a5789a1e697d4d92d6eb1e19ff54dbb9a",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B008_257d07bdeb42_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B008_packet.md",
+      "rawRequiredBytes": 18200,
+      "uniqueRequiredBytes": 18200,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 5,
+      "slots": [
+        {
+          "slot_id": "PROTO_0008",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringString()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_7(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "F5961bbf706716db0369a",
+              "path": "expanded/fragments/F5961bbf706716db0369a/source.java",
+              "sha256": "766b8e467e39f06843b868cc6d07f3f491cc4cbca628afdbf9a8ecdfd2723a03",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "F5961bbf706716db0369a",
+              "path": "delta/fragments/F5961bbf706716db0369a.delta.md",
+              "sha256": "2dea6ae8f80f093a9686f4ff272677ca472c0edf536934dcda3c929c8722bcd6",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "F5961bbf706716db0369a",
+              "path": "delta/details/F5961bbf706716db0369a.required.md",
+              "sha256": "19f08358979c22832231e4fd9a6cde7022fc89dd893731f2eed72a5d0b1c47d6",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "F5961bbf706716db0369a",
+              "path": "delta/details/F5961bbf706716db0369a-f018b175627033ae8f1954e5d0f9b7d1.java",
+              "sha256": "024ef1a65d30cea2019c432a4ea723a210eda6ec69459a1886b5bffbc070c996",
+              "blockId": "M4"
+            },
+            {
+              "fragmentId": "F5961bbf706716db0369a",
+              "path": "delta/details/F5961bbf706716db0369a-8b890c9628ff27dda589896b2a36776f.java",
+              "sha256": "a932d5dcc7a088fd0e1a6b633d934a76dae386455a5e81479a3a508a9a8a9961",
+              "blockId": "M5"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 7420,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B009",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0009"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B009_packet.md",
+      "packet_bytes": 52070,
+      "packet_sha256": "f44f07076b96290320469e62197970c210ea6657675c6d9f4f223126490f7022",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B009_6506a9dceddf_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B009_packet.md",
+      "rawRequiredBytes": 44319,
+      "uniqueRequiredBytes": 44319,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 5,
+      "slots": [
+        {
+          "slot_id": "PROTO_0009",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringStringInt()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_8(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "Fab2ee28a358dce3c8991",
+              "path": "expanded/fragments/Fab2ee28a358dce3c8991/source.java",
+              "sha256": "3582399f9a87d984618c256a5f303058c6280fcf0cdb5c2bbcc0509767491056",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "Fab2ee28a358dce3c8991",
+              "path": "delta/fragments/Fab2ee28a358dce3c8991.delta.md",
+              "sha256": "c46a990be7a867b69ddf63b0980e3c06b9a72e4ebbcc53c5371420bfe261b3ba",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "Fab2ee28a358dce3c8991",
+              "path": "delta/details/Fab2ee28a358dce3c8991.required.md",
+              "sha256": "7a043380eeec59d899b68a1369e079f3a1959c80d9d12239d33c5baca2a1b373",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "Fab2ee28a358dce3c8991",
+              "path": "delta/details/Fab2ee28a358dce3c8991-f018b175627033ae8f1954e5d0f9b7d1.java",
+              "sha256": "024ef1a65d30cea2019c432a4ea723a210eda6ec69459a1886b5bffbc070c996",
+              "blockId": "M4"
+            },
+            {
+              "fragmentId": "Fab2ee28a358dce3c8991",
+              "path": "delta/details/Fab2ee28a358dce3c8991-8b890c9628ff27dda589896b2a36776f.java",
+              "sha256": "a932d5dcc7a088fd0e1a6b633d934a76dae386455a5e81479a3a508a9a8a9961",
+              "blockId": "M5"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 15118,
+      "tokenizer": "cl100k_base"
+    },
+    {
+      "batch_id": "B010",
+      "kind": "test",
+      "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+      "slot_ids": [
+        "PROTO_0010"
+      ],
+      "packet": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\batches\\jtcc-676d5ed830b8\\B010_packet.md",
+      "packet_bytes": 11618,
+      "packet_sha256": "5272910aeed2135d80a9761bea6e16597d015df8df5129761ac7e683e55c360f",
+      "response": "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof-real\\work\\07-fragment-translation\\responses\\B010_56e10b743a58_response.json",
+      "depends_on": [
+        "B001"
+      ],
+      "bindingContentId": "dfb56fd0024859ddbcaecb40f331ee18505d3bf122b76e906ac124d64564470a",
+      "budgetStatus": "OVERSIZE_REQUIRED",
+      "limitBytes": 10000,
+      "packetRelativePath": "batches/jtcc-676d5ed830b8/B010_packet.md",
+      "rawRequiredBytes": 4374,
+      "uniqueRequiredBytes": 4374,
+      "duplicateBlocks": 0,
+      "uniqueBlocks": 4,
+      "slots": [
+        {
+          "slot_id": "PROTO_0010",
+          "source_member_id": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetThresholdDirectlyAfterObjectInstantiation()",
+          "target_file": "LevenshteinDistanceTest_216d9338a4_test.cj",
+          "target_signature": "func method_9(): Unit",
+          "fill_slot": "body",
+          "fileId": "4338138b7e80aec982d7a8e330c025c8",
+          "skeletonHash": "153c505816d23c26cf4cd103c42d553bc810eb1712256f4af1314611851d4f08",
+          "required": [
+            {
+              "fragmentId": "F50e054e5878fd0ae8fda",
+              "path": "expanded/fragments/F50e054e5878fd0ae8fda/source.java",
+              "sha256": "db8de29eda7b2cf9d08f3a9f28d63092e85f6dc57b19435ab2a6daedc824eaeb",
+              "blockId": "M1"
+            },
+            {
+              "fragmentId": "F50e054e5878fd0ae8fda",
+              "path": "delta/fragments/F50e054e5878fd0ae8fda.delta.md",
+              "sha256": "6c98b5d226fc74e7ae9bb4f8917c1f6bada145f4b171ec40b061fe7b9918c0b2",
+              "blockId": "M2"
+            },
+            {
+              "fragmentId": "F50e054e5878fd0ae8fda",
+              "path": "delta/details/F50e054e5878fd0ae8fda.required.md",
+              "sha256": "ea52194508a2fd322653a12345159cc153469b9c80d74ff362df7bd213f7c068",
+              "blockId": "M3"
+            },
+            {
+              "fragmentId": "F50e054e5878fd0ae8fda",
+              "path": "delta/details/F50e054e5878fd0ae8fda-9de4a15beaf3df54b583b0a4bb6e44b4.java",
+              "sha256": "2bdb36270395c465305ee2a65539ea590b691db84520750d9a7aef29fc77ebb8",
+              "blockId": "M4"
+            }
+          ],
+          "extraContext": []
+        }
+      ],
+      "agentMaterialProfile": "task",
+      "localTokens": 3704,
+      "tokenizer": "cl100k_base"
+    }
+  ]
+}

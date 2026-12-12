@@ -1,0 +1,13 @@
+{
+  "label": "commons-proof-exact-batch-1",
+  "command": [
+    "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge\\orchestrator\\orchestrator.py",
+    "batch-static",
+    "--config",
+    "D:\\JTCC_experiment_artifacts\\jtcc-r05-20261212\\commons-proof.local.json"
+  ],
+  "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r05\\java-cangjie-test-bridge",
+  "exitCode": 0,
+  "seconds": 12.911
+}

@@ -1,0 +1,602 @@
+{
+  "sourcePath": "src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java",
+  "auxiliaryPath": "files/4338138b7e80aec982d7a8e330c025c8/skeleton-context.md",
+  "auxiliarySha256": "953959e64a7c833c6f78bab35ff97fae425bcc414b59e3a445d508c0aea20a60",
+  "externalSkeletonSha256": "59ce4ae815f014de5cfe2ae739d4e0f99f68934d1232df9dbd3e08ea222d1a63",
+  "coverage": {
+    "schemaVersion": "jtcc-skeleton-reading-v1",
+    "originalSha256": "953959e64a7c833c6f78bab35ff97fae425bcc414b59e3a445d508c0aea20a60",
+    "shared": {
+      "JTCC-953959e64a7c-S1": "; sourceHash=079618b994dae7cca4bea1281868f0811e5eb8515f47c2fb5cb6e3b4c5da2451",
+      "JTCC-953959e64a7c-S2": "源角色：TEST_DECLARATION_CONFIRMED; 外部角色：test; 冲突：False",
+      "JTCC-953959e64a7c-S3": "- TYPE_USE: org.junit.jupiter.api.Test; COMPILER_BOUND; origin=ARTIFACT",
+      "JTCC-953959e64a7c-S4": "- ANNOTATION: org.junit.jupiter.api.Test; COMPILER_BOUND; origin=ARTIFACT"
+    },
+    "segments": [
+      {
+        "span": [
+          0,
+          692
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          692,
+          769
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          769,
+          1085
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          1085,
+          1160
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          1160,
+          1243
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          1243,
+          1320
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          1320,
+          1321
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          1321,
+          1392
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          1392,
+          1432
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          1432,
+          1505
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          1505,
+          1727
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          1727,
+          1802
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          1802,
+          1885
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          1885,
+          1962
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          1962,
+          1963
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          1963,
+          2034
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          2034,
+          2074
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          2074,
+          2147
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          2147,
+          2380
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          2380,
+          2455
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          2455,
+          2538
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          2538,
+          2615
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          2615,
+          2616
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          2616,
+          2687
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          2687,
+          2727
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          2727,
+          2800
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          2800,
+          3066
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          3066,
+          3141
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          3141,
+          3224
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          3224,
+          3301
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          3301,
+          3302
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          3302,
+          3373
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          3373,
+          3413
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          3413,
+          3486
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          3486,
+          3707
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          3707,
+          3782
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          3782,
+          3865
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          3865,
+          3942
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          3942,
+          3943
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          3943,
+          4014
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          4014,
+          4054
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          4054,
+          4127
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          4127,
+          4486
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          4486,
+          4563
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          4563,
+          4966
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          4966,
+          5041
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          5041,
+          5124
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          5124,
+          5201
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          5201,
+          5202
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          5202,
+          5275
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          5275,
+          5315
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          5315,
+          5386
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          5386,
+          5613
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          5613,
+          5688
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          5688,
+          5771
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          5771,
+          5848
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          5848,
+          5849
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          5849,
+          5920
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          5920,
+          5960
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          5960,
+          6033
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          6033,
+          6258
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          6258,
+          6333
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          6333,
+          6416
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          6416,
+          6493
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          6493,
+          6494
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          6494,
+          6567
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          6567,
+          6607
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          6607,
+          6678
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          6678,
+          6903
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          6903,
+          6978
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S2"
+      },
+      {
+        "span": [
+          6978,
+          7061
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          7061,
+          7138
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S1"
+      },
+      {
+        "span": [
+          7138,
+          7139
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          7139,
+          7210
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S3"
+      },
+      {
+        "span": [
+          7210,
+          7250
+        ],
+        "kind": "COPY"
+      },
+      {
+        "span": [
+          7250,
+          7323
+        ],
+        "kind": "SHARE",
+        "ref": "JTCC-953959e64a7c-S4"
+      },
+      {
+        "span": [
+          7323,
+          7666
+        ],
+        "kind": "COPY"
+      }
+    ]
+  },
+  "result": {
+    "status": "PASS_INDEPENDENT_LOSSLESS_SKELETON_READING",
+    "originalBytes": 7666,
+    "viewBytes": 6262,
+    "sharedFacts": 4
+  },
+  "selected": "SHARED"
+}

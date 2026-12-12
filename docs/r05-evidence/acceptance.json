@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "jtcc-r05-acceptance-v1",
+  "baseCommit": "b132b3e530a6f6529162bf47ebaeafdc9470ef14",
+  "gates": {
+    "G0": "PASS_FROZEN_COMMIT_AND_ACTUAL_LOG_AUDIT",
+    "G1": "PASS_474_INCLUDING_ORIGINAL_459",
+    "G2": "PASS_ACTUAL_EXTRACTOR_AND_STATIC_CLI_WITH_PROTOCOL_FIXTURE",
+    "G3": "PASS_INDEPENDENT_BYTE_AND_PARENT_CONTRACT_COVERAGE_AND_MUTANTS",
+    "G4": "PASS_ACTUAL_COSTS_AND_TIMINGS; RUNTIME_OPTIMIZATION_DEFERRED",
+    "G5": "PENDING_GITHUB_AND_FRESH_CHECKOUT"
+  },
+  "modelUsage": null,
+  "modelTranslation": "NOT_RUN",
+  "javaBusinessTests": "NOT_RUN",
+  "cangjieBusinessTests": "NOT_RUN",
+  "targetOrigin": "PROTOCOL_FIXTURE",
+  "recommendedProfile": "exact",
+  "defaultProfile": "r04",
+  "suiteCounts": {
+    "native": 330,
+    "legacy": 40,
+    "team-context": 42,
+    "team-fragment": 3,
+    "team-static": 18,
+    "orchestrationIncludingReading": 41
+  },
+  "historicalRemote26Overlaps459": true,
+  "knownLimits": [
+    "single-member oversize remains",
+    "no cross-packet dedup accounting",
+    "staging identity not normalized",
+    "BOM or unproved extractor partition remains blocked",
+    "no actual model or target business execution"
+  ]
+}
