@@ -18,8 +18,8 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 
 ## In progress
 
-- Harden dependency/fixture coverage verification and boundary cases.
-- Add source semantics, independent CLI/query and real project runs.
+- Complete fixed-code real exports, independent source ZIP smoke and material-cost comparison.
+- Produce review delivery with source, examples, evidence and honest PARTIAL scope.
 
 ## Verified
 
@@ -29,15 +29,17 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - R06 targeted suites progressed from 13 to 20 to 23 passing tests, including BOM/CRLF/non-BMP, resources, inherited fixture source and assertion-removal after rehash.
 - A new test exposed omitted side-effecting field initializer; fixed by inspecting compiler node location/expression payload. The 26-test suite passed (r06-tests-final.log).
 - 29 acceptance tests passed (r06-tests-acceptance4.log, 22.629s), including actual cross-file source, rehashed exception/DEFERRED/effects/initializer/wrong overload/must-query deletion.
-- Existing R02 fluent regression: 5 passed. Original D0-D7 and orchestrator implementation remains unchanged.
+- Final R06 frozen-code suite: 29 passed, 20.977s (r06-tests-frozen.log).
+- Final old related regression: 56 passed, 48.047s; R02 fluent separately 5 passed. These overlap the 330 baseline, not additive independent cases.
 - First real runs: diff-utils and jmustache generate/verify/query/package passed.
-- First Levenshtein run blocked on UTF-8 decoding; historical frozen environment verified ISO-8859-1. Fresh corrected run in progress.
+- First Levenshtein run blocked on UTF-8 decoding; historical frozen environment verified ISO-8859-1. Corrected native run generated materials, but intermediate output was rejected by changed coverage rules; final fixed-code exports replace it.
+- All three same-index R05 comparison releases passed; Levenshtein source-only members.json adapter passed for 10 members in an intermediate R06 verified export.
 - P1 native/external normalized catalogs and initial P2A helpers/fields are implemented.
 
 ## Known failures / limitations
 
 - No global jsonschema; isolated pinned .deps installed successfully.
-- Added source-only adapter for original members.json; real extractor-format validation still pending.
+- Source-only original members.json adapter verified. Arbitrary external spans and separate nested-member tasks remain unsupported.
 - Inherited/advanced fixture behavior not yet fully supported; fixture state remains UNKNOWN.
 - P3 now reuses D2–D5 and retains full contracts/analysis for lookup; independent verification regenerates parent facts.
 - P4 CLI supports generate/catalog/query/verify/package and JSON config; final real runs/packaging still pending. Omitted source_encoding inherits the core environment/model instead of overriding it.
@@ -46,16 +48,16 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 
 ## Next actions
 
-1. Check r06-tests-acceptance.log and fix any new failures without weakening expectations.
-2. Finish corrected Levenshtein real run (session 23857; DATA D:/JTCC_experiment_artifacts/jtcc-r06-20261215-final).
-3. Validate original members.json adapter against real frozen source; export final consumers from fixed compiler indexes.
-4. Run related old regressions and same-index R05/R06 material-cost comparison.
-5. Package code, examples, evidence and final reports in original workspace deliverables; record supported and unsupported scope honestly.
+1. Finish fixed-code export session 25391; final candidate DATA/release-frozen. DATA=D:/JTCC_experiment_artifacts/jtcc-r06-20261215.
+2. Run new tests from DATA/source-smoke extracted independent source package; capture source-smoke.log.
+3. Run python -m r06.material_cost after all frozen exports pass; compare identical snapshots, units and no-source-link proof.
+4. Run python -m r06.delivery --destination <original workspace>/deliverables/JTCC_R06_交付成果_20261215.
+5. Update this state with real outcomes and checkpoint; preserve PARTIAL scope, no automatic push.
 
 ## Last checkpoint
 
 Git base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
-Last committed implementation: 8ae974f (standalone CLI and source/semantic integration). Final acceptance and versioned reading-plan changes are in the working tree.
+Last committed implementation: 4034503 (semantic barriers and versioned reading plan). Final declaration context, source packaging and evidence scripts are in the working tree.
 User task: C:/Users/jiangyizhou/.codex/attachments/fa41668c-ec4e-4714-9ad5-e650a30fa4bf/已粘贴的文本.txt
 Design: deliverables/JTCC_工具模块与双层材料设计基线_20261215 (original shared workspace).
 

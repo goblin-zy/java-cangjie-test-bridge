@@ -65,6 +65,7 @@ class ContextTests(unittest.TestCase):
 
     def test_native_source_matches_original(self):
         t=self.task('testCalculate');self.assertIn('calculate(-5)',self.p.fragment_text(t));self.assertEqual('method',t['kind'])
+        self.assertIn('@Test public void testCalculate()',self.p.context_header(t))
 
     def test_external_preserves_consumer_ids(self):
         tasks=self.tasks();external={'schemaVersion':'jtcc-source-fragments-v1','tasks':[{**t,'consumerFragmentId':'external-'+str(i)} for i,t in enumerate(tasks)]}

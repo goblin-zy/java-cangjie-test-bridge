@@ -36,8 +36,11 @@ class Project:
         self.snapshot=self.view.manifest['snapshot'];self.cache={};self.refs=defaultdict(list)
         self.rawrefs={r['id']:json.loads(r['payload']) for r in self.view.db.execute('SELECT id,payload FROM refs')}
         self.declaration_candidates=defaultdict(list)
+        self.types_by_file_owner=defaultdict(list)
         for sid,s in self.symbols.items():
             f=self.files[s['file_id']];self.declaration_candidates[(s['kind'],f['path'],f['source_hash'])].append(sid)
+            if s['kind']=='type':self.types_by_file_owner[(s['file_id'],s['detail'].get('owner'))].append(s)
+        self.extends_edges=[(row['file_id'],json.loads(row['payload'])) for row in self.view.db.execute("SELECT file_id,payload FROM type_edges WHERE kind='EXTENDS'")]
         for f in self.files.values():
             for r in self.view.material.references(f['id']):
                 self.refs[r['sourceSymbolId']].append(r)
@@ -145,8 +148,8 @@ class Project:
         # Static superclass declarations only, never runtime fixture-effect inference.
         while pending:
             current=pending.pop()
-            for row in self.view.db.execute("SELECT file_id,payload FROM type_edges WHERE kind='EXTENDS'"):
-                edge=json.loads(row['payload']);types=[v for v in self.symbols.values() if v['kind']=='type' and v['file_id']==row['file_id'] and v['detail'].get('owner')==current]
+            for file_id,edge in self.extends_edges:
+                types=self.types_by_file_owner.get((file_id,current),[])
                 if not types or edge['status']!='COMPILER_BOUND':continue
                 if not types[0]['detail']['start']<=edge['location']['start']<types[0]['detail'].get('header_end',types[0]['detail']['end']):continue
                 parent=self.resolve(edge.get('target'),s['environment_id'])
@@ -249,6 +252,9 @@ class Project:
             types=[s for s in self.symbols.values() if s['kind']=='type' and s['file_id']==t['fileId'] and s['detail'].get('owner')==owner]
             for s in types:
                 d=s['detail'];end=d.get('header_end',d['end']);parts.append(self.source(t['fileId']).slice_text(d['start'],end))
+            member=self.symbols[t['ownerSymbolId']];d=member['detail']
+            declaration_start=d.get('read_start',d['start']) if member['kind']=='field' else d['start']
+            if declaration_start<t['span']['start']:parts.append(self.source(t['fileId']).slice_text(declaration_start,t['span']['start']))
         return '\n'.join(parts)
 
 def generate(project,out,paths,external=None,max_depth=8,max_nodes=128,semantics=None):
