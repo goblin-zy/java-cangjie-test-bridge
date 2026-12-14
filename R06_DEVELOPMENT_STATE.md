@@ -1,7 +1,7 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: P4 bounded static implementation verified; review delivery
+Current stage: P4 review delivery complete for the bounded static implementation
 Overall status: PARTIAL (supported static loop passes; complete semantics and optimization remain partial)
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
@@ -18,11 +18,11 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - Implemented standalone generate/catalog/query/verify/package with JSON configuration, source-only external catalog adapter and two-layer materials.
 - Independently traversed frozen source relations and regenerated D2-D5 facts for verification; added source/gap/semantic tamper tests after recalculating hashes.
 - Created same-index R05 and fixed-code R06 real outputs for DiffTest, jmustache and Levenshtein.
+- Created original-workspace deliverables/JTCC_R06_交付成果_20261215 with source ZIP, three source/context examples, eight requested reports, actual logs and hashes; all delivery hashes and ZIP CRCs checked.
 
 ## In progress
 
-- Assemble review delivery in original workspace deliverables/JTCC_R06_交付成果_20261215 and validate its manifest.
-- No additional semantic changes are pending for this bounded checkpoint. Long-term items stay explicitly partial.
+- None for the verified bounded checkpoint. Remaining semantic and optimization capabilities are listed below, not claimed complete.
 
 ## Verified
 
@@ -58,15 +58,16 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 
 ## Next actions
 
-1. Finish packaging/manifest check only; DATA=D:/JTCC_experiment_artifacts/jtcc-r06-20261215, final outputs DATA/release-frozen.
-2. Next development: diagnose jmustache unbound references and improve source identity coverage; add unsupported assertion summaries.
-3. Reduce conservative constructor/initialization expansion using independent goldens; measure cumulative cost again.
-4. Expand fixture/effect and resource support only with explicit proof/gaps, then run real Agent experiments (currently NOT_RUN).
+1. Next development: diagnose jmustache unbound references and improve source identity coverage; add unsupported assertion summaries.
+2. Reduce conservative constructor/initialization expansion using independent goldens; measure cumulative cost again.
+3. Expand fixture/effect and resource support only with explicit proof/gaps, then run real Agent experiments (currently NOT_RUN).
+4. Recovery evidence: DATA=D:/JTCC_experiment_artifacts/jtcc-r06-20261215; final material outputs DATA/release-frozen; compiler snapshots in D:/JTCC_experiment_artifacts/jtcc-r06-20261215-final/examples/<case>.work/compiler.
 
 ## Last checkpoint
 
 Git base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
-Last committed implementation: b42238d (declaration context and reproducible measurement/delivery). Final state/report packaging changes follow this checkpoint. Use git log for the newest metadata-only checkpoint.
+Last committed implementation: b42238d (declaration context and reproducible measurement/delivery).
+Last committed review checkpoint: 0788027 (verified scope, costs and recovery state). This file's final metadata checkpoint follows it; use git log for the newest commit. No push performed.
 User task: C:/Users/jiangyizhou/.codex/attachments/fa41668c-ec4e-4714-9ad5-e650a30fa4bf/已粘贴的文本.txt
 Design: deliverables/JTCC_工具模块与双层材料设计基线_20261215 (original shared workspace).
 
