@@ -37,7 +37,7 @@ def build(destination):
     tests={'r06':test_result(DATA/'r06-tests-frozen.log'),'regression':test_result(DATA/'regression-final.log'),'sourceArchiveSmoke':test_result(DATA/'source-smoke.log')}
     assert all(t['status']=='PASS' for t in tests.values())
     baseline={'native':test_result(DATA/'baseline-native.stderr.log'),'backend':test_result(DATA/'baseline-backend.stderr.log')}
-    changes=subprocess.check_output(['git','diff','--name-status','e2b14c9'],cwd=REPO).decode('utf-8')
+    changes=subprocess.check_output(['git','-c','core.quotePath=false','diff','--name-status','e2b14c9'],cwd=REPO).decode('utf-8')
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO).decode().strip()
     acceptance={'status':'PARTIAL','reason':'Supported static pipeline passes; advanced effects, complete Java semantic support and material-cost optimization remain partial.',
         'date':'2026-12-15','branch':'codex/jtcc-r06','checkpoint':head,'workspace':str(REPO),'baseline':baseline,'tests':tests,'realProjects':results,
@@ -66,7 +66,7 @@ def build(destination):
         config={'project':str(source),'output':str(DATA/'user-rerun'/case),'files':result['input']['files'],'environment':{'javaHome':'C:/Program Files/Java/jdk-17'},'analysis':{'mode':'STATIC_ONLY','release':result['input']['release'],'source_encoding':result['input']['source_encoding'],'classpath':[r['path'] for r in result['input']['dependencies']]}}
         save(example/'config.actual.json',config)
         if case=='levenshtein':shutil.copyfile(result['adapter']['input'],example/'external-members.input.json')
-        context=load(release/case/'context-index.json');sample=context['fragments'][0]
+        context=load(release/case/'context-index.json');sample=next((t for t in context['fragments'] if load(release/case/t['analysis'])['semantics']['tests']),context['fragments'][0])
         shutil.copyfile(release/case/sample['primary'],example/'primary.sample.md')
         shutil.copyfile(release/case/sample['analysis'],example/'analysis.sample.json')
         shutil.copyfile(release/case/context['skeletonContexts'][0]['primary'],example/'skeleton.sample.md')

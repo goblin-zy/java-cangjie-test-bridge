@@ -1,8 +1,8 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: P4 final acceptance and delivery
-Overall status: IN_PROGRESS
+Current stage: P4 bounded static implementation verified; review delivery
+Overall status: PARTIAL (supported static loop passes; complete semantics and optimization remain partial)
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
 
@@ -15,11 +15,14 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - Read user R06 implementation task and latest design/source inspection history.
 - Created isolated Git worktree and branch from R05 e2b14c9; original R05 worktree untouched.
 - Located fixed Python and previous fixed environment.
+- Implemented standalone generate/catalog/query/verify/package with JSON configuration, source-only external catalog adapter and two-layer materials.
+- Independently traversed frozen source relations and regenerated D2-D5 facts for verification; added source/gap/semantic tamper tests after recalculating hashes.
+- Created same-index R05 and fixed-code R06 real outputs for DiffTest, jmustache and Levenshtein.
 
 ## In progress
 
-- Complete fixed-code real exports, independent source ZIP smoke and material-cost comparison.
-- Produce review delivery with source, examples, evidence and honest PARTIAL scope.
+- Assemble review delivery in original workspace deliverables/JTCC_R06_交付成果_20261215 and validate its manifest.
+- No additional semantic changes are pending for this bounded checkpoint. Long-term items stay explicitly partial.
 
 ## Verified
 
@@ -34,6 +37,9 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - First real runs: diff-utils and jmustache generate/verify/query/package passed.
 - First Levenshtein run blocked on UTF-8 decoding; historical frozen environment verified ISO-8859-1. Corrected native run generated materials, but intermediate output was rejected by changed coverage rules; final fixed-code exports replace it.
 - All three same-index R05 comparison releases passed; Levenshtein source-only members.json adapter passed for 10 members in an intermediate R06 verified export.
+- Final fixed-code exports: diff-utils 5 fragments/5 WITH_GAPS, jmustache 142/140, Levenshtein 10/9; generation, independent coverage/semantic verification, queries and ZIP checks passed. Code SHA256: 818f23b0c416a7e50075632d4ae01a137e057ab8f2101b09c62312db677b499f.
+- Independent extracted source ZIP: 29 tests passed, 19.008s (source-smoke.log); no orchestrator or target project in archive.
+- Same-index cost measurement: 314 fragment/version rows. Default+mandatory local tokens: DiffTest R05 4838 / R06 9257; jmustache 48210 / 88137; Levenshtein 33586 / 27234. Information coverage differs; no compression-only or model-quality claim.
 - P1 native/external normalized catalogs and initial P2A helpers/fields are implemented.
 
 ## Known failures / limitations
@@ -44,20 +50,23 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - P3 now reuses D2–D5 and retains full contracts/analysis for lookup; independent verification regenerates parent facts.
 - P4 CLI supports generate/catalog/query/verify/package and JSON config; final real runs/packaging still pending. Omitted source_encoding inherits the core environment/model instead of overriding it.
 - Exact real outputs may contain WITH_GAPS; no runtime/effect equivalence is claimed.
+- Current selector is a conservative bounded closure, not a minimal business slice; all constructors of relevant classes can add irrelevant source. Real-project unrelatedness is NOT_MANUALLY_SCORED.
+- Direct Jupiter assertThrows is not interpreted by the reused pipeline. Tested exception semantics use supported AssertJ chains; complete semantics and per-ID detailed evidence lookup remain partial.
+- jmustache has unresolved trusted bindings in some tests; missing helper cannot be guessed by name. Full fixture/effect, dynamic resources, arbitrary external splits remain unsupported.
+- Intermediate outputs are development evidence only. Recheck needs exact frozen index; final context ZIP is self-contained for reading/query, not full proof replay. Failed generation may leave partial directories.
 - No Desktop attach_worktree tool was available; checkout path is recorded here and in chat.
 
 ## Next actions
 
-1. Finish fixed-code export session 25391; final candidate DATA/release-frozen. DATA=D:/JTCC_experiment_artifacts/jtcc-r06-20261215.
-2. Run new tests from DATA/source-smoke extracted independent source package; capture source-smoke.log.
-3. Run python -m r06.material_cost after all frozen exports pass; compare identical snapshots, units and no-source-link proof.
-4. Run python -m r06.delivery --destination <original workspace>/deliverables/JTCC_R06_交付成果_20261215.
-5. Update this state with real outcomes and checkpoint; preserve PARTIAL scope, no automatic push.
+1. Finish packaging/manifest check only; DATA=D:/JTCC_experiment_artifacts/jtcc-r06-20261215, final outputs DATA/release-frozen.
+2. Next development: diagnose jmustache unbound references and improve source identity coverage; add unsupported assertion summaries.
+3. Reduce conservative constructor/initialization expansion using independent goldens; measure cumulative cost again.
+4. Expand fixture/effect and resource support only with explicit proof/gaps, then run real Agent experiments (currently NOT_RUN).
 
 ## Last checkpoint
 
 Git base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
-Last committed implementation: 4034503 (semantic barriers and versioned reading plan). Final declaration context, source packaging and evidence scripts are in the working tree.
+Last committed implementation: b42238d (declaration context and reproducible measurement/delivery). Final state/report packaging changes follow this checkpoint. Use git log for the newest metadata-only checkpoint.
 User task: C:/Users/jiangyizhou/.codex/attachments/fa41668c-ec4e-4714-9ad5-e650a30fa4bf/已粘贴的文本.txt
 Design: deliverables/JTCC_工具模块与双层材料设计基线_20261215 (original shared workspace).
 
