@@ -1,7 +1,7 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: P2A/P2B — hardening supporting-source selection
+Current stage: P2 hardening + P3/P4 independent CLI and real static validation
 Overall status: IN_PROGRESS
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
@@ -26,28 +26,35 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - Base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
 - New branch and worktree created successfully.
 - Baseline native: 330 passed; backend: 40 passed, actual rerun.
-- R06 first targeted suite: 13 passed, including helper deletion after rehash.
+- R06 targeted suites progressed from 13 to 20 to 23 passing tests, including BOM/CRLF/non-BMP, resources, inherited fixture source and assertion-removal after rehash.
+- A new test exposed omitted side-effecting field initializer; fixed by inspecting compiler node location/expression payload. The 26-test suite passed (r06-tests-final.log).
+- Extended acceptance tests now check cross-file inheritance and rehashed deletion of exception, DEFERRED, effect and initializer information; current rerun pending.
+- First real runs: diff-utils and jmustache generate/verify/query/package passed.
+- First Levenshtein run blocked on UTF-8 decoding; historical frozen environment verified ISO-8859-1. Fresh corrected run in progress.
 - P1 native/external normalized catalogs and initial P2A helpers/fields are implemented.
 
 ## Known failures / limitations
 
 - No global jsonschema; isolated pinned .deps installed successfully.
-- Current external catalog uses normalized task identities; original extractor-format adapter still pending.
+- Added source-only adapter for original members.json; real extractor-format validation still pending.
 - Inherited/advanced fixture behavior not yet fully supported; fixture state remains UNKNOWN.
-- P3 semantics and P4 independent CLI/real runs still pending.
+- P3 now reuses D2–D5 and retains full contracts/analysis for lookup; independent verification regenerates parent facts.
+- P4 CLI supports generate/catalog/query/verify/package and JSON config; final real runs/packaging still pending. Omitted source_encoding inherits the core environment/model instead of overriding it.
+- Exact real outputs may contain WITH_GAPS; no runtime/effect equivalence is claimed.
 - No Desktop attach_worktree tool was available; checkout path is recorded here and in chat.
 
 ## Next actions
 
-1. Prepare fixed dependencies and capture baseline test commands/results.
-2. Implement and independently test native/external source fragment catalogs.
-3. Implement helper/field/initializer context, then fixture and cross-file support.
-4. Add semantics, lookup, verification, real static examples and delivery.
+1. Check r06-tests-acceptance.log and fix any new failures without weakening expectations.
+2. Finish corrected Levenshtein real run (session 23857; DATA D:/JTCC_experiment_artifacts/jtcc-r06-20261215-final).
+3. Validate original members.json adapter against real frozen source; export final consumers from fixed compiler indexes.
+4. Run related old regressions and same-index R05/R06 material-cost comparison.
+5. Package code, examples, evidence and final reports in original workspace deliverables; record supported and unsupported scope honestly.
 
 ## Last checkpoint
 
 Git base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
-R06 implementation commit: none yet.
+Last committed implementation: d130575afcb78f7e607827972db9b126d68d1b6d (catalog and initial source closure). Subsequent P2/P3/P4 changes are in the working tree.
 User task: C:/Users/jiangyizhou/.codex/attachments/fa41668c-ec4e-4714-9ad5-e650a30fa4bf/已粘贴的文本.txt
 Design: deliverables/JTCC_工具模块与双层材料设计基线_20261215 (original shared workspace).
 
