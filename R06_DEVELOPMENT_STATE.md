@@ -1,7 +1,7 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: P2 hardening + P3/P4 independent CLI and real static validation
+Current stage: P4 final acceptance and delivery
 Overall status: IN_PROGRESS
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
@@ -28,7 +28,8 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - Baseline native: 330 passed; backend: 40 passed, actual rerun.
 - R06 targeted suites progressed from 13 to 20 to 23 passing tests, including BOM/CRLF/non-BMP, resources, inherited fixture source and assertion-removal after rehash.
 - A new test exposed omitted side-effecting field initializer; fixed by inspecting compiler node location/expression payload. The 26-test suite passed (r06-tests-final.log).
-- Extended acceptance tests now check cross-file inheritance and rehashed deletion of exception, DEFERRED, effect and initializer information; current rerun pending.
+- 29 acceptance tests passed (r06-tests-acceptance4.log, 22.629s), including actual cross-file source, rehashed exception/DEFERRED/effects/initializer/wrong overload/must-query deletion.
+- Existing R02 fluent regression: 5 passed. Original D0-D7 and orchestrator implementation remains unchanged.
 - First real runs: diff-utils and jmustache generate/verify/query/package passed.
 - First Levenshtein run blocked on UTF-8 decoding; historical frozen environment verified ISO-8859-1. Fresh corrected run in progress.
 - P1 native/external normalized catalogs and initial P2A helpers/fields are implemented.
@@ -54,7 +55,7 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 ## Last checkpoint
 
 Git base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
-Last committed implementation: d130575afcb78f7e607827972db9b126d68d1b6d (catalog and initial source closure). Subsequent P2/P3/P4 changes are in the working tree.
+Last committed implementation: 8ae974f (standalone CLI and source/semantic integration). Final acceptance and versioned reading-plan changes are in the working tree.
 User task: C:/Users/jiangyizhou/.codex/attachments/fa41668c-ec4e-4714-9ad5-e650a30fa4bf/已粘贴的文本.txt
 Design: deliverables/JTCC_工具模块与双层材料设计基线_20261215 (original shared workspace).
 

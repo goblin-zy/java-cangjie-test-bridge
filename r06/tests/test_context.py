@@ -1,7 +1,7 @@
 """Independent source oracles: expected dependencies are named here, not produced by selector."""
 import copy,json,shutil,tempfile,unittest
 from pathlib import Path
-from r06.context import Project, generate, verify, query, hash_bytes, native, build_semantics, main
+from r06.context import Project, generate, verify, query, hash_bytes, native, build_semantics, semantic_lines, main
 
 JAVA='''package demo;
 import org.junit.Test;
@@ -33,7 +33,7 @@ public class ExampleTest extends Base {
     @Test public void testResource() { ExampleTest.class.getResourceAsStream("fixture.txt"); }
     @Test public void testDynamicResource() { getClass().getResourceAsStream("dynamic.txt"); }
     @org.junit.jupiter.api.Test public void testDeferred() {
-        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> { mutate(); });
+        org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> { mutate(); });
     }
     private void mutate() { value++; throw new IllegalArgumentException(); }
 }
@@ -127,7 +127,15 @@ class ContextTests(unittest.TestCase):
                 elif name=='deferred':d['semantics']['tests'][0]['assertions'][0]['comparison']['deferredInvocationLinks']=[]
                 else:d['semantics']['tests'][0]['assertions'][0]['comparison']={}
                 (out/row['analysis']).write_bytes(json.dumps(d).encode())
-                m=json.loads((out/'manifest.json').read_bytes());m['artifacts'][row['analysis']]=hash_bytes((out/row['analysis']).read_bytes());(out/'manifest.json').write_bytes(json.dumps(m).encode())
+                primary=(out/row['primary']).read_bytes().decode('utf-8')
+                primary=primary.replace('\n'.join(semantic_lines(original['semantics']['tests'])),'\n'.join(semantic_lines(d['semantics']['tests'])))
+                (out/row['primary']).write_bytes(primary.encode('utf-8'));row_hash=hash_bytes((out/row['primary']).read_bytes())
+                changed_index=json.loads((out/'context-index.json').read_bytes())
+                next(t for t in changed_index['fragments'] if t['fragmentId']==row['fragmentId'])['primaryHash']=row_hash
+                (out/'context-index.json').write_bytes(json.dumps(changed_index).encode())
+                m=json.loads((out/'manifest.json').read_bytes())
+                for path in [row['analysis'],row['primary'],'context-index.json']:m['artifacts'][path]=hash_bytes((out/path).read_bytes())
+                (out/'manifest.json').write_bytes(json.dumps(m).encode())
                 with self.assertRaisesRegex(ValueError,'SEMANTIC_PARENT_COVERAGE'):verify(self.p,out)
 
     def test_rehashed_initializer_and_wrong_overload_rejected(self):
@@ -156,6 +164,15 @@ class ContextTests(unittest.TestCase):
 
     def test_deep_budget_reports_missing(self):
         r=self.p.collect(self.task('testCalculate'),max_depth=0);self.assertTrue(r['gaps'])
+
+    def test_rehashed_required_query_removal_rejected(self):
+        out=self.root/'budget-query';generate(self.p,out,['src/test/java/demo/ExampleTest.java'],max_nodes=1)
+        self.assertEqual('PASS',verify(self.p,out)['status'])
+        index=json.loads((out/'context-index.json').read_bytes());row=next(t for t in index['fragments'] if t['ownerSymbolId']==self.task('testCalculate')['ownerSymbolId'])
+        self.assertTrue(row['reading']['requiredQueries']);row['reading']['requiredQueries']=[]
+        (out/'context-index.json').write_bytes(json.dumps(index).encode())
+        m=json.loads((out/'manifest.json').read_bytes());m['artifacts']['context-index.json']=hash_bytes((out/'context-index.json').read_bytes());(out/'manifest.json').write_bytes(json.dumps(m).encode())
+        with self.assertRaisesRegex(ValueError,'REQUIRED_QUERY_COVERAGE'):verify(self.p,out)
 
     def test_resource_literal_contents(self):
         r=self.p.collect(self.task('testResource'));self.assertEqual('expected fixture\n',r['resources'][0]['display'])

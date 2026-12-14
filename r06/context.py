@@ -255,7 +255,7 @@ def generate(project,out,paths,external=None,max_depth=8,max_nodes=128,semantics
     out=Path(out).resolve()
     if out.exists() or out.is_relative_to(project.index) or project.index.is_relative_to(out):raise ValueError('OUTPUT_NEW_AND_DISJOINT_REQUIRED')
     tasks=project.catalog(paths,external);out.mkdir(parents=True)
-    index={'schemaVersion':'jtcc-r06-context-v1','snapshot':project.snapshot,'files':paths,'fragments':[],'resources':{},'execution':'NOT_RUN','semanticsStatus':'AVAILABLE' if semantics is not None else 'NOT_REQUESTED_SOURCE_CONTEXT_ONLY'}
+    index={'schemaVersion':'jtcc-r06-context-v1','consumerCodeHash':hash_bytes(Path(__file__).read_bytes()),'snapshot':project.snapshot,'files':paths,'fragments':[],'resources':{},'execution':'NOT_RUN','semanticsStatus':'AVAILABLE' if semantics is not None else 'NOT_REQUESTED_SOURCE_CONTEXT_ONLY'}
     def resource(sid):
         s=project.symbols[sid];f=project.files[s['file_id']];rid='S'+sid
         raw=project.source(s['file_id']).raw;rel='lookup/source/'+f['path'];dest=safe(out,rel)
@@ -283,6 +283,9 @@ def generate(project,out,paths,external=None,max_depth=8,max_nodes=128,semantics
         semantic_view={'tests':selected,'limitation':'BOUNDED_STATIC_CONTRACT_NOT_RUNTIME_EQUIVALENCE'}
         detail={'task':t,'source':project.fragment_text(t),'contextHeader':project.context_header(t),**context,'semantics':semantic_view,'limits':{'maxDepth':max_depth,'maxNodes':max_nodes}}
         save(out/analysis,detail);rid='A'+fid;index['resources'][rid]={'kind':'analysis','path':analysis,'fileHash':hash_bytes((out/analysis).read_bytes())}
+        required_queries=sorted({g['resourceId'] for g in context['gaps'] if g.get('resourceId')}|{r['resourceId'] for r in context.get('resources',[]) if r['display'] is None})
+        unavailable=sorted({g['code'] for g in context['gaps'] if not g.get('resourceId')})
+        reading={'provided':[rel],'requiredQueries':required_queries,'optionalQueries':[rid,'F'+t['fileId']], 'unavailable':unavailable}
         header=project.symbols[t['ownerSymbolId']]['declared_signature'] if t['ownerSymbolId'] else t['sourcePath']
         lines=['# '+header,'','## Current source','', '```java',detail['source'],'```','','## Required source context','',
                'Source declaration environment (not an additional translation unit):','', '```java',detail['contextHeader'],'```','']
@@ -295,10 +298,11 @@ def generate(project,out,paths,external=None,max_depth=8,max_nodes=128,semantics
         lines+=['## Additional semantics','',*['- '+x for x in context['limitations']],
                 *['- Bound external declaration: '+str(x['signature'])+' ('+str(x['origin'])+')' for x in context['externalDeclarations']],
                 *semantic_lines(selected),'', '## Available context','', '- Full current member and dependencies: source resources in context-index.json.', '- Full collected analysis: '+rid,
+                *['- REQUIRED_QUERY: '+q for q in required_queries],*['- UNAVAILABLE: '+code for code in unavailable],
                 *['- Gap: '+g['code']+'; '+str(g.get('name') or g.get('symbolId') or g.get('signature') or '') for g in context['gaps']],'']
         write(out/rel,'\n'.join(lines))
         index['fragments'].append({**t,'primary':rel,'analysis':analysis,'status':'WITH_GAPS' if context['gaps'] or any(x['coverageGaps'] or x['discoveryBoundaries'] for x in selected) else 'READY',
-            'primaryHash':hash_bytes((out/rel).read_bytes()),'limits':detail['limits']})
+            'primaryHash':hash_bytes((out/rel).read_bytes()),'limits':detail['limits'],'reading':reading})
     if semantics:
         for path,record in semantics.items():
             key=hash_bytes(path.encode())[:20];rel='lookup/analysis/'+key+'.complete.json';save(out/rel,record)
@@ -336,6 +340,7 @@ def query(out,rid):
 def verify(project,out):
     """Independent traversal over frozen source refs; does not call collect/generate."""
     out=Path(out);index=load(out/'context-index.json');manifest=load(out/'manifest.json')
+    if index.get('consumerCodeHash')!=hash_bytes(Path(__file__).read_bytes()):raise ValueError('CONSUMER_CODE_VERSION_REGENERATE_FROM_FROZEN_INDEX')
     for rel,h in manifest['artifacts'].items():
         if hash_bytes(safe(out,rel).read_bytes())!=h:raise ValueError('ARTIFACT_HASH:'+rel)
     if index['snapshot']!=project.snapshot:raise ValueError('SNAPSHOT')
@@ -397,6 +402,14 @@ def verify(project,out):
             if r['display'] is not None and (r['display'] not in text or response['content']!=r['display']):raise ValueError('RESOURCE_CONTENT')
         for code,sid in budget_gaps:
             if not any(g['code']==code and g.get('symbolId')==sid for g in d['gaps']):raise ValueError('MISSING_BUDGET_GAP')
+        expected_queries=sorted({'S'+sid for _,sid in budget_gaps}|{r['resourceId'] for r in d.get('resources',[]) if r['display'] is None})
+        reading=row.get('reading',{})
+        if reading.get('requiredQueries')!=expected_queries:raise ValueError('REQUIRED_QUERY_COVERAGE')
+        if reading.get('provided')!=[row['primary']] or reading.get('optionalQueries')!=['A'+row['fragmentId'],'F'+t['fileId']]:raise ValueError('READING_IDENTITY')
+        if reading.get('unavailable')!=sorted({g['code'] for g in d['gaps'] if not g.get('resourceId')}):raise ValueError('UNAVAILABLE_GAP_COVERAGE')
+        for q in expected_queries:
+            if q not in index['resources'] or '- REQUIRED_QUERY: '+q not in text:raise ValueError('MISSING_REQUIRED_RESOURCE')
+            query(out,q)
         if d.get('contextHeader')!=project.context_header(t) or d['contextHeader'] not in text:raise ValueError('DECLARATION_CONTEXT')
         for line in semantic_lines(d.get('semantics',{}).get('tests',[])):
             if line not in text:raise ValueError('SEMANTIC_CONTENT')
