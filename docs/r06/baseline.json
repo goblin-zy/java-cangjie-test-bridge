@@ -1,0 +1,49 @@
+{
+  "stage": "P0",
+  "baseline": "e2b14c909d20780e846f7946f1c55bcd4652c6af",
+  "python": "C:/Users/jiangyizhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+  "jdk": "C:/Program Files/Java/jdk-17",
+  "dependencyInstallation": "offline pinned requirements into isolated .deps",
+  "suites": [
+    {
+      "suite": "baseline-native",
+      "command": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/jtcc/prototypes/jtcc/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r06\\java-cangjie-test-bridge",
+      "exitCode": 0,
+      "seconds": 244.625
+    },
+    {
+      "suite": "baseline-backend",
+      "command": [
+        "C:\\Users\\jiangyizhou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/jtcc/prototypes/java-test-context-v2/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "cwd": "C:\\Users\\jiangyizhou\\.codex\\worktrees\\jtcc-r06\\java-cangjie-test-bridge",
+      "exitCode": 0,
+      "seconds": 15.312
+    }
+  ],
+  "nativeTests": 330,
+  "backendTests": 40,
+  "newTests": 13,
+  "newTestLog": "D:\\JTCC_experiment_artifacts\\jtcc-r06-20261215\\r06-tests-first.log",
+  "businessTests": "NOT_RUN",
+  "model": "NOT_RUN"
+}
