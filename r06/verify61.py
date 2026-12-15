@@ -105,12 +105,12 @@ def verify61(project,out):
         if hash_bytes(safe(out,row['primary']).read_bytes())!=row['primaryHash']:raise ValueError('PRIMARY_HASH')
         for key in ['sourceHash','span','byteSpan','ownerSymbolId','environmentId','nestedMembers']:
             if task[key]!=row[key] or task[key]!=d['task'][key]:raise ValueError('FRAGMENT_IDENTITY')
-        if query61(out,d['sourceResource'],fragment=fid)['content']!=project.fragment_text(task) or project.fragment_text(task) not in text:raise ValueError('FRAGMENT_SOURCE')
+        if query61(out,d['sourceResource'],fragment=fid,_index=idx)['content']!=project.fragment_text(task) or project.fragment_text(task) not in text:raise ValueError('FRAGMENT_SOURCE')
         if d['limits']!=row['limits']:raise ValueError('CONTEXT_LIMIT_IDENTITY')
         required,seen,budget=candidate_oracle(project,task,d['limits']);items={i['symbolId']:i for i in d['items']}
         if len(d['items'])!=len(items) or set(items)!=required:raise ValueError('CONTEXT_COVERAGE')
         for sid,item in items.items():
-            if query61(out,item['resourceId'],fragment=fid)['content']!=project.symbol_source(sid):raise ValueError('CONTEXT_RESOURCE')
+            if query61(out,item['resourceId'],fragment=fid,_index=idx)['content']!=project.symbol_source(sid):raise ValueError('CONTEXT_RESOURCE')
         owner_declarations={};root_owner=project.symbols[task['ownerSymbolId']]['detail'].get('owner') if task['ownerSymbolId'] else None
         for sid,item in items.items():
             symbol=project.symbols[sid];owner=symbol['detail'].get('owner')
@@ -144,7 +144,7 @@ def verify61(project,out):
                 truth={'nodeId':key,'kind':record['kind'],'sourceAnchor':{'path':f['path'],'sourceHash':f['source_hash'],'environmentId':f['environment_id'],'span':{'start':record['start'],'end':record['end'],'unit':'utf16'}}} if record else None
                 if truth!=value:raise ValueError('SYNTAX_EVIDENCE')
         doc=checked_docs[path];tests=[t for t in doc['contract']['tests'] if t['symbolId'] in {task['ownerSymbolId'],*task['nestedMembers']}]
-        packet=query61(out,d['contractResource'],fragment=fid,max_bytes=64000000)['content']
+        packet=query61(out,d['contractResource'],fragment=fid,max_bytes=64000000,_index=idx)['content']
         query_symbols=required|({task['ownerSymbolId']} if task['ownerSymbolId'] else set())
         if packet['tests']!=tests or packet['facts']!=closed_oracle(doc,tests,query_symbols):raise ValueError('QUERY_CLOSURE_COVERAGE')
         for kind,records in packet['facts'].items():
@@ -166,7 +166,7 @@ def verify61(project,out):
         if {r['path'] for r in d['resources']}!=set(expected_resources):raise ValueError('RESOURCE_COVERAGE')
         for resource in d['resources']:
             if any(resource.get(k)!=v for k,v in expected_resources[resource['path']].items()):raise ValueError('RESOURCE_SOURCE')
-            response=query61(out,resource['resourceId'],fragment=fid,max_bytes=64000000)
+            response=query61(out,resource['resourceId'],fragment=fid,max_bytes=64000000,_index=idx)
             if resource['display'] is not None and (resource['display'] not in text or response['content']!=resource['display']):raise ValueError('RESOURCE_CONTENT')
             scope(resource['resourceId'],fid)
         unique=lambda v:json.dumps(v,sort_keys=True,ensure_ascii=False)
@@ -196,7 +196,7 @@ def verify61(project,out):
         r=reading_summary(d['gaps']);r['requiredQueries']=sorted(set(r['requiredQueries'])|{v['resourceId'] for v in d['resources'] if v['display'] is None})
         if any(row['reading'].get(k)!=v for k,v in r.items()):raise ValueError('READING_GAP_OR_REQUIRED_QUERY_COVERAGE')
         if row['status']!=('WITH_GAPS' if d['gaps'] else 'READY'):raise ValueError('CONTEXT_STATUS')
-        for rid in r['requiredQueries']:query61(out,rid,fragment=fid,max_bytes=64000000)
+        for rid in r['requiredQueries']:query61(out,rid,fragment=fid,max_bytes=64000000,_index=idx)
         if d['contextHeader']!=project.context_header(task) or d['contextHeader'] not in text:raise ValueError('DECLARATION_CONTEXT')
         if d['directBindings']!=direct_bindings(project,task):raise ValueError('DIRECT_BINDING_COVERAGE')
         for line in semantic_text(tests,d['directBindings']):

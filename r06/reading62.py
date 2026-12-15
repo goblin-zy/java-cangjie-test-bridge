@@ -31,6 +31,11 @@ def route(out,primary,lookup,max_bytes=2000000,_index=None):
     tasks=[t for t in index['fragments'] if t['primary']==primary]
     if len(tasks)!=1:raise ValueError('UNKNOWN_READING_TASK')
     task=tasks[0];fid=task['fragmentId']
+    if lookup=='required':
+        response={'kind':'required_queries','snapshot':index['snapshot'],'fragmentId':fid,
+                  'content':[query(rid) for rid in task['reading']['requiredQueries']]}
+        if len(json.dumps(response,ensure_ascii=False).encode())>max_bytes:raise ValueError('QUERY_TOO_LARGE_REQUEST_EXPLICIT_MAX_BYTES')
+        return response
     if lookup=='contract':return query(task['lookup']['contract'])
     if lookup=='source-file':return query(task['lookup']['sourceFile'])
     if lookup.startswith('source:'):
@@ -45,6 +50,7 @@ def route(out,primary,lookup,max_bytes=2000000,_index=None):
 
 def entries(index,task,detail):
     result=[('Complete current source file','source-file')]
+    if task['reading']['requiredQueries']:result.insert(0,('Mandatory supporting material','required'))
     for choice in detail['selection']:
         if choice['mode']=='FULL':continue
         item=next(i for i in detail['items'] if i['symbolId']==choice['symbolId'])
@@ -59,7 +65,7 @@ def lookup_text(index,task,detail):
     lines=['Run from the extracted context bundle root. Python and the JTCC source package must be installed. The index is routed by the tool; it is not required reading.','']
     lines += ['```powershell',"$task = "+quote(task['primary']),'```','']
     for label,lookup in entries(index,task,detail):
-        args=['python -m r06 read --output . --primary $task --lookup '+quote(lookup)]
+        args=['python -m r06 read --output . --primary $task --lookup '+quote(lookup)+(' --max-bytes 64000000' if lookup in {'required','contract'} else '')]
         lines += [label+':','```shell',args[0],'```','']
     return '\n'.join(lines)
 

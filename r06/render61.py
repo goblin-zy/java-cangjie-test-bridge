@@ -68,7 +68,7 @@ def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,reso
     counts={}
     for gap in gaps:counts[gap['code']]=counts.get(gap['code'],0)+1
     if counts:lines += ['- '+line for line in sorted({gap_text(gap) for gap in gaps})]
-    if required:lines.append('- MUST QUERY: '+str(len(required))+' registered resources remain necessary; see requiredQueries in context-index.json.')
+    if required:lines.append('- MUST QUERY: '+str(len(required))+' resources remain necessary; run the Mandatory supporting material query below before relying on completeness.')
     lines+=['- Full sources, contract, events, origins and evidence: this fragment’s [lookup](../../context-index.json).','']
     return '\n'.join(lines)
 

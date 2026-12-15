@@ -3,6 +3,7 @@ import argparse,json,os,sys,sqlite3
 from pathlib import Path
 from collections import Counter
 from r06.context import load,save,core,query
+from r06.lookup import query61
 from r06 import evaluation61 as base
 from r06.reading62 import entries
 
@@ -19,7 +20,8 @@ def binding_report(index):
     db.close();return result
 
 def costs(out):
-    idx=load(out/'context-index.json');totals=Counter();assertions=0;support=set()
+    idx=load(out/'context-index.json');totals=Counter(mandatoryTokens=0);assertions=0;support=set()
+    def query(out,rid,**kwargs):return query61(out,rid,_index=idx,**kwargs)
     for t in idx['fragments']:
         fid=t['fragmentId'];text=(out/t['primary']).read_bytes().decode();d=load(out/t['analysis'])
         totals['sourceTokens']+=core.tokens(query(out,d['sourceResource'],fragment=fid)['content'])
@@ -37,7 +39,7 @@ def costs(out):
             'tokenizer':'cl100k_base','scenario':'one full current source file API response per fragment; no cross-task cache; excludes skeleton/control index'}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--version',default='release');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--version',default='release');p.add_argument('--recovered-cache');a=p.parse_args()
     data=Path(a.data);base.DATA=data
     env=dict(os.environ,JAVA_HOME='C:/Program Files/Java/jdk-17',PYTHONUTF8='1',PYTHONIOENCODING='utf-8');env['PATH']=env['JAVA_HOME']+'/bin;'+env['PATH'];os.environ.update(env)
     result={'status':'PARTIAL','presentation':[],'newEvidence':{},'costs':[]}
@@ -55,6 +57,7 @@ def main():
     result['newEvidence']['oldBindings']=binding_report(base.FROZEN/'examples/jmustache.work/compiler')
     result['newEvidence']['newBindings']=binding_report(index)
     args=[sys.executable,'-m','r06','generate','--index',str(index),'--output',str(out)]
+    if a.recovered_cache:args=[sys.executable,'-m','r06.export61','--index',str(index),'--output',str(out),'--facts-bundle',a.recovered_cache]
     for file in config['files']:args+=['--file',file]
     result['newEvidence']['generate']=base.run(a.version+'-recovered-generate',args)
     if result['newEvidence']['generate']['status']=='PASS':

@@ -166,6 +166,15 @@ class Consumer61Tests(unittest.TestCase):
         def change(out):
             path=out/t['primary'];path.write_bytes(path.read_bytes().replace(b'Complete fragment contract (deep inspection):',b''))
         with self.assertRaisesRegex(ValueError,'READING_QUERY_COVERAGE'):verify(self.p,self.mutate('delete-reading-route',change))
+    def test_required_route_preserves_source_and_task_scope(self):
+        from r06.reading62 import route
+        t=self.task('exceptionGoal');other=self.task('normalGoal')
+        out=self.mutate('required-route',lambda out:None)
+        idx=load(out/'context-index.json');row=next(r for r in idx['fragments'] if r['fragmentId']==t['fragmentId'])
+        row['reading']['requiredQueries']=[t['lookup']['currentSource']];save(out/'context-index.json',idx)
+        self.assertEqual(self.p.fragment_text(t),route(out,t['primary'],'required')['content'][0]['content'])
+        row['reading']['requiredQueries']=[other['lookup']['currentSource']];save(out/'context-index.json',idx)
+        with self.assertRaisesRegex(ValueError,'UNKNOWN_OR_OUT_OF_SCOPE'):route(out,t['primary'],'required')
     def test_rehashed_initialization_reason_deletion_rejected(self):
         t=self.task('exceptionGoal')
         def change(out):
