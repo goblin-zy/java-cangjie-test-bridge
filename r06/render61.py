@@ -20,7 +20,13 @@ def semantic_text(tests,bindings):
     if styles:lines.append('Test framework: '+', '.join(styles)+'.')
     for binding in bindings:lines.append(binding)
     assertions=[a for t in tests for a in t['assertions']]
-    lines.extend(assertion_text(a,i+1) for i,a in enumerate(assertions))
+    groups={}
+    for i,a in enumerate(assertions):groups.setdefault(assertion_text(a,0),[]).append(i+1)
+    # Group only repeated comparison explanations. Events, assertion identities,
+    # arguments and evaluation order remain distinct in source and the contract.
+    for text,indices in groups.items():
+        label=('Assertion ' if len(indices)==1 else 'Assertions ')+', '.join(map(str,indices))+':'
+        lines.append(text.replace('Assertion 0:',label,1))
     if any(a['comparison'].get('deferredInvocationLinks') for a in assertions):
         lines.append('DEFERRED: the lambda body runs only when the assertion terminal is reached and the framework invokes it, not when the lambda is created.')
     if any(t.get('effects') for t in tests):lines.append('MAY_WRITE: calls, constructors or callbacks may modify state or throw; resulting state is not proved.')

@@ -26,6 +26,7 @@ public class Business {
   }
   public static int impure(Object value) { sideEffect(); if (value == null) { throw new IllegalArgumentException(); } return 1; }
   public static int reassigned(Object value) { value=new Object(); if (value == null) { throw new IllegalArgumentException(); } return 1; }
+  public static int lateAssigned(Object value) { if (value == null) { throw new IllegalArgumentException(); } value=new Object(); return 1; }
   public static int branch(int value) { if (value == 0) { throw new IllegalArgumentException(); } return value; }
   private static void sideEffect() { System.nanoTime(); }
 }
@@ -44,8 +45,15 @@ EXTRA='''
     @org.junit.jupiter.api.Test public void zeroBranch() {
       org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> Business.branch(0));
     }
+    @org.junit.jupiter.api.Test public void lateAssignment() {
+      org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> Business.lateAssigned(null));
+    }
     @org.junit.jupiter.api.Test public void otherBranch() {
       org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> Business.branch(2));
+    }
+    @org.junit.Test public void anonymousDeclaration() {
+      Object value=new Object() { int nestedField; int nestedMethod() { return 1; } };
+      org.junit.Assert.assertNotNull(value);
     }
 '''
 
@@ -95,6 +103,7 @@ class Consumer61Tests(unittest.TestCase):
         self.assertEqual('FULL',self.modes('normalGoal')['limited']);self.assertEqual('FULL',self.modes('normalGoal')['unlimited'])
     def test_effects_before_guard_and_parameter_assignment_prevent_excerpt(self):
         self.assertEqual('FULL',self.modes('impureGuard')['impure']);self.assertEqual('FULL',self.modes('assignedGuard')['reassigned'])
+        self.assertEqual('EXCERPT',self.modes('lateAssignment')['lateAssigned'])
     def test_distinct_business_branches_are_not_treated_alike(self):
         self.assertEqual('EXCERPT',self.modes('zeroBranch')['branch']);self.assertEqual('FULL',self.modes('otherBranch')['branch'])
     def test_helpers_fixture_overload_and_initializers_remain_present(self):
@@ -148,6 +157,11 @@ class Consumer61Tests(unittest.TestCase):
         def change(out):
             d=load(out/t['analysis']);next(c for c in d['selection'] if c['mode']=='EXCERPT')['proof']['span']['end']-=1;save(out/t['analysis'],d)
         with self.assertRaisesRegex(ValueError,'GUARD_SOURCE'):verify(self.p,self.mutate('forge-guard',change))
+    def test_rehashed_skeleton_binding_removal_rejected(self):
+        def change(out):
+            entry=self.index['skeletonContexts'][0];path=out/entry['primary'];text=path.read_bytes().decode()
+            lines=[line for line in text.splitlines() if not line.startswith('- ANNOTATION:')];path.write_bytes('\n'.join(lines).encode())
+        with self.assertRaisesRegex(ValueError,'SKELETON_TYPE_BINDING_COVERAGE'):verify(self.p,self.mutate('delete-skeleton-binding',change))
     def test_rehashed_exception_deferred_effect_deletions_rejected(self):
         t=self.task('exceptionGoal')
         for mutation in ['comparison','deferred','effects']:

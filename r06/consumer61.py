@@ -91,12 +91,20 @@ def generate61(project,out,paths,external=None,max_depth=8,max_nodes=128,semanti
         part=partition_file(f['id'],project.view.material.symbols(f['id']),src);_,skeleton,_=reconstruct_skeleton(src,part)
         roles=[]
         for t in docs[path]['contract']['tests']:roles.append(t['name']+': '+t['framework']['style']+' test declaration; runtime extensions not established.')
+        test_members={t['symbolId'] for t in docs[path]['contract']['tests']}
+        for sid,symbol in project.symbols.items():
+            if symbol['file_id']!=f['id'] or sid in test_members:continue
+            detail=symbol['detail'];name=detail.get('name',detail.get('owner','declaration'))
+            if symbol['kind']=='field':roles.append(name+': '+('static' if 'static' in detail.get('modifiers',[]) else 'instance')+' field; declared type '+str(detail.get('field_type','UNKNOWN'))+'; initializer '+('present' if detail.get('initializer_start') is not None else 'absent')+'.')
+            elif symbol['kind'] in {'constructor','initializer'}:roles.append(str(name)+': '+symbol['kind']+' declaration; effects not executed.')
+            elif symbol['kind']=='method':roles.append(str(name)+': source method; framework role '+('unconfirmed' if detail.get('annotations') else 'not asserted')+'.')
         for unit in part['units']:
             if unit.get('sourcePlaceholder'):skeleton=skeleton.replace(unit['sourcePlaceholder'],'/* body/initializer in fragment material */' if unit['kind']=='field' else '{ /* body in fragment material */ }')
         types=[]
         for edge in project.view.material.type_edges(f['id']):
             if edge['status']=='COMPILER_BOUND':
                 value=edge['data'];target=value.get('target') or {};types.append(edge['kind']+': '+str(target.get('declaredSignature') or target.get('owner') or value.get('source','bound type')))
+            else:types.append(edge['kind']+': binding unconfirmed; retain the source declaration and consult lookup boundaries.')
         rel='primary/skeleton/'+f['id']+'.md';write(out/rel,render_skeleton(path,skeleton,sorted(set(roles)),sorted(set(types))))
         index['skeletonContexts'].append({'sourcePath':path,'fileId':f['id'],'primary':rel})
     save(out/'context-index.json',index)

@@ -1,7 +1,7 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: R06.1 A/B integrated, C/D targeted tests passed; preparing E fixed-index acceptance
+Current stage: R06.1 A–D verified bounded implementation; E final fixed-index acceptance running
 Overall status: IN_PROGRESS (R06 baseline retained; R06.1 not yet accepted)
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
@@ -13,6 +13,10 @@ R06.1 continues on codex/jtcc-r06 from actual HEAD ed70c4fc682ec7be9cc17c3822a3e
 R06.1 implementation: gaps.py unifies occurrence identities and separates initialization/fixture; lookup.py uses scoped canonical fact pointers and closes per-fragment facts; selection.py retains all R06 candidates, permits only proved pure leading-throw excerpts for exception tasks and uninvoked constructor declaration deferral; render61.py gives four readable sections; verify61.py independently traverses candidates, rechecks guard rules and closes normative registries. It shares low-level syntax/literal/call-context adapters, backed by independent named golden expectations; never calls select/collect. context.py defaults CLI to r06.1 and stages output until successful verification; --format r06 and original Python generate retain compatibility.
 
 R06.1 known current boundary: jmustache frozen merged bindings all COMPILER_NO_ELEMENT (3872), no compiler diagnostics; STATIC_PARTIAL/missingDependencies metadata and JPMS limitation recorded, unique root cause not proven. No guessing and no frozen facts changed. General path analysis, non-leading/effectful guards and mutated parameters stay full. Standalone query returns bounded facts; exact proof replay still needs frozen index.
+
+Latest R06.1 verification: all-frozen.log 61 passed, 92.338s (includes old 29 unchanged); original related regression.log 56 passed, 44.770s. Intermediate failures preserved: unknown-position synthetic AST TypeError, nested declaration skeleton audit overconstraint, and overconservative rejection due parameter writes after the leading guard. Fixed with targeted source goldens and synthetic-position tests; no old test expectations changed. Optional repeated comparison explanations are grouped, not execution facts.
+
+E run directory DATA/frozen, driver session 9632 (check current status before resume). DiffTest and jmustache generate/verify/query/package passed so far; Levenshtein pending final. Intermediate candidate-v1/v2 are diagnostic only and must not be delivered. Guard preview from frozen Levenshtein facts: first exception material 998 local tokens, NOT final acceptance/cost claim until E completes. Final modules are frozen during this run; only docs/evidence scripts should change.
 
 Implement the attached R06 task through P0–P4 where verified and feasible. Standalone Java static context generation only: source fragment + necessary supporting source + additional semantics; full source/analysis lookup. No model, target skeleton/slots, business-test execution, or automatic push.
 

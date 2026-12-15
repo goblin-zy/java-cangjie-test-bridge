@@ -99,6 +99,6 @@ def query61(out,rid,fragment=None,kind=None,snapshot=None,max_bytes=2000000):
             elif not isinstance(content,dict) or part not in content:raise ValueError('MISSING_FACT_POINTER')
             content=content[part]
     else:content=json.loads(raw)
-    response={'resourceId':rid,'kind':r['kind'],'snapshot':index['snapshot'],'fragmentIds':r['fragmentIds'],'content':content}
+    response={'resourceId':rid,'kind':r['kind'],'snapshot':index['snapshot'],'fragmentIds':[fragment] if fragment else r['fragmentIds'],'content':content}
     if len(json.dumps(response,ensure_ascii=False).encode())>max_bytes:raise ValueError('QUERY_TOO_LARGE_REQUEST_EXPLICIT_MAX_BYTES')
     return response

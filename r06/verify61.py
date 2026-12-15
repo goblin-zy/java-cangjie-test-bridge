@@ -40,7 +40,7 @@ def check_choices(project,task,detail,text,tests,doc,enabled):
             if s['kind']!='constructor' or sid in contexts or items[sid]['relation']!='DECLARING_TYPE_INITIALIZATION' or proof.get('rule')!='UNINVOKED_CONSTRUCTOR_DECLARATION':raise ValueError('UNSAFE_CONSTRUCTOR_DEFERRAL')
         elif mode=='EXCERPT':
             if not any(a['comparison'].get('expectedExceptionType') for t in tests for a in t['assertions']):raise ValueError('WRONG_ASSERTION_GOAL_FOR_EXCERPT')
-            if sid not in doc['business']['summaries'] or not contexts.get(sid) or sx.parameter_writes(sid):raise ValueError('UNSUPPORTED_GUARD_PROOF')
+            if sid not in doc['business']['summaries'] or not contexts.get(sid):raise ValueError('UNSUPPORTED_GUARD_PROOF')
             body=sx.body(sid);statement=sx.node(s['file_id'],body['statements'][0]) if body and body.get('statements') else {}
             if statement.get('kind')!='IfStmt' or statement.get('elseId') is not None or proof.get('nodeId')!=statement['globalId']:raise ValueError('NOT_LEADING_GUARD')
             params=sx.params(sid);ids={n['nodeId'] for n in params}
@@ -170,9 +170,21 @@ def verify61(project,out):
     if len(idx['skeletonContexts'])!=len(idx['files']):raise ValueError('SKELETON_FILE_COVERAGE')
     for entry in idx['skeletonContexts']:
         text=safe(out,entry['primary']).read_bytes().decode();fileid=entry['fileId']
+        for edge in project.view.material.type_edges(fileid):
+            if edge['status']=='COMPILER_BOUND':
+                value=edge['data'];target=value.get('target') or {}
+                line=edge['kind']+': '+str(target.get('declaredSignature') or target.get('owner') or value.get('source','bound type'))
+            else:line=edge['kind']+': binding unconfirmed; retain the source declaration and consult lookup boundaries.'
+            if line not in text:raise ValueError('SKELETON_TYPE_BINDING_COVERAGE')
+        for doc in checked_docs.values():
+            for test in doc['contract']['tests']:
+                if project.symbols[test['symbolId']]['file_id']==fileid and test['name']+': '+test['framework']['style']+' test declaration' not in text:raise ValueError('SKELETON_ROLE_COVERAGE')
         for symbol in project.symbols.values():
             if symbol['file_id']!=fileid:continue
             d=symbol['detail']
+            # Nested declarations inside an executable fragment belong to that fragment,
+            # and correctly disappear with its body from the declaration-only view.
+            if any(t['fileId']==fileid and t['kind']!='whole_file' and t['span']['start']<=d['start'] and d['end']<=t['span']['end'] for t in expected):continue
             if symbol['kind']=='type':end=d.get('header_end',d['end'])
             else:end=d.get('body_start') or d.get('initializer_start') or d['end']
             declaration=project.source(fileid).slice_text(d['start'],end)

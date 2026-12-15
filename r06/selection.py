@@ -16,7 +16,9 @@ class Syntax:
         return next((n for n in self.nodes(s['file_id']).values() if n['kind']=='BlockStmt' and n.get('parentId')==d['nodeId'] and n['location']['start']==d.get('body_start')),None)
     def params(self,sid):
         s=self.project.symbols[sid]
-        return sorted([n for n in self.nodes(s['file_id']).values() if n['kind']=='Parameter' and n.get('parentId')==s['detail']['nodeId']],key=lambda n:n['location']['start'])
+        parameters=[n for n in self.nodes(s['file_id']).values() if n['kind']=='Parameter' and n.get('parentId')==s['detail']['nodeId']]
+        if any(not isinstance(n.get('location',{}).get('start'),int) for n in parameters):return []
+        return sorted(parameters,key=lambda n:n['location']['start'])
     def value(self,fid,nid,env):
         n=self.node(fid,nid);e=n.get('expression',{});kind=n.get('kind')
         if kind=='NullLiteralExpr':return ('NULL',None)
@@ -51,8 +53,12 @@ class Syntax:
     def parameter_writes(self,sid):
         s=self.project.symbols[sid];params={n['nodeId'] for n in self.params(sid)};d=s['detail']
         for n in self.nodes(s['file_id']).values():
-            if not d['start']<=n['location']['start']<d['end']:continue
             e=n.get('expression',{})
+            start=n.get('location',{}).get('start')
+            if not isinstance(start,int):
+                if n.get('kind')=='AssignExpr' or (n.get('kind')=='UnaryExpr' and e.get('operator') in {'++','--'}):return True
+                continue
+            if not d['start']<=start<d['end']:continue
             if n['kind']=='AssignExpr':target=self.node(s['file_id'],e.get('assignmentTargetId'))
             elif n['kind']=='UnaryExpr' and e.get('operator') in {'++','--'}:target=self.node(s['file_id'],e.get('operandId'))
             else:continue
@@ -82,7 +88,8 @@ def call_contexts(project,task,context,syntax):
 
 def leading_guard(project,sid,contexts,syntax):
     s=project.symbols[sid];body=syntax.body(sid)
-    if not body or not body.get('statements') or not contexts or syntax.parameter_writes(sid):return None
+    # Later assignments cannot affect a guard that is the very first statement.
+    if not body or not body.get('statements') or not contexts:return None
     first=syntax.node(s['file_id'],body['statements'][0])
     if first.get('kind')!='IfStmt' or first.get('elseId') is not None:return None
     branch=syntax.node(s['file_id'],first.get('thenId'))
