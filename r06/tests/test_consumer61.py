@@ -6,7 +6,7 @@ from r06.context import Project,native,build_semantics,load,save,hash_bytes,quer
 from r06.consumer61 import generate61
 
 BUSINESS='''package demo;
-public class Business {
+public class Business<T> {
   private static final Business INSTANCE = new Business();
   private final Integer threshold;
   public Business() { this((Integer)null); }
@@ -28,6 +28,7 @@ public class Business {
   public static int reassigned(Object value) { value=new Object(); if (value == null) { throw new IllegalArgumentException(); } return 1; }
   public static int lateAssigned(Object value) { if (value == null) { throw new IllegalArgumentException(); } value=new Object(); return 1; }
   public static int branch(int value) { if (value == 0) { throw new IllegalArgumentException(); } return value; }
+  public static int identity(Integer left,Integer right) { if (left == right) { throw new IllegalArgumentException(); } return 1; }
   private static void sideEffect() { System.nanoTime(); }
 }
 '''
@@ -47,6 +48,9 @@ EXTRA='''
     }
     @org.junit.jupiter.api.Test public void lateAssignment() {
       org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> Business.lateAssigned(null));
+    }
+    @org.junit.jupiter.api.Test public void boxedIdentity() {
+      org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> Business.identity(1000,1000));
     }
     @org.junit.jupiter.api.Test public void otherBranch() {
       org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> Business.branch(2));
@@ -106,6 +110,9 @@ class Consumer61Tests(unittest.TestCase):
         self.assertEqual('EXCERPT',self.modes('lateAssignment')['lateAssigned'])
     def test_distinct_business_branches_are_not_treated_alike(self):
         self.assertEqual('EXCERPT',self.modes('zeroBranch')['branch']);self.assertEqual('FULL',self.modes('otherBranch')['branch'])
+    def test_boxed_reference_identity_is_not_inferred_from_equal_numeric_values(self):
+        self.assertEqual('FULL',self.modes('boxedIdentity')['identity'])
+        text=(self.base/self.task('exceptionGoal')['primary']).read_bytes().decode();self.assertIn('public class Business<T>',text)
     def test_helpers_fixture_overload_and_initializers_remain_present(self):
         d=self.detail('testCalculate');names={self.p.symbols[i['symbolId']]['detail']['name'] for i in d['items']}
         self.assertTrue({'calculate','normalize','setup','prepare','changed','adjust','base','parentSetup'}<=names)

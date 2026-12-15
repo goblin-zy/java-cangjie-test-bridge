@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 from r06.context import load,save,core,query,hash_bytes
 from r06.evaluation61 import DATA,R06,CASES
+from source_text import SourceText
 
 def encoded(response):return json.dumps(response,ensure_ascii=False,indent=2)
 def section(text,start,end):return text.split(start,1)[1].split(end,1)[0]
@@ -39,6 +40,12 @@ def measure(version='candidate-v1'):
                         if decision['mode']=='FULL':source_support.append(by_sid[decision['symbolId']]['source'])
                         elif decision['mode']=='EXCERPT':source_support.append(decision['proof']['source'])
                     required_ids=task['reading']['requiredQueries']
+                    for owner in detail.get('ownerDeclarations',{}).values():
+                        if not any(by_sid[c['symbolId']]['sourcePath']==owner['sourcePath'] and by_sid[c['symbolId']]['signature'].split('#',1)[0]==owner['owner'] and c['mode']!='OPTIONAL' for c in detail['selection']):continue
+                        resource=next(r for r in idx['resources'].values() if r['kind']=='source_member' and r['path']=='lookup/source/'+owner['sourcePath'])
+                        view=SourceText.decode((root/resource['path']).read_bytes(),override=resource['encoding'])
+                        source_support.append(view.slice_text(owner['span']['start'],owner['span']['end']))
+                source_support.append(detail['contextHeader'])
                 first=core.tokens(text);start=time.perf_counter()
                 mandatory=[query(root,r,fragment=fid,max_bytes=64000000) for r in required_ids]
                 mt=sum(core.tokens(encoded(r)) for r in mandatory);source_rid='F'+task['fileId']
@@ -62,7 +69,7 @@ def measure(version='candidate-v1'):
         'notes':['R05 reference retains the earlier differing scope of presented material; no causal compression-only claim.',
                  'R06 and R06.1 retain identical candidate identities and canonical D2-D5 facts; first-layer selection/presentation differs.',
                  'Every required response is included; optional simulated query reads the complete current test source once per fragment.',
-                 'Component token sums need not equal whole-document tokens because of headings, boundaries and tokenizer merges.',
+                 'Support source includes current declaration context and extra owner class headers, as well as selected member bodies/excerpts. Component sums need not equal whole tokens because of headings, boundaries and tokenizer merges.',
                  'Unresolved runtime knowledge is not made known by querying; no model or business tests executed.']}
     save(DATA/version/'cost-summary.json',result);print(json.dumps(totals,indent=2))
 if __name__=='__main__':

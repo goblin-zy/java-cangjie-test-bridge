@@ -30,7 +30,7 @@ def semantic_text(tests,bindings):
     if any(a['comparison'].get('deferredInvocationLinks') for a in assertions):
         lines.append('DEFERRED: the lambda body runs only when the assertion terminal is reached and the framework invokes it, not when the lambda is created.')
     if any(t.get('effects') for t in tests):lines.append('MAY_WRITE: calls, constructors or callbacks may modify state or throw; resulting state is not proved.')
-    lines.append('Static declarations and conditional relations only; execution, dynamic dispatch and complete effects are not proved.')
+    lines.append('Static only: execution, dispatch and full effects unproved.')
     return list(dict.fromkeys(lines))
 
 def direct_bindings(project,task):
@@ -43,23 +43,31 @@ def direct_bindings(project,task):
         result.append('Bound call: '+owner+'.'+name+'('+args+') → '+returned+'.')
     return sorted(set(result))
 
-def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,resources,required):
+def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,resources,required,owner_headers=None):
     by_id={d['symbolId']:d for d in decisions}
-    lines=['# '+title,'','## Source','','```java',source,'```','','## Required source context','','Declaration context:','','```java',header,'```','']
+    lines=['# '+title.split('#',1)[-1],'','## Source','','```java',source,'```','','## Required source context','','```java',header,'```','']
+    groups={}
     for item in items:
         decision=by_id[item['symbolId']]
         if decision['mode']=='OPTIONAL':continue
-        lines+=['### '+item['signature'].split('#',1)[-1],'', 'From '+item['sourcePath']+'; supporting source, outside this translation fragment.','']
-        if decision['mode']=='EXCERPT':lines+=['Verified entry excerpt only: '+decision['proof']['condition'],'','```java',decision['proof']['source'],'```','']
-        else:lines+=['```java',item['source'],'```','']
+        groups.setdefault((item['sourcePath'],item['signature'].split('#',1)[0]),[]).append(item)
+    if groups:lines+=['Supporting declarations; not additional translation targets.','']
+    for (path,owner),members in groups.items():
+        lines+=['### '+path+' — '+owner.rsplit('.',1)[-1],'']
+        if (owner_headers or {}).get((path,owner)):lines+=['```java',owner_headers[(path,owner)],'```','']
+        full=[item for item in members if by_id[item['symbolId']]['mode']=='FULL']
+        if full:lines+=['```java','\n\n'.join(item['source'] for item in sorted(full,key=lambda i:i['span']['start'])),'```','']
+        excerpts=[item for item in members if by_id[item['symbolId']]['mode']=='EXCERPT']
+        if excerpts:lines+=['Entry excerpts only, conditional on this task’s verified argument contexts; complete methods remain in lookup.','']
+        for item in excerpts:lines+=[item['signature'].split('#',1)[-1]+':','','```java',by_id[item['symbolId']]['proof']['source'],'```','']
     for resource in resources:
         if resource['display'] is not None:lines+=['Resource '+resource['path']+':','','````text',resource['display'],'````','']
     lines+=['## Additional semantics','',*['- '+line for line in semantic_text(tests,bindings)],'','## Gaps and lookup','']
     counts={}
     for gap in gaps:counts[gap['code']]=counts.get(gap['code'],0)+1
-    lines+=['- '+code+' ('+str(n)+' occurrence'+('s' if n!=1 else '')+'): details available; the limitation is not resolved by reading source.' for code,n in sorted(counts.items())]
+    if counts:lines+=['- Unknown: '+'; '.join(code+' ×'+str(n) for code,n in sorted(counts.items()))+'. Occurrences remain distinct in lookup.']
     if required:lines.append('- MUST QUERY: '+str(len(required))+' registered resources remain necessary; see requiredQueries in context-index.json.')
-    lines+=['- Complete current member, candidate implementations, fragment contract, events, origins, evidence and initialization records: use this fragment’s lookup entries in [context-index.json](../../context-index.json).','']
+    lines+=['- Full sources, contract, events, origins and evidence: this fragment’s [lookup](../../context-index.json).','']
     return '\n'.join(lines)
 
 def render_skeleton(path,skeleton,roles,types):

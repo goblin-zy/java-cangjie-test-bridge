@@ -72,10 +72,19 @@ def generate61(project,out,paths,external=None,max_depth=8,max_nodes=128,semanti
         lookup={'contract':'contract:'+fid,'currentSource':current,'sourceFile':file_rid,'members':members,'gaps':[]}
         source=project.fragment_text(task);header=project.context_header(task);bindings=direct_bindings(project,task)
         title=project.symbols[task['ownerSymbolId']]['declared_signature'] if task['ownerSymbolId'] else task['sourcePath']
-        text=render_fragment(title,source,header,ctx['items'],decisions,tests,bindings,gaps,ctx.get('resources',[]),reading['requiredQueries']);write(out/primary,text)
+        owners={};owner_text={};root_owner=project.symbols[task['ownerSymbolId']]['detail'].get('owner') if task['ownerSymbolId'] else None
+        for item in ctx['items']:
+            symbol=project.symbols[item['symbolId']];owner=symbol['detail'].get('owner')
+            if symbol['file_id']==task['fileId'] and owner==root_owner:continue
+            declarations=project.types_by_file_owner.get((symbol['file_id'],owner),[])
+            if len(declarations)!=1 or not declarations[0]['detail'].get('header_end'):continue
+            declaration=declarations[0];d=declaration['detail'];span={'start':d['start'],'end':d['header_end'],'unit':'utf16'}
+            owners[declaration['id']]={'owner':owner,'sourcePath':item['sourcePath'],'span':span,'sourceHash':item['sourceHash']}
+            owner_text[(item['sourcePath'],owner)]=project.source(symbol['file_id']).slice_text(span['start'],span['end'])
+        text=render_fragment(title,source,header,ctx['items'],decisions,tests,bindings,gaps,ctx.get('resources',[]),reading['requiredQueries'],owner_text);write(out/primary,text)
         detail={'task':task,'sourceResource':current,'contextHeader':header,'items':[{k:v for k,v in i.items() if k!='source'} for i in ctx['items']],
             'sourceGaps':ctx['gaps'],'gaps':gaps,'initialization':init,'selection':decisions,'contractResource':'contract:'+fid,
-            'resources':ctx.get('resources',[]),'limits':{'maxDepth':max_depth,'maxNodes':max_nodes},'directBindings':bindings}
+            'resources':ctx.get('resources',[]),'limits':{'maxDepth':max_depth,'maxNodes':max_nodes},'directBindings':bindings,'ownerDeclarations':owners}
         save(out/analysis,detail);details[fid]=detail
         index['resources']['task:'+fid]={'kind':'task','path':analysis,'fileHash':hash_bytes((out/analysis).read_bytes()),'fragmentIds':[fid]}
         for n,gap in enumerate(gaps):

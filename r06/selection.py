@@ -48,6 +48,14 @@ class Syntax:
         if k=='NameExpr':return e.get('declarationId') in param_ids
         if k=='EnclosedExpr':return self.pure_condition(fid,e.get('innerId'),param_ids)
         if k=='BinaryExpr' and e.get('operator') in {'==','!=','||','&&','<','<=','>','>='}:
+            if e.get('operator') in {'==','!='}:
+                def unwrap(local):
+                    node=self.node(fid,local)
+                    while node.get('kind')=='EnclosedExpr':node=self.node(fid,node.get('expression',{}).get('innerId'))
+                    return node
+                # Two parameters may be boxed/reference values. Equal numeric
+                # contents do not prove Java reference identity. Stay full.
+                if all(unwrap(e.get(side)).get('kind')=='NameExpr' for side in ['leftId','rightId']):return False
             return all(self.pure_condition(fid,e.get(x),param_ids) for x in ['leftId','rightId'])
         return False
     def parameter_writes(self,sid):

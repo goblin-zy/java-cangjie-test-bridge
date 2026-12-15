@@ -111,6 +111,16 @@ def verify61(project,out):
         if len(d['items'])!=len(items) or set(items)!=required:raise ValueError('CONTEXT_COVERAGE')
         for sid,item in items.items():
             if query61(out,item['resourceId'],fragment=fid)['content']!=project.symbol_source(sid):raise ValueError('CONTEXT_RESOURCE')
+        owner_declarations={};root_owner=project.symbols[task['ownerSymbolId']]['detail'].get('owner') if task['ownerSymbolId'] else None
+        for sid,item in items.items():
+            symbol=project.symbols[sid];owner=symbol['detail'].get('owner')
+            if symbol['file_id']==task['fileId'] and owner==root_owner:continue
+            declarations=[s for s in project.symbols.values() if s['kind']=='type' and s['file_id']==symbol['file_id'] and s['detail'].get('owner')==owner]
+            if len(declarations)!=1 or not declarations[0]['detail'].get('header_end'):continue
+            declaration=declarations[0];dd=declaration['detail'];span={'start':dd['start'],'end':dd['header_end'],'unit':'utf16'}
+            owner_declarations[declaration['id']]={'owner':owner,'sourcePath':item['sourcePath'],'span':span,'sourceHash':item['sourceHash']}
+            if any(c['symbolId']==sid and c['mode']!='OPTIONAL' for c in d['selection']) and project.source(symbol['file_id']).slice_text(span['start'],span['end']) not in text:raise ValueError('OWNER_DECLARATION_SOURCE')
+        if d.get('ownerDeclarations')!=owner_declarations:raise ValueError('OWNER_DECLARATION_IDENTITY')
         source_symbols=required|({task['ownerSymbolId']} if task['ownerSymbolId'] else set())|{g['symbolId'] for g in budget}
         for sid in source_symbols:
             rid='S'+sid;s=project.symbols[sid];f=project.files[s['file_id']];raw=project.source(s['file_id']);span=project.span(s);a,b=raw.byte_span(span['start'],span['end'])
