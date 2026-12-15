@@ -18,6 +18,8 @@ Latest R06.1 verification: all-frozen.log 61 passed, 92.338s (includes old 29 un
 
 E run directory DATA/frozen, driver session 9632 (check current status before resume). DiffTest and jmustache generate/verify/query/package passed so far; Levenshtein pending final. Intermediate candidate-v1/v2 are diagnostic only and must not be delivered. Guard preview from frozen Levenshtein facts: first exception material 998 local tokens, NOT final acceptance/cost claim until E completes. Final modules are frozen during this run; only docs/evidence scripts should change.
 
+Post-E hardening: added frozen-source byte identity, exact resource task-scope/catalog coverage, D1 auxiliary coverage, normalized-gap availability/identity validation and wrong-scope/gap-promotion rehash negatives. All first 61 tests passed before this hardening; all-final.log/latest suite must be rechecked. Any run whose consumerCodeHash predates these checks is diagnostic, not final delivery. Final export may use export61 to reuse canonical R06 facts while retaining fresh independent parent reconstruction, then separate CLI verify/query/package. No hash edits are allowed to reuse outputs. Do not change production modules during the final run.
+
 Implement the attached R06 task through P0–P4 where verified and feasible. Standalone Java static context generation only: source fragment + necessary supporting source + additional semantics; full source/analysis lookup. No model, target skeleton/slots, business-test execution, or automatic push.
 
 ## Completed

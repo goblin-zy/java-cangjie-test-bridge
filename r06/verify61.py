@@ -5,7 +5,7 @@ from pathlib import Path
 from r06.context import load,safe,hash_bytes,build_semantics
 from r06.lookup import query61,strings,TABLES
 from r06.selection import Syntax,call_contexts
-from r06.gaps import initialization_boundaries,reading_summary,unsupported_framework_calls
+from r06.gaps import initialization_boundaries,reading_summary,unsupported_framework_calls,stable
 from r06.render61 import semantic_text,direct_bindings
 
 def candidate_oracle(project,task,limits):
@@ -98,6 +98,8 @@ def verify61(project,out):
     with tempfile.TemporaryDirectory(prefix='jtcc-r061-verify-') as tmp:
         sem=build_semantics(project,idx['files'],tmp) if idx['semanticsStatus']=='AVAILABLE' else None
     checked_docs={};reference_truth={r['id']:r for refs in project.refs.values() for r in refs}
+    syntax_ids={r[0] for r in project.view.db.execute('SELECT id FROM nodes')};scopes={}
+    def scope(rid,fid):scopes.setdefault(rid,set()).add(fid)
     for row in idx['fragments']:
         fid=row['fragmentId'];task=native[fid];d=load(safe(out,row['analysis']));text=safe(out,row['primary']).read_bytes().decode()
         if hash_bytes(safe(out,row['primary']).read_bytes())!=row['primaryHash']:raise ValueError('PRIMARY_HASH')
@@ -109,15 +111,28 @@ def verify61(project,out):
         if len(d['items'])!=len(items) or set(items)!=required:raise ValueError('CONTEXT_COVERAGE')
         for sid,item in items.items():
             if query61(out,item['resourceId'],fragment=fid)['content']!=project.symbol_source(sid):raise ValueError('CONTEXT_RESOURCE')
+        source_symbols=required|({task['ownerSymbolId']} if task['ownerSymbolId'] else set())|{g['symbolId'] for g in budget}
+        for sid in source_symbols:
+            rid='S'+sid;s=project.symbols[sid];f=project.files[s['file_id']];raw=project.source(s['file_id']);span=project.span(s);a,b=raw.byte_span(span['start'],span['end'])
+            r=idx['resources'].get(rid,{})
+            if r.get('symbolId')!=sid or r.get('environmentId')!=s['environment_id'] or r.get('path')!='lookup/source/'+f['path'] or r.get('sourceHash')!=f['source_hash'] or r.get('fileHash')!=f['source_hash'] or r.get('byteSpan')!={'start':a,'end':b}:raise ValueError('SOURCE_RESOURCE_IDENTITY')
+            scope(rid,fid)
+        for rid in [d['sourceResource'],'F'+task['fileId'],'task:'+fid,d['contractResource']]:scope(rid,fid)
+        for rid in [d['sourceResource'],'F'+task['fileId']]:
+            if idx['resources'][rid]['fileHash']!=task['sourceHash'] or idx['resources'][rid]['path']!='lookup/source/'+task['sourcePath']:raise ValueError('CURRENT_FILE_SOURCE_IDENTITY')
+        if row['lookup'].get('contract')!=d['contractResource'] or row['lookup'].get('currentSource')!=d['sourceResource'] or row['lookup'].get('members')!={i['signature']:i['resourceId'] for i in d['items']}:raise ValueError('LOOKUP_ROUTE_IDENTITY')
         contract_entry=idx['resources'][d['contractResource']];path=contract_entry['path']
         if path not in checked_docs:
             doc=load(safe(out,path));checked_docs[path]=doc
             if sem is not None and any(doc.get(k)!=v for k,v in sem[task['sourcePath']].items()):raise ValueError('SEMANTIC_PARENT_COVERAGE')
+            needed=set(strings({k:v for k,v in doc.items() if k not in {'bindings','syntax'}}))
+            if set(doc.get('bindings',{}))!=set(reference_truth)&needed or set(doc.get('syntax',{}))!=syntax_ids&needed:raise ValueError('D1_AUXILIARY_COVERAGE')
             for key,value in doc.get('bindings',{}).items():
                 if reference_truth.get(key)!=value:raise ValueError('BINDING_EVIDENCE')
             for key,value in doc.get('syntax',{}).items():
-                record=project.view.db.execute('SELECT file_id,kind,start,end FROM nodes WHERE id=?',(key,)).fetchone()
-                if record is None or record['kind']!=value['kind'] or value['sourceAnchor']['span']!={'start':record['start'],'end':record['end'],'unit':'utf16'}:raise ValueError('SYNTAX_EVIDENCE')
+                record=project.view.db.execute('SELECT file_id,kind,start,end FROM nodes WHERE id=?',(key,)).fetchone();f=project.files[record['file_id']] if record else {}
+                truth={'nodeId':key,'kind':record['kind'],'sourceAnchor':{'path':f['path'],'sourceHash':f['source_hash'],'environmentId':f['environment_id'],'span':{'start':record['start'],'end':record['end'],'unit':'utf16'}}} if record else None
+                if truth!=value:raise ValueError('SYNTAX_EVIDENCE')
         doc=checked_docs[path];tests=[t for t in doc['contract']['tests'] if t['symbolId'] in {task['ownerSymbolId'],*task['nestedMembers']}]
         packet=query61(out,d['contractResource'],fragment=fid,max_bytes=64000000)['content']
         query_symbols=required|({task['ownerSymbolId']} if task['ownerSymbolId'] else set())
@@ -126,6 +141,10 @@ def verify61(project,out):
             for key,value in records.items():
                 matches=[idx['resources'][rid] for rid in idx['aliases'].get(key,[]) if idx['resources'][rid]['kind']==kind and fid in idx['resources'][rid]['fragmentIds']]
                 if len(matches)!=1 or matches[0].get('pointer')!=[*TABLES[kind],key] or matches[0]['path']!=path:raise ValueError('QUERY_FACT_IDENTITY')
+                rid=kind+':'+hash_bytes(path.encode())[:16]+':'+key
+                if rid not in idx['resources'] or rid not in idx['aliases'].get(key,[]):raise ValueError('QUERY_IDENTITY_ALIAS')
+                scope(rid,fid)
+                if kind=='event' and value.get('eventId') and rid not in idx['aliases'].get(value['eventId'],[]):raise ValueError('RAW_EVENT_ALIAS')
         # Expected origins are assembled from frozen facts, not the producer's gap list.
         source=[]
         if task['ownerSymbolId'] is None:source.append({'code':'WHOLE_FILE_CONTEXT_NOT_ANALYZED'})
@@ -139,6 +158,7 @@ def verify61(project,out):
             if any(resource.get(k)!=v for k,v in expected_resources[resource['path']].items()):raise ValueError('RESOURCE_SOURCE')
             response=query61(out,resource['resourceId'],fragment=fid,max_bytes=64000000)
             if resource['display'] is not None and (resource['display'] not in text or response['content']!=resource['display']):raise ValueError('RESOURCE_CONTENT')
+            scope(resource['resourceId'],fid)
         unique=lambda v:json.dumps(v,sort_keys=True,ensure_ascii=False)
         if {unique(g) for g in source}!={unique(g) for g in d['sourceGaps']}:raise ValueError('SOURCE_GAP_COVERAGE')
         init=initialization_boundaries(project,task,{'items':d['items']})
@@ -156,6 +176,13 @@ def verify61(project,out):
                 if row_candidate.get('symbolId') in {task['ownerSymbolId'],*task.get('nestedMembers',[])}:
                     origins.append((fid,'discovery',{'code':row_candidate.get('reason','DISCOVERY_UNSUPPORTED'),**row_candidate}))
         if {unique([a,b,c]) for a,b,c in origins}!={unique([g['scope'],g['kind'],g['origin']]) for g in d['gaps']}:raise ValueError('UNIFIED_GAP_COVERAGE')
+        for n,g in enumerate(d['gaps']):
+            code=g['origin'].get('code') or g['origin'].get('status') or 'UNSUPPORTED_ASSERTION';rid=g['origin'].get('resourceId')
+            identity='G'+stable({'scope':g['scope'],'kind':g['kind'],'code':code,'origin':g['origin']})
+            if g.get('code')!=code or g.get('id')!=identity or g.get('reason')!=g['origin'].get('reason',code) or g.get('impact')!='Interpretation is bounded; this record does not establish execution or state.' or g.get('queryResource')!=rid or g.get('availability')!=('REQUIRED_QUERY' if rid else 'UNPROVEN') or g.get('blocksSelfContainedClaim') is not True:raise ValueError('GAP_CLASSIFICATION')
+            resource_id='gap:'+fid+':'+identity;scope(resource_id,fid)
+            resource=idx['resources'].get(resource_id,{})
+            if resource.get('pointer')!=['gaps',n] or resource.get('path')!=row['analysis']:raise ValueError('GAP_QUERY_COVERAGE')
         r=reading_summary(d['gaps']);r['requiredQueries']=sorted(set(r['requiredQueries'])|{v['resourceId'] for v in d['resources'] if v['display'] is None})
         if any(row['reading'].get(k)!=v for k,v in r.items()):raise ValueError('READING_GAP_OR_REQUIRED_QUERY_COVERAGE')
         if row['status']!=('WITH_GAPS' if d['gaps'] else 'READY'):raise ValueError('CONTEXT_STATUS')
@@ -168,6 +195,9 @@ def verify61(project,out):
             if code not in text:raise ValueError('PRIMARY_GAP_COVERAGE')
         check_choices(project,task,d,text,tests,doc,idx['taskSelection'])
     if len(idx['skeletonContexts'])!=len(idx['files']):raise ValueError('SKELETON_FILE_COVERAGE')
+    if set(scopes)!=set(idx['resources']):raise ValueError('RESOURCE_CATALOG_COVERAGE')
+    for rid,allowed in scopes.items():
+        if set(idx['resources'][rid]['fragmentIds'])!=allowed:raise ValueError('RESOURCE_TASK_SCOPE')
     for entry in idx['skeletonContexts']:
         text=safe(out,entry['primary']).read_bytes().decode();fileid=entry['fileId']
         for edge in project.view.material.type_edges(fileid):

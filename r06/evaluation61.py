@@ -16,10 +16,11 @@ def run(label,args,cwd=REPO):
     result={'command':list(map(str,args)),'cwd':str(cwd),'exitCode':code,'seconds':round(time.perf_counter()-started,4),'status':'PASS' if code==0 else 'BLOCKED'}
     save(logs/(label+'.json'),result);print(json.dumps({'step':label,**result}),flush=True);return result
 
-def case_run(case,version):
+def case_run(case,version,reuse_facts=False):
     config=load(FROZEN/'real'/f'{case}.input.json');index=FROZEN/'examples'/f'{case}.work/compiler';out=DATA/version/case
     old=load(R06/case/'context-index.json')
     argv=[sys.executable,'-m','r06','generate','--index',str(index),'--output',str(out),'--format','r06.1']
+    if reuse_facts:argv=[sys.executable,'-m','r06.export61','--index',str(index),'--output',str(out),'--facts-bundle',str(R06/case)]
     for path in config['files']:argv+=['--file',path]
     if case=='levenshtein':argv+=['--external','D:/JTCC_experiment_artifacts/jtcc-r05-20261212/commons-proof-real/work/02-java-skeleton/members.json']
     result={'case':case,'scope':config['files'],'index':str(index),'proof':'NO_SOURCE_LINK_PROOF','status':'BLOCKED','steps':{}}
@@ -57,9 +58,9 @@ def case_run(case,version):
     return result
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--version',default='candidate');parser.add_argument('--case',choices=CASES);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--version',default='candidate');parser.add_argument('--case',choices=CASES);parser.add_argument('--reuse-facts',action='store_true');args=parser.parse_args()
     env=dict(os.environ,JAVA_HOME='C:/Program Files/Java/jdk-17',PYTHONUTF8='1',PYTHONIOENCODING='utf-8');env['PATH']=env['JAVA_HOME']+'/bin;'+env['PATH'];os.environ.update(env)
     results=[]
     for case in ([args.case] if args.case else CASES):
-        results.append(case_run(case,args.version));save(DATA/args.version/'acceptance.json',results)
+        results.append(case_run(case,args.version,args.reuse_facts));save(DATA/args.version/'acceptance.json',results)
 if __name__=='__main__':main()

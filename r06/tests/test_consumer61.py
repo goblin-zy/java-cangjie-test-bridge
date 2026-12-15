@@ -147,6 +147,24 @@ class Consumer61Tests(unittest.TestCase):
         def change(out):
             d=load(out/t['analysis']);d['gaps'].pop();save(out/t['analysis'],d)
         with self.assertRaisesRegex(ValueError,'UNIFIED_GAP'):verify(self.p,self.mutate('delete-gap',change))
+    def test_rehashed_gap_availability_cannot_be_promoted(self):
+        t=self.task('exceptionGoal')
+        def change(out):
+            d=load(out/t['analysis']);gap=next(g for g in d['gaps'] if g['kind']=='discovery')
+            gap['availability']='AVAILABLE';gap['blocksSelfContainedClaim']=False;save(out/t['analysis'],d)
+        with self.assertRaisesRegex(ValueError,'GAP_CLASSIFICATION'):verify(self.p,self.mutate('promote-gap',change))
+    def test_rehashed_scope_expansion_rejected(self):
+        t=self.task('exceptionGoal');other=self.task('normalGoal')
+        def change(out):
+            idx=load(out/'context-index.json');packet=query(out,t['lookup']['contract'],fragment=t['fragmentId'],max_bytes=64000000)['content']
+            evidence=packet['tests'][0]['assertions'][0]['sourceAnchorRef']
+            rid=next(r for r in idx['aliases'][evidence] if idx['resources'][r]['kind']=='evidence')
+            idx['resources'][rid]['fragmentIds'].append(other['fragmentId']);save(out/'context-index.json',idx)
+        with self.assertRaisesRegex(ValueError,'RESOURCE_TASK_SCOPE'):verify(self.p,self.mutate('expand-scope',change))
+    def test_rehashed_unused_source_bytes_cannot_change(self):
+        def change(out):
+            source=out/'lookup/source/src/main/java/demo/Business.java';source.write_bytes(source.read_bytes()+b'\n// altered outside current member\n')
+        with self.assertRaisesRegex(ValueError,'SOURCE_RESOURCE_IDENTITY'):verify(self.p,self.mutate('alter-raw-source',change))
     def test_rehashed_helper_deletion_rejected(self):
         t=self.task('testCalculate')
         def change(out):
