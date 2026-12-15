@@ -1,8 +1,0 @@
-test_complete_and_repeat (test_fragment_tool.WorkflowTest.test_complete_and_repeat) ... ok
-test_reject_duplicate_slots (test_fragment_tool.WorkflowTest.test_reject_duplicate_slots) ... ok
-test_stale_result_and_partial_finalization (test_fragment_tool.WorkflowTest.test_stale_result_and_partial_finalization) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 2.258s
-
-OK

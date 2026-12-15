@@ -6,6 +6,29 @@ import com.google.gson.*;
 
 /** Adapter over PR-01's strict original decoded text. Never pass parserText to javac. */
 final class CompilerSources {
+    /** Delegate filesystem identity checks to the standard manager's own file object.
+     * Content still comes exclusively from the verified decoded snapshot above.
+     * In particular, JPMS contains() must not receive a SimpleJavaFileObject. */
+    JavaFileManager fileManager(StandardJavaFileManager standard) {
+        return new ForwardingJavaFileManager<StandardJavaFileManager>(standard) {
+            JavaFileObject physical(JavaFileObject file) {
+                return file instanceof Source ? standard.getJavaFileObjects(Path.of(file.toUri())).iterator().next() : file;
+            }
+            FileObject physical(FileObject file) { return file instanceof JavaFileObject ? physical((JavaFileObject)file) : file; }
+            @Override public boolean contains(Location location, FileObject file) throws java.io.IOException {
+                return super.contains(location,physical(file));
+            }
+            @Override public String inferBinaryName(Location location, JavaFileObject file) {
+                return super.inferBinaryName(location,physical(file));
+            }
+            @Override public boolean isSameFile(FileObject left,FileObject right) {
+                return super.isSameFile(physical(left),physical(right));
+            }
+            @Override public Location getLocationForModule(Location location,JavaFileObject file) throws java.io.IOException {
+                return super.getLocationForModule(location,physical(file));
+            }
+        };
+    }
     final Map<String,Source> sources=new LinkedHashMap<>();
     static final class Source extends SimpleJavaFileObject {
         final String relative,rawHash,text;final int[] boundaries;

@@ -22,9 +22,11 @@ public final class JavacBackend {
         try(var writer=Files.newBufferedWriter(Path.of(args[1]),StandardCharsets.UTF_8);var manager=compiler.getStandardFileManager(collector,Locale.ROOT,StandardCharsets.UTF_8)) {
             Sink sink=(entity,row)->{try {writer.write(SymbolFacts.jsonText(obj("entity",entity,"payload",row)));writer.newLine();}catch(IOException ex){throw new UncheckedIOException(ex);}};
             List<File> classpath=new ArrayList<>();for(var e:job.getAsJsonArray("classpath"))classpath.add(new File(e.getAsString()));
-            manager.setLocation(StandardLocation.CLASS_PATH,classpath);manager.setLocation(StandardLocation.SOURCE_PATH,List.of());
+            List<File> sourceRoots=new ArrayList<>();
+            if(job.has("sourceRoots"))for(var e:job.getAsJsonArray("sourceRoots"))sourceRoots.add(new File(e.getAsString()));
+            manager.setLocation(StandardLocation.CLASS_PATH,classpath);manager.setLocation(StandardLocation.SOURCE_PATH,sourceRoots);
             List<String> options=List.of("--release",job.get("release").getAsString(),"-proc:none","-implicit:none","-Xmaxerrs","10000");
-            StringWriter compilerOutput=new StringWriter();JavacTask task=(JavacTask)compiler.getTask(compilerOutput,manager,collector,options,null,sources.sources.values());
+            StringWriter compilerOutput=new StringWriter();JavacTask task=(JavacTask)compiler.getTask(compilerOutput,sources.fileManager(manager),collector,options,null,sources.sources.values());
             List<CompilationUnitTree> units=new ArrayList<>();String failure=null;
             try {for(var unit:task.parse())units.add(unit);task.analyze();}catch(Exception|LinkageError ex){failure=ex.toString();}
             int ordinal=0;

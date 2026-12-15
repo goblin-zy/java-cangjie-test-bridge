@@ -1,9 +1,10 @@
 __pycache__/
-*.pyc
-.tool_cache/
+*.py[cod]
 *.class
 *.log
-*.local.json
 **/.deps/
-**/analyzer-java/target/
-**/index/semantic.db
+*.local.json
+.env
+context/
+context.work/
+context.semantics/

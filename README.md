@@ -1,56 +1,106 @@
-# Java → 仓颉测试迁移统一架构仓库（`repo`）
+# JTCC
 
-JTCC 最新入口：[R05 工具调用、材料格式和交付文件用途](docs/R05_工具使用与交付文件说明.md)。R05 保留 R04 接线和默认格式，增加可选阅读视图；验收与限制见 [阶段报告](docs/R05_阶段成果与诊断报告.md)。
+JTCC 为骨架 Agent 和片段 Agent 提供 Java 测试工程的静态上下文材料。
 
-JTCC R04 V3 接在原骨架提取器后面，给骨架阶段补充声明上下文，给片段阶段提供完整必读材料。大家使用时先看 [工具使用、总控调用和文件用途](docs/JTCC_使用与总控调用说明.md)；参数和边界见 [详细手册](docs/USAGE_STATIC_RELEASE.md)。无模型、无业务测试的准备入口是 `prepare-static` / `batch-static`。本轮目标交付分支为 `蒋逸舟week13`，实际结果以验收记录为准。
+提供工程源码、分析环境和片段目录后，JTCC 会生成默认阅读材料，并保留可按需查询的完整源码和静态事实。材料导出、查询和打包由工具完成，翻译与执行由外部流程负责。
 
-本仓库将团队此前分散在不同分支的工具与新增的总控、切片、运行验证及反馈重翻译模块统一收口，采用**四大纯 ASCII 根目录**标准布局，支持**一条命令端到端运行、断点续跑与分模块独立优化**。
+## 环境准备
 
----
+- Python 3.11、完整 JDK 17。
+- 项目使用的本地依赖 JAR，按实际 classpath 顺序提供。
 
-## 一、四大根目录标准布局（`D:/cj-platform/`）
-
-```text
-D:/cj-platform/
-├── env/                        # 1. ENV_ROOT：离线执行环境（JDK 17、Cangjie 1.2.0、stdx、Python、ast_dump、JARs）
-├── repo/                       # 2. REPO_ROOT：本代码仓库（薄总控 + 新增补齐工具 + 原样复用的现有工具）
-│   ├── configs/                #    便携相对路径配置（env_profile.json + 8 组项目 task_config.json）
-│   ├── orchestrator/           #    唯一总控入口与 6 个新增补齐工具（前置门控、Batch切片、运行验证、反馈重译等）
-│   ├── tools/                  #    原样复用的 8 个现有核心工具（含各自 GitHub 原版单元测试，供成员继续优化）
-│   └── docs/                   #    架构说明、各工具接口规约与队友优化指南、SubAgent 协议规约
-├── benchmarks/                 # 3. BENCH_ROOT：只读 8 组双语评测项目输入（projects/01-jsoup ... 08-base32）
-└── runs/                       # 4. RUN_DIR：纯 ASCII 运行目录，每轮固定拆为 results/（最终结果）、work/（中间产物与断点）、logs/（日志审计）
-```
-
-> `configs/` 中全部采用**相对路径**（`../../env`、`../../benchmarks`、`../../runs`），团队成员将整个 `cj-platform` 放到任意纯英文路径下均可直接运行，无需逐个改绝对路径。
-
----
-
-## 二、3 分钟快速运行（PowerShell）
+在源码包根目录安装工具依赖：
 
 ```powershell
-cd D:\cj-platform\repo
-$PY = "..\env\python\python.exe"
-
-# 1. 仅跑 Step 0 前置门控与 C03 签名自动抽取（0 Token，几秒验通环境与过滤效果）
-& $PY orchestrator\orchestrator.py preflight --config configs\task_06_caverphone.json
-
-# 2. 跑完所有纯程序备料阶段（Step 0 前置过滤 + Step 1 Java 骨架 + Step 2 上下文 v2/按需覆盖 + Step 3 Java 基准）
-& $PY orchestrator\orchestrator.py prepare --config configs\task_06_caverphone.json
-
-# 3. 全流程自动运行（含无状态 Codex SubAgent 骨架生成、Batch 翻译、编译实跑与报错单槽位重译；中断后原命令续跑）
-& $PY orchestrator\orchestrator.py run --config configs\task_06_caverphone.json
-
-# 4. 附加运行轻量变异故障检出测试 / 查看当前进度状态
-& $PY orchestrator\orchestrator.py mutate --config configs\task_06_caverphone.json
-& $PY orchestrator\orchestrator.py status --config configs\task_06_caverphone.json
+python -m pip install --target tools/jtcc/prototypes/jtcc/.deps -r tools/jtcc/prototypes/jtcc/requirements.txt
+python -m r06 --help
 ```
 
----
+## 生成材料
 
-## 三、团队协作阅读导航（必读）
+新建 `input.json`，填写工程和 JDK 的路径、待分析的测试文件及依赖：
 
-1. **[01_总体架构与数据流说明.md](docs/01_总体架构与数据流说明.md)**：了解 Step 0 → Step 9 完整流水线与 `<RUN_DIR>` 输出目录约定。
-2. **[02_各工具接口规约与队友优化指南.md](docs/02_各工具接口规约与队友优化指南.md)**：**（队友开发必看）** 逐个模块写清当前调用命令、输入输出 JSON 字段、**不可破坏的接口兼容红线**以及推荐优化清单与单测命令。
-3. **[03_Codex_SubAgent协议与输出处理规约.md](docs/03_Codex_SubAgent协议与输出处理规约.md)**：了解无状态 `codex exec` / 桌面端 `chat_handoff` 调用协议、3–10 KB 切片模板与 5 道输出清洗回填规则。
-4. **[tools/README.md](tools/README.md)**：`tools/` 下 8 个原样复用工具的来源版本与单元测试回归命令。
+```json
+{
+  "project": "../example-java",
+  "output": "context",
+  "files": ["src/test/java/demo/ExampleTest.java"],
+  "environment": {"javaHome": "C:/Program Files/Java/jdk-17"},
+  "analysis": {
+    "mode": "STATIC_ONLY",
+    "release": 8,
+    "source_encoding": "UTF-8",
+    "classpath": [
+      "tools/jtcc/prototypes/jtcc/vendor/test-libs/junit-4.11.jar",
+      "tools/jtcc/prototypes/jtcc/vendor/test-libs/hamcrest-core-1.3.jar"
+    ]
+  }
+}
+```
+
+```powershell
+python -m r06 generate --config input.json
+```
+
+相对路径以配置文件所在目录为基准。请按工程实际情况填写 `release` 和编码，并在 classpath 中列出完整依赖。输出目录须为新目录。
+
+工具默认生成原生片段目录。接入已有目录时使用 `--external catalog.json`，工具会核对源码身份、范围和完整性。目前支持完整成员正文、字段初始化等已有划分边界，任意语句切分尚未支持。若已有冻结索引，可通过 `--index` 直接生成材料。
+
+## 阅读与查询
+
+```text
+context/
+├─ primary/
+│  ├─ skeleton/       # 声明结构、类型及成员角色
+│  └─ fragments/      # 当前片段、支撑源码、额外语义、未知及查询入口
+├─ lookup/
+│  ├─ source/         # 完整原始源码
+│  ├─ facts/          # 详细静态事实与证据
+│  └─ tasks/          # 任务关系及缺口详情
+├─ context-index.json # 程序使用的查询索引
+└─ manifest.json      # 文件完整性清单
+```
+
+从当前任务的 Markdown 开始阅读。片段正文分为 `Source`、`Required source context`、`Additional semantics`、`Gaps and lookup` 四部分，Agent 可直接使用其中的查询入口，无需先读大型索引。
+
+在工具根目录查询一个已生成的片段：
+
+```powershell
+$fragment = Get-ChildItem context/primary/fragments/*.md | Select-Object -First 1
+$primary = 'primary/fragments/' + $fragment.Name
+python -m r06 read --output context --primary $primary --lookup source-file
+python -m r06 read --output context --primary $primary --lookup contract --max-bytes 64000000
+```
+
+对应 Markdown 还列出了成员、事件、值来源和证据的查询入口。单独解压上下文包后，将 `PYTHONPATH` 设为工具目录即可查询，无需原编译索引。
+
+看到 `MUST QUERY` 时，先获取列出的必读材料。`WITH_GAPS` 表示仍有未知；取得源码后，其运行效果也可能尚未得到证明。查询超过大小限制时会报错，工具会保留完整内容，不静默截断。
+
+## 验证与打包
+
+工程分析产生的编译索引通常位于输出目录旁的 `context.work/compiler`：
+
+```powershell
+python -m r06 verify --index context.work/compiler --output context
+python -m r06 package --index context.work/compiler --output context --archive context.zip
+```
+
+使用既有索引生成材料时，验证和打包也应传入该索引的路径。独立验证需要索引及其声明的环境，日常查询只需材料包和工具代码。
+
+## 源码结构
+
+| 位置 | 内容 |
+|---|---|
+| `r06/` | Python 控制入口、两层材料导出、已有上下文选择和查询 |
+| `tools/jtcc/prototypes/` | 保留的环境识别、JavaParser、javac 及静态处理底座 |
+| `docs/r06/` | 控制调用链与命令行、算法与材料结构、配置与片段接口三份说明 |
+| `r06/tests/` | 现有黄金样例、兼容测试和负例 |
+| `R06_DEVELOPMENT_STATE.md` | 冻结检查点、支持范围及已知限制 |
+
+仓库保留运行代码和说明，历史实验记录与大型实验产物另行保存。
+
+## MVP 支持范围
+
+MVP 使用固定的 DiffTest、Levenshtein 和已有 helper/fixture 夹具验收。初始化、动态调用和副作用仍可能存在静态分析无法确定的情况。jmustache 的模块环境问题标记为 `BLOCKED`，未纳入本次支持范围。
+
+`MVP_READY` 表示上述支持范围内的材料生成、读取、查询与交付已通过验收。其他 Java 工程仍需单独验证，真实模型翻译效果标记为 `NOT_RUN`。
