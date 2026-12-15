@@ -1,88 +1,69 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: R06.1 A–D verified bounded implementation; E final fixed-index acceptance running
-Overall status: IN_PROGRESS (R06 baseline retained; R06.1 not yet accepted)
+Current stage: R06.1 A–E verified checkpoint
+Overall status: PASS (bounded consumer convergence scope)
+Material knowledge: PARTIAL; jmustache frozen attribution data BLOCKED
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
 
 ## Scope
 
-R06.1 continues on codex/jtcc-r06 from actual HEAD ed70c4fc682ec7be9cc17c3822a3e3b098abf1d8. Read latest review and Desktop R06.1 development route. R05 worktree status checked clean. New evidence: D:/JTCC_experiment_artifacts/jtcc-r061-20261215. Stages A→B→C→D→E; no D0–D7 rebuild, no models/target/C03/Batch. A/B units 13 passed; new consumer integration initially 12 passed. Full first suite 57 passed, 69.346s (all-first.log), includes old 29 unchanged. Latest full rerun all-second.log in progress after discovery-boundary/source-alias additions. No new real-project acceptance claimed yet.
-
-R06.1 implementation: gaps.py unifies occurrence identities and separates initialization/fixture; lookup.py uses scoped canonical fact pointers and closes per-fragment facts; selection.py retains all R06 candidates, permits only proved pure leading-throw excerpts for exception tasks and uninvoked constructor declaration deferral; render61.py gives four readable sections; verify61.py independently traverses candidates, rechecks guard rules and closes normative registries. It shares low-level syntax/literal/call-context adapters, backed by independent named golden expectations; never calls select/collect. context.py defaults CLI to r06.1 and stages output until successful verification; --format r06 and original Python generate retain compatibility.
-
-R06.1 known current boundary: jmustache frozen merged bindings all COMPILER_NO_ELEMENT (3872), no compiler diagnostics; STATIC_PARTIAL/missingDependencies metadata and JPMS limitation recorded, unique root cause not proven. No guessing and no frozen facts changed. General path analysis, non-leading/effectful guards and mutated parameters stay full. Standalone query returns bounded facts; exact proof replay still needs frozen index.
-
-Latest R06.1 verification: all-frozen.log 61 passed, 92.338s (includes old 29 unchanged); original related regression.log 56 passed, 44.770s. Intermediate failures preserved: unknown-position synthetic AST TypeError, nested declaration skeleton audit overconstraint, and overconservative rejection due parameter writes after the leading guard. Fixed with targeted source goldens and synthetic-position tests; no old test expectations changed. Optional repeated comparison explanations are grouped, not execution facts.
-
-E run directory DATA/frozen, driver session 9632 (check current status before resume). DiffTest and jmustache generate/verify/query/package passed so far; Levenshtein pending final. Intermediate candidate-v1/v2 are diagnostic only and must not be delivered. Guard preview from frozen Levenshtein facts: first exception material 998 local tokens, NOT final acceptance/cost claim until E completes. Final modules are frozen during this run; only docs/evidence scripts should change.
-
-Post-E hardening: added frozen-source byte identity, exact resource task-scope/catalog coverage, D1 auxiliary coverage, normalized-gap availability/identity validation and wrong-scope/gap-promotion rehash negatives. All first 61 tests passed before this hardening; all-final.log/latest suite must be rechecked. Any run whose consumerCodeHash predates these checks is diagnostic, not final delivery. Final export may use export61 to reuse canonical R06 facts while retaining fresh independent parent reconstruction, then separate CLI verify/query/package. No hash edits are allowed to reuse outputs. Do not change production modules during the final run.
-
-Implement the attached R06 task through P0–P4 where verified and feasible. Standalone Java static context generation only: source fragment + necessary supporting source + additional semantics; full source/analysis lookup. No model, target skeleton/slots, business-test execution, or automatic push.
+Continue R06 from ed70c4fc682ec7be9cc17c3822a3e3b098abf1d8; no P0–P4 rebuild, no D0–D7 rewrite. Standalone static source materials only. No model/target/C03/Batch/translation processing. R05 worktree protected. Historical R06 state is preserved in docs/r061/R06_BASELINE_STATE.md.
 
 ## Completed
 
-- Read user R06 implementation task and latest design/source inspection history.
-- Created isolated Git worktree and branch from R05 e2b14c9; original R05 worktree untouched.
-- Located fixed Python and previous fixed environment.
-- Implemented standalone generate/catalog/query/verify/package with JSON configuration, source-only external catalog adapter and two-layer materials.
-- Independently traversed frozen source relations and regenerated D2-D5 facts for verification; added source/gap/semantic tamper tests after recalculating hashes.
-- Created same-index R05 and fixed-code R06 real outputs for DiffTest, jmustache and Levenshtein.
-- Created original-workspace deliverables/JTCC_R06_交付成果_20261215 with source ZIP, three source/context examples, eight requested reports, actual logs and hashes; all delivery hashes and ZIP CRCs checked.
+- A: unified source/semantic/unsupported/discovery/query gaps with occurrence identities; fixture vs class/instance initialization distinguished.
+- B: scoped member, fragment contract, event, value/origin, evidence, gap and business-summary queries; canonical fact pointers, exact snapshots and task scopes; no repeated member source in task JSON.
+- C: R06 candidate closure retained; only verified leading pure abrupt guards and uninvoked constructor declarations may be delayed. Normal returns, impure/non-leading guards, ambiguous reference identity and unsupported conditions stay full.
+- D: four readable sections; grouped origin labels/comparison explanations/gap display; original owner/generic declarations retained; source skeleton has type/annotation/framework roles and explicit unknowns.
+- E: all three fixed-index projects generated, independently verified, queried and ZIP checked. Same fragments/candidates and complete D2–D5 facts independently compared to R06.
+- Atomic public publication only after verification; rehash negatives also check routes, task scope, gap classification, exact raw bytes and D1 auxiliary evidence.
+- Independent source-package runtime/test code smoke passed 65 tests; final package may differ only in Markdown/metadata, with equivalence recorded in delivery evidence.
 
 ## In progress
 
-- None for the verified bounded checkpoint. Remaining semantic and optimization capabilities are listed below, not claimed complete.
+No further production algorithm changes. Delivery records are assembled separately and checked by DELIVERY_MANIFEST.json.
 
 ## Verified
 
-- Base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
-- New branch and worktree created successfully.
-- Baseline native: 330 passed; backend: 40 passed, actual rerun.
-- R06 targeted suites progressed from 13 to 20 to 23 passing tests, including BOM/CRLF/non-BMP, resources, inherited fixture source and assertion-removal after rehash.
-- A new test exposed omitted side-effecting field initializer; fixed by inspecting compiler node location/expression payload. The 26-test suite passed (r06-tests-final.log).
-- 29 acceptance tests passed (r06-tests-acceptance4.log, 22.629s), including actual cross-file source, rehashed exception/DEFERRED/effects/initializer/wrong overload/must-query deletion.
-- Final R06 frozen-code suite: 29 passed, 20.977s (r06-tests-frozen.log).
-- Final old related regression: 56 passed, 48.047s; R02 fluent separately 5 passed. These overlap the 330 baseline, not additive independent cases.
-- First real runs: diff-utils and jmustache generate/verify/query/package passed.
-- First Levenshtein run blocked on UTF-8 decoding; historical frozen environment verified ISO-8859-1. Corrected native run generated materials, but intermediate output was rejected by changed coverage rules; final fixed-code exports replace it.
-- All three same-index R05 comparison releases passed; Levenshtein source-only members.json adapter passed for 10 members in an intermediate R06 verified export.
-- Final fixed-code exports: diff-utils 5 fragments/5 WITH_GAPS, jmustache 142/140, Levenshtein 10/9; generation, independent coverage/semantic verification, queries and ZIP checks passed. Code SHA256: 818f23b0c416a7e50075632d4ae01a137e057ab8f2101b09c62312db677b499f.
-- Independent extracted source ZIP: 29 tests passed, 19.008s (source-smoke.log); no orchestrator or target project in archive.
-- Same-index cost measurement: 314 fragment/version rows. Default+mandatory local tokens: DiffTest R05 4838 / R06 9257; jmustache 48210 / 88137; Levenshtein 33586 / 27234. Information coverage differs; no compression-only or model-quality claim.
-- P1 native/external normalized catalogs and initial P2A helpers/fields are implemented.
+- tests-delivery.log: 65 passed, 114.838s (old 29 unchanged + 36 new R06.1 tests).
+- regression.log: 56 original related tests passed, 44.770s. Overlaps old 330 baseline; not additive independent totals.
+- source-smoke.log: 65 passed, 122.374s from independently extracted source ZIP.
+- Consumer code revision: 77a43c41faea1b74c93de2996e598c845d05a446344a064262b3d6b8aeb6067f.
+- DiffTest: 5 fragments; jmustache: 142; Levenshtein: 10; exact R06 fragment set preserved.
+- Default + all mandatory tokens: DiffTest R06 9257 → R06.1 4741; jmustache 88137 → 58251; Levenshtein 27234 → 10399.
+- Levenshtein first exception fragment: 3082 → 684 local tokens; complete source/helper/initialization retained and guarded implementations queryable.
+- R05 references: 4838 / 48210 / 33586; jmustache remains above R05 and has incomplete attribution. No universal compression or translation-quality claim.
+- Original test source, candidate identities, canonical D2–D5 facts and no-source-link proof preserved. Fixed tokenizer cl100k_base/tiktoken0.12.0.
+- Frozen jmustache summaries explicitly ATTRIBUTION_FAILED: custom source objects rejected during JavacFileManager.asPath / Modules.checkSourceLocation; 3872 NO_ELEMENT merges, zero diagnostics does not prove successful attribution. Raw summary and stack recorded.
 
-## Known failures / limitations
+## Known failures / support boundaries
 
-- No global jsonschema; isolated pinned .deps installed successfully.
-- Source-only original members.json adapter verified. Arbitrary external spans and separate nested-member tasks remain unsupported.
-- Inherited/advanced fixture behavior not yet fully supported; fixture state remains UNKNOWN.
-- P3 now reuses D2–D5 and retains full contracts/analysis for lookup; independent verification regenerates parent facts.
-- R06 P4 generation/query/verification/packaging completed; old pending wording corrected after checking actual frozen logs. Omitted source_encoding inherits the core environment/model instead of overriding it.
-- Exact real outputs may contain WITH_GAPS; no runtime/effect equivalence is claimed.
-- Current selector is a conservative bounded closure, not a minimal business slice; all constructors of relevant classes can add irrelevant source. Real-project unrelatedness is NOT_MANUALLY_SCORED.
-- Direct Jupiter assertThrows is not interpreted by the reused pipeline. Tested exception semantics use supported AssertJ chains; complete semantics and per-ID detailed evidence lookup remain partial.
-- jmustache has unresolved trusted bindings in some tests; missing helper cannot be guessed by name. Full fixture/effect, dynamic resources, arbitrary external splits remain unsupported.
-- Intermediate outputs are development evidence only. Recheck needs exact frozen index; final context ZIP is self-contained for reading/query, not full proof replay. Failed generation may leave partial directories.
-- No Desktop attach_worktree tool was available; checkout path is recorded here and in chat.
+- jmustache credible helper/assertion binding cannot be recovered from this frozen index. Repair source-file/module adaptation in a new controlled index, not by rewriting hashes or guessing names.
+- General path-sensitive slicing, arbitrary external statement splits, runtime fixture/effect proof and arbitrary business interpretation are not implemented and are not R06.1 completion gates.
+- Boxed/reference equality is not inferred from matching numeric values. Unknown/effectful/non-leading conditions keep full implementations.
+- Query responses can be large; explicit max-bytes is required rather than silent truncation. Complete proof replay needs the frozen compiler index. Some D1/raw identities are audit identifiers, not a general database query API.
+- Verifier never calls select/collect, but shares lower-level syntax/literal/context adapters; independent named goldens and rehash negatives protect supported rules. Not formal behavioral equivalence.
+- Intermediate candidate-v1/v2/frozen/release/final/final-compact outputs are diagnostic only. Authoritative R06.1 outputs: DATA/delivery.
+- Model translation accuracy, model actual token billing and input business test execution: NOT_RUN (not required). Git push: NOT_RUN.
 
 ## Next actions
 
-1. Next development: diagnose jmustache unbound references and improve source identity coverage; add unsupported assertion summaries.
-2. Reduce conservative constructor/initialization expansion using independent goldens; measure cumulative cost again.
-3. Expand fixture/effect and resource support only with explicit proof/gaps, then run real Agent experiments (currently NOT_RUN).
-4. Recovery evidence: DATA=D:/JTCC_experiment_artifacts/jtcc-r06-20261215; final material outputs DATA/release-frozen; compiler snapshots in D:/JTCC_experiment_artifacts/jtcc-r06-20261215-final/examples/<case>.work/compiler.
+1. Review the final delivery report, examples, per-fragment costs and source-runtime-equivalence evidence.
+2. Next research: repair custom-source/module attribution with independent JPMS/encoding fixtures and a new compiler index; preserve this fixed baseline.
+3. Expand source selection only with new independent guard/state goldens; retain unknowns and account for cumulative lookup costs.
+4. Real Agent experiments are a later task, not part of this checkpoint.
 
 ## Last checkpoint
 
-Git base commit: e2b14c909d20780e846f7946f1c55bcd4652c6af.
-Last committed implementation: b42238d (declaration context and reproducible measurement/delivery).
-Last committed review checkpoint: 0788027 (verified scope, costs and recovery state). This file's final metadata checkpoint follows it; use git log for the newest commit. No push performed.
-User task: C:/Users/jiangyizhou/.codex/attachments/fa41668c-ec4e-4714-9ad5-e650a30fa4bf/已粘贴的文本.txt
-Design: deliverables/JTCC_工具模块与双层材料设计基线_20261215 (original shared workspace).
+Last actual production implementation commit: c429574c846c8a7d889e2f8fedb8b2c2118b7014.
+Later commits may contain only state/report/package metadata; inspect git log for the latest checkpoint. No push performed.
+DATA: D:/JTCC_experiment_artifacts/jtcc-r061-20261215
+Final materials: DATA/delivery
+Frozen indexes: D:/JTCC_experiment_artifacts/jtcc-r06-20261215-final/examples/<case>.work/compiler
+Review delivery: original workspace/deliverables/JTCC_R06.1_交付成果_20261215
 
 ## Resume procedure
 
-Read this file, git status, docs/r06 records and latest test logs before changes. Do not infer completion from examples. Update stage, exact verification results, failures and next actions after every meaningful checkpoint. Keep logs outside frozen inputs and never rewrite source/proof hashes to force reuse.
+Read this state, git status/log, docs/r061/USAGE.md and the actual delivery evidence. Do not infer support from command success alone. Never alter the R05 worktree or frozen inputs, and never edit hashes to reuse an obsolete output. A new consumer revision requires regenerated views and independent verification.
