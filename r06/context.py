@@ -476,7 +476,7 @@ def build_semantics(project,paths,work):
 def main(argv=None):
     import time,zipfile
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
-    for name in ['generate','catalog','query','verify','package']:
+    for name in ['generate','catalog','query','read','verify','package']:
         p=sub.add_parser(name)
         if name in {'generate','catalog','verify','package'}:p.add_argument('--index')
         if name in {'generate','catalog'}:p.add_argument('--file',action='append',default=[])
@@ -489,6 +489,8 @@ def main(argv=None):
         if name in {'generate','query','verify','package'}:p.add_argument('--output',required=name!='generate')
         if name=='query':
             p.add_argument('--resource',required=True);p.add_argument('--fragment');p.add_argument('--kind');p.add_argument('--snapshot');p.add_argument('--max-bytes',type=int,default=2000000)
+        if name=='read':
+            p.add_argument('--output',default='.');p.add_argument('--primary',required=True);p.add_argument('--lookup',required=True);p.add_argument('--max-bytes',type=int,default=2000000)
         if name=='package':p.add_argument('--archive',required=True)
     args=parser.parse_args(argv);started=time.monotonic()
     try:
@@ -517,7 +519,10 @@ def main(argv=None):
                 if not Path(repository).is_dir() or any(c in repository for c in ['"','\n','\r']):raise ValueError('MAVEN_REPOSITORY')
                 os.environ['MAVEN_OPTS']=os.environ.get('MAVEN_OPTS','')+' "-Dmaven.repo.local='+repository+'"'
         if args.command=='generate' and not args.output:raise ValueError('OUTPUT_REQUIRED')
-        if args.command=='query':result=query(args.output,args.resource,args.fragment,args.kind,args.snapshot,args.max_bytes)
+        if args.command=='read':
+            from r06.reading62 import route
+            result=route(args.output,args.primary,args.lookup,args.max_bytes)
+        elif args.command=='query':result=query(args.output,args.resource,args.fragment,args.kind,args.snapshot,args.max_bytes)
         else:
             if args.command=='generate' and args.project:
                 if args.index:raise ValueError('PROJECT_OR_INDEX_NOT_BOTH')

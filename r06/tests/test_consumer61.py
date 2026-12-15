@@ -154,6 +154,29 @@ class Consumer61Tests(unittest.TestCase):
         def change(out):
             d=load(out/t['analysis']);d['gaps'].pop();save(out/t['analysis'],d)
         with self.assertRaisesRegex(ValueError,'UNIFIED_GAP'):verify(self.p,self.mutate('delete-gap',change))
+    def test_reading_queries_execute_without_reading_index(self):
+        from r06.reading62 import route,entries
+        t=self.task('exceptionGoal');d=load(self.base/t['analysis'])
+        for label,lookup in entries(self.index,t,d):
+            self.assertIn('content',route(self.base,t['primary'],lookup,max_bytes=64000000))
+        with self.assertRaisesRegex(ValueError,'UNKNOWN_READING_TASK'):route(self.base,'missing.md','contract')
+        with self.assertRaisesRegex(ValueError,'UNKNOWN_READING_MEMBER'):route(self.base,t['primary'],'source:wrong#member()')
+    def test_rehashed_reading_entry_deletion_rejected(self):
+        t=self.task('exceptionGoal')
+        def change(out):
+            path=out/t['primary'];path.write_bytes(path.read_bytes().replace(b'Complete fragment contract (deep inspection):',b''))
+        with self.assertRaisesRegex(ValueError,'READING_QUERY_COVERAGE'):verify(self.p,self.mutate('delete-reading-route',change))
+    def test_rehashed_initialization_reason_deletion_rejected(self):
+        t=self.task('exceptionGoal')
+        def change(out):
+            path=out/t['primary'];text=path.read_bytes().decode('utf-8')
+            path.write_bytes(''.join(line for line in text.splitlines(keepends=True) if 'initialization may affect this task' not in line).encode('utf-8'))
+        with self.assertRaisesRegex(ValueError,'SUPPORT_REASON_COVERAGE'):verify(self.p,self.mutate('delete-support-reason',change))
+    def test_rehashed_human_unknown_deletion_rejected(self):
+        t=self.task('exceptionGoal')
+        def change(out):
+            path=out/t['primary'];path.write_bytes(path.read_bytes().replace(b'Class initialization source is available; this tool has not executed it or proved its effects and ordering.',b''))
+        with self.assertRaisesRegex(ValueError,'PRIMARY_GAP_COVERAGE'):verify(self.p,self.mutate('delete-readable-gap',change))
     def test_rehashed_gap_availability_cannot_be_promoted(self):
         t=self.task('exceptionGoal')
         def change(out):

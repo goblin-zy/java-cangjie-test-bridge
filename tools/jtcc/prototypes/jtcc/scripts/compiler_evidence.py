@@ -78,7 +78,7 @@ def build_job(root,env,manifest,index):
         if not Path(path).is_file() or hashfile(path)!=artifact['sha256']:raise ValueError('DEPENDENCY_HASH_MISMATCH: '+path)
         cp.append(path)
     if cp!=[p for p in env['classpath'] if p not in {a['path'] for a in invalid}]:raise ValueError('CLASSPATH_ORDER_MISMATCH')
-    return {'sources':sources,'emitFiles':env['files'],'release':env['javaRelease'],'classpath':cp,'blockedSources':blocked,'invalidArtifacts':invalid,
+    return {'sources':sources,'sourceRoots':[str((root/'source'/p).resolve()) for p in env['sourceRoots']], 'emitFiles':env['files'],'release':env['javaRelease'],'classpath':cp,'blockedSources':blocked,'invalidArtifacts':invalid,
             'environmentId':env['environmentId'],'sourceSnapshotId':manifest['snapshot']}
 
 

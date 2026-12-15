@@ -70,8 +70,8 @@ def register_facts(index,path,doc,fragment_specs):
                     group=index['aliases'].setdefault(alias,[])
                     if rid not in group:group.append(rid)
 
-def query61(out,rid,fragment=None,kind=None,snapshot=None,max_bytes=2000000):
-    out=__import__('pathlib').Path(out);index=load(out/'context-index.json')
+def query61(out,rid,fragment=None,kind=None,snapshot=None,max_bytes=2000000,_index=None):
+    out=__import__('pathlib').Path(out);index=_index if _index is not None else load(out/'context-index.json')
     if snapshot is not None and snapshot!=index['snapshot']:raise ValueError('STALE_QUERY_SNAPSHOT')
     candidates=[rid] if rid in index['resources'] else index.get('aliases',{}).get(rid,[])
     if fragment is not None and fragment not in {t['fragmentId'] for t in index['fragments']}:raise ValueError('UNKNOWN_QUERY_FRAGMENT')

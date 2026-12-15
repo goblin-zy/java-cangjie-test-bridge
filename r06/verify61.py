@@ -201,8 +201,14 @@ def verify61(project,out):
         if d['directBindings']!=direct_bindings(project,task):raise ValueError('DIRECT_BINDING_COVERAGE')
         for line in semantic_text(tests,d['directBindings']):
             if line not in text:raise ValueError('SEMANTIC_CONTENT')
-        for code in r['unavailable']:
-            if code not in text:raise ValueError('PRIMARY_GAP_COVERAGE')
+        from r06.reading62 import gap_text,reason,entries,route,quote
+        for gap in d['gaps']:
+            if gap_text(gap) not in text:raise ValueError('PRIMARY_GAP_COVERAGE')
+        for item in d['items']:
+            if any(c['symbolId']==item['symbolId'] and c['mode']!='OPTIONAL' for c in d['selection']) and reason(item) not in text:raise ValueError('SUPPORT_REASON_COVERAGE')
+        for label,lookup in entries(idx,row,d):
+            if label+':' not in text or '--lookup '+quote(lookup) not in text:raise ValueError('READING_QUERY_COVERAGE')
+            route(out,row['primary'],lookup,max_bytes=64000000,_index=idx)
         check_choices(project,task,d,text,tests,doc,idx['taskSelection'])
     if len(idx['skeletonContexts'])!=len(idx['files']):raise ValueError('SKELETON_FILE_COVERAGE')
     if set(scopes)!=set(idx['resources']):raise ValueError('RESOURCE_CATALOG_COVERAGE')

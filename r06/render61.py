@@ -44,6 +44,7 @@ def direct_bindings(project,task):
     return sorted(set(result))
 
 def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,resources,required,owner_headers=None):
+    from r06.reading62 import reason,gap_text
     by_id={d['symbolId']:d for d in decisions}
     lines=['# '+title.split('#',1)[-1],'','## Source','','```java',source,'```','','## Required source context','','```java',header,'```','']
     groups={}
@@ -54,6 +55,7 @@ def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,reso
     if groups:lines+=['Supporting declarations; not additional translation targets.','']
     for (path,owner),members in groups.items():
         lines+=['### '+path+' — '+owner.rsplit('.',1)[-1],'']
+        lines += [*sorted({reason(item) for item in members}),'']
         if (owner_headers or {}).get((path,owner)):lines+=['```java',owner_headers[(path,owner)],'```','']
         full=[item for item in members if by_id[item['symbolId']]['mode']=='FULL']
         if full:lines+=['```java','\n\n'.join(item['source'] for item in sorted(full,key=lambda i:i['span']['start'])),'```','']
@@ -65,7 +67,7 @@ def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,reso
     lines+=['## Additional semantics','',*['- '+line for line in semantic_text(tests,bindings)],'','## Gaps and lookup','']
     counts={}
     for gap in gaps:counts[gap['code']]=counts.get(gap['code'],0)+1
-    if counts:lines+=['- Unknown: '+'; '.join(code+' ×'+str(n) for code,n in sorted(counts.items()))+'. Occurrences remain distinct in lookup.']
+    if counts:lines += ['- '+line for line in sorted({gap_text(gap) for gap in gaps})]
     if required:lines.append('- MUST QUERY: '+str(len(required))+' registered resources remain necessary; see requiredQueries in context-index.json.')
     lines+=['- Full sources, contract, events, origins and evidence: this fragment’s [lookup](../../context-index.json).','']
     return '\n'.join(lines)

@@ -8,7 +8,7 @@ from r06.selection import select
 from r06.render61 import render_fragment,direct_bindings,render_skeleton
 
 def revision():
-    paths=[Path(__file__),*[Path(__file__).with_name(n) for n in ['context.py','gaps.py','lookup.py','selection.py','render61.py','verify61.py']]]
+    paths=[Path(__file__),*[Path(__file__).with_name(n) for n in ['context.py','gaps.py','lookup.py','selection.py','render61.py','verify61.py','reading62.py']]]
     return hash_bytes(b''.join(p.name.encode()+p.read_bytes() for p in paths))
 
 def augment(project,record):
@@ -95,6 +95,11 @@ def generate61(project,out,paths,external=None,max_depth=8,max_nodes=128,semanti
         index['fragments'].append({**task,'primary':primary,'analysis':analysis,'primaryHash':hash_bytes((out/primary).read_bytes()),'status':'WITH_GAPS' if gaps else 'READY','reading':reading,'lookup':lookup,'limits':detail['limits']})
         specs[task['sourcePath']]['fragments'][fid]={'testIds':[t['testId'] for t in tests],'candidates':sorted({i['symbolId'] for i in ctx['items']}|({task['ownerSymbolId']} if task['ownerSymbolId'] else set())),'fileHash':specs[task['sourcePath']]['fileHash']}
     for path,spec in specs.items():register_facts(index,spec['path'],docs[path],spec['fragments'])
+    from r06.reading62 import lookup_text
+    for task in index['fragments']:
+        path=out/task['primary'];text=path.read_bytes().decode('utf-8')
+        text=text.replace('- Full sources, contract, events, origins and evidence: this fragment’s [lookup](../../context-index.json).',lookup_text(index,task,details[task['fragmentId']]))
+        write(path,text);task['primaryHash']=hash_bytes(path.read_bytes())
     for path in paths:
         f=next(f for f in project.files.values() if f['path']==path and project.envs[f['environment_id']]['sourceSet']=='test');src=project.source(f['id'])
         part=partition_file(f['id'],project.view.material.symbols(f['id']),src);_,skeleton,_=reconstruct_skeleton(src,part)
