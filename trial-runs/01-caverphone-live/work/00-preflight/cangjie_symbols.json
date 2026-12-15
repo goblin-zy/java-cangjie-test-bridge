@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "packages": [
+    "caverphone"
+  ],
+  "source_file_count": 1,
+  "types": [],
+  "callables": [
+    {
+      "package": "caverphone",
+      "file": "caverphone.cj",
+      "kind": "method",
+      "name": "replaceString",
+      "qualified_name": "caverphone.replaceString",
+      "owner": "caverphone",
+      "modifiers": [],
+      "signature": "replaceString(word: String, regex: String, targetStr: String): String",
+      "line": null
+    },
+    {
+      "package": "caverphone",
+      "file": "caverphone.cj",
+      "kind": "method",
+      "name": "caverphone",
+      "qualified_name": "caverphone.caverphone",
+      "owner": "caverphone",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "caverphone(word: String): String",
+      "line": null
+    }
+  ],
+  "issues": []
+}

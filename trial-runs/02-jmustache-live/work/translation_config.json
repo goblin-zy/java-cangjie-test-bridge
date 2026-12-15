@@ -1,0 +1,23 @@
+{
+  "project_root": "D:\\cj-platform\\benchmarks\\projects\\03-jmustache\\input\\java",
+  "output_dir": "D:\\cangjie-skeleton-translator-submit\\trial-runs\\02-jmustache-live\\work",
+  "test_files": [
+    "src/test/java/com/samskivert/mustache/MustacheTest.java",
+    "src/test/java/com/samskivert/mustache/ThreadSafetyTest.java"
+  ],
+  "test_support_files": [
+    "src/test/java/com/samskivert/mustache/SharedTests.java",
+    "src/test/java/com/samskivert/mustache/specs/Spec.java",
+    "src/test/java/com/samskivert/mustache/specs/SpecAwareTemplateLoader.java",
+    "src/test/java/com/samskivert/mustache/specs/SpecTest.java"
+  ],
+  "target_sources": [
+    "D:\\cj-platform\\benchmarks\\projects\\03-jmustache\\input\\cangjie"
+  ],
+  "target_package": "cjmustache",
+  "exclude": [
+    "target/**",
+    "build/**"
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,499 @@
+{
+  "selected_test_files": [
+    "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+    "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java"
+  ],
+  "test_support_files": [
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java"
+  ],
+  "skipped_unsupported": [
+    {
+      "file": "src/test/java/org/apache/commons/codec/CharEncodingTest.java",
+      "referenced_tokens": [
+        "charencoding"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/CharsetsTest.java",
+      "referenced_tokens": [
+        "charsets"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/DecoderExceptionTest.java",
+      "referenced_tokens": [
+        "decoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/EncoderExceptionTest.java",
+      "referenced_tokens": [
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/StringEncoderComparatorTest.java",
+      "referenced_tokens": [
+        "doublemetaphone",
+        "soundex",
+        "stringencodercomparator"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base16InputStreamTest.java",
+      "referenced_tokens": [
+        "base16inputstream"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base16OutputStreamTest.java",
+      "referenced_tokens": [
+        "base16outputstream"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base16Test.java",
+      "referenced_tokens": [
+        "base16",
+        "codecpolicy",
+        "decoderexception",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base32InputStreamTest.java",
+      "referenced_tokens": [
+        "base32inputstream",
+        "codecpolicy"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base32OutputStreamTest.java",
+      "referenced_tokens": [
+        "base32outputstream",
+        "codecpolicy"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base32Test.java",
+      "referenced_tokens": [
+        "base32",
+        "codecpolicy",
+        "decoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base64Codec13Test.java",
+      "referenced_tokens": [
+        "base64codec13",
+        "binarydecoder",
+        "binaryencoder",
+        "decoder",
+        "decoderexception",
+        "encoder",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base64InputStreamTest.java",
+      "referenced_tokens": [
+        "base64inputstream",
+        "codecpolicy"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base64OutputStreamTest.java",
+      "referenced_tokens": [
+        "base64outputstream",
+        "codecpolicy"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/Base64Test.java",
+      "referenced_tokens": [
+        "base64",
+        "codecpolicy",
+        "decoderexception",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/BaseNCodecTest.java",
+      "referenced_tokens": [
+        "basencodec"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/BinaryCodecTest.java",
+      "referenced_tokens": [
+        "binarycodec",
+        "decoderexception",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/CharSequenceUtilsTest.java",
+      "referenced_tokens": [
+        "charsequenceutils"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/HexTest.java",
+      "referenced_tokens": [
+        "decoderexception",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/binary/StringUtilsTest.java",
+      "referenced_tokens": [
+        "stringutils"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/cli/DigestTest.java",
+      "referenced_tokens": [
+        "digest"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/Apr1CryptTest.java",
+      "referenced_tokens": [
+        "apr1crypt"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/B64Test.java",
+      "referenced_tokens": [],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/Blake3Test.java",
+      "referenced_tokens": [
+        "blake3"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/Blake3TestVectorsTest.java",
+      "referenced_tokens": [
+        "blake3testvectors",
+        "decoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/CryptTest.java",
+      "referenced_tokens": [
+        "crypt"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/DigestUtilsTest.java",
+      "referenced_tokens": [
+        "digestutils",
+        "stringutils"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/HmacAlgorithmsTest.java",
+      "referenced_tokens": [
+        "hmacalgorithms"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/HmacUtilsTest.java",
+      "referenced_tokens": [
+        "hmacutils",
+        "stringutils"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/Md5CryptTest.java",
+      "referenced_tokens": [
+        "md5crypt"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/MessageDigestAlgorithmsTest.java",
+      "referenced_tokens": [
+        "messagedigestalgorithms"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/MurmurHash2Test.java",
+      "referenced_tokens": [
+        "murmurhash2"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/MurmurHash3Test.java",
+      "referenced_tokens": [
+        "murmurhash3",
+        "stringutils"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/PureJavaCrc32CTest.java",
+      "referenced_tokens": [
+        "purejavacrc32c"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/PureJavaCrc32Test.java",
+      "referenced_tokens": [
+        "purejavacrc32"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/Sha256CryptTest.java",
+      "referenced_tokens": [
+        "sha256crypt"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/Sha2CryptTest.java",
+      "referenced_tokens": [
+        "sha2crypt"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/Sha512CryptTest.java",
+      "referenced_tokens": [
+        "sha512crypt"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/UnixCryptTest.java",
+      "referenced_tokens": [
+        "unixcrypt"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/XXHash32OverflowTest.java",
+      "referenced_tokens": [
+        "xxhash32overflow"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/digest/XXHash32Test.java",
+      "referenced_tokens": [
+        "xxhash32"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/ColognePhoneticTest.java",
+      "referenced_tokens": [
+        "colognephonetic",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/DaitchMokotoffSoundexTest.java",
+      "referenced_tokens": [
+        "daitchmokotoffsoundex",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/DoubleMetaphone2Test.java",
+      "referenced_tokens": [
+        "doublemetaphone2"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/DoubleMetaphoneTest.java",
+      "referenced_tokens": [
+        "doublemetaphone",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/MatchRatingApproachEncoderTest.java",
+      "referenced_tokens": [
+        "matchratingapproachencoder"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/MetaphoneTest.java",
+      "referenced_tokens": [
+        "metaphone"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/NysiisTest.java",
+      "referenced_tokens": [
+        "nysiis"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/RefinedSoundexTest.java",
+      "referenced_tokens": [
+        "encoderexception",
+        "refinedsoundex"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/SoundexTest.java",
+      "referenced_tokens": [
+        "encoderexception",
+        "soundex"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/bm/BeiderMorseEncoderTest.java",
+      "referenced_tokens": [
+        "beidermorseencoder",
+        "encoderexception",
+        "stringencoder"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/bm/LanguageGuessingTest.java",
+      "referenced_tokens": [
+        "languageguessing"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/bm/PhoneticEngineRegressionTest.java",
+      "referenced_tokens": [
+        "phoneticengineregression"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/bm/PhoneticEngineTest.java",
+      "referenced_tokens": [
+        "phoneticengine"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/language/bm/RuleTest.java",
+      "referenced_tokens": [
+        "rule"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/net/BCodecTest.java",
+      "referenced_tokens": [
+        "bcodec",
+        "charencoding",
+        "codecpolicy",
+        "decoderexception",
+        "encoderexception"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/net/PercentCodecTest.java",
+      "referenced_tokens": [
+        "decoderexception",
+        "encoderexception",
+        "percentcodec"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/net/QCodecTest.java",
+      "referenced_tokens": [
+        "charencoding",
+        "decoderexception",
+        "encoderexception",
+        "qcodec"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/net/QuotedPrintableCodecTest.java",
+      "referenced_tokens": [
+        "charencoding",
+        "decoderexception",
+        "encoderexception",
+        "quotedprintablecodec"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/net/RFC1522CodecTest.java",
+      "referenced_tokens": [
+        "charencoding",
+        "decoderexception",
+        "rfc1522codec"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/net/URLCodecTest.java",
+      "referenced_tokens": [
+        "charencoding",
+        "decoderexception",
+        "encoderexception",
+        "urlcodec"
+      ],
+      "reason": "unsupported_target_api"
+    },
+    {
+      "file": "src/test/java/org/apache/commons/codec/net/UtilsTest.java",
+      "referenced_tokens": [
+        "utils"
+      ],
+      "reason": "unsupported_target_api"
+    }
+  ],
+  "counts": {
+    "selected_tests": 2,
+    "support_files": 1,
+    "skipped_unsupported": 62
+  }
+}

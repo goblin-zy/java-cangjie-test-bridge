@@ -1,0 +1,154 @@
+{
+  "project_id": "03-jmustache",
+  "started_at": "2026-12-15T20:38:05+08:00",
+  "finished_at": "2026-12-15T20:59:43+08:00",
+  "timings_sec": {
+    "pack": 0.09,
+    "codex_cli": 226.67,
+    "apply": 0.14,
+    "check": 0.39
+  },
+  "packets": [
+    {
+      "file": "MustacheTest_part01_skeleton_packet.md",
+      "class_name": "MustacheTest",
+      "part_index": 1,
+      "part_count": 6,
+      "item_count": 25,
+      "packet_bytes": 8449,
+      "response_bytes": 18214
+    },
+    {
+      "file": "MustacheTest_part02_skeleton_packet.md",
+      "class_name": "MustacheTest",
+      "part_index": 2,
+      "part_count": 6,
+      "item_count": 25,
+      "packet_bytes": 10345,
+      "response_bytes": 17538
+    },
+    {
+      "file": "MustacheTest_part03_skeleton_packet.md",
+      "class_name": "MustacheTest",
+      "part_index": 3,
+      "part_count": 6,
+      "item_count": 25,
+      "packet_bytes": 10671,
+      "response_bytes": 17881
+    },
+    {
+      "file": "MustacheTest_part04_skeleton_packet.md",
+      "class_name": "MustacheTest",
+      "part_index": 4,
+      "part_count": 6,
+      "item_count": 25,
+      "packet_bytes": 10126,
+      "response_bytes": 16417
+    },
+    {
+      "file": "MustacheTest_part05_skeleton_packet.md",
+      "class_name": "MustacheTest",
+      "part_index": 5,
+      "part_count": 6,
+      "item_count": 25,
+      "packet_bytes": 10776,
+      "response_bytes": 18415
+    },
+    {
+      "file": "MustacheTest_part06_skeleton_packet.md",
+      "class_name": "MustacheTest",
+      "part_index": 6,
+      "part_count": 6,
+      "item_count": 1,
+      "packet_bytes": 3691,
+      "response_bytes": 1025
+    },
+    {
+      "file": "ThreadSafetyTest_skeleton_packet.md",
+      "class_name": "ThreadSafetyTest",
+      "part_index": 1,
+      "part_count": 1,
+      "item_count": 8,
+      "packet_bytes": 8414,
+      "response_bytes": 5531
+    }
+  ],
+  "agent_metrics": [
+    {
+      "packet": "MustacheTest_part02_skeleton_packet.md",
+      "elapsed_sec": 109.75,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 17538
+    },
+    {
+      "packet": "MustacheTest_part03_skeleton_packet.md",
+      "elapsed_sec": 112.56,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 17881
+    },
+    {
+      "packet": "MustacheTest_part01_skeleton_packet.md",
+      "elapsed_sec": 114.17,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 18214
+    },
+    {
+      "packet": "MustacheTest_part06_skeleton_packet.md",
+      "elapsed_sec": 23.12,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 1025
+    },
+    {
+      "packet": "ThreadSafetyTest_skeleton_packet.md",
+      "elapsed_sec": 45.51,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 5531
+    },
+    {
+      "packet": "MustacheTest_part04_skeleton_packet.md",
+      "elapsed_sec": 104.33,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 16417
+    },
+    {
+      "packet": "MustacheTest_part05_skeleton_packet.md",
+      "elapsed_sec": 114.08,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 18415
+    }
+  ],
+  "cj_files": {
+    "MustacheTest_test.cj": 789,
+    "ThreadSafetyTest_test.cj": 40
+  },
+  "total_mappings": 134,
+  "mapping_status_counts": {
+    "mapped": 134,
+    "reused": 0,
+    "blocked": 0
+  },
+  "check_exit_code": 0,
+  "check_report": {
+    "status": "passed",
+    "checked_members": 134,
+    "required_members": 27,
+    "slots": 134,
+    "errors": []
+  },
+  "blocked_count": 0,
+  "thread_safety_rerun_sec": 89.25
+}

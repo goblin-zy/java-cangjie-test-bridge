@@ -1,0 +1,18 @@
+{
+  "selected_test_files": [
+    "src/test/java/com/samskivert/mustache/MustacheTest.java",
+    "src/test/java/com/samskivert/mustache/ThreadSafetyTest.java"
+  ],
+  "test_support_files": [
+    "src/test/java/com/samskivert/mustache/SharedTests.java",
+    "src/test/java/com/samskivert/mustache/specs/Spec.java",
+    "src/test/java/com/samskivert/mustache/specs/SpecAwareTemplateLoader.java",
+    "src/test/java/com/samskivert/mustache/specs/SpecTest.java"
+  ],
+  "skipped_unsupported": [],
+  "counts": {
+    "selected_tests": 2,
+    "support_files": 4,
+    "skipped_unsupported": 0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "project_id": "06-caverphone",
+  "started_at": "2026-12-15T20:36:54+08:00",
+  "finished_at": "2026-12-15T20:38:05+08:00",
+  "timings_sec": {
+    "pack": 0.11,
+    "codex_cli": 70.74,
+    "apply": 0.11,
+    "check": 0.17
+  },
+  "packets": [
+    {
+      "file": "Caverphone1Test_skeleton_packet.md",
+      "class_name": "Caverphone1Test",
+      "part_index": 1,
+      "part_count": 1,
+      "item_count": 10,
+      "packet_bytes": 10960,
+      "response_bytes": 6133
+    },
+    {
+      "file": "Caverphone2Test_skeleton_packet.md",
+      "class_name": "Caverphone2Test",
+      "part_index": 1,
+      "part_count": 1,
+      "item_count": 14,
+      "packet_bytes": 12835,
+      "response_bytes": 10636
+    }
+  ],
+  "agent_metrics": [
+    {
+      "packet": "Caverphone1Test_skeleton_packet.md",
+      "elapsed_sec": 48.89,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 6133
+    },
+    {
+      "packet": "Caverphone2Test_skeleton_packet.md",
+      "elapsed_sec": 70.64,
+      "attempt": 1,
+      "status": "ok",
+      "rescued": false,
+      "output_bytes": 10636
+    }
+  ],
+  "cj_files": {
+    "Caverphone1Test_test.cj": 9,
+    "Caverphone2Test_test.cj": 56
+  },
+  "total_mappings": 24,
+  "mapping_status_counts": {
+    "mapped": 10,
+    "reused": 0,
+    "blocked": 14
+  },
+  "check_exit_code": 2,
+  "check_report": {
+    "status": "partial",
+    "checked_members": 20,
+    "required_members": 14,
+    "slots": 10,
+    "errors": []
+  },
+  "blocked_count": 14
+}

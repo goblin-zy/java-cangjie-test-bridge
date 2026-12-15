@@ -1,0 +1,4382 @@
+{
+  "schema_version": "1.0",
+  "packages": [
+    "cjmustache"
+  ],
+  "source_file_count": 7,
+  "types": [
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "class",
+      "name": "BasicCollector",
+      "qualified_name": "cjmustache.BasicCollector",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public",
+        "abstract"
+      ],
+      "signature": "class BasicCollector",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "class",
+      "name": "MapVariableFetcher",
+      "qualified_name": "cjmustache.MapVariableFetcher",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class MapVariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "class",
+      "name": "ListVariableFetcher",
+      "qualified_name": "cjmustache.ListVariableFetcher",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class ListVariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "class",
+      "name": "IterVariableFetcher",
+      "qualified_name": "cjmustache.IterVariableFetcher",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class IterVariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "default_collector.cj",
+      "kind": "class",
+      "name": "DefaultCollector",
+      "qualified_name": "cjmustache.DefaultCollector",
+      "owner": "cjmustache",
+      "modifiers": [
+        "open",
+        "public"
+      ],
+      "signature": "class DefaultCollector",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "class",
+      "name": "Escapers",
+      "qualified_name": "cjmustache.Escapers",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class Escapers",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "class",
+      "name": "SimpleEscaper",
+      "qualified_name": "cjmustache.SimpleEscaper",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class SimpleEscaper",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "class",
+      "name": "NoneEscaper",
+      "qualified_name": "cjmustache.NoneEscaper",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class NoneEscaper",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "class",
+      "name": "Lookup7bitEscaper",
+      "qualified_name": "cjmustache.Lookup7bitEscaper",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class Lookup7bitEscaper",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "Mustache",
+      "qualified_name": "cjmustache.Mustache",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class Mustache",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "DefenseTemplateLoader",
+      "qualified_name": "cjmustache.DefenseTemplateLoader",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class DefenseTemplateLoader",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "DefaultFormatter",
+      "qualified_name": "cjmustache.DefaultFormatter",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class DefaultFormatter",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "Compiler",
+      "qualified_name": "cjmustache.Compiler",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "Parser",
+      "qualified_name": "cjmustache.Parser",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class Parser",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "Accumlator",
+      "qualified_name": "cjmustache.Accumlator",
+      "owner": "cjmustache",
+      "modifiers": [
+        "open",
+        "protected"
+      ],
+      "signature": "class Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "SectionSegmentAccumlator",
+      "qualified_name": "cjmustache.SectionSegmentAccumlator",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class SectionSegmentAccumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "ParentTemplateSegmentAccumlator",
+      "qualified_name": "cjmustache.ParentTemplateSegmentAccumlator",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class ParentTemplateSegmentAccumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "BlockSegmentAccumlator",
+      "qualified_name": "cjmustache.BlockSegmentAccumlator",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class BlockSegmentAccumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "InvertedSegmentAccumlator",
+      "qualified_name": "cjmustache.InvertedSegmentAccumlator",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class InvertedSegmentAccumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "Delims",
+      "qualified_name": "cjmustache.Delims",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class Delims",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "Formatter",
+      "qualified_name": "cjmustache.Formatter",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "interface Formatter",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "VariableFetcher",
+      "qualified_name": "cjmustache.VariableFetcher",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "interface VariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "Escaper",
+      "qualified_name": "cjmustache.Escaper",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "interface Escaper",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "TemplateLoader",
+      "qualified_name": "cjmustache.TemplateLoader",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "interface TemplateLoader",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "Visitor",
+      "qualified_name": "cjmustache.Visitor",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "interface Visitor",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "Collector",
+      "qualified_name": "cjmustache.Collector",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "interface Collector",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "NamedSegment",
+      "qualified_name": "cjmustache.NamedSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected",
+        "abstract"
+      ],
+      "signature": "class NamedSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "VariableSegment",
+      "qualified_name": "cjmustache.VariableSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class VariableSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "StandaloneSection",
+      "qualified_name": "cjmustache.StandaloneSection",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "interface StandaloneSection",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "interface",
+      "name": "BlockReplaceable",
+      "qualified_name": "cjmustache.BlockReplaceable",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "interface BlockReplaceable",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "AbstractSectionSegment",
+      "qualified_name": "cjmustache.AbstractSectionSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected",
+        "abstract"
+      ],
+      "signature": "class AbstractSectionSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "SectionSegment",
+      "qualified_name": "cjmustache.SectionSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class SectionSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "BlockSegment",
+      "qualified_name": "cjmustache.BlockSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class BlockSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "AbstractPartialSegment",
+      "qualified_name": "cjmustache.AbstractPartialSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected",
+        "abstract"
+      ],
+      "signature": "class AbstractPartialSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "IncludedTemplateSegment",
+      "qualified_name": "cjmustache.IncludedTemplateSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class IncludedTemplateSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "ParentTemplateSegment",
+      "qualified_name": "cjmustache.ParentTemplateSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class ParentTemplateSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "InvertedSegment",
+      "qualified_name": "cjmustache.InvertedSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class InvertedSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "FauxSegment",
+      "qualified_name": "cjmustache.FauxSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class FauxSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "class",
+      "name": "StringSegment",
+      "qualified_name": "cjmustache.StringSegment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class StringSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "class",
+      "name": "MustacheException",
+      "qualified_name": "cjmustache.MustacheException",
+      "owner": "cjmustache",
+      "modifiers": [
+        "open",
+        "public"
+      ],
+      "signature": "class MustacheException",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "class",
+      "name": "ExceptionContext",
+      "qualified_name": "cjmustache.ExceptionContext",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class ExceptionContext",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "class",
+      "name": "MustacheParseException",
+      "qualified_name": "cjmustache.MustacheParseException",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class MustacheParseException",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "class",
+      "name": "UncheckedIOException",
+      "qualified_name": "cjmustache.UncheckedIOException",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class UncheckedIOException",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "class",
+      "name": "UnInplementException",
+      "qualified_name": "cjmustache.UnInplementException",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class UnInplementException",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "class",
+      "name": "ShouldNotReachHereException",
+      "qualified_name": "cjmustache.ShouldNotReachHereException",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class ShouldNotReachHereException",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "class",
+      "name": "RuntimeException",
+      "qualified_name": "cjmustache.RuntimeException",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class RuntimeException",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "class",
+      "name": "Template",
+      "qualified_name": "cjmustache.Template",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "class",
+      "name": "NoneVariableFetcher",
+      "qualified_name": "cjmustache.NoneVariableFetcher",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class NoneVariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "class",
+      "name": "Context",
+      "qualified_name": "cjmustache.Context",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class Context",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "class",
+      "name": "Segment",
+      "qualified_name": "cjmustache.Segment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected",
+        "abstract"
+      ],
+      "signature": "class Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "class",
+      "name": "Key",
+      "qualified_name": "cjmustache.Key",
+      "owner": "cjmustache",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "class Key",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "class",
+      "name": "TemplateFragment",
+      "qualified_name": "cjmustache.TemplateFragment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "class TemplateFragment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "class",
+      "name": "Fragment",
+      "qualified_name": "cjmustache.Fragment",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public",
+        "abstract"
+      ],
+      "signature": "class Fragment",
+      "line": null
+    }
+  ],
+  "callables": [
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "createFetcher",
+      "qualified_name": "cjmustache.BasicCollector.createFetcher",
+      "owner": "cjmustache.BasicCollector",
+      "modifiers": [
+        "public",
+        "open"
+      ],
+      "signature": "createFetcher(ctx: DataModel, name: String): ? VariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "createFetcherCache",
+      "qualified_name": "cjmustache.BasicCollector.createFetcherCache",
+      "owner": "cjmustache.BasicCollector",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "createFetcherCache(): ConcurrentHashMap String VariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "get",
+      "qualified_name": "cjmustache.MapVariableFetcher.get",
+      "owner": "cjmustache.MapVariableFetcher",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "get(ctx: DataModel, name: String): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.MapVariableFetcher.toString",
+      "owner": "cjmustache.MapVariableFetcher",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "get",
+      "qualified_name": "cjmustache.ListVariableFetcher.get",
+      "owner": "cjmustache.ListVariableFetcher",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "get(ctx: DataModel, name: String): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.ListVariableFetcher.toString",
+      "owner": "cjmustache.ListVariableFetcher",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "get",
+      "qualified_name": "cjmustache.IterVariableFetcher.get",
+      "owner": "cjmustache.IterVariableFetcher",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "get(ctx: DataModel, name: String): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "basic_collector.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.IterVariableFetcher.toString",
+      "owner": "cjmustache.IterVariableFetcher",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "default_collector.cj",
+      "kind": "constructor",
+      "name": "DefaultCollector",
+      "qualified_name": "cjmustache.DefaultCollector.DefaultCollector",
+      "owner": "cjmustache.DefaultCollector",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "DefaultCollector(_allowAccessCoercion!: Bool)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "default_collector.cj",
+      "kind": "method",
+      "name": "createFetcher",
+      "qualified_name": "cjmustache.DefaultCollector.createFetcher",
+      "owner": "cjmustache.DefaultCollector",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "createFetcher(ctx: DataModel, name: String): ? VariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "default_collector.cj",
+      "kind": "method",
+      "name": "createFetcherCache",
+      "qualified_name": "cjmustache.DefaultCollector.createFetcherCache",
+      "owner": "cjmustache.DefaultCollector",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "createFetcherCache(): ConcurrentHashMap String VariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "simple",
+      "qualified_name": "cjmustache.Escapers.simple",
+      "owner": "cjmustache.Escapers",
+      "modifiers": [
+        "public",
+        "static"
+      ],
+      "signature": "simple(repls: Array Array String): Escaper",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "constructor",
+      "name": "SimpleEscaper",
+      "qualified_name": "cjmustache.SimpleEscaper.SimpleEscaper",
+      "owner": "cjmustache.SimpleEscaper",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "SimpleEscaper(repls: Array Array String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "escape",
+      "qualified_name": "cjmustache.SimpleEscaper.escape",
+      "owner": "cjmustache.SimpleEscaper",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "escape(text: String): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "escape",
+      "qualified_name": "cjmustache.NoneEscaper.escape",
+      "owner": "cjmustache.NoneEscaper",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "escape(text: String): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.Lookup7bitEscaper.init",
+      "owner": "cjmustache.Lookup7bitEscaper",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "init(lookupTable: Array ? String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "createTable",
+      "qualified_name": "cjmustache.Lookup7bitEscaper.createTable",
+      "owner": "cjmustache.Lookup7bitEscaper",
+      "modifiers": [
+        "public",
+        "static"
+      ],
+      "signature": "createTable(mappings: Array Array String): ? Array ? String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "escape",
+      "qualified_name": "cjmustache.Lookup7bitEscaper.escape",
+      "owner": "cjmustache.Lookup7bitEscaper",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "escape(raw: String): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "escape",
+      "qualified_name": "cjmustache.Lookup7bitEscaper.escape",
+      "owner": "cjmustache.Lookup7bitEscaper",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "escape(stringBuild: ? StringBuilder, out: ? OutputStream, raw: String): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "escapeChar",
+      "qualified_name": "cjmustache.Lookup7bitEscaper.escapeChar",
+      "owner": "cjmustache.Lookup7bitEscaper",
+      "modifiers": [
+        "public",
+        "static"
+      ],
+      "signature": "escapeChar(lookupTable: Array ? String, c: Rune): ? String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "escapers.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.Lookup7bitEscaper.toString",
+      "owner": "cjmustache.Lookup7bitEscaper",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "helpers.cj",
+      "kind": "method",
+      "name": "appendOrWrite",
+      "qualified_name": "cjmustache.appendOrWrite",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "appendOrWrite(sb: ? StringBuilder, out: ? OutputStream, raw: String): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "helpers.cj",
+      "kind": "method",
+      "name": "appendOrWrite",
+      "qualified_name": "cjmustache.appendOrWrite",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "appendOrWrite(sb: ? StringBuilder, out: ? OutputStream, raw: String, start: Int64, end: Int64): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "helpers.cj",
+      "kind": "method",
+      "name": "isNO_FETCHER_FOUND",
+      "qualified_name": "cjmustache.isNO_FETCHER_FOUND",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "isNO_FETCHER_FOUND(data: DataModel): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "compiler",
+      "qualified_name": "cjmustache.Mustache.compiler",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "public",
+        "static"
+      ],
+      "signature": "compiler()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "compile",
+      "qualified_name": "cjmustache.Mustache.compile",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "compile(source: InputStream, compiler: Compiler): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "Mustache",
+      "qualified_name": "cjmustache.Mustache.Mustache",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "private"
+      ],
+      "signature": "Mustache()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "trim",
+      "qualified_name": "cjmustache.Mustache.trim",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "trim(segs: Array Segment, top: Bool): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indentSegs",
+      "qualified_name": "cjmustache.Mustache.indentSegs",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "indentSegs(_segs: Array Segment, indent: String, _first: Bool, _last: Bool): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "replaceBlockSegs",
+      "qualified_name": "cjmustache.Mustache.replaceBlockSegs",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "replaceBlockSegs(_segs: Array Segment, blocks: HashMap String BlockSegment): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "restoreStartTag",
+      "qualified_name": "cjmustache.Mustache.restoreStartTag",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "restoreStartTag(text: StringBuilder, starts: Delims): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "allowsWhitespace",
+      "qualified_name": "cjmustache.Mustache.allowsWhitespace",
+      "owner": "cjmustache.Mustache",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "allowsWhitespace(typeRune: Rune): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "getTemplate",
+      "qualified_name": "cjmustache.DefenseTemplateLoader.getTemplate",
+      "owner": "cjmustache.DefenseTemplateLoader",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "getTemplate(_: String): InputStream",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "format",
+      "qualified_name": "cjmustache.DefaultFormatter.format",
+      "owner": "cjmustache.DefaultFormatter",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "format(data: DataModel): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.Compiler.init",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "init(_standardsMode: Bool, _strictSections: Bool, _nullValue: ? String, _missingIsNull: Bool, _emptyStringIsFalse: Bool, _zeroIsFalse: Bool, _formatter: Formatter, _escaper: Escaper, _loader: TemplateLoader, _collector: Collector, _delims: Delims)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "compile",
+      "qualified_name": "cjmustache.Compiler.compile",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "compile(source: InputStream): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "compile",
+      "qualified_name": "cjmustache.Compiler.compile",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "compile(template: String): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "escapeHTML",
+      "qualified_name": "cjmustache.Compiler.escapeHTML",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "escapeHTML(escapeHTML: Bool): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "standardsMode",
+      "qualified_name": "cjmustache.Compiler.standardsMode",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "standardsMode(_standardsMode: Bool): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "strictSections",
+      "qualified_name": "cjmustache.Compiler.strictSections",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "strictSections(_strictSections: Bool): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "defaultValue",
+      "qualified_name": "cjmustache.Compiler.defaultValue",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "defaultValue(_defaultValue: String): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "nullValue",
+      "qualified_name": "cjmustache.Compiler.nullValue",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "nullValue(_nullValue: String): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "emptyStringIsFalse",
+      "qualified_name": "cjmustache.Compiler.emptyStringIsFalse",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "emptyStringIsFalse(_emptyStringIsFalse: Bool): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "zeroIsFalse",
+      "qualified_name": "cjmustache.Compiler.zeroIsFalse",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "zeroIsFalse(_zeroIsFalse: Bool): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "withFormatter",
+      "qualified_name": "cjmustache.Compiler.withFormatter",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "withFormatter(_formatter: Formatter): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "withEscaper",
+      "qualified_name": "cjmustache.Compiler.withEscaper",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "withEscaper(_escaper: Escaper): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "withLoader",
+      "qualified_name": "cjmustache.Compiler.withLoader",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "withLoader(_loader: TemplateLoader): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "withCollector",
+      "qualified_name": "cjmustache.Compiler.withCollector",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "withCollector(_collector: Collector): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "withDelims",
+      "qualified_name": "cjmustache.Compiler.withDelims",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "withDelims(_delims: String): Compiler",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "computerNullValue",
+      "qualified_name": "cjmustache.Compiler.computerNullValue",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "computerNullValue(name: String): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isFalsey",
+      "qualified_name": "cjmustache.Compiler.isFalsey",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "isFalsey(value: DataModel): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isEmptyCharSequence",
+      "qualified_name": "cjmustache.Compiler.isEmptyCharSequence",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "isEmptyCharSequence(value: DataModel): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "loadTemplate",
+      "qualified_name": "cjmustache.Compiler.loadTemplate",
+      "owner": "cjmustache.Compiler",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "loadTemplate(name: String): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.Parser.init",
+      "owner": "cjmustache.Parser",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(compiler: Compiler)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "parse",
+      "qualified_name": "cjmustache.Parser.parse",
+      "owner": "cjmustache.Parser",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "parse(source: InputStream): Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "parseRune",
+      "qualified_name": "cjmustache.Parser.parseRune",
+      "owner": "cjmustache.Parser",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "parseRune(c: Rune): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "nextRune",
+      "qualified_name": "cjmustache.Parser.nextRune",
+      "owner": "cjmustache.Parser",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "nextRune(): ? Rune",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "getRunesFromInputStream",
+      "qualified_name": "cjmustache.Parser.getRunesFromInputStream",
+      "owner": "cjmustache.Parser",
+      "modifiers": [
+        "private"
+      ],
+      "signature": "getRunesFromInputStream(sourse: InputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.Accumlator.init",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(compiler: Compiler, topLevel: Bool)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addTextSegment",
+      "qualified_name": "cjmustache.Accumlator.addTextSegment",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "addTextSegment(text: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addTagSegment",
+      "qualified_name": "cjmustache.Accumlator.addTagSegment",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "addTagSegment(accum: StringBuilder, tagLine: Int64): Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addFauxSegment",
+      "qualified_name": "cjmustache.Accumlator.addFauxSegment",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "addFauxSegment(): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "finish",
+      "qualified_name": "cjmustache.Accumlator.finish",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "open",
+        "public"
+      ],
+      "signature": "finish(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addCloseSectionSegment",
+      "qualified_name": "cjmustache.Accumlator.addCloseSectionSegment",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "open",
+        "protected"
+      ],
+      "signature": "addCloseSectionSegment(tag: String, line: Int64): Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "requireNoNewlines",
+      "qualified_name": "cjmustache.Accumlator.requireNoNewlines",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "requireNoNewlines(tag: String, line: Int64): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "requireSameName",
+      "qualified_name": "cjmustache.Accumlator.requireSameName",
+      "owner": "cjmustache.Accumlator",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "requireSameName(name1: String, name2: String, line: Int64): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "SectionSegmentAccumlator",
+      "qualified_name": "cjmustache.SectionSegmentAccumlator.SectionSegmentAccumlator",
+      "owner": "cjmustache.SectionSegmentAccumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "SectionSegmentAccumlator(compiler: Compiler, topLevel: Bool, outer: Accumlator, tag1: String, tagLine: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "finish",
+      "qualified_name": "cjmustache.SectionSegmentAccumlator.finish",
+      "owner": "cjmustache.SectionSegmentAccumlator",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "finish(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addCloseSectionSegment",
+      "qualified_name": "cjmustache.SectionSegmentAccumlator.addCloseSectionSegment",
+      "owner": "cjmustache.SectionSegmentAccumlator",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "addCloseSectionSegment(itag: String, line: Int64): Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "ParentTemplateSegmentAccumlator",
+      "qualified_name": "cjmustache.ParentTemplateSegmentAccumlator.ParentTemplateSegmentAccumlator",
+      "owner": "cjmustache.ParentTemplateSegmentAccumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "ParentTemplateSegmentAccumlator(compiler: Compiler, topLevel: Bool, outer: Accumlator, tag1: String, tagLine: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "finish",
+      "qualified_name": "cjmustache.ParentTemplateSegmentAccumlator.finish",
+      "owner": "cjmustache.ParentTemplateSegmentAccumlator",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "finish(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addCloseSectionSegment",
+      "qualified_name": "cjmustache.ParentTemplateSegmentAccumlator.addCloseSectionSegment",
+      "owner": "cjmustache.ParentTemplateSegmentAccumlator",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "addCloseSectionSegment(itag: String, line: Int64): Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "BlockSegmentAccumlator",
+      "qualified_name": "cjmustache.BlockSegmentAccumlator.BlockSegmentAccumlator",
+      "owner": "cjmustache.BlockSegmentAccumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "BlockSegmentAccumlator(compiler: Compiler, topLevel: Bool, outer: Accumlator, tag1: String, tagLine: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "finish",
+      "qualified_name": "cjmustache.BlockSegmentAccumlator.finish",
+      "owner": "cjmustache.BlockSegmentAccumlator",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "finish(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addCloseSectionSegment",
+      "qualified_name": "cjmustache.BlockSegmentAccumlator.addCloseSectionSegment",
+      "owner": "cjmustache.BlockSegmentAccumlator",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "addCloseSectionSegment(itag: String, line: Int64): Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "InvertedSegmentAccumlator",
+      "qualified_name": "cjmustache.InvertedSegmentAccumlator.InvertedSegmentAccumlator",
+      "owner": "cjmustache.InvertedSegmentAccumlator",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "InvertedSegmentAccumlator(compiler: Compiler, topLevel: Bool, outer: Accumlator, tag1: String, tagLine: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "finish",
+      "qualified_name": "cjmustache.InvertedSegmentAccumlator.finish",
+      "owner": "cjmustache.InvertedSegmentAccumlator",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "finish(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addCloseSectionSegment",
+      "qualified_name": "cjmustache.InvertedSegmentAccumlator.addCloseSectionSegment",
+      "owner": "cjmustache.InvertedSegmentAccumlator",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "addCloseSectionSegment(itag: String, line: Int64): Accumlator",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStaches",
+      "qualified_name": "cjmustache.Delims.isStaches",
+      "owner": "cjmustache.Delims",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "isStaches(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "updateDelims",
+      "qualified_name": "cjmustache.Delims.updateDelims",
+      "owner": "cjmustache.Delims",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "updateDelims(dtext: String): Delims",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "addTag",
+      "qualified_name": "cjmustache.Delims.addTag",
+      "owner": "cjmustache.Delims",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "addTag(prefix: Rune, name: String, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "copy",
+      "qualified_name": "cjmustache.Delims.copy",
+      "owner": "cjmustache.Delims",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "copy(): Delims",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "errmsg",
+      "qualified_name": "cjmustache.Delims.errmsg",
+      "owner": "cjmustache.Delims",
+      "modifiers": [
+        "private",
+        "static"
+      ],
+      "signature": "errmsg(dtext: String): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "format",
+      "qualified_name": "cjmustache.Formatter.format",
+      "owner": "cjmustache.Formatter",
+      "modifiers": [],
+      "signature": "format(value: DataModel): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "get",
+      "qualified_name": "cjmustache.VariableFetcher.get",
+      "owner": "cjmustache.VariableFetcher",
+      "modifiers": [],
+      "signature": "get(ctx: DataModel, name: String): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "escape",
+      "qualified_name": "cjmustache.Escaper.escape",
+      "owner": "cjmustache.Escaper",
+      "modifiers": [],
+      "signature": "escape(raw: String): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "escape",
+      "qualified_name": "cjmustache.Escaper.escape",
+      "owner": "cjmustache.Escaper",
+      "modifiers": [],
+      "signature": "escape(stringBuilder: ? StringBuilder, out: ? OutputStream, raw: String): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.Escaper.toString",
+      "owner": "cjmustache.Escaper",
+      "modifiers": [],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "getTemplate",
+      "qualified_name": "cjmustache.TemplateLoader.getTemplate",
+      "owner": "cjmustache.TemplateLoader",
+      "modifiers": [],
+      "signature": "getTemplate(name: String): InputStream",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visitText",
+      "qualified_name": "cjmustache.Visitor.visitText",
+      "owner": "cjmustache.Visitor",
+      "modifiers": [],
+      "signature": "visitText(text: String): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visitVariable",
+      "qualified_name": "cjmustache.Visitor.visitVariable",
+      "owner": "cjmustache.Visitor",
+      "modifiers": [],
+      "signature": "visitVariable(name: String): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visitInclude",
+      "qualified_name": "cjmustache.Visitor.visitInclude",
+      "owner": "cjmustache.Visitor",
+      "modifiers": [],
+      "signature": "visitInclude(name: String): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visitParent",
+      "qualified_name": "cjmustache.Visitor.visitParent",
+      "owner": "cjmustache.Visitor",
+      "modifiers": [],
+      "signature": "visitParent(_: String): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visitBlock",
+      "qualified_name": "cjmustache.Visitor.visitBlock",
+      "owner": "cjmustache.Visitor",
+      "modifiers": [],
+      "signature": "visitBlock(_: String): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visitSection",
+      "qualified_name": "cjmustache.Visitor.visitSection",
+      "owner": "cjmustache.Visitor",
+      "modifiers": [],
+      "signature": "visitSection(name: String): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visitInvertedSection",
+      "qualified_name": "cjmustache.Visitor.visitInvertedSection",
+      "owner": "cjmustache.Visitor",
+      "modifiers": [],
+      "signature": "visitInvertedSection(name: String): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "createFetcher",
+      "qualified_name": "cjmustache.Collector.createFetcher",
+      "owner": "cjmustache.Collector",
+      "modifiers": [],
+      "signature": "createFetcher(ctx: DataModel, name: String): ? VariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "createFetcherCache",
+      "qualified_name": "cjmustache.Collector.createFetcherCache",
+      "owner": "cjmustache.Collector",
+      "modifiers": [],
+      "signature": "createFetcherCache(): ConcurrentHashMap String VariableFetcher",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "NamedSegment",
+      "qualified_name": "cjmustache.NamedSegment.NamedSegment",
+      "owner": "cjmustache.NamedSegment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "NamedSegment(_name: String, _line: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "serialize",
+      "qualified_name": "cjmustache.NamedSegment.serialize",
+      "owner": "cjmustache.NamedSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "serialize(): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.NamedSegment.toString",
+      "owner": "cjmustache.NamedSegment",
+      "modifiers": [
+        "open",
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.VariableSegment.init",
+      "owner": "cjmustache.VariableSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(name: String, line: Int64, formatter: Formatter, escaper: Escaper)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.VariableSegment.execute",
+      "owner": "cjmustache.VariableSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(tmpl: Template, ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.VariableSegment.decompile",
+      "owner": "cjmustache.VariableSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(delims: Delims, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.VariableSegment.visit",
+      "owner": "cjmustache.VariableSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.VariableSegment.indent",
+      "owner": "cjmustache.VariableSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "indent(_: String, _: Bool, _: Bool): VariableSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.VariableSegment.isStandalone",
+      "owner": "cjmustache.VariableSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandalone()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.VariableSegment.toString",
+      "owner": "cjmustache.VariableSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "firstLeadsBlank",
+      "qualified_name": "cjmustache.StandaloneSection.firstLeadsBlank",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "firstLeadsBlank(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "trimFirstBlank",
+      "qualified_name": "cjmustache.StandaloneSection.trimFirstBlank",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "trimFirstBlank(): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "lastTrailsBlank",
+      "qualified_name": "cjmustache.StandaloneSection.lastTrailsBlank",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "lastTrailsBlank(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "trimLastBlank",
+      "qualified_name": "cjmustache.StandaloneSection.trimLastBlank",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "trimLastBlank(): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandaloneEnd",
+      "qualified_name": "cjmustache.StandaloneSection.isStandaloneEnd",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "isStandaloneEnd(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandaloneStart",
+      "qualified_name": "cjmustache.StandaloneSection.isStandaloneStart",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "isStandaloneStart(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "standaloneStart",
+      "qualified_name": "cjmustache.StandaloneSection.standaloneStart",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "standaloneStart(standaloneStart: Bool): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "standaloneEnd",
+      "qualified_name": "cjmustache.StandaloneSection.standaloneEnd",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "standaloneEnd(standaloneEnd: Bool): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "segs",
+      "qualified_name": "cjmustache.StandaloneSection.segs",
+      "owner": "cjmustache.StandaloneSection",
+      "modifiers": [],
+      "signature": "segs(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "replaceBlocks",
+      "qualified_name": "cjmustache.BlockReplaceable.replaceBlocks",
+      "owner": "cjmustache.BlockReplaceable",
+      "modifiers": [],
+      "signature": "replaceBlocks(blocks: HashMap String BlockSegment): Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.AbstractSectionSegment.init",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "init(compiler: Compiler, name: String, segs: Array Segment, line: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.AbstractSectionSegment.init",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "init(original: AbstractSectionSegment, segs: Array Segment)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "executeSegs",
+      "qualified_name": "cjmustache.AbstractSectionSegment.executeSegs",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "executeSegs(tmpl: Template, ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.AbstractSectionSegment.indent",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "indent(indent: String, first: Bool, last: Bool): AbstractSectionSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.AbstractSectionSegment.isStandalone",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandalone(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandaloneStart",
+      "qualified_name": "cjmustache.AbstractSectionSegment.isStandaloneStart",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandaloneStart(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandaloneEnd",
+      "qualified_name": "cjmustache.AbstractSectionSegment.isStandaloneEnd",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandaloneEnd(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "standaloneStart",
+      "qualified_name": "cjmustache.AbstractSectionSegment.standaloneStart",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "standaloneStart(standaloneStart: Bool): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "standaloneEnd",
+      "qualified_name": "cjmustache.AbstractSectionSegment.standaloneEnd",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "standaloneEnd(standaloneEnd: Bool): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "segs",
+      "qualified_name": "cjmustache.AbstractSectionSegment.segs",
+      "owner": "cjmustache.AbstractSectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "segs(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.SectionSegment.init",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(compiler: Compiler, name: String, segs: Array Segment, line: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.SectionSegment.init",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(original: SectionSegment, segs: Array Segment)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.SectionSegment.execute",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(tmpl: Template, ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.SectionSegment.decompile",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(delims: Delims, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.SectionSegment.visit",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.SectionSegment.indent",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "indent(indent: String, first: Bool, last: Bool): SectionSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "replaceBlocks",
+      "qualified_name": "cjmustache.SectionSegment.replaceBlocks",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "replaceBlocks(blocks: HashMap String BlockSegment): SectionSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.SectionSegment.toString",
+      "owner": "cjmustache.SectionSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.BlockSegment.init",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(compiler: Compiler, name: String, segs: Array Segment, line: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.BlockSegment.init",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(original: BlockSegment, segs: Array Segment)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.BlockSegment.execute",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(tmpl: Template, ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.BlockSegment.decompile",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(delims: Delims, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.BlockSegment.visit",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.BlockSegment.indent",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "indent(indent: String, first: Bool, last: Bool): BlockSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "replaceBlocks",
+      "qualified_name": "cjmustache.BlockSegment.replaceBlocks",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "replaceBlocks(blocks: HashMap String BlockSegment): BlockSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.BlockSegment.toString",
+      "owner": "cjmustache.BlockSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.AbstractPartialSegment.init",
+      "owner": "cjmustache.AbstractPartialSegment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "init(compiler: Compiler, name: String, line: Int64, indent: String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.AbstractPartialSegment.execute",
+      "owner": "cjmustache.AbstractPartialSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(_: Template, ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "getTemplate",
+      "qualified_name": "cjmustache.AbstractPartialSegment.getTemplate",
+      "owner": "cjmustache.AbstractPartialSegment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "getTemplate(): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "_loadTemplate",
+      "qualified_name": "cjmustache.AbstractPartialSegment._loadTemplate",
+      "owner": "cjmustache.AbstractPartialSegment",
+      "modifiers": [
+        "open",
+        "protected"
+      ],
+      "signature": "_loadTemplate(): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.AbstractPartialSegment.isStandalone",
+      "owner": "cjmustache.AbstractPartialSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "isStandalone(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.IncludedTemplateSegment.init",
+      "owner": "cjmustache.IncludedTemplateSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(compiler: Compiler, name: String, line: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.IncludedTemplateSegment.init",
+      "owner": "cjmustache.IncludedTemplateSegment",
+      "modifiers": [
+        "private"
+      ],
+      "signature": "init(compiler: Compiler, name: String, line: Int64, indent: String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.IncludedTemplateSegment.decompile",
+      "owner": "cjmustache.IncludedTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(deilms: Delims, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.IncludedTemplateSegment.visit",
+      "owner": "cjmustache.IncludedTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.IncludedTemplateSegment.indent",
+      "owner": "cjmustache.IncludedTemplateSegment",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "indent(indent: String, _: Bool, _: Bool): IncludedTemplateSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.IncludedTemplateSegment.toString",
+      "owner": "cjmustache.IncludedTemplateSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.IncludedTemplateSegment.isStandalone",
+      "owner": "cjmustache.IncludedTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandalone(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.ParentTemplateSegment.init",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(compiler: Compiler, name: String, segs: Array Segment, line: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.ParentTemplateSegment.init",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "private"
+      ],
+      "signature": "init(compiler: Compiler, name: String, segs: Array Segment, line: Int64, indent: String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.ParentTemplateSegment.init",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "private"
+      ],
+      "signature": "init(original: ParentTemplateSegment, segs: Array Segment, indent: String, blocks: HashMap String BlockSegment)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "removeNonBlocks",
+      "qualified_name": "cjmustache.ParentTemplateSegment.removeNonBlocks",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "private",
+        "static"
+      ],
+      "signature": "removeNonBlocks(segs: Array Segment): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.ParentTemplateSegment.decompile",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(delims: Delims, into: StringBuilder)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.ParentTemplateSegment.visit",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.ParentTemplateSegment.indent",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "indent(indent: String, _: Bool, _: Bool): ParentTemplateSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "_loadTemplate",
+      "qualified_name": "cjmustache.ParentTemplateSegment._loadTemplate",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "_loadTemplate(): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "lastTrailsBlank",
+      "qualified_name": "cjmustache.ParentTemplateSegment.lastTrailsBlank",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "lastTrailsBlank(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "trimLastBlank",
+      "qualified_name": "cjmustache.ParentTemplateSegment.trimLastBlank",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "trimLastBlank(): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "replaceBlocks",
+      "qualified_name": "cjmustache.ParentTemplateSegment.replaceBlocks",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "replaceBlocks(blocks: HashMap String BlockSegment): ParentTemplateSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "segs",
+      "qualified_name": "cjmustache.ParentTemplateSegment.segs",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "segs(): Array Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.ParentTemplateSegment.isStandalone",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandalone(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandaloneStart",
+      "qualified_name": "cjmustache.ParentTemplateSegment.isStandaloneStart",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandaloneStart(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandaloneEnd",
+      "qualified_name": "cjmustache.ParentTemplateSegment.isStandaloneEnd",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandaloneEnd(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "standaloneStart",
+      "qualified_name": "cjmustache.ParentTemplateSegment.standaloneStart",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "standaloneStart(standaloneStart: Bool): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "standaloneEnd",
+      "qualified_name": "cjmustache.ParentTemplateSegment.standaloneEnd",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "standaloneEnd(standaloneEnd: Bool): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.ParentTemplateSegment.toString",
+      "owner": "cjmustache.ParentTemplateSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.InvertedSegment.init",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(compiler: Compiler, name: String, segs: Array Segment, line: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.InvertedSegment.init",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(original: InvertedSegment, segs: Array Segment)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.InvertedSegment.execute",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(tmpl: Template, ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.InvertedSegment.decompile",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(delims: Delims, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.InvertedSegment.visit",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.InvertedSegment.indent",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "protected",
+        "override"
+      ],
+      "signature": "indent(indent: String, first: Bool, last: Bool): InvertedSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "replaceBlocks",
+      "qualified_name": "cjmustache.InvertedSegment.replaceBlocks",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "replaceBlocks(blocks: HashMap String BlockSegment): InvertedSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.InvertedSegment.toString",
+      "owner": "cjmustache.InvertedSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.FauxSegment.execute",
+      "owner": "cjmustache.FauxSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(_: Template, _: Context, _: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.FauxSegment.decompile",
+      "owner": "cjmustache.FauxSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(_: Delims, _: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.FauxSegment.visit",
+      "owner": "cjmustache.FauxSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(_: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.FauxSegment.indent",
+      "owner": "cjmustache.FauxSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "indent(_: String, _: Bool, _: Bool): FauxSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.FauxSegment.isStandalone",
+      "owner": "cjmustache.FauxSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandalone(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "ToString",
+      "qualified_name": "cjmustache.FauxSegment.ToString",
+      "owner": "cjmustache.FauxSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "ToString()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "StringSegment",
+      "qualified_name": "cjmustache.StringSegment.StringSegment",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "StringSegment(_text: String, _leadBlank: Int64, _trailBlank: Int64, _first: Bool)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.StringSegment.init",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(text: String, first: Bool)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "leadsBlank",
+      "qualified_name": "cjmustache.StringSegment.leadsBlank",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "leadsBlank(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "trailsBlank",
+      "qualified_name": "cjmustache.StringSegment.trailsBlank",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "trailsBlank(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "trimLeadBlank",
+      "qualified_name": "cjmustache.StringSegment.trimLeadBlank",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "trimLeadBlank(): StringSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "trimTrailBlank",
+      "qualified_name": "cjmustache.StringSegment.trimTrailBlank",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "trimTrailBlank(): StringSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.StringSegment.indent",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [],
+      "signature": "indent(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.StringSegment.indent",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "indent(indent: String, first: Bool, last: Bool): StringSegment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.StringSegment.isStandalone",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "isStandalone(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.StringSegment.execute",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(_: Template, _: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.StringSegment.decompile",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decompile(_: Delims, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.StringSegment.visit",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.StringSegment.toString",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "reindent",
+      "qualified_name": "cjmustache.StringSegment.reindent",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "private",
+        "static"
+      ],
+      "signature": "reindent(input: String, indent: String, first: Bool, last: Bool): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "blankPos",
+      "qualified_name": "cjmustache.StringSegment.blankPos",
+      "owner": "cjmustache.StringSegment",
+      "modifiers": [
+        "private",
+        "static"
+      ],
+      "signature": "blankPos(text: String, leading: Bool, first: Bool): Int64",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "equal",
+      "qualified_name": "cjmustache.equal",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "equal(segs: Array T): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "_toString",
+      "qualified_name": "cjmustache._toString",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "_toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "insert",
+      "qualified_name": "cjmustache.insert",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "insert(index: Int64, r: Rune)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "replace",
+      "qualified_name": "cjmustache.replace",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "replace(l: Int64, r: Int64, s: String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.toString",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "mustache.cj",
+      "kind": "method",
+      "name": "slice",
+      "qualified_name": "cjmustache.slice",
+      "owner": "cjmustache",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "slice(begin!: Int64, end!: Int64): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.MustacheException.init",
+      "owner": "cjmustache.MustacheException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(message: String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.MustacheException.init",
+      "owner": "cjmustache.MustacheException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(cause: Exception)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.MustacheException.init",
+      "owner": "cjmustache.MustacheException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(message: String, cause: Exception)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.ExceptionContext.init",
+      "owner": "cjmustache.ExceptionContext",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(message: String, key: String, lineNo: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.ExceptionContext.init",
+      "owner": "cjmustache.ExceptionContext",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(message: String, key: String, lineNo: Int64, cause: Exception)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.MustacheParseException.init",
+      "owner": "cjmustache.MustacheParseException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(message: String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.MustacheParseException.init",
+      "owner": "cjmustache.MustacheParseException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(message: String, lineNo: Int64)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.UncheckedIOException.init",
+      "owner": "cjmustache.UncheckedIOException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "method",
+      "name": "getClassName",
+      "qualified_name": "cjmustache.UncheckedIOException.getClassName",
+      "owner": "cjmustache.UncheckedIOException",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "getClassName(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.UnInplementException.init",
+      "owner": "cjmustache.UnInplementException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "method",
+      "name": "getClassName",
+      "qualified_name": "cjmustache.UnInplementException.getClassName",
+      "owner": "cjmustache.UnInplementException",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "getClassName(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.ShouldNotReachHereException.init",
+      "owner": "cjmustache.ShouldNotReachHereException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init()",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "method",
+      "name": "getClassName",
+      "qualified_name": "cjmustache.ShouldNotReachHereException.getClassName",
+      "owner": "cjmustache.ShouldNotReachHereException",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "getClassName(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "constructor",
+      "name": "init",
+      "qualified_name": "cjmustache.RuntimeException.init",
+      "owner": "cjmustache.RuntimeException",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "init(e: Exception)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "my_exception.cj",
+      "kind": "method",
+      "name": "getClassName",
+      "qualified_name": "cjmustache.RuntimeException.getClassName",
+      "owner": "cjmustache.RuntimeException",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "getClassName(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "constructor",
+      "name": "Template",
+      "qualified_name": "cjmustache.Template.Template",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "Template(_segs: Array Segment, _compiler: Compiler)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Template.execute",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(out: OutputStream, context: DataModel): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Template.execute",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(context: DataModel): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Template.execute",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(context: DataModel, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Template.execute",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(context: DataModel, parentContext: DataModel, out: OutputStream)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "executeSegs",
+      "qualified_name": "cjmustache.Template.executeSegs",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "executeSegs(ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.Template.indent",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "indent(indent: String): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "replaceBlocks",
+      "qualified_name": "cjmustache.Template.replaceBlocks",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "replaceBlocks(blocks: HashMap String BlockSegment): Template",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "createFragment",
+      "qualified_name": "cjmustache.Template.createFragment",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "createFragment(segs: Array Segment, currentCtx: Context): Fragment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.Template.visit",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "visit(visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "getValue",
+      "qualified_name": "cjmustache.Template.getValue",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "getValue(ctx: Context, name: String, line: Int64, missingIsNull: Bool): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "getCompoundValue",
+      "qualified_name": "cjmustache.Template.getCompoundValue",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "getCompoundValue(ctx: Context, name: String, line: Int64, missingIsNull: Bool): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "getSectionValue",
+      "qualified_name": "cjmustache.Template.getSectionValue",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "getSectionValue(ctx: Context, name: String, line: Int64): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "getValueOrDefault",
+      "qualified_name": "cjmustache.Template.getValueOrDefault",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "getValueOrDefault(ctx: Context, name: String, line: Int64): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "getValueIn",
+      "qualified_name": "cjmustache.Template.getValueIn",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "getValueIn(data: DataModel, name: String, line: Int64): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "checkForMissing",
+      "qualified_name": "cjmustache.Template.checkForMissing",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "checkForMissing(name: String, line: Int64, missingIsNull: Bool, value: DataModel): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "isThisName",
+      "qualified_name": "cjmustache.Template.isThisName",
+      "owner": "cjmustache.Template",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "isThisName(name: String): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "get",
+      "qualified_name": "cjmustache.NoneVariableFetcher.get",
+      "owner": "cjmustache.NoneVariableFetcher",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "get(_: DataModel, _: String): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "constructor",
+      "name": "Context",
+      "qualified_name": "cjmustache.Context.Context",
+      "owner": "cjmustache.Context",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "Context(data: DataModel, parent: ? Context, index: Int64, onFirst: Bool, onLast: Bool)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "next",
+      "qualified_name": "cjmustache.Context.next",
+      "owner": "cjmustache.Context",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "next(data: DataModel): Context",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "next",
+      "qualified_name": "cjmustache.Context.next",
+      "owner": "cjmustache.Context",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "next(data: DataModel, index: Int64, onFirst: Bool, onLast: Bool): Context",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Segment.execute",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "protected",
+        "open"
+      ],
+      "signature": "execute(tpml: Template, ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "decompile",
+      "qualified_name": "cjmustache.Segment.decompile",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "protected",
+        "open"
+      ],
+      "signature": "decompile(delims: Delims, into: StringBuilder): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "visit",
+      "qualified_name": "cjmustache.Segment.visit",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "protected",
+        "open"
+      ],
+      "signature": "visit(Visitor: Visitor): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "indent",
+      "qualified_name": "cjmustache.Segment.indent",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "protected",
+        "open"
+      ],
+      "signature": "indent(indent: String, first: Bool, last: Bool): Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "isStandalone",
+      "qualified_name": "cjmustache.Segment.isStandalone",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "protected",
+        "open"
+      ],
+      "signature": "isStandalone(): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "write",
+      "qualified_name": "cjmustache.Segment.write",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "protected",
+        "open"
+      ],
+      "signature": "write(out: OutputStream, data: String): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "escape",
+      "qualified_name": "cjmustache.Segment.escape",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "protected",
+        "static"
+      ],
+      "signature": "escape(out: OutputStream, data: String, escape: Escaper): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.Segment.toString",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "open",
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "serialize",
+      "qualified_name": "cjmustache.Segment.serialize",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "open",
+        "public"
+      ],
+      "signature": "serialize(): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "deserialize",
+      "qualified_name": "cjmustache.Segment.deserialize",
+      "owner": "cjmustache.Segment",
+      "modifiers": [
+        "public",
+        "static"
+      ],
+      "signature": "deserialize(_: DataModel): Segment",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "constructor",
+      "name": "Key",
+      "qualified_name": "cjmustache.Key.Key",
+      "owner": "cjmustache.Key",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "Key(dm: DataModel, name: String)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "hashCode",
+      "qualified_name": "cjmustache.Key.hashCode",
+      "owner": "cjmustache.Key",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "hashCode(): Int64",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "equals",
+      "qualified_name": "cjmustache.Key.equals",
+      "owner": "cjmustache.Key",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "equals(other: Key): Bool",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "toString",
+      "qualified_name": "cjmustache.Key.toString",
+      "owner": "cjmustache.Key",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "toString(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "getDataModelType",
+      "qualified_name": "cjmustache.Key.getDataModelType",
+      "owner": "cjmustache.Key",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "getDataModelType(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "constructor",
+      "name": "TemplateFragment",
+      "qualified_name": "cjmustache.TemplateFragment.TemplateFragment",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "protected"
+      ],
+      "signature": "TemplateFragment(segs: Array Segment, currentCtx: Context, tmpl: Template, compiler: Compiler)",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.TemplateFragment.execute",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.TemplateFragment.execute",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "execute(context: DataModel, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "executeTemplate",
+      "qualified_name": "cjmustache.TemplateFragment.executeTemplate",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "executeTemplate(tmpl: Template, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "context",
+      "qualified_name": "cjmustache.TemplateFragment.context",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "context(): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "context",
+      "qualified_name": "cjmustache.TemplateFragment.context",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "context(n: Int64): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "decomplie",
+      "qualified_name": "cjmustache.TemplateFragment.decomplie",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "public",
+        "override"
+      ],
+      "signature": "decomplie(into: StringBuilder): StringBuilder",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "context",
+      "qualified_name": "cjmustache.TemplateFragment.context",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "private"
+      ],
+      "signature": "context(ctx: ? Context, n: Int64): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.TemplateFragment.execute",
+      "owner": "cjmustache.TemplateFragment",
+      "modifiers": [
+        "private"
+      ],
+      "signature": "execute(ctx: Context, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Fragment.execute",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Fragment.execute",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(context: DataModel, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "executeTemplate",
+      "qualified_name": "cjmustache.Fragment.executeTemplate",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "executeTemplate(tmpl: Template, out: OutputStream): Unit",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Fragment.execute",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "execute",
+      "qualified_name": "cjmustache.Fragment.execute",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "execute(context: DataModel): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "context",
+      "qualified_name": "cjmustache.Fragment.context",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "context(): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "context",
+      "qualified_name": "cjmustache.Fragment.context",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "context(n: Int64): DataModel",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "decomplie",
+      "qualified_name": "cjmustache.Fragment.decomplie",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "decomplie(): String",
+      "line": null
+    },
+    {
+      "package": "cjmustache",
+      "file": "template.cj",
+      "kind": "method",
+      "name": "decomplie",
+      "qualified_name": "cjmustache.Fragment.decomplie",
+      "owner": "cjmustache.Fragment",
+      "modifiers": [
+        "public"
+      ],
+      "signature": "decomplie(into: StringBuilder): StringBuilder",
+      "line": null
+    }
+  ],
+  "issues": []
+}

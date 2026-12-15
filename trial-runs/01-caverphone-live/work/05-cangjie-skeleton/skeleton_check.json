@@ -1,0 +1,23 @@
+{
+  "status": "partial",
+  "checked_members": 20,
+  "required_members": 14,
+  "slots": 10,
+  "blocked": [
+    "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#createStringEncoder()",
+    "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testCaverphoneRevisitedCommonCodeAT1111()",
+    "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testEndMb()",
+    "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testIsCaverphoneEquals()",
+    "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testSpecificationV1Examples()",
+    "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testWikipediaExamples()",
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeEmpty()",
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeNull()",
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeWithInvalidObject()",
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testLocaleIndependence()",
+    "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testIsCaverphoneEquals()",
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeNull()",
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeWithInvalidObject()",
+    "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testLocaleIndependence()"
+  ],
+  "errors": []
+}

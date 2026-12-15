@@ -1,0 +1,20 @@
+[
+  {
+    "class_name": "Caverphone1Test",
+    "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+    "source_file": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+    "target_file": "Caverphone1Test_test.cj",
+    "packet": "D:\\cangjie-skeleton-translator-submit\\trial-runs\\01-caverphone-live\\work\\05-cangjie-skeleton\\packets\\Caverphone1Test_skeleton_packet.md",
+    "response": "D:\\cangjie-skeleton-translator-submit\\trial-runs\\01-caverphone-live\\work\\05-cangjie-skeleton\\responses\\Caverphone1Test_skeleton_response.json",
+    "item_count": 10
+  },
+  {
+    "class_name": "Caverphone2Test",
+    "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+    "source_file": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+    "target_file": "Caverphone2Test_test.cj",
+    "packet": "D:\\cangjie-skeleton-translator-submit\\trial-runs\\01-caverphone-live\\work\\05-cangjie-skeleton\\packets\\Caverphone2Test_skeleton_packet.md",
+    "response": "D:\\cangjie-skeleton-translator-submit\\trial-runs\\01-caverphone-live\\work\\05-cangjie-skeleton\\responses\\Caverphone2Test_skeleton_response.json",
+    "item_count": 14
+  }
+]

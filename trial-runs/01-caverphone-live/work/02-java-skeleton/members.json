@@ -1,0 +1,1982 @@
+{
+  "schema_version": "1.0",
+  "tool": "week7-java-test-skeleton-extractor",
+  "java_language_level": 17,
+  "parser": "JDK javac Tree API; parse only, no symbol attribution",
+  "offset_unit": "UTF-16 code units; end offsets exclusive; line/column 1-based",
+  "input_root": "D:\\cj-platform\\benchmarks\\projects\\06-caverphone\\input\\java",
+  "summary": {
+    "files": 3,
+    "classes": 3,
+    "members": 26,
+    "roles": {
+      "field": 1,
+      "helper": 7,
+      "test": 18
+    },
+    "errors": 0
+  },
+  "files": [
+    {
+      "source_file": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+      "original_file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+      "source_sha256": "daeb1e09163b87db8cd85c440f781ce916f2565118f9882459e8667c7c24de82",
+      "skeleton_file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+      "skeleton_sha256": "c1bd1397c611d7e7f44dd26483158bdfde083d9a46875ac431cc8ec2835b439e",
+      "status": "extracted",
+      "package": "org.apache.commons.codec",
+      "imports": [
+        "static org.junit.jupiter.api.Assertions.assertEquals",
+        "static org.junit.jupiter.api.Assertions.assertThrows",
+        "static org.junit.jupiter.api.Assertions.fail",
+        "java.util.Locale",
+        "org.junit.jupiter.api.Test"
+      ],
+      "members": 10,
+      "replaced_bodies": 8
+    },
+    {
+      "source_file": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+      "original_file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+      "source_sha256": "ec53c2c73bd385c37b2e7352a91bc5e2429e09eaaac079ba8691099f2e0936f3",
+      "skeleton_file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+      "skeleton_sha256": "066b1d3b0fb95980a8e5d44563da1d79baeb509a84f0c4073e7889a7228316b8",
+      "status": "extracted",
+      "package": "org.apache.commons.codec.language",
+      "imports": [
+        "static org.junit.jupiter.api.Assertions.assertFalse",
+        "static org.junit.jupiter.api.Assertions.assertTrue",
+        "org.apache.commons.codec.AbstractStringEncoderTest",
+        "org.apache.commons.codec.EncoderException",
+        "org.junit.jupiter.api.Test"
+      ],
+      "members": 6,
+      "replaced_bodies": 6
+    },
+    {
+      "source_file": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+      "original_file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+      "source_sha256": "5378b0f1bb1872fbbc3c1ddb0d41b0b1680b850c2a55578e947eea45f65fd366",
+      "skeleton_file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+      "skeleton_sha256": "524242060595145423e1f99e35a0cd5802b2a2beaefbc8c57f4c153d89cf13b6",
+      "status": "extracted",
+      "package": "org.apache.commons.codec.language",
+      "imports": [
+        "static org.junit.jupiter.api.Assertions.assertFalse",
+        "static org.junit.jupiter.api.Assertions.assertTrue",
+        "org.apache.commons.codec.AbstractStringEncoderTest",
+        "org.apache.commons.codec.EncoderException",
+        "org.junit.jupiter.api.Test"
+      ],
+      "members": 10,
+      "replaced_bodies": 10
+    }
+  ],
+  "classes": [
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "AbstractStringEncoderTest",
+      "qualified_name": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "kind": "CLASS",
+      "superclass": null,
+      "annotations": [],
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1085,
+        "end_offset_utf16_exclusive": 3840,
+        "start_line": 30,
+        "start_column": 1,
+        "end_line": 108,
+        "end_column": 1
+      },
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1085,
+        "end_offset_utf16_exclusive": 2518,
+        "start_line": 30,
+        "start_column": 1,
+        "end_line": 71,
+        "end_column": 1
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test",
+      "name": "Caverphone1Test",
+      "qualified_name": "org.apache.commons.codec.language.Caverphone1Test",
+      "kind": "CLASS",
+      "superclass": "AbstractStringEncoderTest",
+      "annotations": [],
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1143,
+        "end_offset_utf16_exclusive": 3494,
+        "start_line": 30,
+        "start_column": 1,
+        "end_line": 104,
+        "end_column": 1
+      },
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1143,
+        "end_offset_utf16_exclusive": 2958,
+        "start_line": 30,
+        "start_column": 1,
+        "end_line": 84,
+        "end_column": 1
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test",
+      "name": "Caverphone2Test",
+      "qualified_name": "org.apache.commons.codec.language.Caverphone2Test",
+      "kind": "CLASS",
+      "superclass": "AbstractStringEncoderTest",
+      "annotations": [],
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1143,
+        "end_offset_utf16_exclusive": 9514,
+        "start_line": 30,
+        "start_column": 1,
+        "end_line": 357,
+        "end_column": 1
+      },
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1143,
+        "end_offset_utf16_exclusive": 3914,
+        "start_line": 30,
+        "start_column": 1,
+        "end_line": 109,
+        "end_column": 1
+      }
+    }
+  ],
+  "members": [
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#field:stringEncoder",
+      "kind": "field",
+      "role": "field",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "stringEncoder",
+      "type": "T",
+      "declaration": "protected T stringEncoder = this.createStringEncoder();",
+      "initializer": "this.createStringEncoder()",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1165,
+        "end_offset_utf16_exclusive": 1220,
+        "start_line": 32,
+        "start_column": 5,
+        "end_line": 32,
+        "end_column": 59
+      },
+      "has_body": false,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1165,
+        "end_offset_utf16_exclusive": 1220,
+        "start_line": 32,
+        "start_column": 5,
+        "end_line": 32,
+        "end_column": 59
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#checkEncoding(String,String)",
+      "kind": "method",
+      "role": "helper",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "checkEncoding",
+      "parameter_types": [
+        "String",
+        "String"
+      ],
+      "parameters": [
+        "final String expected",
+        "final String source"
+      ],
+      "return_type": "void",
+      "annotations": [],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "public void checkEncoding(final String expected, final String source) throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        assertEquals(expected, this.getStringEncoder().encode(source), \"Source: \" + source);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1226,
+        "end_offset_utf16_exclusive": 1420,
+        "start_line": 34,
+        "start_column": 5,
+        "end_line": 36,
+        "end_column": 5
+      },
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1320,
+        "end_offset_utf16_exclusive": 1420,
+        "start_line": 34,
+        "start_column": 99,
+        "end_line": 36,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1226,
+        "end_offset_utf16_exclusive": 1400,
+        "start_line": 34,
+        "start_column": 5,
+        "end_line": 36,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1320,
+        "end_offset_utf16_exclusive": 1400,
+        "start_line": 34,
+        "start_column": 99,
+        "end_line": 36,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#checkEncodings(String[][])",
+      "kind": "method",
+      "role": "helper",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "checkEncodings",
+      "parameter_types": [
+        "String[][]"
+      ],
+      "parameters": [
+        "final String[][] data"
+      ],
+      "return_type": "void",
+      "annotations": [],
+      "modifiers": [
+        "protected"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "protected void checkEncodings(final String[][] data) throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        for (final String[] element : data) {\n            this.checkEncoding(element[1], element[0]);\n        }\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1426,
+        "end_offset_utf16_exclusive": 1622,
+        "start_line": 38,
+        "start_column": 5,
+        "end_line": 42,
+        "end_column": 5
+      },
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1503,
+        "end_offset_utf16_exclusive": 1622,
+        "start_line": 38,
+        "start_column": 82,
+        "end_line": 42,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1406,
+        "end_offset_utf16_exclusive": 1563,
+        "start_line": 38,
+        "start_column": 5,
+        "end_line": 40,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1483,
+        "end_offset_utf16_exclusive": 1563,
+        "start_line": 38,
+        "start_column": 82,
+        "end_line": 40,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#checkEncodingVariations(String,String[])",
+      "kind": "method",
+      "role": "helper",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "checkEncodingVariations",
+      "parameter_types": [
+        "String",
+        "String[]"
+      ],
+      "parameters": [
+        "final String expected",
+        "final String[] data"
+      ],
+      "return_type": "void",
+      "annotations": [],
+      "modifiers": [
+        "protected"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "protected void checkEncodingVariations(final String expected, final String data[]) throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        for (final String element : data) {\n            this.checkEncoding(expected, element);\n        }\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1628,
+        "end_offset_utf16_exclusive": 1847,
+        "start_line": 44,
+        "start_column": 5,
+        "end_line": 48,
+        "end_column": 5
+      },
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1735,
+        "end_offset_utf16_exclusive": 1847,
+        "start_line": 44,
+        "start_column": 112,
+        "end_line": 48,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1569,
+        "end_offset_utf16_exclusive": 1756,
+        "start_line": 42,
+        "start_column": 5,
+        "end_line": 44,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1676,
+        "end_offset_utf16_exclusive": 1756,
+        "start_line": 42,
+        "start_column": 112,
+        "end_line": 44,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#createStringEncoder()",
+      "kind": "method",
+      "role": "helper",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "createStringEncoder",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "T",
+      "annotations": [],
+      "modifiers": [
+        "protected",
+        "abstract"
+      ],
+      "throws": [],
+      "signature_source": "protected abstract T createStringEncoder();",
+      "has_body": false,
+      "original_body": null,
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1853,
+        "end_offset_utf16_exclusive": 1896,
+        "start_line": 50,
+        "start_column": 5,
+        "end_line": 50,
+        "end_column": 47
+      },
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1762,
+        "end_offset_utf16_exclusive": 1805,
+        "start_line": 46,
+        "start_column": 5,
+        "end_line": 46,
+        "end_column": 47
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#getStringEncoder()",
+      "kind": "method",
+      "role": "helper",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "getStringEncoder",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "T",
+      "annotations": [],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [],
+      "signature_source": "public T getStringEncoder() ",
+      "has_body": true,
+      "original_body": "{\n        return this.stringEncoder;\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1902,
+        "end_offset_utf16_exclusive": 1972,
+        "start_line": 52,
+        "start_column": 5,
+        "end_line": 54,
+        "end_column": 5
+      },
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1930,
+        "end_offset_utf16_exclusive": 1972,
+        "start_line": 52,
+        "start_column": 33,
+        "end_line": 54,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1811,
+        "end_offset_utf16_exclusive": 1919,
+        "start_line": 48,
+        "start_column": 5,
+        "end_line": 50,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1839,
+        "end_offset_utf16_exclusive": 1919,
+        "start_line": 48,
+        "start_column": 33,
+        "end_line": 50,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeEmpty()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "testEncodeEmpty",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "Exception"
+      ],
+      "signature_source": "@Test\n    public void testEncodeEmpty() throws Exception ",
+      "has_body": true,
+      "original_body": "{\n        final Encoder encoder = this.getStringEncoder();\n        encoder.encode(\"\");\n        encoder.encode(\" \");\n        encoder.encode(\"\\t\");\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1978,
+        "end_offset_utf16_exclusive": 2186,
+        "start_line": 56,
+        "start_column": 5,
+        "end_line": 62,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2035,
+        "end_offset_utf16_exclusive": 2186,
+        "start_line": 57,
+        "start_column": 52,
+        "end_line": 62,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1925,
+        "end_offset_utf16_exclusive": 2062,
+        "start_line": 52,
+        "start_column": 5,
+        "end_line": 55,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 1982,
+        "end_offset_utf16_exclusive": 2062,
+        "start_line": 53,
+        "start_column": 52,
+        "end_line": 55,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeNull()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "testEncodeNull",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testEncodeNull() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final StringEncoder encoder = this.getStringEncoder();\n        encoder.encode(null);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2192,
+        "end_offset_utf16_exclusive": 2355,
+        "start_line": 64,
+        "start_column": 5,
+        "end_line": 68,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2255,
+        "end_offset_utf16_exclusive": 2355,
+        "start_line": 65,
+        "start_column": 58,
+        "end_line": 68,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2068,
+        "end_offset_utf16_exclusive": 2211,
+        "start_line": 57,
+        "start_column": 5,
+        "end_line": 60,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2131,
+        "end_offset_utf16_exclusive": 2211,
+        "start_line": 58,
+        "start_column": 58,
+        "end_line": 60,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeWithInvalidObject()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "testEncodeWithInvalidObject",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "Exception"
+      ],
+      "signature_source": "@Test\n    public void testEncodeWithInvalidObject() throws Exception ",
+      "has_body": true,
+      "original_body": "{\n        final StringEncoder encoder = this.getStringEncoder();\n        assertThrows(EncoderException.class, () -> encoder.encode(Float.valueOf(3.4f)),\n                \"An exception was not thrown when we tried to encode a Float object\");\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2361,
+        "end_offset_utf16_exclusive": 2675,
+        "start_line": 70,
+        "start_column": 5,
+        "end_line": 75,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2430,
+        "end_offset_utf16_exclusive": 2675,
+        "start_line": 71,
+        "start_column": 64,
+        "end_line": 75,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2217,
+        "end_offset_utf16_exclusive": 2366,
+        "start_line": 62,
+        "start_column": 5,
+        "end_line": 65,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2286,
+        "end_offset_utf16_exclusive": 2366,
+        "start_line": 63,
+        "start_column": 64,
+        "end_line": 65,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testLocaleIndependence()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "name": "testLocaleIndependence",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "Exception"
+      ],
+      "signature_source": "@Test\n    public void testLocaleIndependence() throws Exception ",
+      "has_body": true,
+      "original_body": "{\n        final StringEncoder encoder = this.getStringEncoder();\n\n        final String[] data = { \"I\", \"i\" };\n\n        final Locale orig = Locale.getDefault();\n        final Locale[] locales = { Locale.ENGLISH, new Locale(\"tr\"), Locale.getDefault() };\n\n        try {\n            for (final String element : data) {\n                String ref = null;\n                for (int j = 0; j < locales.length; j++) {\n                    Locale.setDefault(locales[j]);\n                    if (j <= 0) {\n                        ref = encoder.encode(element);\n                    } else {\n                        String cur = null;\n                        try {\n                            cur = encoder.encode(element);\n                        } catch (final Exception e) {\n                            fail(Locale.getDefault().toString() + \": \" + e.getMessage());\n                        }\n                        assertEquals(ref, cur, Locale.getDefault().toString() + \": \");\n                    }\n                }\n            }\n        } finally {\n            Locale.setDefault(orig);\n        }\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2680,
+        "end_offset_utf16_exclusive": 3837,
+        "start_line": 76,
+        "start_column": 5,
+        "end_line": 106,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2744,
+        "end_offset_utf16_exclusive": 3837,
+        "start_line": 77,
+        "start_column": 59,
+        "end_line": 106,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2371,
+        "end_offset_utf16_exclusive": 2515,
+        "start_line": 66,
+        "start_column": 5,
+        "end_line": 69,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java",
+        "start_offset_utf16": 2435,
+        "end_offset_utf16_exclusive": 2515,
+        "start_line": 67,
+        "start_column": 59,
+        "end_line": 69,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#createStringEncoder()",
+      "kind": "method",
+      "role": "helper",
+      "owner": "org.apache.commons.codec.language.Caverphone1Test",
+      "name": "createStringEncoder",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "Caverphone1",
+      "annotations": [
+        {
+          "source": "@Override",
+          "name": "Override",
+          "resolved_candidate": null,
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "protected"
+      ],
+      "throws": [],
+      "signature_source": "@Override\n    protected Caverphone1 createStringEncoder() ",
+      "has_body": true,
+      "original_body": "{\n        return new Caverphone1();\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1226,
+        "end_offset_utf16_exclusive": 1325,
+        "start_line": 32,
+        "start_column": 5,
+        "end_line": 35,
+        "end_column": 5
+      },
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1284,
+        "end_offset_utf16_exclusive": 1325,
+        "start_line": 33,
+        "start_column": 49,
+        "end_line": 35,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1226,
+        "end_offset_utf16_exclusive": 1364,
+        "start_line": 32,
+        "start_column": 5,
+        "end_line": 35,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1284,
+        "end_offset_utf16_exclusive": 1364,
+        "start_line": 33,
+        "start_column": 49,
+        "end_line": 35,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testCaverphoneRevisitedCommonCodeAT1111()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone1Test",
+      "name": "testCaverphoneRevisitedCommonCodeAT1111",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testCaverphoneRevisitedCommonCodeAT1111() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        checkEncodingVariations(\"AT1111\", new String[]{\n            \"add\",\n            \"aid\",\n            \"at\",\n            \"art\",\n            \"eat\",\n            \"earth\",\n            \"head\",\n            \"hit\",\n            \"hot\",\n            \"hold\",\n            \"hard\",\n            \"heart\",\n            \"it\",\n            \"out\",\n            \"old\"});\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1626,
+        "end_offset_utf16_exclusive": 2069,
+        "start_line": 44,
+        "start_column": 5,
+        "end_line": 62,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1714,
+        "end_offset_utf16_exclusive": 2069,
+        "start_line": 45,
+        "start_column": 83,
+        "end_line": 62,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1665,
+        "end_offset_utf16_exclusive": 1833,
+        "start_line": 44,
+        "start_column": 5,
+        "end_line": 47,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1753,
+        "end_offset_utf16_exclusive": 1833,
+        "start_line": 45,
+        "start_column": 83,
+        "end_line": 47,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testEndMb()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone1Test",
+      "name": "testEndMb",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testEndMb() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final String[][] data = {{\"mb\", \"M11111\"}, {\"mbmb\", \"MPM111\"}};\n        checkEncodings(data);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2075,
+        "end_offset_utf16_exclusive": 2242,
+        "start_line": 64,
+        "start_column": 5,
+        "end_line": 68,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2133,
+        "end_offset_utf16_exclusive": 2242,
+        "start_line": 65,
+        "start_column": 53,
+        "end_line": 68,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1839,
+        "end_offset_utf16_exclusive": 1977,
+        "start_line": 49,
+        "start_column": 5,
+        "end_line": 52,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 1897,
+        "end_offset_utf16_exclusive": 1977,
+        "start_line": 50,
+        "start_column": 53,
+        "end_line": 52,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testIsCaverphoneEquals()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone1Test",
+      "name": "testIsCaverphoneEquals",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testIsCaverphoneEquals() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final Caverphone1 caverphone = new Caverphone1();\n        assertFalse(caverphone.isEncodeEqual(\"Peter\", \"Stevenson\"), \"Caverphone encodings should not be equal\");\n        assertTrue(caverphone.isEncodeEqual(\"Peter\", \"Peady\"), \"Caverphone encodings should be equal\");\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2433,
+        "end_offset_utf16_exclusive": 2786,
+        "start_line": 75,
+        "start_column": 5,
+        "end_line": 80,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2504,
+        "end_offset_utf16_exclusive": 2786,
+        "start_line": 76,
+        "start_column": 66,
+        "end_line": 80,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2168,
+        "end_offset_utf16_exclusive": 2319,
+        "start_line": 59,
+        "start_column": 5,
+        "end_line": 62,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2239,
+        "end_offset_utf16_exclusive": 2319,
+        "start_line": 60,
+        "start_column": 66,
+        "end_line": 62,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testSpecificationV1Examples()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone1Test",
+      "name": "testSpecificationV1Examples",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testSpecificationV1Examples() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final String[][] data = {{\"David\", \"TFT111\"}, {\"Whittle\", \"WTL111\"}};\n        checkEncodings(data);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2959,
+        "end_offset_utf16_exclusive": 3150,
+        "start_line": 87,
+        "start_column": 5,
+        "end_line": 91,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 3035,
+        "end_offset_utf16_exclusive": 3150,
+        "start_line": 88,
+        "start_column": 71,
+        "end_line": 91,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2492,
+        "end_offset_utf16_exclusive": 2648,
+        "start_line": 69,
+        "start_column": 5,
+        "end_line": 72,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2568,
+        "end_offset_utf16_exclusive": 2648,
+        "start_line": 70,
+        "start_column": 71,
+        "end_line": 72,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testWikipediaExamples()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone1Test",
+      "name": "testWikipediaExamples",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testWikipediaExamples() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final String[][] data = {{\"Lee\", \"L11111\"}, {\"Thompson\", \"TMPSN1\"}};\n        checkEncodings(data);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 3307,
+        "end_offset_utf16_exclusive": 3491,
+        "start_line": 98,
+        "start_column": 5,
+        "end_line": 102,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 3377,
+        "end_offset_utf16_exclusive": 3491,
+        "start_line": 99,
+        "start_column": 65,
+        "end_line": 102,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2805,
+        "end_offset_utf16_exclusive": 2955,
+        "start_line": 79,
+        "start_column": 5,
+        "end_line": 82,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone1Test.java",
+        "start_offset_utf16": 2875,
+        "end_offset_utf16_exclusive": 2955,
+        "start_line": 80,
+        "start_column": 65,
+        "end_line": 82,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#createStringEncoder()",
+      "kind": "method",
+      "role": "helper",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "createStringEncoder",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "Caverphone2",
+      "annotations": [
+        {
+          "source": "@Override",
+          "name": "Override",
+          "resolved_candidate": null,
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "protected"
+      ],
+      "throws": [],
+      "signature_source": "@Override\n    protected Caverphone2 createStringEncoder() ",
+      "has_body": true,
+      "original_body": "{\n        return new Caverphone2();\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1226,
+        "end_offset_utf16_exclusive": 1325,
+        "start_line": 32,
+        "start_column": 5,
+        "end_line": 35,
+        "end_column": 5
+      },
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1284,
+        "end_offset_utf16_exclusive": 1325,
+        "start_line": 33,
+        "start_column": 49,
+        "end_line": 35,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1226,
+        "end_offset_utf16_exclusive": 1364,
+        "start_line": 32,
+        "start_column": 5,
+        "end_line": 35,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1284,
+        "end_offset_utf16_exclusive": 1364,
+        "start_line": 33,
+        "start_column": 49,
+        "end_line": 35,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedCommonCodeAT11111111()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testCaverphoneRevisitedCommonCodeAT11111111",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testCaverphoneRevisitedCommonCodeAT11111111() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        checkEncodingVariations(\"AT11111111\", new String[]{\n            \"add\",\n            \"aid\",\n            \"at\",\n            \"art\",\n            \"eat\",\n            \"earth\",\n            \"head\",\n            \"hit\",\n            \"hot\",\n            \"hold\",\n            \"hard\",\n            \"heart\",\n            \"it\",\n            \"out\",\n            \"old\"});\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1592,
+        "end_offset_utf16_exclusive": 2043,
+        "start_line": 43,
+        "start_column": 5,
+        "end_line": 61,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1684,
+        "end_offset_utf16_exclusive": 2043,
+        "start_line": 44,
+        "start_column": 87,
+        "end_line": 61,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1631,
+        "end_offset_utf16_exclusive": 1803,
+        "start_line": 43,
+        "start_column": 5,
+        "end_line": 46,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1723,
+        "end_offset_utf16_exclusive": 1803,
+        "start_line": 44,
+        "start_column": 87,
+        "end_line": 46,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedExamples()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testCaverphoneRevisitedExamples",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testCaverphoneRevisitedExamples() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final String[][] data = {{\"Stevenson\", \"STFNSN1111\"}, {\"Peter\", \"PTA1111111\"}};\n        checkEncodings(data);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2199,
+        "end_offset_utf16_exclusive": 2404,
+        "start_line": 67,
+        "start_column": 5,
+        "end_line": 71,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2279,
+        "end_offset_utf16_exclusive": 2404,
+        "start_line": 68,
+        "start_column": 75,
+        "end_line": 71,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 1959,
+        "end_offset_utf16_exclusive": 2119,
+        "start_line": 52,
+        "start_column": 5,
+        "end_line": 55,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2039,
+        "end_offset_utf16_exclusive": 2119,
+        "start_line": 53,
+        "start_column": 75,
+        "end_line": 55,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameKLN1111111()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testCaverphoneRevisitedRandomNameKLN1111111",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testCaverphoneRevisitedRandomNameKLN1111111() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        checkEncodingVariations(\"KLN1111111\", new String[]{\n            \"Cailean\",\n            \"Calan\",\n            \"Calen\",\n            \"Callahan\",\n            \"Callan\",\n            \"Callean\",\n            \"Carleen\",\n            \"Carlen\",\n            \"Carlene\",\n            \"Carlin\",\n            \"Carline\",\n            \"Carlyn\",\n            \"Carlynn\",\n            \"Carlynne\",\n            \"Charlean\",\n            \"Charleen\",\n            \"Charlene\",\n            \"Charline\",\n            \"Cherlyn\",\n            \"Chirlin\",\n            \"Clein\",\n            \"Cleon\",\n            \"Cline\",\n            \"Cohleen\",\n            \"Colan\",\n            \"Coleen\",\n            \"Colene\",\n            \"Colin\",\n            \"Colleen\",\n            \"Collen\",\n            \"Collin\",\n            \"Colline\",\n            \"Colon\",\n            \"Cullan\",\n            \"Cullen\",\n            \"Cullin\",\n            \"Gaelan\",\n            \"Galan\",\n            \"Galen\",\n            \"Garlan\",\n            \"Garlen\",\n            \"Gaulin\",\n            \"Gayleen\",\n            \"Gaylene\",\n            \"Giliane\",\n            \"Gillan\",\n            \"Gillian\",\n            \"Glen\",\n            \"Glenn\",\n            \"Glyn\",\n            \"Glynn\",\n            \"Gollin\",\n            \"Gorlin\",\n            \"Kalin\",\n            \"Karlan\",\n            \"Karleen\",\n            \"Karlen\",\n            \"Karlene\",\n            \"Karlin\",\n            \"Karlyn\",\n            \"Kaylyn\",\n            \"Keelin\",\n            \"Kellen\",\n            \"Kellene\",\n            \"Kellyann\",\n            \"Kellyn\",\n            \"Khalin\",\n            \"Kilan\",\n            \"Kilian\",\n            \"Killen\",\n            \"Killian\",\n            \"Killion\",\n            \"Klein\",\n            \"Kleon\",\n            \"Kline\",\n            \"Koerlin\",\n            \"Kylen\",\n            \"Kylynn\",\n            \"Quillan\",\n            \"Quillon\",\n            \"Qulllon\",\n            \"Xylon\"});\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2560,
+        "end_offset_utf16_exclusive": 4540,
+        "start_line": 77,
+        "start_column": 5,
+        "end_line": 162,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2652,
+        "end_offset_utf16_exclusive": 4540,
+        "start_line": 78,
+        "start_column": 87,
+        "end_line": 162,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2275,
+        "end_offset_utf16_exclusive": 2447,
+        "start_line": 61,
+        "start_column": 5,
+        "end_line": 64,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2367,
+        "end_offset_utf16_exclusive": 2447,
+        "start_line": 62,
+        "start_column": 87,
+        "end_line": 64,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTN11111111()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testCaverphoneRevisitedRandomNameTN11111111",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testCaverphoneRevisitedRandomNameTN11111111() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        checkEncodingVariations(\"TN11111111\", new String[]{\n            \"Dan\",\n            \"Dane\",\n            \"Dann\",\n            \"Darn\",\n            \"Daune\",\n            \"Dawn\",\n            \"Ddene\",\n            \"Dean\",\n            \"Deane\",\n            \"Deanne\",\n            \"DeeAnn\",\n            \"Deeann\",\n            \"Deeanne\",\n            \"Deeyn\",\n            \"Den\",\n            \"Dene\",\n            \"Denn\",\n            \"Deonne\",\n            \"Diahann\",\n            \"Dian\",\n            \"Diane\",\n            \"Diann\",\n            \"Dianne\",\n            \"Diannne\",\n            \"Dine\",\n            \"Dion\",\n            \"Dione\",\n            \"Dionne\",\n            \"Doane\",\n            \"Doehne\",\n            \"Don\",\n            \"Donn\",\n            \"Doone\",\n            \"Dorn\",\n            \"Down\",\n            \"Downe\",\n            \"Duane\",\n            \"Dun\",\n            \"Dunn\",\n            \"Duyne\",\n            \"Dyan\",\n            \"Dyane\",\n            \"Dyann\",\n            \"Dyanne\",\n            \"Dyun\",\n            \"Tan\",\n            \"Tann\",\n            \"Teahan\",\n            \"Ten\",\n            \"Tenn\",\n            \"Terhune\",\n            \"Thain\",\n            \"Thaine\",\n            \"Thane\",\n            \"Thanh\",\n            \"Thayne\",\n            \"Theone\",\n            \"Thin\",\n            \"Thorn\",\n            \"Thorne\",\n            \"Thun\",\n            \"Thynne\",\n            \"Tien\",\n            \"Tine\",\n            \"Tjon\",\n            \"Town\",\n            \"Towne\",\n            \"Turne\",\n            \"Tyne\"});\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 4696,
+        "end_offset_utf16_exclusive": 6291,
+        "start_line": 168,
+        "start_column": 5,
+        "end_line": 240,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 4788,
+        "end_offset_utf16_exclusive": 6291,
+        "start_line": 169,
+        "start_column": 87,
+        "end_line": 240,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2603,
+        "end_offset_utf16_exclusive": 2775,
+        "start_line": 70,
+        "start_column": 5,
+        "end_line": 73,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2695,
+        "end_offset_utf16_exclusive": 2775,
+        "start_line": 71,
+        "start_column": 87,
+        "end_line": 73,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTTA1111111()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testCaverphoneRevisitedRandomNameTTA1111111",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testCaverphoneRevisitedRandomNameTTA1111111() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        checkEncodingVariations(\"TTA1111111\", new String[]{\n            \"Darda\",\n            \"Datha\",\n            \"Dedie\",\n            \"Deedee\",\n            \"Deerdre\",\n            \"Deidre\",\n            \"Deirdre\",\n            \"Detta\",\n            \"Didi\",\n            \"Didier\",\n            \"Dido\",\n            \"Dierdre\",\n            \"Dieter\",\n            \"Dita\",\n            \"Ditter\",\n            \"Dodi\",\n            \"Dodie\",\n            \"Dody\",\n            \"Doherty\",\n            \"Dorthea\",\n            \"Dorthy\",\n            \"Doti\",\n            \"Dotti\",\n            \"Dottie\",\n            \"Dotty\",\n            \"Doty\",\n            \"Doughty\",\n            \"Douty\",\n            \"Dowdell\",\n            \"Duthie\",\n            \"Tada\",\n            \"Taddeo\",\n            \"Tadeo\",\n            \"Tadio\",\n            \"Tati\",\n            \"Teador\",\n            \"Tedda\",\n            \"Tedder\",\n            \"Teddi\",\n            \"Teddie\",\n            \"Teddy\",\n            \"Tedi\",\n            \"Tedie\",\n            \"Teeter\",\n            \"Teodoor\",\n            \"Teodor\",\n            \"Terti\",\n            \"Theda\",\n            \"Theodor\",\n            \"Theodore\",\n            \"Theta\",\n            \"Thilda\",\n            \"Thordia\",\n            \"Tilda\",\n            \"Tildi\",\n            \"Tildie\",\n            \"Tildy\",\n            \"Tita\",\n            \"Tito\",\n            \"Tjader\",\n            \"Toddie\",\n            \"Toddy\",\n            \"Torto\",\n            \"Tuddor\",\n            \"Tudor\",\n            \"Turtle\",\n            \"Tuttle\",\n            \"Tutto\"});\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 6447,
+        "end_offset_utf16_exclusive": 8068,
+        "start_line": 246,
+        "start_column": 5,
+        "end_line": 317,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 6539,
+        "end_offset_utf16_exclusive": 8068,
+        "start_line": 247,
+        "start_column": 87,
+        "end_line": 317,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 2931,
+        "end_offset_utf16_exclusive": 3103,
+        "start_line": 79,
+        "start_column": 5,
+        "end_line": 82,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3023,
+        "end_offset_utf16_exclusive": 3103,
+        "start_line": 80,
+        "start_column": 87,
+        "end_line": 82,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomWords()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testCaverphoneRevisitedRandomWords",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testCaverphoneRevisitedRandomWords() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        checkEncodingVariations(\"RTA1111111\", new String[]{\"rather\", \"ready\", \"writer\"});\n        checkEncoding(\"SSA1111111\", \"social\");\n        checkEncodingVariations(\"APA1111111\", new String[]{\"able\", \"appear\"});\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 8224,
+        "end_offset_utf16_exclusive": 8530,
+        "start_line": 323,
+        "start_column": 5,
+        "end_line": 328,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 8307,
+        "end_offset_utf16_exclusive": 8530,
+        "start_line": 324,
+        "start_column": 78,
+        "end_line": 328,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3259,
+        "end_offset_utf16_exclusive": 3422,
+        "start_line": 88,
+        "start_column": 5,
+        "end_line": 91,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3342,
+        "end_offset_utf16_exclusive": 3422,
+        "start_line": 89,
+        "start_column": 78,
+        "end_line": 91,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testEndMb()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testEndMb",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testEndMb() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final String[][] data = {{\"mb\", \"M111111111\"}, {\"mbmb\", \"MPM1111111\"}};\n        checkEncodings(data);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 8536,
+        "end_offset_utf16_exclusive": 8711,
+        "start_line": 330,
+        "start_column": 5,
+        "end_line": 334,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 8594,
+        "end_offset_utf16_exclusive": 8711,
+        "start_line": 331,
+        "start_column": 53,
+        "end_line": 334,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3428,
+        "end_offset_utf16_exclusive": 3566,
+        "start_line": 93,
+        "start_column": 5,
+        "end_line": 96,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3486,
+        "end_offset_utf16_exclusive": 3566,
+        "start_line": 94,
+        "start_column": 53,
+        "end_line": 96,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testIsCaverphoneEquals()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testIsCaverphoneEquals",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testIsCaverphoneEquals() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final Caverphone2 caverphone = new Caverphone2();\n        assertFalse(caverphone.isEncodeEqual(\"Peter\", \"Stevenson\"), \"Caverphone encodings should not be equal\");\n        assertTrue(caverphone.isEncodeEqual(\"Peter\", \"Peady\"), \"Caverphone encodings should be equal\");\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 8745,
+        "end_offset_utf16_exclusive": 9098,
+        "start_line": 337,
+        "start_column": 5,
+        "end_line": 342,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 8816,
+        "end_offset_utf16_exclusive": 9098,
+        "start_line": 338,
+        "start_column": 66,
+        "end_line": 342,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3600,
+        "end_offset_utf16_exclusive": 3751,
+        "start_line": 99,
+        "start_column": 5,
+        "end_line": 102,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3671,
+        "end_offset_utf16_exclusive": 3751,
+        "start_line": 100,
+        "start_column": 66,
+        "end_line": 102,
+        "end_column": 5
+      }
+    },
+    {
+      "id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testSpecificationExamples()",
+      "kind": "method",
+      "role": "test",
+      "owner": "org.apache.commons.codec.language.Caverphone2Test",
+      "name": "testSpecificationExamples",
+      "parameter_types": [],
+      "parameters": [],
+      "return_type": "void",
+      "annotations": [
+        {
+          "source": "@Test",
+          "name": "Test",
+          "resolved_candidate": "org.junit.jupiter.api.Test",
+          "arguments": {},
+          "resolution": "syntactic import lookup, not full type attribution"
+        }
+      ],
+      "modifiers": [
+        "public"
+      ],
+      "throws": [
+        "EncoderException"
+      ],
+      "signature_source": "@Test\n    public void testSpecificationExamples() throws EncoderException ",
+      "has_body": true,
+      "original_body": "{\n        final String[][] data = {\n            {\"Peter\", \"PTA1111111\"},\n            {\"ready\", \"RTA1111111\"},\n            {\"social\", \"SSA1111111\"},\n            {\"able\", \"APA1111111\"},\n            {\"Tedder\", \"TTA1111111\"},\n            {\"Karleen\", \"KLN1111111\"},\n            {\"Dyun\", \"TN11111111\"}};\n        checkEncodings(data);\n    }",
+      "source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 9104,
+        "end_offset_utf16_exclusive": 9511,
+        "start_line": 344,
+        "start_column": 5,
+        "end_line": 355,
+        "end_column": 5
+      },
+      "test_framework": "junit-jupiter",
+      "body_source_location": {
+        "file": "original/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 9178,
+        "end_offset_utf16_exclusive": 9511,
+        "start_line": 345,
+        "start_column": 69,
+        "end_line": 355,
+        "end_column": 5
+      },
+      "placeholder_kind": "throw UnsupportedOperationException; structure only",
+      "constructor_delegation": null,
+      "skeleton_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3757,
+        "end_offset_utf16_exclusive": 3911,
+        "start_line": 104,
+        "start_column": 5,
+        "end_line": 107,
+        "end_column": 5
+      },
+      "skeleton_body_location": {
+        "file": "skeleton/src/test/java/org/apache/commons/codec/language/Caverphone2Test.java",
+        "start_offset_utf16": 3831,
+        "end_offset_utf16_exclusive": 3911,
+        "start_line": 105,
+        "start_column": 69,
+        "end_line": 107,
+        "end_column": 5
+      }
+    }
+  ],
+  "diagnostics": [],
+  "test_invocations": [
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testCaverphoneRevisitedCommonCodeAT1111()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testCaverphoneRevisitedCommonCodeAT1111()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testEndMb()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testEndMb()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testIsCaverphoneEquals()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testIsCaverphoneEquals()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testSpecificationV1Examples()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testSpecificationV1Examples()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone1Test.java::org.apache.commons.codec.language.Caverphone1Test#testWikipediaExamples()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testWikipediaExamples()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeEmpty()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testEncodeEmpty()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeNull()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testEncodeNull()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeWithInvalidObject()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testEncodeWithInvalidObject()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testLocaleIndependence()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone1Test",
+      "selector": "org.apache.commons.codec.language.Caverphone1Test#testLocaleIndependence()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedCommonCodeAT11111111()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedCommonCodeAT11111111()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedExamples()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedExamples()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameKLN1111111()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameKLN1111111()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTN11111111()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTN11111111()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTTA1111111()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTTA1111111()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomWords()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomWords()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testEndMb()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testEndMb()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testIsCaverphoneEquals()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testIsCaverphoneEquals()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/language/Caverphone2Test.java::org.apache.commons.codec.language.Caverphone2Test#testSpecificationExamples()",
+      "declaring_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testSpecificationExamples()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeEmpty()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testEncodeEmpty()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeNull()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testEncodeNull()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testEncodeWithInvalidObject()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testEncodeWithInvalidObject()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    },
+    {
+      "source_member_id": "src/test/java/org/apache/commons/codec/AbstractStringEncoderTest.java::org.apache.commons.codec.AbstractStringEncoderTest#testLocaleIndependence()",
+      "declaring_class": "org.apache.commons.codec.AbstractStringEncoderTest",
+      "execution_class": "org.apache.commons.codec.language.Caverphone2Test",
+      "selector": "org.apache.commons.codec.language.Caverphone2Test#testLocaleIndependence()",
+      "framework": "junit-jupiter",
+      "basis": "source"
+    }
+  ]
+}
