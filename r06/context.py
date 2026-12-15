@@ -327,8 +327,11 @@ def generate(project,out,paths,external=None,max_depth=8,max_nodes=128,semantics
     save(out/'manifest.json',{'artifacts':{p.relative_to(out).as_posix():hash_bytes(p.read_bytes()) for p in sorted(out.rglob('*')) if p.is_file()}})
     return index
 
-def query(out,rid):
+def query(out,rid,fragment=None,kind=None,snapshot=None,max_bytes=2000000):
     out=Path(out);index=load(out/'context-index.json')
+    if index.get('schemaVersion')=='jtcc-r061-context-v1':
+        from r06.lookup import query61
+        return query61(out,rid,fragment,kind,snapshot,max_bytes)
     if rid not in index['resources']:raise ValueError('UNKNOWN_RESOURCE')
     r=index['resources'][rid];raw=safe(out,r['path']).read_bytes()
     if hash_bytes(raw)!=r['fileHash']:raise ValueError('RESOURCE_HASH')
@@ -346,6 +349,9 @@ def query(out,rid):
 def verify(project,out):
     """Independent traversal over frozen source refs; does not call collect/generate."""
     out=Path(out);index=load(out/'context-index.json');manifest=load(out/'manifest.json')
+    if index.get('schemaVersion')=='jtcc-r061-context-v1':
+        from r06.verify61 import verify61
+        return verify61(project,out)
     if index.get('consumerCodeHash')!=hash_bytes(Path(__file__).read_bytes()):raise ValueError('CONSUMER_CODE_VERSION_REGENERATE_FROM_FROZEN_INDEX')
     for rel,h in manifest['artifacts'].items():
         if hash_bytes(safe(out,rel).read_bytes())!=h:raise ValueError('ARTIFACT_HASH:'+rel)
@@ -479,8 +485,10 @@ def main(argv=None):
             p.add_argument('--project');p.add_argument('--mode',choices=['STATIC_ONLY','BUILD_MODEL'],default='STATIC_ONLY');p.add_argument('--release',type=int)
             p.add_argument('--classpath',action='append',default=[]);p.add_argument('--maven');p.add_argument('--source-encoding')
             p.add_argument('--external');p.add_argument('--max-depth',type=int,default=8);p.add_argument('--max-nodes',type=int,default=128)
+            p.add_argument('--format',choices=['r06','r06.1'],default='r06.1')
         if name in {'generate','query','verify','package'}:p.add_argument('--output',required=name!='generate')
-        if name=='query':p.add_argument('--resource',required=True)
+        if name=='query':
+            p.add_argument('--resource',required=True);p.add_argument('--fragment');p.add_argument('--kind');p.add_argument('--snapshot');p.add_argument('--max-bytes',type=int,default=2000000)
         if name=='package':p.add_argument('--archive',required=True)
     args=parser.parse_args(argv);started=time.monotonic()
     try:
@@ -509,7 +517,7 @@ def main(argv=None):
                 if not Path(repository).is_dir() or any(c in repository for c in ['"','\n','\r']):raise ValueError('MAVEN_REPOSITORY')
                 os.environ['MAVEN_OPTS']=os.environ.get('MAVEN_OPTS','')+' "-Dmaven.repo.local='+repository+'"'
         if args.command=='generate' and not args.output:raise ValueError('OUTPUT_REQUIRED')
-        if args.command=='query':result=query(args.output,args.resource)
+        if args.command=='query':result=query(args.output,args.resource,args.fragment,args.kind,args.snapshot,args.max_bytes)
         else:
             if args.command=='generate' and args.project:
                 if args.index:raise ValueError('PROJECT_OR_INDEX_NOT_BOTH')
@@ -528,8 +536,21 @@ def main(argv=None):
                     semwork=Path(args.output).resolve().with_name(Path(args.output).name+'.semantics')
                     if semwork.exists():raise ValueError('NEW_SEMANTICS_DIRECTORY_REQUIRED')
                     semantics=build_semantics(project,args.file,semwork)
-                    generate(project,args.output,args.file,load(args.external) if args.external else None,args.max_depth,args.max_nodes,semantics)
-                    result=verify(project,args.output)
+                    if args.format=='r06':
+                        generate(project,args.output,args.file,load(args.external) if args.external else None,args.max_depth,args.max_nodes,semantics)
+                        result=verify(project,args.output)
+                    else:
+                        from r06.consumer61 import generate61
+                        destination=Path(args.output).resolve()
+                        if destination.exists():raise ValueError('OUTPUT_NEW_AND_DISJOINT_REQUIRED')
+                        destination.parent.mkdir(parents=True,exist_ok=True)
+                        with tempfile.TemporaryDirectory(prefix='.jtcc-r061-',dir=destination.parent) as tmp:
+                            staging=Path(tmp)/'materials'
+                            try:
+                                generate61(project,staging,args.file,load(args.external) if args.external else None,args.max_depth,args.max_nodes,semantics)
+                                result=verify(project,staging);os.replace(staging,destination)
+                            except Exception as error:
+                                save(destination.with_name(destination.name+'.failure.json'),{'status':'BLOCKED','error':str(error),'published':False});raise
                 elif args.command=='verify':result=verify(project,args.output)
                 else:
                     verify(project,args.output);archive=Path(args.archive).resolve();root=Path(args.output).resolve()

@@ -1,0 +1,67 @@
+"""Readable projections only; inference remains in normative facts and selection rules."""
+
+def assertion_text(assertion,number):
+    c=assertion['comparison'];kind=c.get('kind',assertion['kind']);pieces=[]
+    if c.get('expectedExceptionType'):
+        pieces.append('expect '+c['expectedExceptionType'])
+        pieces.append('including subtypes' if c.get('matching')=='INSTANCE_OF_INCLUDING_SUBTYPES' else 'matching '+str(c.get('matching','UNKNOWN')))
+    else:
+        names={'PRIMITIVE_EQUALS':'primitive value equality','OBJECT_EQUALS':'object equals comparison',
+               'REFERENCE_SAME':'reference identity','ASSERTJ_IS_NULL':'actual must be null','ASSERTJ_IS_NOT_NULL':'actual must be non-null',
+               'ASSERTJ_INTEGER_EQUALS':'boxed integer value comparison','ASSERTJ_EQUALS':'equality comparison'}
+        pieces.append(names.get(kind,kind))
+        for key in ['actualNullPolicy','expectedNullPolicy','comparisonDirection','direction','matching','equalityPolicy','valueType','nonNullPolicy','strategy']:
+            if key in c:pieces.append(key+'='+str(c[key]))
+    return 'Assertion '+str(number)+': '+'; '.join(pieces)+'.'
+
+def semantic_text(tests,bindings):
+    lines=[]
+    styles=sorted({t['framework']['style'] for t in tests})
+    if styles:lines.append('Test framework: '+', '.join(styles)+'.')
+    for binding in bindings:lines.append(binding)
+    assertions=[a for t in tests for a in t['assertions']]
+    lines.extend(assertion_text(a,i+1) for i,a in enumerate(assertions))
+    if any(a['comparison'].get('deferredInvocationLinks') for a in assertions):
+        lines.append('DEFERRED: the lambda body runs only when the assertion terminal is reached and the framework invokes it, not when the lambda is created.')
+    if any(t.get('effects') for t in tests):lines.append('MAY_WRITE: calls, constructors or callbacks may modify state or throw; resulting state is not proved.')
+    lines.append('Static declarations and conditional relations only; execution, dynamic dispatch and complete effects are not proved.')
+    return list(dict.fromkeys(lines))
+
+def direct_bindings(project,task):
+    result=[]
+    for ref in project.refs.get(task['ownerSymbolId'],[]):
+        t=ref.get('target') or {}
+        if not ref['trusted'] or t.get('origin',{}).get('kind')!='SOURCE' or t.get('kind') not in {'METHOD','CONSTRUCTOR'}:continue
+        owner=t.get('owner','').rsplit('.',1)[-1];name=t.get('name','?')
+        args=', '.join(t.get('parameters',[]));returned=t.get('returnType','void')
+        result.append('Bound call: '+owner+'.'+name+'('+args+') → '+returned+'.')
+    return sorted(set(result))
+
+def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,resources,required):
+    by_id={d['symbolId']:d for d in decisions}
+    lines=['# '+title,'','## Source','','```java',source,'```','','## Required source context','','Declaration context:','','```java',header,'```','']
+    for item in items:
+        decision=by_id[item['symbolId']]
+        if decision['mode']=='OPTIONAL':continue
+        lines+=['### '+item['signature'].split('#',1)[-1],'', 'From '+item['sourcePath']+'; supporting source, outside this translation fragment.','']
+        if decision['mode']=='EXCERPT':lines+=['Verified entry excerpt only: '+decision['proof']['condition'],'','```java',decision['proof']['source'],'```','']
+        else:lines+=['```java',item['source'],'```','']
+    for resource in resources:
+        if resource['display'] is not None:lines+=['Resource '+resource['path']+':','','````text',resource['display'],'````','']
+    lines+=['## Additional semantics','',*['- '+line for line in semantic_text(tests,bindings)],'','## Gaps and lookup','']
+    counts={}
+    for gap in gaps:counts[gap['code']]=counts.get(gap['code'],0)+1
+    lines+=['- '+code+' ('+str(n)+' occurrence'+('s' if n!=1 else '')+'): details available; the limitation is not resolved by reading source.' for code,n in sorted(counts.items())]
+    if required:lines.append('- MUST QUERY: '+str(len(required))+' registered resources remain necessary; see requiredQueries in context-index.json.')
+    lines+=['- Complete current member, candidate implementations, fragment contract, events, origins, evidence and initialization records: use this fragment’s lookup entries in [context-index.json](../../context-index.json).','']
+    return '\n'.join(lines)
+
+def render_skeleton(path,skeleton,roles,types):
+    # Leading comments stay in the authoritative raw source, outside the default declaration view.
+    text=skeleton.lstrip()
+    while text.startswith('/*') and '*/' in text:text=text[text.index('*/')+2:].lstrip()
+    return '\n'.join(['# '+path,'','## Source','','```java',text,'```','','## Required source context','',
+        'Original declaration order, generic parameters and annotations are retained. Full source, including original license comments, is queryable.','',
+        '## Additional semantics','',*['- '+r for r in roles],*['- '+t for t in types],
+        '- Declarations do not establish initialization or runtime framework behavior.','','## Gaps and lookup','',
+        '- Fragment gaps, complete declarations, type bindings and full source are registered in [context-index.json](../../context-index.json).',''])

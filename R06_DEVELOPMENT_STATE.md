@@ -1,14 +1,18 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: R06.1 A verified normalization; B scoped lookup implementation
+Current stage: R06.1 A/B integrated, C/D targeted tests passed; preparing E fixed-index acceptance
 Overall status: IN_PROGRESS (R06 baseline retained; R06.1 not yet accepted)
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
 
 ## Scope
 
-R06.1 continues on codex/jtcc-r06 from actual HEAD ed70c4fc682ec7be9cc17c3822a3e3b098abf1d8. Read latest review and Desktop R06.1 development route. R05 worktree status checked clean. New evidence: D:/JTCC_experiment_artifacts/jtcc-r061-20261215. Stages A→B→C→D→E; no D0–D7 rebuild, no models/target/C03/Batch. A has 5 passing targeted normalization tests; integration and rehashed negative tests follow with B. B must pass before source deferral.
+R06.1 continues on codex/jtcc-r06 from actual HEAD ed70c4fc682ec7be9cc17c3822a3e3b098abf1d8. Read latest review and Desktop R06.1 development route. R05 worktree status checked clean. New evidence: D:/JTCC_experiment_artifacts/jtcc-r061-20261215. Stages A→B→C→D→E; no D0–D7 rebuild, no models/target/C03/Batch. A/B units 13 passed; new consumer integration initially 12 passed. Full first suite 57 passed, 69.346s (all-first.log), includes old 29 unchanged. Latest full rerun all-second.log in progress after discovery-boundary/source-alias additions. No new real-project acceptance claimed yet.
+
+R06.1 implementation: gaps.py unifies occurrence identities and separates initialization/fixture; lookup.py uses scoped canonical fact pointers and closes per-fragment facts; selection.py retains all R06 candidates, permits only proved pure leading-throw excerpts for exception tasks and uninvoked constructor declaration deferral; render61.py gives four readable sections; verify61.py independently traverses candidates, rechecks guard rules and closes normative registries. It shares low-level syntax/literal/call-context adapters, backed by independent named golden expectations; never calls select/collect. context.py defaults CLI to r06.1 and stages output until successful verification; --format r06 and original Python generate retain compatibility.
+
+R06.1 known current boundary: jmustache frozen merged bindings all COMPILER_NO_ELEMENT (3872), no compiler diagnostics; STATIC_PARTIAL/missingDependencies metadata and JPMS limitation recorded, unique root cause not proven. No guessing and no frozen facts changed. General path analysis, non-leading/effectful guards and mutated parameters stay full. Standalone query returns bounded facts; exact proof replay still needs frozen index.
 
 Implement the attached R06 task through P0–P4 where verified and feasible. Standalone Java static context generation only: source fragment + necessary supporting source + additional semantics; full source/analysis lookup. No model, target skeleton/slots, business-test execution, or automatic push.
 
