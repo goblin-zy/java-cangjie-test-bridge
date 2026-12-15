@@ -1,12 +1,14 @@
 # R06 Development State
 
 Updated: 2026-12-15 (Asia/Shanghai)
-Current stage: P4 review delivery complete for the bounded static implementation
-Overall status: PARTIAL (supported static loop passes; complete semantics and optimization remain partial)
+Current stage: R06.1 A verified normalization; B scoped lookup implementation
+Overall status: IN_PROGRESS (R06 baseline retained; R06.1 not yet accepted)
 Branch: codex/jtcc-r06
 Workspace: C:/Users/jiangyizhou/.codex/worktrees/jtcc-r06/java-cangjie-test-bridge
 
 ## Scope
+
+R06.1 continues on codex/jtcc-r06 from actual HEAD ed70c4fc682ec7be9cc17c3822a3e3b098abf1d8. Read latest review and Desktop R06.1 development route. R05 worktree status checked clean. New evidence: D:/JTCC_experiment_artifacts/jtcc-r061-20261215. Stages A→B→C→D→E; no D0–D7 rebuild, no models/target/C03/Batch. A has 5 passing targeted normalization tests; integration and rehashed negative tests follow with B. B must pass before source deferral.
 
 Implement the attached R06 task through P0–P4 where verified and feasible. Standalone Java static context generation only: source fragment + necessary supporting source + additional semantics; full source/analysis lookup. No model, target skeleton/slots, business-test execution, or automatic push.
 
@@ -48,7 +50,7 @@ Implement the attached R06 task through P0–P4 where verified and feasible. Sta
 - Source-only original members.json adapter verified. Arbitrary external spans and separate nested-member tasks remain unsupported.
 - Inherited/advanced fixture behavior not yet fully supported; fixture state remains UNKNOWN.
 - P3 now reuses D2–D5 and retains full contracts/analysis for lookup; independent verification regenerates parent facts.
-- P4 CLI supports generate/catalog/query/verify/package and JSON config; final real runs/packaging still pending. Omitted source_encoding inherits the core environment/model instead of overriding it.
+- R06 P4 generation/query/verification/packaging completed; old pending wording corrected after checking actual frozen logs. Omitted source_encoding inherits the core environment/model instead of overriding it.
 - Exact real outputs may contain WITH_GAPS; no runtime/effect equivalence is claimed.
 - Current selector is a conservative bounded closure, not a minimal business slice; all constructors of relevant classes can add irrelevant source. Real-project unrelatedness is NOT_MANUALLY_SCORED.
 - Direct Jupiter assertThrows is not interpreted by the reused pipeline. Tested exception semantics use supported AssertJ chains; complete semantics and per-ID detailed evidence lookup remain partial.
