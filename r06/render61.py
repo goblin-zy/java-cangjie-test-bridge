@@ -52,10 +52,12 @@ def render_fragment(title,source,header,items,decisions,tests,bindings,gaps,reso
         decision=by_id[item['symbolId']]
         if decision['mode']=='OPTIONAL':continue
         groups.setdefault((item['sourcePath'],item['signature'].split('#',1)[0]),[]).append(item)
-    if groups:lines+=['Supporting declarations; not additional translation targets.','']
+    if groups:
+        lines+=['Supporting declarations; not additional translation targets.',
+                'Retention reasons across these declarations:',
+                *sorted({reason(item) for members in groups.values() for item in members}),'']
     for (path,owner),members in groups.items():
         lines+=['### '+path+' — '+owner.rsplit('.',1)[-1],'']
-        lines += [*sorted({reason(item) for item in members}),'']
         if (owner_headers or {}).get((path,owner)):lines+=['```java',owner_headers[(path,owner)],'```','']
         full=[item for item in members if by_id[item['symbolId']]['mode']=='FULL']
         if full:lines+=['```java','\n\n'.join(item['source'] for item in sorted(full,key=lambda i:i['span']['start'])),'```','']

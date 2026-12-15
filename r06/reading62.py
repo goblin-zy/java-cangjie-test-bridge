@@ -62,11 +62,11 @@ def entries(index,task,detail):
     return result
 
 def lookup_text(index,task,detail):
-    lines=['Run from the extracted context bundle root. Python and the JTCC source package must be installed. The index is routed by the tool; it is not required reading.','']
-    lines += ['```powershell',"$task = "+quote(task['primary']),'```','']
+    lines=['PowerShell, from the extracted context root with JTCC on PYTHONPATH:','',
+           '```powershell',"$jtcc = @('-m', 'r06', 'read', '--output', '.', '--primary', "+quote(task['primary'])+')']
     for label,lookup in entries(index,task,detail):
-        args=['python -m r06 read --output . --primary $task --lookup '+quote(lookup)+(' --max-bytes 64000000' if lookup in {'required','contract'} else '')]
-        lines += [label+':','```shell',args[0],'```','']
-    return '\n'.join(lines)
+        command='python @jtcc --lookup '+quote(lookup)+(' --max-bytes 64000000' if lookup in {'required','contract'} else '')
+        lines += ['# '+label+':',command]
+    return '\n'.join([*lines,'```',''])
 
 def quote(value):return "'"+value.replace("'","''")+"'"
