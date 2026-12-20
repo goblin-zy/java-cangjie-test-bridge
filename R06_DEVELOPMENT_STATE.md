@@ -51,3 +51,5 @@ Artifacts: D:/JTCC_experiment_artifacts/cj-context-20261220
 Next action: user review, then a separately scoped Agent consumption/translation experiment.
 Actual commands and failures: actual samples/logs; assessment in docs/cangjie.
 Last checkpoint: tool source commit recorded in delivery logs/checkpoint.json.
+
+Tool source Git commit: 6039b31e20008fe45794349e6a3bb2862496b036
