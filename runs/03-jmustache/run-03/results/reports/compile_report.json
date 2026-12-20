@@ -1,0 +1,487 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "failed_slots": [],
+  "diagnostics": [
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 587,
+      "column": 36,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 587,
+      "column": 95,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 587,
+      "column": 102,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 634,
+      "column": 36,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 634,
+      "column": 95,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 634,
+      "column": 102,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 681,
+      "column": 57,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 681,
+      "column": 116,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 681,
+      "column": 123,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 682,
+      "column": 53,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 682,
+      "column": 112,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 682,
+      "column": 119,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 691,
+      "column": 57,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 691,
+      "column": 116,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 691,
+      "column": 123,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 692,
+      "column": 53,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 692,
+      "column": 112,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 692,
+      "column": 119,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 711,
+      "column": 35,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 711,
+      "column": 94,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 711,
+      "column": 101,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 831,
+      "column": 53,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 831,
+      "column": 112,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 831,
+      "column": 119,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 832,
+      "column": 57,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 832,
+      "column": 116,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 832,
+      "column": 123,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 853,
+      "column": 53,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 853,
+      "column": 112,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 853,
+      "column": 119,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 854,
+      "column": 57,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 854,
+      "column": 116,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 854,
+      "column": 123,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 864,
+      "column": 53,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 864,
+      "column": 112,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 864,
+      "column": 119,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 865,
+      "column": 57,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 865,
+      "column": 116,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 865,
+      "column": 123,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 10,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'hasDefaultGetFoo'",
+      "slot_id": null
+    },
+    {
+      "file": "ThreadSafetyTest_test.cj",
+      "line": 11,
+      "column": 24,
+      "severity": "warning",
+      "message": "unused variable:'templateA'",
+      "slot_id": null
+    },
+    {
+      "file": "ThreadSafetyTest_test.cj",
+      "line": 12,
+      "column": 24,
+      "severity": "warning",
+      "message": "unused variable:'templateB'",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 14,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'interloperGetFoo'",
+      "slot_id": null
+    },
+    {
+      "file": "ThreadSafetyTest_test.cj",
+      "line": 28,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'counter'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 28,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 49,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_000_basic_collector.cj",
+      "line": 65,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'toString'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_000_basic_collector.cj",
+      "line": 87,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'toString'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 96,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'createFragment'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_000_basic_collector.cj",
+      "line": 114,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'toString'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 302,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'allowsWhitespace'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 402,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'hashCode'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 406,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'equals'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 480,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'withFormatter'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 494,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'withLoader'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 501,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'withCollector'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 506,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 517,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 560,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'decomplie'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 1686,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'ToString'",
+      "slot_id": null
+    }
+  ]
+}

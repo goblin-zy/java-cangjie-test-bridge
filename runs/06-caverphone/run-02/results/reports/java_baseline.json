@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "counts": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": {
+    "org.apache.commons.codec.language.Caverphone1Test#testEndMb": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testEncodeWithInvalidObject": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testEndMb": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTN11111111": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testIsCaverphoneEquals": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testCaverphoneRevisitedCommonCodeAT1111": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testEncodeEmpty": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedExamples": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testSpecificationV1Examples": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testEncodeWithInvalidObject": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testLocaleIndependence": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testEncodeNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameKLN1111111": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testEncodeEmpty": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testEncodeNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomWords": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testWikipediaExamples": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedCommonCodeAT11111111": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testSpecificationExamples": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone2Test#testCaverphoneRevisitedRandomNameTTA1111111": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testLocaleIndependence": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.codec.language.Caverphone1Test#testIsCaverphoneEquals": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    }
+  }
+}

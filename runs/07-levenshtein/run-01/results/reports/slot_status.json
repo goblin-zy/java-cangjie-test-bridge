@@ -1,0 +1,283 @@
+{
+  "project_id": "07-levenshtein",
+  "updated_at": "2026-12-10T15:06:37+08:00",
+  "total_slots": 34,
+  "status_counts": {
+    "pass_verified": 1,
+    "blocked": 33
+  },
+  "slots": [
+    {
+      "slot_id": "C002_T001",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T15:06:29+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#field:UNLIMITED_DISTANCE",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The field is initialized with a LevenshteinDetailedDistance object. The target exports only the top-level scalar distance function.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testApplyThrowsIllegalArgumentExceptionAndCreatesLevenshteinDetailedDistanceTakingInteger()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source constructs a threshold-configured detailed-distance object and exercises its argument exception. The scalar target has no corresponding constructor or detailed API.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testApplyWithNull()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source exercises null validation in the detailed-distance API. Both target parameters have the nonoptional String type.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testConstructorWithNegativeThreshold()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "No target constructor accepts a threshold, so the negative-threshold constructor exception cannot be exercised.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testCreatesLevenshteinDetailedDistanceTakingInteger6()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The target has no threshold-configured instance or threshold accessor.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testEquals()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source checks methods on a LevenshteinDetailedDistance or detailed result object. The target returns only Int64 and exposes no corresponding object.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetDefaultInstanceOne()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The target has no LevenshteinDetailedDistance singleton or default-instance API.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetDefaultInstanceTwo()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The target has no LevenshteinDetailedDistance singleton or default-instance API.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_NullString()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source exercises null validation in the detailed-distance API. Both target parameters have the nonoptional String type.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_NullStringInt()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The detailed threshold overload accepts nullable input for argument validation. The target exposes neither thresholded evaluation nor nullable parameters.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringNull()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source exercises null validation in the detailed-distance API. Both target parameters have the nonoptional String type.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringNullInt()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The detailed threshold overload accepts nullable input for argument validation. The target exposes neither thresholded evaluation nor nullable parameters.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringString()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source requires separate insertion, deletion and substitution counts. The target only returns the total distance as Int64.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringStringInt()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source requires thresholded edit evaluation and separate insertion, deletion and substitution counts. The target exposes only the unlimited scalar distance.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetThreshold()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The target has no threshold-configured instance or threshold accessor.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testHashCode()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source checks methods on a LevenshteinDetailedDistance or detailed result object. The target returns only Int64 and exposes no corresponding object.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDetailedDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testToString()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source checks methods on a LevenshteinDetailedDistance or detailed result object. The target returns only Int64 and exposes no corresponding object.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#field:UNLIMITED_DISTANCE",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标提供顶层函数 leven(String, String)，没有 Java LevenshteinDistance 实例构造器，支持的不设阈值用例直接调用目标函数。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testApplyThrowsIllegalArgumentExceptionAndCreatesLevenshteinDistanceTakingInteger()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标没有 Integer 阈值构造器，String 参数也不接受 null，无法执行原 Java 调用及异常断言。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testConstructorWithNegativeThreshold()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标没有阈值构造器，无法传入负阈值并验证原异常。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_NullString()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标第一个 String 参数不可空，无法保留原 null 输入及 IllegalArgumentException 检查。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_NullStringInt()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标没有阈值参数且第一个 String 参数不可空。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringNull()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标第二个 String 参数不可空，无法保留原 null 输入及 IllegalArgumentException 检查。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringNullInt()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标没有阈值参数且第二个 String 参数不可空。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringStringInt()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标缺少带阈值计算距离的 API，无法保留阈值限制与超阈值返回值检查。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/LevenshteinDistanceTest.java::org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetThresholdDirectlyAfterObjectInstantiation()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标没有可实例化的距离类型或 getThreshold()，无法检查构造后的阈值状态。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinResultsTest::src/test/java/org/apache/commons/text/similarity/LevenshteinResultsTest.java::org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsDifferenceInSubstitutionCount()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source checks result-object equality when the substitution count differs. The target exposes only total distance as Int64, with no result object or substitution-count field.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinResultsTest::src/test/java/org/apache/commons/text/similarity/LevenshteinResultsTest.java::org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsReturningFalse()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source tests false equality on LevenshteinResults. The target has no structured result object or corresponding equality implementation.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinResultsTest::src/test/java/org/apache/commons/text/similarity/LevenshteinResultsTest.java::org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsSameObject()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source tests a LevenshteinResults object against itself. The target provides a numeric result with no corresponding result object or object identity.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinResultsTest::src/test/java/org/apache/commons/text/similarity/LevenshteinResultsTest.java::org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsWithNonNull()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source checks LevenshteinResults.equals with a non-null operand. No target result type provides this equality method.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.LevenshteinResultsTest::src/test/java/org/apache/commons/text/similarity/LevenshteinResultsTest.java::org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsWithNull()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The source checks the LevenshteinResults equality method against null. The target returns a nonoptional Int64 and has no result-object equality method.",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.ParameterizedLevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/ParameterizedLevenshteinDistanceTest.java::org.apache.commons.text.similarity.ParameterizedLevenshteinDistanceTest#parameters()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "这是 @MethodSource 的数据提供器。数据包含 threshold 与期望距离，关联的参数化测试依赖目标尚未提供的阈值行为，因而整个参数集随用例标记为受阻。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    },
+    {
+      "slot_id": "org.apache.commons.text.similarity.ParameterizedLevenshteinDistanceTest::src/test/java/org/apache/commons/text/similarity/ParameterizedLevenshteinDistanceTest.java::org.apache.commons.text.similarity.ParameterizedLevenshteinDistanceTest#test(Integer,CharSequence,CharSequence,Integer)",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原用例通过带 Integer threshold 的构造器验证有界距离及相应期望结果。C03 仅提供两个非空 String 参数的无界 leven 函数，缺少阈值构造器及超阈值行为，无法保留全部参数实例的判定。",
+      "updated_at": "2026-12-10T15:06:27+08:00"
+    }
+  ]
+}

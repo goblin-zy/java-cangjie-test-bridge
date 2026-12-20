@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "failed_slots": [],
+  "diagnostics": [
+    {
+      "file": "bus_000_caverphone.cj",
+      "line": 10,
+      "column": 13,
+      "severity": "warning",
+      "message": "class 'Matcher' is deprecated. APIs in Matcher have been moved to Regex.",
+      "slot_id": null
+    }
+  ]
+}

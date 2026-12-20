@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "discovered_cases": 1,
+  "cases": {
+    "LevenshteinDistanceTest.testGetLevenshteinDistance_StringString": "passed"
+  }
+}

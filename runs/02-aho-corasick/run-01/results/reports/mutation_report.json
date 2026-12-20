@@ -1,0 +1,51 @@
+{
+  "total_mutants": 5,
+  "valid_mutants": 5,
+  "killed": 1,
+  "survived": 4,
+  "compile_invalid": 0,
+  "execution_invalid": 0,
+  "mutation_score": 0.2,
+  "baseline_passing_cases": 74,
+  "mutants": [
+    {
+      "mutant_id": "M01",
+      "file": "bus_002_default_emit_handler.cj",
+      "line": 17,
+      "mutation": "true -> false",
+      "status": "survived"
+    },
+    {
+      "mutant_id": "M02",
+      "file": "bus_003_default_payload_emit_handler.cj",
+      "line": 21,
+      "mutation": "true -> false",
+      "status": "killed",
+      "detected_by": [
+        "PayloadTrieTest.ushersTestAndStopOnHit",
+        "TrieTest.test_UshersTestAndStopOnHit"
+      ]
+    },
+    {
+      "mutant_id": "M03",
+      "file": "bus_005_emit.cj",
+      "line": 29,
+      "mutation": "== -> !=",
+      "status": "survived"
+    },
+    {
+      "mutant_id": "M04",
+      "file": "bus_005_emit.cj",
+      "line": 30,
+      "mutation": "true -> false",
+      "status": "survived"
+    },
+    {
+      "mutant_id": "M05",
+      "file": "bus_005_emit.cj",
+      "line": 36,
+      "mutation": "!= -> ==",
+      "status": "survived"
+    }
+  ]
+}

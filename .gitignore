@@ -7,6 +7,11 @@
 
 /runs/*
 !/runs/README.md
+!/runs/[0-9]*/
+/runs/[0-9]*/*
+!/runs/[0-9]*/run-*/
+/runs/[0-9]*/run-*/*
+!/runs/[0-9]*/run-*/results/
 
 # Local IDE / build / Python / Java artifacts
 /.vscode/

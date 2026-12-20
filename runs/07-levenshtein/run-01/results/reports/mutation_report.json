@@ -1,0 +1,59 @@
+{
+  "total_mutants": 5,
+  "valid_mutants": 5,
+  "killed": 4,
+  "survived": 1,
+  "compile_invalid": 0,
+  "execution_invalid": 0,
+  "mutation_score": 0.8,
+  "baseline_passing_cases": 1,
+  "mutants": [
+    {
+      "mutant_id": "M01",
+      "file": "bus_000_leven.cj",
+      "line": 5,
+      "mutation": "== -> !=",
+      "status": "killed",
+      "detected_by": [
+        "LevenshteinDistanceTest.testGetLevenshteinDistance_StringString"
+      ]
+    },
+    {
+      "mutant_id": "M02",
+      "file": "bus_000_leven.cj",
+      "line": 17,
+      "mutation": "+ 1 -> + 2",
+      "status": "survived"
+    },
+    {
+      "mutant_id": "M03",
+      "file": "bus_000_leven.cj",
+      "line": 28,
+      "mutation": "== -> !=",
+      "status": "killed",
+      "detected_by": [
+        "LevenshteinDistanceTest.testGetLevenshteinDistance_StringString"
+      ]
+    },
+    {
+      "mutant_id": "M04",
+      "file": "bus_000_leven.cj",
+      "line": 31,
+      "mutation": "+ 1 -> + 2",
+      "status": "killed",
+      "detected_by": [
+        "LevenshteinDistanceTest.testGetLevenshteinDistance_StringString"
+      ]
+    },
+    {
+      "mutant_id": "M05",
+      "file": "bus_000_leven.cj",
+      "line": 32,
+      "mutation": "+ 1 -> + 2",
+      "status": "killed",
+      "detected_by": [
+        "LevenshteinDistanceTest.testGetLevenshteinDistance_StringString"
+      ]
+    }
+  ]
+}

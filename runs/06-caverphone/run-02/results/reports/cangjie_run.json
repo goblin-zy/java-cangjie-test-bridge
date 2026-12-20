@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "discovered_cases": 10,
+  "cases": {
+    "Caverphone2Test.testCaverphoneRevisitedCommonCodeAT11111111": "passed",
+    "Caverphone2Test.testCaverphoneRevisitedExamples": "passed",
+    "Caverphone2Test.testCaverphoneRevisitedRandomNameKLN1111111": "passed",
+    "Caverphone2Test.testCaverphoneRevisitedRandomNameTN11111111": "passed",
+    "Caverphone2Test.testCaverphoneRevisitedRandomNameTTA1111111": "passed",
+    "Caverphone2Test.testCaverphoneRevisitedRandomWords": "passed",
+    "Caverphone2Test.testEndMb": "passed",
+    "Caverphone2Test.testIsCaverphoneEquals": "passed",
+    "Caverphone2Test.testSpecificationExamples": "passed",
+    "Caverphone2Test.testEncodeEmpty": "passed"
+  }
+}

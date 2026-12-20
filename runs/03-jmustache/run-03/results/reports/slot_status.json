@@ -1,0 +1,1086 @@
+{
+  "project_id": "03-jmustache",
+  "updated_at": "2026-12-12T12:53:24+08:00",
+  "total_slots": 134,
+  "status_counts": {
+    "translated": 7,
+    "unsupported": 12,
+    "deferred": 30,
+    "pass_verified": 82,
+    "blocked": 3
+  },
+  "slots": [
+    {
+      "slot_id": "C001_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:41:21+08:00"
+    },
+    {
+      "slot_id": "C001_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:41:21+08:00"
+    },
+    {
+      "slot_id": "C001_T003",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求模板引擎发现匿名 Java 对象的实例字段 foo。目标库接收 DataModel，映射键查找无法覆盖 JVM 实例字段发现。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T004",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求模板引擎发现并调用与标签同名的无参方法 foo()。目标库的 DataModel 执行接口无法覆盖该 JVM 方法发现行为。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T005",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求模板引擎将标签 foo 解析为 JavaBean getter getFoo()。目标库的 DataModel 执行接口无法覆盖 JavaBean getter 发现。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T006",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可在方法体中构造的自定义查找适配器。回调应在名称为 foo 时返回 bar，其他名称按缺失值处理。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T007",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认默认格式化器如何接收并渲染可变字符序列。原测试先向 StringBuffer 追加 bar，再将缓冲区本身作为 foo 渲染。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T008",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "三次渲染分别验证模板引擎发现两个 Java 接口的默认 getFoo()，以及调用对象覆盖后的 getFoo()。目标库的 DataModel 执行接口无法覆盖该 JVM 方法发现和分派行为。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T009",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求模板引擎将 foo 解析为返回装箱 Boolean 的 JavaBean 方法 isFoo()。目标库的 DataModel 执行接口无法覆盖该 getter 发现行为。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T010",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求模板引擎将 foo 解析为返回原生 boolean 的 JavaBean 方法 isFoo()。目标库的 DataModel 执行接口无法覆盖该 getter 发现行为。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T011",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求模板引擎发现并跳过返回 void 的 foo()，随后调用 getFoo()。目标库的 DataModel 执行接口无法覆盖这一 JVM 方法筛选顺序。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T012",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试使用同一个模板和对象执行 50 次，以验证 JavaBean getter 调用点可以复用。DataModel 映射上的 50 次渲染无法覆盖该 getter 调用点。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T013",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求同一个模板先通过第一个对象的 getFoo() 取值，再通过第二个对象的字段 foo 取值。目标库的 DataModel 执行接口无法覆盖这两种 JVM 访问机制之间的切换。",
+      "updated_at": "2026-12-12T12:42:14+08:00"
+    },
+    {
+      "slot_id": "C001_T014",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T015",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T016",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要自定义迭代收集器的签名和可用夹具，以及向其传递有值和空 Option 的 DataModel 表示，才能保留四项渲染断言与默认迭代回退。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T017",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T018",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T019",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T020",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T021",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T022",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T023",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T024",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "已知 Fragment.context 和模板输出流重载。还需要 Lambda 的回调签名、注册为 renderEvent 的方式，以及保留 Foo 和 Bar 类型分派的上下文表示。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T025",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "已知 Formatter 的方法签名。还需要可在方法体中创建的格式化器适配器和日期 DataModel 表示，以保留时间戳 1389208567874、UTC 下的 yyyy/MM/dd 格式和普通值的格式化回退。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T026",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "源测试要求默认收集器通过 Java 反射调用 Map.entrySet()，再发现每个条目的 key 与 value。目标 DataModel 映射只提供显式字段，预构造 entrySet 序列会绕过这项测试要验证的成员发现机制。",
+      "updated_at": "2026-12-12T12:42:51+08:00"
+    },
+    {
+      "slot_id": "C001_T027",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "源测试通过 Java 方法 foo()、公开字段 bar 和 baz、私有字段 quux 验证 DefaultCollector 的访问权限放宽行为。目标 DataModel 夹具无法表达这组成员的可见性，也无法让同一夹具上的私有字段解析随收集器选项切换。",
+      "updated_at": "2026-12-12T12:43:40+08:00"
+    },
+    {
+      "slot_id": "C001_T028",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T029",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "已知序列的构造方式。还需要构造独立整数 DataModel 或从 field<Int64> 取出其 DataModel 值的签名，以保留整数序列 [1, 2, 3, 4]。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T030",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要独立整数 DataModel 的构造签名，以保留序列 [1, 2, 3, 4] 并验证 {{foo.0}} 渲染为 1。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T031",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要独立整数 DataModel 的构造签名，以保留四元素整数序列并验证 {{foo.4}} 越界时使用默认值 ?。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T032",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T033",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T034",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T035",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T036",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T037",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "源模板通过 Java Map.entrySet() 获取实际映射条目，并通过 {{.}} 使用条目的 key=value 字符串表示。目标 DataModelStruct 夹具只提供数据字段，无法保留 Java 方法发现和 Map.Entry 渲染机制。",
+      "updated_at": "2026-12-12T12:43:40+08:00"
+    },
+    {
+      "slot_id": "C001_T038",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T039",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T040",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T041",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T042",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T043",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T044",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T045",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T046",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T047",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T048",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T049",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T050",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T051",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T052",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T053",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T054",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T055",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T056",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T057",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T058",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T059",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T060",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认默认加载器拒绝加载 partial 时传播至调用者的具体异常类型，才能保留原测试的异常检查和正常返回时的显式失败。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T061",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "包中给出了 Java partials 和仓颉加载器接口。还需要可从方法体实例化的加载器夹具，用于按名称返回 foo 与 baz 各自的模板。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T062",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "已知模板文本转输入流的方式。还需要可从方法体实例化的加载器夹具，为任意传入名称返回同一份模板，以验证 partial 缩进和多行内容。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T063",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "还需要可从方法体实例化的加载器夹具，为任意传入名称返回包含空行的固定模板，以验证空行也保留制表符缩进。",
+      "updated_at": "2026-12-12T12:52:00+08:00"
+    },
+    {
+      "slot_id": "C001_T064",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可在方法体中实例化的加载器，按名称为 partial 和其他请求分别返回原测试中的两段 LF 文本，并为每次请求创建输入流。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T065",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可在方法体中实例化的加载器，按名称返回对应的原始 CRLF 文本。渲染结果和期望值都要经过包中指定的空白转换后再比较。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T066",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可以分别注册 partial 和 nest 原文的加载器，以保留嵌套局部模板与多行变量内容的缩进行为。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T067",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可以忽略请求名称并返回固定原文的加载器，原文以三花括号变量开始。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T068",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可以忽略请求名称并返回固定原文的加载器，原文在两行竖线之间包含 show 区块。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T069",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可以忽略请求名称并返回只含 content 的输入流的加载器。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T070",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可以忽略请求名称并返回固定原文的加载器，原文以 show 区块开始。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T071",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要可以忽略请求名称并返回带行内 show 区块的原文的加载器。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T072",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要加载器保留原回调的两个分支，nested 返回 {{name}}{{thing_name}}，其他名称返回 nonfoo。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T073",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要加载器复用本测试的模板文本，为每次递归加载返回新的输入流。包中已提供构造空序列和显式空值所需的接口。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T074",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T075",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T076",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T077",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T078",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T079",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T080",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T081",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T082",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T083",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T084",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T085",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T086",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T087",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T088",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T089",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T090",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "包中只给出了 Template.visit 的签名。需要能实例化并读取收集结果的访问器，以断言实际键集合与四个预期键完全相等。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T091",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要能实例化并读取收集结果的访问器，以保留对嵌套区块、重复键和注释处理的六键集合断言。",
+      "updated_at": "2026-12-12T12:51:48+08:00"
+    },
+    {
+      "slot_id": "C001_T092",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T093",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T094",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T095",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T096",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T097",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T098",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T099",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T100",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T101",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T102",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T103",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T104",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T105",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T106",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T107",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T108",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T109",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T110",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T111",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T112",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T113",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T114",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T115",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T116",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T117",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 1,
+      "note": "两处编译错误均由调用 Java 的 getMessage() 引起，改为读取仓颉异常的 message 属性。两组原始输入仍分别检查 MustacheParseException 类型和完整异常消息。此修复基于静态判断，尚未经运行验证。",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T118",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T119",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C001_T120",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认如何把普通区段回调放入 DataModel 并绑定到 bold，以保留先写 <b>、再执行片段、最后写 </b> 的顺序。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "C001_T121",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要普通区段回调的定义及其 DataModel 注册方式。lookup 的三个匹配分支和默认分支均已在源方法中给出。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "C001_T122",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认普通和可反转回调的注册方式，以及正向区段和反向区段如何分派回调。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "C001_T123",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "Fragment.execute(context, out) 的签名已给出。需要确认如何将 l1 和 l2 分别注册为可执行回调。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "C001_T124",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "Fragment.decomplie() 的签名和空白比较规则已给出。四次断言均需要通过 lam 回调取得片段，因此还需确认其注册方式。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "C001_T125",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "Fragment.executeTemplate(tmpl, out) 的签名已给出。需要确认如何注册一个捕获两个已编译模板的回调，并在两次渲染中复用该回调。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "C001_T126",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:53:24+08:00"
+    },
+    {
+      "slot_id": "C002_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:41:27+08:00"
+    },
+    {
+      "slot_id": "C002_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:41:27+08:00"
+    },
+    {
+      "slot_id": "C002_T003",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-12T12:41:27+08:00"
+    },
+    {
+      "slot_id": "C002_T004",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增目标 SDK 实测接口证据，重新派发待补查槽位",
+      "updated_at": "2026-12-12T12:47:38+08:00"
+    },
+    {
+      "slot_id": "C002_T005",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增目标 SDK 实测接口证据，重新派发待补查槽位",
+      "updated_at": "2026-12-12T12:47:38+08:00"
+    },
+    {
+      "slot_id": "com.samskivert.mustache.ThreadSafetyTest::src/test/java/com/samskivert/mustache/ThreadSafetyTest.java::com.samskivert.mustache.ThreadSafetyTest#templateLoadingIsThreadSafe(int)",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "C03 缺少接受 TemplateLoader 的编译器配置入口，并发任务无法经由同一个已编译模板调用 CountingLoader。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "com.samskivert.mustache.ThreadSafetyTest::src/test/java/com/samskivert/mustache/ThreadSafetyTest.java::com.samskivert.mustache.ThreadSafetyTest#testPartialThreadSafe()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "C03 缺少向编译器注册 partial 加载器的入口。compile 接收主模板的 InputStream，给定签名没有提供为模板中的 templateB 引用绑定内存测试数据的方式。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    },
+    {
+      "slot_id": "com.samskivert.mustache.ThreadSafetyTest::src/test/java/com/samskivert/mustache/ThreadSafetyTest.java::com.samskivert.mustache.ThreadSafetyTest#testTemplateLoading()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "C03 缺少将 CountingLoader 配置到 Compiler 的公开入口，无法通过模板渲染触发并验证原测试观察的加载次数。",
+      "updated_at": "2026-12-12T12:52:27+08:00"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "total_mutants": 5,
+  "valid_mutants": 5,
+  "killed": 1,
+  "survived": 4,
+  "compile_invalid": 0,
+  "execution_invalid": 0,
+  "mutation_score": 0.2,
+  "baseline_passing_cases": 10,
+  "mutants": [
+    {
+      "mutant_id": "M01",
+      "file": "bus_000_caverphone.cj",
+      "line": 16,
+      "mutation": "result = replaceString(result, \"[^a-z]\", \"\") -> result = result",
+      "status": "survived"
+    },
+    {
+      "mutant_id": "M02",
+      "file": "bus_000_caverphone.cj",
+      "line": 17,
+      "mutation": "result = replaceString(result, \"e$\", \"\") -> result = result",
+      "status": "killed",
+      "detected_by": [
+        "Caverphone2Test.testCaverphoneRevisitedRandomNameKLN1111111",
+        "Caverphone2Test.testCaverphoneRevisitedRandomNameTN11111111",
+        "Caverphone2Test.testCaverphoneRevisitedRandomNameTTA1111111",
+        "Caverphone2Test.testCaverphoneRevisitedRandomWords",
+        "Caverphone2Test.testSpecificationExamples"
+      ]
+    },
+    {
+      "mutant_id": "M03",
+      "file": "bus_000_caverphone.cj",
+      "line": 18,
+      "mutation": "result = replaceString(result, \"^cough\", \"cou2f\") -> result = result",
+      "status": "survived"
+    },
+    {
+      "mutant_id": "M04",
+      "file": "bus_000_caverphone.cj",
+      "line": 19,
+      "mutation": "result = replaceString(result, \"^rough\", \"rou2f\") -> result = result",
+      "status": "survived"
+    },
+    {
+      "mutant_id": "M05",
+      "file": "bus_000_caverphone.cj",
+      "line": 20,
+      "mutation": "result = replaceString(result, \"^tough\", \"tou2f\") -> result = result",
+      "status": "survived"
+    }
+  ]
+}

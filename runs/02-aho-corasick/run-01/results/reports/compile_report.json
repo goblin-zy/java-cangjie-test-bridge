@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "failed_slots": [],
+  "diagnostics": [
+    {
+      "file": "bus_010_interval_tree.cj",
+      "line": 19,
+      "column": 19,
+      "severity": "warning",
+      "message": "function 'sortBy' is deprecated. Use global function `public func sort<T>(data: ArrayList<T>, by!: (T, T) -> Ordering, stable!: Bool = false, descending!: Bool = false): Unit` in std.sort instead.",
+      "slot_id": null
+    },
+    {
+      "file": "bus_010_interval_tree.cj",
+      "line": 39,
+      "column": 19,
+      "severity": "warning",
+      "message": "function 'sortBy' is deprecated. Use global function `public func sort<T>(data: ArrayList<T>, by!: (T, T) -> Ordering, stable!: Bool = false, descending!: Bool = false): Unit` in std.sort instead.",
+      "slot_id": null
+    },
+    {
+      "file": "bus_022_payload_trie.cj",
+      "line": 160,
+      "column": 22,
+      "severity": "warning",
+      "message": "function 'sortBy' is deprecated. Use global function `public func sort<T>(data: ArrayList<T>, by!: (T, T) -> Ordering, stable!: Bool = false, descending!: Bool = false): Unit` in std.sort instead.",
+      "slot_id": null
+    },
+    {
+      "file": "bus_022_payload_trie.cj",
+      "line": 226,
+      "column": 26,
+      "severity": "warning",
+      "message": "function 'sortBy' is deprecated. Use global function `public func sort<T>(data: ArrayList<T>, by!: (T, T) -> Ordering, stable!: Bool = false, descending!: Bool = false): Unit` in std.sort instead.",
+      "slot_id": null
+    },
+    {
+      "file": "bus_022_payload_trie.cj",
+      "line": 263,
+      "column": 22,
+      "severity": "warning",
+      "message": "function 'sortBy' is deprecated. Use global function `public func sort<T>(data: ArrayList<T>, by!: (T, T) -> Ordering, stable!: Bool = false, descending!: Bool = false): Unit` in std.sort instead.",
+      "slot_id": null
+    },
+    {
+      "file": "bus_031_trie_config.cj",
+      "line": 18,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'isStopOnHit'",
+      "slot_id": null
+    },
+    {
+      "file": "StateTest_test.cj",
+      "line": 36,
+      "column": 13,
+      "severity": "warning",
+      "message": "unused variable:'currentState'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_031_trie_config.cj",
+      "line": 42,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'isOnlyWholeWordsWhiteSpaceSeparated'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_030_trie_builder.cj",
+      "line": 73,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'addKeywords'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_030_trie_builder.cj",
+      "line": 125,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'caseInsensitive'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_030_trie_builder.cj",
+      "line": 132,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'removeOverlaps'",
+      "slot_id": null
+    },
+    {
+      "file": "TrieTest_test.cj",
+      "line": 301,
+      "column": 13,
+      "severity": "warning",
+      "message": "unused variable:'tokens'",
+      "slot_id": null
+    },
+    {
+      "file": "PayloadTrieTest_test.cj",
+      "line": 481,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'hashCode'",
+      "slot_id": null
+    }
+  ]
+}

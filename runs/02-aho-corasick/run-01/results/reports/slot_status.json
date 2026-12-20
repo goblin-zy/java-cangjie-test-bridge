@@ -1,0 +1,1006 @@
+{
+  "project_id": "02-aho-corasick",
+  "updated_at": "2026-12-11T09:13:48+08:00",
+  "total_slots": 124,
+  "status_counts": {
+    "pass_verified": 74,
+    "translated": 30,
+    "unsupported": 2,
+    "target_behavior_diff": 14,
+    "blocked": 4
+  },
+  "slots": [
+    {
+      "slot_id": "C001_T001",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T002",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T003",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T004",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T005",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T006",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T007",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T008",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C001_T009",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C002_T001",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C002_T002",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C002_T003",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C005_T001",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "Both original Emit constructors receive Java null as the keyword. The target Emit.init(Int32, Int32, String) requires a non-optional String, so the given input cannot be represented. Replacing null with a string would change the equality fixture.",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C005_T002",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "Both original Emit constructors receive Java null as the keyword. The target Emit.init(Int32, Int32, String) requires a non-optional String, so the given input cannot be represented. Replacing null with a string would change the differing-values fixture.",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T003",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T004",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T005",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T006",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T007",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T008",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T009",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T010",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T011",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T012",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T013",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T014",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T015",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T016",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T017",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T018",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T019",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T020",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T021",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T022",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T023",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T024",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T025",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T026",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 1,
+      "note": "The handler stores the lambda, so capturing the mutable binding var first is invalid. Capture an immutable binding to an Array<Bool> and mutate its element on the first callback. The handler still rejects only the first emit, accepts and stores the next emit, and checks the original size, interval, keyword and payload.",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T027",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T028",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The translated case retains ignoreCase(), keyword/payload pairs HERS/hers, HIS/his, SHE/she and HE/he, input 'ushers', and all three emits and their original ordered interval, keyword and payload assertions. The run produced 0 emits; Java expects 3. In payload_trie.cj:62-68, case-insensitive insertion computes a lowercased rune and then overwrites it with the rune derived from the raw keyword byte. The uppercase keywords therefore are not registered under the normalized keys needed to match the lowercase input.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C006_T029",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T030",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T031",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T032",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T033",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T034",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T035",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T036",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T037",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T038",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T039",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T040",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T041",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T042",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T043",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The translated case retains ignoreCase() and onlyWholeWords(), the same Unicode payload fixtures, the same mixed-case text, and all four ordered interval, keyword and payload assertions. The run produced 3 emits; Java expects 4, including a match for the non-ASCII keyword at character positions 19-23. Target payload_trie.cj:62-68,153-156,255-259 iterates UTF-8 byte indexes and casts bytes to Rune values in registration and scanning. This differs from processing Unicode characters, as required to match the uppercase non-ASCII text.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C006_T044",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The translated case retains ignoreCase(), the same Unicode payload fixtures, the same mixed-case text, and all four ordered interval, keyword and payload assertions. The run produced 3 emits; Java expects 4, including a match for the non-ASCII keyword at character positions 19-23. Target payload_trie.cj:62-68,153-156,255-259 casts indexed UTF-8 bytes to Rune values instead of decoding these characters before matching. This defect occurs even without whole-word filtering, exactly as this case configures the builder.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C006_T045",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T046",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T047",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T048",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "PayloadTrie.testUnicode1 uses the same LİKE THIS input, verifies the THIS substring, configures ignoring case and whole words, and checks one emit for the same keyword and payload with inclusive Java offsets 5..8. The runtime emit begins at 6. The target PayloadTrie scanning code computes start/end from UTF-8 byte positions and keyword byte size (payload_trie.cj lines 152–164). İ consumes two UTF-8 bytes and one Java UTF-16 code unit, so the raw emitted coordinate differs. Keep the original coordinate assertions.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C006_T049",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "PayloadTrie.testUnicode2 preserves the option flags, LİKE THIS input, substring assertion before firstMatch, and original first-match assertions for offsets 5..8 and the same keyword and payload. firstMatch produces an emit, but getStart() returns 6. The target uses UTF-8 byte positions instead of Java UTF-16 indexing for emitted coordinates (payload_trie.cj lines 152–164). The two-byte İ preceding the match accounts for the one-position shift. Keep the original coordinate assertions.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C006_T050",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The same whitespace-separated builder, keyword, payload and input are used, retaining the expected one match at 0-9. The target emitted 2 matches rather than the expected 1. The second keyword occurrence is a prefix of a longer token ending in digit 4. In payload_trie.cj:292-294 the target applies negation to the adjacent byte before constructing a Rune, instead of negating the adjacent character's isWhiteSpace() result. This lets the invalid suffix boundary through.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C006_T051",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T052",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T053",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C006_T054",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The translation retains the whitespace-separated builder, keyword 'foo', payload 'bar', input 'foo#bar', both the direct-return and callback parseText overloads, and equivalent emptiness and collection-equality checks. Java expects an empty direct result, but the target run returned a nonempty direct result. The character '#' is not whitespace. Target payload_trie.cj:292-294 negates the adjacent byte before performing the isWhiteSpace() check, so the target does not reject the punctuation boundary as the source test requires.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C006_T055",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T056",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C006_T057",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C007_T001",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C007_T002",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C007_T003",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C007_T004",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C007_T005",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C008_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C008_T003",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C008_T004",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C008_T005",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C008_T006",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C008_T007",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "C008_T008",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T009",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T010",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T011",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T012",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T013",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T015",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T016",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 1,
+      "note": "The callback escapes into the stateful adapter. Capture a let-bound one-element Boolean array whose element records the first call. The same stop-on-hit callback still rejects its first emission, accepts the second, and checks the sole retained she emission.",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T017",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T018",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "Java and CJ pass the same four uppercase keywords to ignoreCase and parse lowercase ushers; both require 3 ordered emissions with original uppercase keywords and unchanged bounds. The run observed 0 vs 3. Target payload_trie.cj lines 62-68 lowercases the keyword character and immediately overwrites it with the original byte; the case-insensitive scanner near lines 153-156 folds the text, so uppercase transitions never match those lowercase input characters.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C008_T019",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T020",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T021",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T022",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T023",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T024",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T025",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T026",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T027",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T028",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T029",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T030",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T031",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T032",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T033",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The translated code preserves ignoreCase, onlyWholeWords, keyword array, exact Unicode text, count 4, and all four original offset/keyword checks. Runtime saw 3 vs 4. Target payload_trie.cj around lines 153-156 creates a Rune from each UTF-8 byte instead of each decoded Unicode code point, and lines 62-68 overwrite the case-folded insertion value. Those operations cannot match the Unicode case variants of börkü in BÖRKÜ.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C008_T034",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The translated test preserves the same ignoreCase-only options, keyword array, mixed-case Unicode text and all checks. Runtime saw 3 vs 4 even without onlyWholeWords. The target fold operates on Rune(text[position]) for each UTF-8 byte around lines 153-156 of payload_trie.cj, while insertion around 62-68 overwrites the folded character. This cannot preserve Unicode matching for börkü against BÖRKÜ.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C008_T035",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T036",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T037",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T038",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T039",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "Trie.test_Unicode1 preserves LİKE THIS, the THIS substring check, ignoreCase and onlyWholeWords, and the assert-one emit and offsets 5..8 for this. The observed start-position assertion fails. Trie exposes the coordinates from its PayloadTrie matcher, which derives positions from UTF-8 byte indexing (payload_trie.cj lines 152–164). The match starts at byte 6 after the two-byte İ but at Java UTF-16 index 5. The original coordinate assertions should stand.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C008_T040",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "Trie.test_Unicode2 preserves LİKE THIS, the original builder flags, the THIS substring check, and firstMatch with the expected raw offsets 5..8 for this. The first-match start assertion fails because the target matcher derives positions from UTF-8 bytes (payload_trie.cj lines 152–164). İ advances two bytes but one Java UTF-16 code unit. The matcher finds this at byte 6 where the Java contract requires index 5. The original coordinate assertions should stand.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C008_T041",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "Trie.test_PartialMatchWhiteSpaces uses the same onlyWholeWordsWhiteSpaceSeparated mode, keyword #sugar-123, and text #sugar-123 #sugar-1234. It preserves the expected single emit at 0..9. The target returns two emits. The backing PayloadTrie boundary predicate (payload_trie.cj lines 292–294) negates the right boundary byte before converting to Rune and testing whitespace, so the following non-whitespace 4 does not exclude the prefix match. Preserve the one-emit assertion and input.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C008_T042",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 1,
+      "note": "Initialize the byte array without an escaping mutable capture, then fill it in the outer loop using the same pseudo-random sequence. Requested digit count, pre-decrement length, keyword insertion stride, seeded inputs and result assertions are unchanged.",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T043",
+      "status": "target_behavior_diff",
+      "weak_assertion_flag": false,
+      "fix_rounds": 2,
+      "note": "The exact keyword İnt, text İnt is good, ignoreCase, onlyWholeWords, 1 match and original-case keyword at bounds 0..2 are preserved. Target execution observed 0 vs 1. Target payload_trie.cj lines 62-68 discard the computed fold on insertion and around 153-156 lowercases individual UTF-8 bytes coerced to Rune. For U+0130 the leading UTF-8 byte 0xC4 is therefore treated like U+00C4 when scanning and folded separately, instead of folding the single Unicode character.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "C008_T044",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 1,
+      "note": "Initialize the byte array without an escaping mutable capture, then fill it in the outer loop using the same pseudo-random sequence. Requested digit count, pre-decrement length, keyword insertion stride, seeded inputs and result assertions are unchanged. Both futures still start before either is awaited and query the same trie.",
+      "updated_at": "2026-12-11T09:13:09+08:00"
+    },
+    {
+      "slot_id": "C008_T045",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-10T16:51:04+08:00"
+    },
+    {
+      "slot_id": "org.ahocorasick.interval.IntervalableComparatorByPositionTest::src/test/java/org/ahocorasick/interval/IntervalableComparatorByPositionTest.java::org.ahocorasick.interval.IntervalableComparatorByPositionTest#sortOnPosition()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The Java test exercises the dedicated IntervalableComparatorByPosition through Collections.sort. The target exposes no corresponding comparator type or public sort-by-position operation to call.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "org.ahocorasick.interval.IntervalableComparatorBySizeTest::src/test/java/org/ahocorasick/interval/IntervalableComparatorBySizeTest.java::org.ahocorasick.interval.IntervalableComparatorBySizeTest#sortOnSize()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The Java test exercises the dedicated IntervalableComparatorBySize through Collections.sort. The target exposes no corresponding comparator type or public sort-by-size operation to call.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "org.ahocorasick.interval.IntervalableComparatorBySizeTest::src/test/java/org/ahocorasick/interval/IntervalableComparatorBySizeTest.java::org.ahocorasick.interval.IntervalableComparatorBySizeTest#sortOnSizeThenPosition()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "The Java test directly verifies the tie-breaking order of IntervalableComparatorBySize. The target exposes no corresponding comparator type or public ordering operation that can be called to verify that contract.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    },
+    {
+      "slot_id": "org.ahocorasick.trie.TrieTest::src/test/java/org/ahocorasick/trie/TrieTest.java::org.ahocorasick.trie.TrieTest#test_NullInputTextFirstMatch()",
+      "status": "blocked",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "Trie.firstMatch(text: String) has a non-nullable argument; this source test specifically supplies Java null and expects AssertionError.",
+      "updated_at": "2026-12-10T17:00:46+08:00"
+    }
+  ]
+}

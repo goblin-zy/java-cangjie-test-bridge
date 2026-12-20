@@ -1,0 +1,481 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "counts": {
+    "passed": 94,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": {
+    "org.ahocorasick.trie.EmitTest#test_Equality_SameValues_ObjectsAreEqual": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_intervalDoesNotOverlap": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#test_wholeWordsWhiteSpaceSeparated": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_comparable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#partialMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#variousKeywordsFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_UnicodeIssueBug39ReportedByHumanzz": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_StringIndexOutOfBoundsException": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_ZeroLength": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testStringIndexOutOfBoundsException": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_PartialMatchFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_NonOverlappingFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_TextIsLongerThanKeywordFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#variousKeywordsOneMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#startOfChurchillSpeech": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_ContainsMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testIgnoreCase": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#test_containsMatchWithCaseInsensitive": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testZeroLength": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalableComparatorByPositionTest#sortOnPosition": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testLargeString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_pointOverlaps": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#tokenizeTokensInSequence": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_IgnoreCaseFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_Unicode2": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_VariousKeywordsFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#containsMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_MisleadingTest": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#ushersTestWithCapitalKeywords": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalableComparatorBySizeTest#sortOnSizeThenPosition": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.StateTest#test_checkEmits": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_Recipes": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_Emit_PunctuatedKeyword_AllOffsetsFound": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_IgnoreCase": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testUnicode2": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_ParallelSearch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTreeTest#findOverlaps": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#ushersTestByCallback": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.EmitTest#test_Equality_DifferingValues_ObjectsAreNotEqual": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#ushersTestAndStopOnHit": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#ushersTestStopOnHitSkipOne": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_pointDoesNotOverlap": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#nonOverlappingFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.StateTest#test_failure": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_TextIsLongerThanKeyword": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#misleadingTest": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#recipes": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#keywordAndTextAreTheSame": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_StartOfChurchillSpeech": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_TokenizeTokensInSequence": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_checkToString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_KeywordAndTextAreTheSame": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#textIsLongerThanKeywordFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.StateTest#test_constructSequenceOfCharacters": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_UshersTestByCallback": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_LargeString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#recipesFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_Unicode1": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_NullInputTextFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_MisleadingTestFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalableComparatorBySizeTest#sortOnSize": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_UshersTestAndStopOnHit": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_size": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.StateTest#test_getTransitions": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_construct": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#nonOverlapping": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testIgnoreCaseFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_PartialMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#ushersTest": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_UshersTestFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_VariousKeywordsOneMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_KeywordAndTextAreTheSameFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_intervaloverlaps": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_TokenizeFullSentence": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#longAndShortOverlappingMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_UshersTest": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#test_wholeWords": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#tokenizeFullSentence": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#partialMatchFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testUnicode1": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_LongAndShortOverlappingMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.StateTest#test_getStates": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_UshersTestStopOnHitSkipOne": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_UshersTestWithCapitalKeywords": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_NonOverlapping": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_PartialMatchWhiteSpaces": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#ushersTestFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.TrieTest#test_RecipesFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#testPartialMatchWhiteSpaces": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#keywordAndTextAreTheSameFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#textIsLongerThanKeyword": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTest#test_compareToNegativeTest": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.interval.IntervalTreeTest#removeOverlaps": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.ahocorasick.trie.PayloadTrieTest#misleadingTestFirstMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    }
+  }
+}

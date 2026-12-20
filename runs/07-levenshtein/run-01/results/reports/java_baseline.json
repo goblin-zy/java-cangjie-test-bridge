@@ -1,0 +1,166 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "counts": {
+    "passed": 68,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": {
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testConstructorWithNegativeThreshold": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsSameObject": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsReturningFalse": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.ParameterizedLevenshteinDistanceTest#test": {
+      "instances": 38,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_NullString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testEquals": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_NullString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testApplyThrowsIllegalArgumentExceptionAndCreatesLevenshteinDetailedDistanceTakingInteger": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringNullInt": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringStringInt": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testHashCode": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetDefaultInstanceOne": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsWithNonNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringStringInt": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testConstructorWithNegativeThreshold": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testToString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsWithNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_NullStringInt": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringNullInt": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testApplyThrowsIllegalArgumentExceptionAndCreatesLevenshteinDistanceTakingInteger": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testCreatesLevenshteinDetailedDistanceTakingInteger6": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testApplyWithNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_NullStringInt": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetThresholdDirectlyAfterObjectInstantiation": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinResultsTest#testEqualsDifferenceInSubstitutionCount": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetDefaultInstanceTwo": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDistanceTest#testGetLevenshteinDistance_StringString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetThreshold": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "org.apache.commons.text.similarity.LevenshteinDetailedDistanceTest#testGetLevenshteinDetailedDistance_StringString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    }
+  }
+}
