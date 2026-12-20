@@ -128,7 +128,9 @@ def index(project,out,cjc,files=None,dependencies=(),c03=None):
         doc={'schema':'cj-context-index-v1','snapshot':sha(json.dumps(fingerprint,sort_keys=True).encode()),'profile':'SDK1.2-UTF8_BYTE_COLUMN_1_BASED','fingerprint':fingerprint,'members':members,'gaps':gaps,'execution':'NOT_RUN','factsHash':sha(json.dumps([members,gaps],sort_keys=True).encode())}
         save(stage/'index.json',doc)
         # Executable is not part of the portable resource index.
-        exe.unlink();transport.unlink();adapter.unlink();shutil.copytree(stage,out)
+        exe.unlink();transport.unlink();adapter.unlink()
+        for artifact in stage.glob('*.cjo'):artifact.unlink()
+        shutil.copytree(stage,out)
     return {'status':'PASS_SYNTAX_INDEX','snapshot':doc['snapshot'],'members':len(members),'gaps':len(gaps)}
 
 def check_sources(root,doc,independent=None):
@@ -157,11 +159,14 @@ def validate_call(binding):
     supported={('method','METHOD_CALL','METHOD'),('constructor','CONSTRUCTOR_CALL','CONSTRUCTOR')}
     triple=(binding.get('kind'),binding.get('role'),binding.get('target',{}).get('kind'))
     evidence=binding.get('bindingEvidence',{})
-    if triple not in supported or evidence.get('compilerStatus')!='COMPILER_BOUND' or binding.get('trusted') is not True:
+    if (triple not in supported or evidence.get('compilerStatus')!='COMPILER_BOUND' or binding.get('trusted') is not True
+        or evidence.get('compilerTarget',{}).get('kind')!=binding.get('target',{}).get('kind')
+        or evidence.get('compilerTarget',{}).get('elementKey')!=binding.get('target',{}).get('elementKey')):
         raise ValueError('JAVA_CALL_KIND_OR_EVIDENCE_REQUIRED')
 
 def validate_mapping(mapping,java_bundle,task):
     """Read frozen Java evidence without importing or changing Java analysis code."""
+    if not isinstance(mapping.get('parameterAdaptation'),str) or not mapping['parameterAdaptation'].strip():raise ValueError('PARAMETER_ADAPTATION_REQUIRED')
     if not java_bundle:raise ValueError('JAVA_BUNDLE_REQUIRED_FOR_MAPPING')
     root=Path(java_bundle);index=load(root/'context-index.json')
     if mapping['javaSnapshot']!=index['snapshot'] or mapping['javaTask']!=task:raise ValueError('JAVA_MAPPING_SNAPSHOT_OR_TASK')
@@ -234,7 +239,7 @@ def read(bundle,task,mid=None,file=None,snapshot=None,max_bytes=2000000,view='so
         if mid not in ctx['allowedMembers']:raise ValueError('OUT_OF_SCOPE_MEMBER')
         m=doc['members'][mid]
         content=source(bundle/'lookup/index',doc,mid) if view=='source' else m if view=='declaration' else m[{'facts':'facts','references':'references','evidence':'ast'}[view]]
-    else:content={'context':ctx if view=='contract' else {k:ctx[k] for k in ('task','entry','snapshot','mode')},'members':[{k:doc['members'][m][k] for k in ('id','owner','signature','file','span','returnType','binding')} for m in ctx['allowedMembers']]}
+    else:content={'context':ctx if view=='contract' else {k:ctx.get(k) for k in ('task','entry','snapshot','mode')},'members':[{k:doc['members'][m][k] for k in ('id','owner','signature','file','span','returnType','binding')} for m in ctx['allowedMembers']]}
     response={'task':task,'snapshot':ctx['snapshot'],'content':content}
     wire=encode_response(response)
     if len(wire)>max_bytes:raise ValueError('QUERY_TOO_LARGE')

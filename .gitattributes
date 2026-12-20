@@ -15,3 +15,5 @@ docs/r05-evidence/** -text -whitespace
 tools/jtcc/prototypes/java-test-context-v2/layout.py whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
 tools/jtcc/prototypes/jtcc/scripts/agent_context/business_preview.py whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
 tools/jtcc/prototypes/java-test-context-v2/vendor/licenses/** -whitespace
+
+cj_context/tests/fixtures/** -text

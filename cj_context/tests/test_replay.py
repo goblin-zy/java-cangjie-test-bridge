@@ -66,3 +66,31 @@ class ReplayTests(integration.ContextTests):
         with self.assertRaises((ValueError,FileNotFoundError)):t.verify(dest,self.project,p)
         ctx=t.load(dest/'context-index.json');ctx.update(mode='standalone',mapping=None);t.save(dest/'context-index.json',ctx)
         with self.assertRaisesRegex(ValueError,'EXPECTED_MODE_MISMATCH'):t.verify(dest,self.project,p)
+
+    def test_missing_or_empty_adaptation_rejected(self):
+        root,m,b=self.java_fixture()
+        for value in ('',None):
+            m['parameterAdaptation']=value
+            with self.assertRaisesRegex(ValueError,'PARAMETER_ADAPTATION_REQUIRED'):t.validate_mapping(m,root,'fixture-task')
+
+    def test_missing_compiler_target_evidence_rejected(self):
+        root,m,b=self.java_fixture();b['bindingEvidence'].pop('compilerTarget')
+        t.save(root/'facts.json',{'bindings':{'B1':b}});idx=t.load(root/'context-index.json');idx['resources']['contract:fixture-task']['fileHash']=t.sha((root/'facts.json').read_bytes());t.save(root/'context-index.json',idx)
+        with self.assertRaisesRegex(ValueError,'JAVA_CALL_KIND'):t.validate_mapping(m,root,'fixture-task')
+
+    def test_real_dump_decoding_without_sdk(self):
+        root=Path(__file__).parent/'fixtures/index'
+        for rel,literal in [('src/entry.cj',integration.ENTRY),('src/helper.cj',integration.HELPER)]:
+            raw=(root/'source'/rel).read_bytes();dump=(root/('raw-'+t.sha(rel.encode())[:16]+'.ast')).read_bytes().decode().replace('\r\n','\n')
+            members,gaps,program=t.parse(raw,dump,rel)
+            self.assertEqual(program.kind,'Program')
+            wanted=next(m for m in members if m['id']==(self.entry if rel.endswith('entry.cj') else self.helper))
+            self.assertEqual(raw[wanted['span']['start']:wanted['span']['end']].decode(),literal)
+
+    def test_real_generic_dump_replay(self):
+        root=Path(__file__).parent/'fixtures';raw=(root/'generic-diffutils.cj').read_bytes();dump=(root/'generic-diffutils.ast').read_bytes().decode().replace('\r\n','\n')
+        members,gaps,program=t.parse(raw,dump,'src/diffutils.cj')
+        m=next(m for m in members if m['id']=='M92a17526d64e719b963d823d')
+        self.assertEqual(m['signature'],'diff(ArrayList<T>,ArrayList<T>)')
+        self.assertIn('Equal<T> & ToString',m['originalHeader'])
+        self.assertEqual(m['span'],{'start':708,'end':899})

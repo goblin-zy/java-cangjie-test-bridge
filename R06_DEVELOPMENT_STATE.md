@@ -53,3 +53,15 @@ Actual commands and failures: actual samples/logs; assessment in docs/cangjie.
 Last checkpoint: tool source commit recorded in delivery logs/checkpoint.json.
 
 Tool source Git commit: 6039b31e20008fe45794349e6a3bb2862496b036
+
+## 2026-12-21 quality fixes and bounded trial
+Current stage: COMPLETE_BOUNDED_TRIAL; stop expansion and await review.
+P0 checkpoint: 414a3ae (mapped-call/material/fallback/size guards).
+Verified: 34 no-SDK replay tests, 23 SDK tests, 73 Java regression tests.
+Real empty-list test: Java 1/1 and current Codex Cangjie translation 1/1.
+Constant-count-assertion negative also passes runtime but fails MANUAL origin review.
+Offline assembly and original skeleton checker pass; separate model API calls NOT_RUN.
+PARTIAL: target non-null assertion is a type adaptation; type/overload bindings remain syntax-only.
+NOT_IMPLEMENTED: automatic cross-language assertion-origin verification.
+Final source commit and package verification: D:/JTCC_experiment_artifacts/cj-context-20261221/logs/checkpoint.json
+Artifacts and resume evidence: same root, actual samples and logs. Do not expand projects or integrate coverage in this round.
