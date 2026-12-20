@@ -1,0 +1,283 @@
+CJCTX_PROGRAM
+PMTOOL_CJ_AST_1_2
+Program {
+  -packageHeader: PackageHeader {
+      -keywordP: Token {
+        value: "package"
+        kind: PACKAGE
+      }
+      -packageIdentifier: Token {
+        value: "fixture"
+        kind: IDENTIFIER
+      }
+    }
+  -decls: 0, FuncDecl {
+    -keyword: Token {
+      value: "func"
+      kind: FUNC
+    }
+    -identifier: Token {
+      value: "normalize"
+      kind: IDENTIFIER
+    }
+    -funcParams: 0, FuncParam {
+      -identifier: Token {
+        value: "d"
+        kind: IDENTIFIER
+      }
+      -colon: Token {
+        value: ":"
+        kind: COLON
+      }
+      -paramType: PrimitiveType {
+        -keyword: Token {
+          value: "Int64"
+          kind: INT64
+        }
+      }
+    }
+    -declType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+    -block: Block {
+      -nodes: 0, IfExpr {
+        -keywordI: Token {
+          value: "if"
+          kind: IF
+        }
+        -condition: BinaryExpr {
+          -leftExpr: RefExpr {
+            -identifier: Token {
+              value: "d"
+              kind: IDENTIFIER
+            }
+          }
+          -op: Token {
+            value: "<"
+            kind: LT
+          }
+          -rightExpr: LitConstExpr {
+            -literal: Token {
+              value: "0"
+              kind: INTEGER_LITERAL
+            }
+          }
+        }
+        -ifBlock: Block {
+          -nodes: 0, ReturnExpr {
+            -keyword: Token {
+              value: "return"
+              kind: RETURN
+            }
+            -expr: CallExpr {
+              -callFunc: RefExpr {
+                -identifier: Token {
+                  value: "normalize"
+                  kind: IDENTIFIER
+                }
+              }
+              -arguments: 0, Argument {
+                -expr: UnaryExpr {
+                  -op: Token {
+                    value: "-"
+                    kind: SUB
+                  }
+                  -expr: RefExpr {
+                    -identifier: Token {
+                      value: "d"
+                      kind: IDENTIFIER
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      -nodes: 1, ReturnExpr {
+        -keyword: Token {
+          value: "return"
+          kind: RETURN
+        }
+        -expr: RefExpr {
+          -identifier: Token {
+            value: "d"
+            kind: IDENTIFIER
+          }
+        }
+      }
+    }
+  }
+}
+CJCTX_MEMBERS
+CJCTX_MEMBER|
+CJCTX_TOKEN|declaration|3|1|FUNC|102,117,110,99,
+CJCTX_TOKEN|declaration|3|6|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|declaration|3|15|LPAREN|40,
+CJCTX_TOKEN|declaration|3|16|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|3|17|COLON|58,
+CJCTX_TOKEN|declaration|3|19|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|3|24|RPAREN|41,
+CJCTX_TOKEN|declaration|3|25|COLON|58,
+CJCTX_TOKEN|declaration|3|27|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|3|33|LCURL|123,
+CJCTX_TOKEN|declaration|3|34|NL|13,10,
+CJCTX_TOKEN|declaration|4|2|IF|105,102,
+CJCTX_TOKEN|declaration|4|5|LPAREN|40,
+CJCTX_TOKEN|declaration|4|6|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|4|8|LT|60,
+CJCTX_TOKEN|declaration|4|10|INTEGER_LITERAL|48,
+CJCTX_TOKEN|declaration|4|11|RPAREN|41,
+CJCTX_TOKEN|declaration|4|13|LCURL|123,
+CJCTX_TOKEN|declaration|4|14|NL|13,10,
+CJCTX_TOKEN|declaration|4|15|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|4|22|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|declaration|4|31|LPAREN|40,
+CJCTX_TOKEN|declaration|4|32|SUB|45,
+CJCTX_TOKEN|declaration|4|33|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|4|34|RPAREN|41,
+CJCTX_TOKEN|declaration|4|35|NL|13,10,
+CJCTX_TOKEN|declaration|4|36|RCURL|125,
+CJCTX_TOKEN|declaration|4|37|NL|13,10,
+CJCTX_TOKEN|declaration|5|2|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|5|9|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|5|10|NL|13,10,
+CJCTX_TOKEN|declaration|6|1|RCURL|125,
+CJCTX_TOKEN|declaration|6|2|NL|13,10,
+CJCTX_TOKEN|body|3|33|LCURL|123,
+CJCTX_TOKEN|body|3|34|NL|13,10,
+CJCTX_TOKEN|body|4|2|IF|105,102,
+CJCTX_TOKEN|body|4|5|LPAREN|40,
+CJCTX_TOKEN|body|4|6|IDENTIFIER|100,
+CJCTX_TOKEN|body|4|8|LT|60,
+CJCTX_TOKEN|body|4|10|INTEGER_LITERAL|48,
+CJCTX_TOKEN|body|4|11|RPAREN|41,
+CJCTX_TOKEN|body|4|13|LCURL|123,
+CJCTX_TOKEN|body|4|14|NL|13,10,
+CJCTX_TOKEN|body|4|15|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|4|22|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|body|4|31|LPAREN|40,
+CJCTX_TOKEN|body|4|32|SUB|45,
+CJCTX_TOKEN|body|4|33|IDENTIFIER|100,
+CJCTX_TOKEN|body|4|34|RPAREN|41,
+CJCTX_TOKEN|body|4|35|NL|13,10,
+CJCTX_TOKEN|body|4|36|RCURL|125,
+CJCTX_TOKEN|body|4|37|NL|13,10,
+CJCTX_TOKEN|body|5|2|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|5|9|IDENTIFIER|100,
+CJCTX_TOKEN|body|5|10|NL|13,10,
+CJCTX_TOKEN|body|6|1|RCURL|125,
+CJCTX_TOKEN|body|6|2|NL|13,10,
+CJCTX_TOKEN|return|3|27|INT64|73,110,116,54,52,
+CJCTX_TOKEN|param0|3|16|IDENTIFIER|100,
+CJCTX_TOKEN|param0|3|17|COLON|58,
+CJCTX_TOKEN|param0|3|19|INT64|73,110,116,54,52,
+CJCTX_TOKEN|type0|3|19|INT64|73,110,116,54,52,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+FuncDecl {
+  -keyword: Token {
+    value: "func"
+    kind: FUNC
+  }
+  -identifier: Token {
+    value: "normalize"
+    kind: IDENTIFIER
+  }
+  -funcParams: 0, FuncParam {
+    -identifier: Token {
+      value: "d"
+      kind: IDENTIFIER
+    }
+    -colon: Token {
+      value: ":"
+      kind: COLON
+    }
+    -paramType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+  }
+  -declType: PrimitiveType {
+    -keyword: Token {
+      value: "Int64"
+      kind: INT64
+    }
+  }
+  -block: Block {
+    -nodes: 0, IfExpr {
+      -keywordI: Token {
+        value: "if"
+        kind: IF
+      }
+      -condition: BinaryExpr {
+        -leftExpr: RefExpr {
+          -identifier: Token {
+            value: "d"
+            kind: IDENTIFIER
+          }
+        }
+        -op: Token {
+          value: "<"
+          kind: LT
+        }
+        -rightExpr: LitConstExpr {
+          -literal: Token {
+            value: "0"
+            kind: INTEGER_LITERAL
+          }
+        }
+      }
+      -ifBlock: Block {
+        -nodes: 0, ReturnExpr {
+          -keyword: Token {
+            value: "return"
+            kind: RETURN
+          }
+          -expr: CallExpr {
+            -callFunc: RefExpr {
+              -identifier: Token {
+                value: "normalize"
+                kind: IDENTIFIER
+              }
+            }
+            -arguments: 0, Argument {
+              -expr: UnaryExpr {
+                -op: Token {
+                  value: "-"
+                  kind: SUB
+                }
+                -expr: RefExpr {
+                  -identifier: Token {
+                    value: "d"
+                    kind: IDENTIFIER
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    -nodes: 1, ReturnExpr {
+      -keyword: Token {
+        value: "return"
+        kind: RETURN
+      }
+      -expr: RefExpr {
+        -identifier: Token {
+          value: "d"
+          kind: IDENTIFIER
+        }
+      }
+    }
+  }
+}
+}
+CJCTX_END

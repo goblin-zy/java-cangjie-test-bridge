@@ -31,7 +31,10 @@ class ContextTests(unittest.TestCase):
         (cls.project/'src/helper.cj').write_bytes(('package fixture\n// ASCII and 中文 😀\n'+HELPER+'\n').encode())
         (cls.project/'cjpm.toml').write_text('[package]\nname = "fixture"\n')
         cls.index = cls.root/'输出/index'
-        cls.result = tool.index(cls.project, cls.index, os.environ.get('CJ_CJC','E:/cangjie/bin/cjc.exe'))
+        if getattr(cls,'REPLAY',False):
+            shutil.copytree(Path(__file__).parent/'fixtures/index',cls.index)
+        else:
+            cls.result = tool.index(cls.project, cls.index, os.environ.get('CJ_CJC','E:/cangjie/bin/cjc.exe'))
         cls.doc = tool.load(cls.index/'index.json')
         def one(name, types=None):
             items=[m for m in cls.doc['members'].values() if m['name']==name and (types is None or [p['type'] for p in m['parameters']]==types)]
@@ -42,6 +45,7 @@ class ContextTests(unittest.TestCase):
         cls.expected={'task':'fixture-task','entry':cls.entry,'required':[cls.entry,cls.helper], 'forbidden':[cls.other,cls.overload], 'ranges':{},'mustContain':['d > limit','normalize(d)'], 'facts':[[cls.entry,'IfExpr','d > limit']], 'references':[[cls.entry,'normalize',cls.helper]],'gaps':['TYPE_AND_OVERLOAD_BINDING_UNPROVEN','RUNTIME_EFFECTS_NOT_PROVED']}
         for mid,rel,literal in [(cls.entry,'src/entry.cj',ENTRY),(cls.helper,'src/helper.cj',HELPER)]:
             raw=(cls.project/rel).read_bytes();a=raw.index(literal.encode());cls.expected['ranges'][mid]=[a,a+len(literal.encode())]
+        cls.expected.update(mode='standalone',snapshot=cls.doc['snapshot'])
         tool.save(cls.root/'expected.json',cls.expected)
 
     @classmethod
@@ -53,6 +57,11 @@ class ContextTests(unittest.TestCase):
         tool.context(self.index,self.bundle,'fixture-task',self.entry)
 
     def tearDown(self): self.case.cleanup()
+
+    def rehash(self):
+        p=self.bundle/'material-manifest.json';m=tool.load(p)
+        for rel in m:m[rel]=tool.sha((self.bundle/rel).read_bytes())
+        tool.save(p,m)
 
     def test_exact_byte_ranges_unicode_tabs_crlf_lf(self):
         for mid,literal in [(self.entry,ENTRY),(self.helper,HELPER),(self.overload,OVERLOAD)]:
@@ -120,7 +129,7 @@ class ContextTests(unittest.TestCase):
 
     def test_deleted_helper_after_rehash_rejected_independently(self):
         path=self.bundle/'context-index.json';ctx=tool.load(path)
-        ctx['defaultMembers'].remove(self.helper);ctx['allowedMembers'].remove(self.helper);tool.save(path,ctx)
+        ctx['defaultMembers'].remove(self.helper);ctx['allowedMembers'].remove(self.helper);tool.save(path,ctx); self.rehash()
         # An attacker may recompute internal hashes; the reviewed expectation stays external.
         doc=tool.load(self.bundle/'lookup/index/index.json');doc['members'].pop(self.helper)
         doc['factsHash']=tool.sha(tool.json.dumps([doc['members'],doc['gaps']],sort_keys=True).encode())
@@ -134,7 +143,7 @@ class ContextTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'INDEPENDENT_RANGE_OR_PRIMARY_SOURCE'):tool.verify(self.bundle,self.project,self.root/'expected.json')
 
     def test_context_and_index_snapshot_must_agree(self):
-        path=self.bundle/'context-index.json';ctx=tool.load(path);ctx['snapshot']='bad';tool.save(path,ctx)
+        path=self.bundle/'context-index.json';ctx=tool.load(path);ctx['snapshot']='bad';tool.save(path,ctx); self.rehash()
         with self.assertRaisesRegex(ValueError,'CONTEXT_SNAPSHOT_MISMATCH'):tool.read(self.bundle,'fixture-task')
 
     def test_deleted_condition_fact_after_rehash_rejected(self):
@@ -144,15 +153,15 @@ class ContextTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'MISSING_EXPECTED_FACT'):tool.verify(self.bundle,self.project,self.root/'expected.json')
 
     def test_deleted_unknown_rejected(self):
-        p=self.bundle/'context-index.json';ctx=tool.load(p);ctx['gaps']=[];tool.save(p,ctx)
+        p=self.bundle/'context-index.json';ctx=tool.load(p);ctx['gaps']=[];tool.save(p,ctx); self.rehash()
         with self.assertRaisesRegex(ValueError,'MISSING_EXPECTED_GAP'):tool.verify(self.bundle,self.project,self.root/'expected.json')
 
     def test_manual_mapping_snapshot_guard(self):
-        mapping={'cangjieSnapshot':'old','cangjieMember':self.entry,'confirmation':'MANUAL_REVIEWED'}
+        mapping={'cangjieSnapshot':'old','cangjieMember':self.entry,'confirmation':'MANUAL_REVIEWED','parameterAdaptation':'no arguments'}
         with self.assertRaisesRegex(ValueError,'MAPPING_IDENTITY'):tool.context(self.index,Path(self.case.name)/'bad','x',self.entry,mapping)
 
     def test_mapped_context_requires_java_evidence(self):
-        mapping={'cangjieSnapshot':self.doc['snapshot'],'cangjieMember':self.entry,'confirmation':'MANUAL_REVIEWED'}
+        mapping={'cangjieSnapshot':self.doc['snapshot'],'cangjieMember':self.entry,'confirmation':'MANUAL_REVIEWED','parameterAdaptation':'no arguments'}
         with self.assertRaisesRegex(ValueError,'JAVA_BUNDLE_REQUIRED'):tool.context(self.index,Path(self.case.name)/'bad','x',self.entry,mapping)
 
     def test_field_initializer_and_empty_constructor_file_fallback(self):

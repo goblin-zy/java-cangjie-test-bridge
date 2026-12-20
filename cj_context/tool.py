@@ -78,7 +78,7 @@ def parse(raw,dump,path):
                 local=n.kind=='RefExpr' and identifier in {p['name'] for p in params}
                 refs.append({'nodePath':nodepath,'expression':spelling(callee),'identifier':identifier,
                              'kind':'call' if n.kind=='CallExpr' else 'field','status':'LEXICAL_PARAMETER' if local else 'SYNTAX_ONLY','candidates':[],
-                             'receiver':spelling(callee.first('baseExpr')) if callee else '', 'evidence':'MEMBER_AST_NODE_PATH'})
+                             'argumentCount':len(n.children_named('arguments')) if n.kind=='CallExpr' else None, 'receiver':spelling(callee.first('baseExpr')) if callee else '', 'evidence':'MEMBER_AST_NODE_PATH'})
             if n.kind in {'IfExpr','ReturnExpr','ThrowExpr','AssignExpr','VarDecl'}:
                 expr=n.first('condition') if n.kind=='IfExpr' else n.first('expr')
                 facts.append({'kind':n.kind,'nodePath':nodepath,'expression':spelling(expr or n),'representation':'AST_TOKEN_SPELLING',
@@ -124,7 +124,7 @@ def index(project,out,cjc,files=None,dependencies=(),c03=None):
                 # Candidate enumeration only. Unique names are NEVER binding evidence.
                 ref['candidates']=[] if ref['status']=='LEXICAL_PARAMETER' else [m['id'] for m in members.values() if (m['name']==ref['identifier'] and m['kind'] in ({'FuncDecl'} if ref['kind']=='call' else {'VarDecl','PropDecl'})) or (ref['kind']=='call' and m['name']=='init' and m['owner'].split('.')[-1]==ref['identifier'])]
                 ref['reason']='Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved.'
-        fingerprint={'sources':manifest,'config':config,'sdk':version,'compilerHash':sha(Path(cjc).read_bytes()),'adapterHash':sha((HERE/'adapter.cj').read_bytes()),'readerHash':sha(Path(__file__).read_bytes()),'decoderHash':sha((HERE/'decoder.py').read_bytes())}
+        fingerprint={'sources':manifest,'config':config,'sdk':version,'compilerHash':sha(Path(cjc).read_bytes()),'adapterHash':sha((HERE/'adapter.cj').read_bytes()),'readerHash':sha(Path(__file__).read_bytes()),'decoderHash':sha((HERE/'decoder.py').read_bytes()),'consumerHashes':{p.name:sha(p.read_bytes()) for p in HERE.glob('*.py')}}
         doc={'schema':'cj-context-index-v1','snapshot':sha(json.dumps(fingerprint,sort_keys=True).encode()),'profile':'SDK1.2-UTF8_BYTE_COLUMN_1_BASED','fingerprint':fingerprint,'members':members,'gaps':gaps,'execution':'NOT_RUN','factsHash':sha(json.dumps([members,gaps],sort_keys=True).encode())}
         save(stage/'index.json',doc)
         # Executable is not part of the portable resource index.
@@ -153,6 +153,13 @@ def source(root,doc,mid):
     if not 0<=a<b<=len(raw):raise ValueError('RESOURCE_RANGE')
     return raw[a:b].decode('utf-8')
 
+def validate_call(binding):
+    supported={('method','METHOD_CALL','METHOD'),('constructor','CONSTRUCTOR_CALL','CONSTRUCTOR')}
+    triple=(binding.get('kind'),binding.get('role'),binding.get('target',{}).get('kind'))
+    evidence=binding.get('bindingEvidence',{})
+    if triple not in supported or evidence.get('compilerStatus')!='COMPILER_BOUND' or binding.get('trusted') is not True:
+        raise ValueError('JAVA_CALL_KIND_OR_EVIDENCE_REQUIRED')
+
 def validate_mapping(mapping,java_bundle,task):
     """Read frozen Java evidence without importing or changing Java analysis code."""
     if not java_bundle:raise ValueError('JAVA_BUNDLE_REQUIRED_FOR_MAPPING')
@@ -164,6 +171,7 @@ def validate_mapping(mapping,java_bundle,task):
     raw=safe(root,resource['path']).read_bytes()
     if sha(raw)!=resource['fileHash']:raise ValueError('JAVA_FACTS_HASH')
     facts=json.loads(raw);binding=facts['bindings'][mapping['javaBindingId']]
+    validate_call(binding)
     a,b=fragment['byteSpan']['start'],fragment['byteSpan']['end'];span=binding['byteSpan']
     if (binding.get('trusted') is not True or binding['target']['elementKey']!=mapping['javaElementKey']
         or binding['sourceSymbolId']!=fragment['ownerSymbolId'] or not a<=span['start']<span['end']<=b):raise ValueError('JAVA_BUSINESS_BINDING_UNCONFIRMED')
@@ -184,7 +192,9 @@ def context(root,out,task,entry,mapping=None,java_bundle=None):
         for mid in ref['candidates']:
             selected.add(mid)
             if mid!=entry:why[mid]='Direct syntax candidate; not a confirmed binding'
-    if mapping:
+    if mapping is not None:
+        if not isinstance(mapping,dict) or not mapping:raise ValueError('INVALID_EXPLICIT_MAPPING')
+        if not isinstance(mapping.get('parameterAdaptation'),str) or not mapping['parameterAdaptation'].strip():raise ValueError('PARAMETER_ADAPTATION_REQUIRED')
         if mapping['cangjieSnapshot']!=doc['snapshot'] or mapping['cangjieMember']!=entry or mapping['confirmation']!='MANUAL_REVIEWED':raise ValueError('MAPPING_IDENTITY')
         mapping_evidence=validate_mapping(mapping,java_bundle,task)
     defaults=set(selected);todo=list(selected)
@@ -196,33 +206,19 @@ def context(root,out,task,entry,mapping=None,java_bundle=None):
     out.mkdir(parents=True);(out/'primary').mkdir();(out/'lookup').mkdir()
     # Canonical source and facts once; material is independent of original index location.
     shutil.copytree(root,out/'lookup/index')
-    if mapping:save(out/'lookup/business-mapping-evidence.json',mapping_evidence)
+    if mapping is not None:save(out/'lookup/business-mapping-evidence.json',mapping_evidence)
     task_gaps=[g for g in doc['gaps'] if g['member'] in selected]
     unresolved=[{'member':mid,**r} for mid in sorted(selected) for r in doc['members'][mid]['references'] if r['status']!='LEXICAL_PARAMETER' and not r['candidates']]
     detail={'task':task,'snapshot':doc['snapshot'],'entry':entry,'allowedMembers':sorted(selected),'defaultMembers':sorted(defaults),'reasons':why,'mapping':mapping,'gaps':['TYPE_AND_OVERLOAD_BINDING_UNPROVEN','RUNTIME_EFFECTS_NOT_PROVED','TRANSITIVE_DEPENDENCIES_QUERY_ONLY','LOCAL_SHADOWING_AND_IMPORT_RESOLUTION_INCOMPLETE','EXPRESSION_BYTE_RANGES_NOT_EXPORTED'],'sourceGaps':task_gaps,'semanticGaps':[{'member':mid,'gaps':doc['members'][mid]['discoveryGaps']} for mid in sorted(selected) if doc['members'][mid]['discoveryGaps']],'unresolvedReferences':unresolved,'execution':'NOT_RUN'}
     save(out/'context-index.json',detail)
-    def section(mid):
-        d=doc['members'][mid]
-        try:text=source(root,doc,mid)
-        except ValueError:
-            text=safe(root/'source',d['file']).read_bytes().decode('utf-8')
-            return '### '+d['owner']+'.'+d['signature']+'\n\n精确成员范围不可用，保守提供完整文件 '+d['file']+'；不把全文标为该成员范围。\n\n```cangjie\n'+text+'\n```\n'
-        return '### '+d['owner']+'.'+d['signature']+'\n\n'+why[mid]+'\n\n```cangjie\n'+text+'\n```\n'
-    mapping_text=('人工核对的业务 API 对应，不能证明两端实现等价。参数适配：'+mapping.get('parameterAdaptation','未提供')) if mapping else '未关联 Java 业务 API；本材料为指定仓颉入口的独立上下文。'
-    missing='\n'.join('- '+doc['members'][g['member']]['signature']+'：成员范围不可用，必须查询完整文件 '+g['fileQuery'] for g in task_gaps)
-    lines=['# '+task,'## Source',section(entry),'## Required source context',*[section(mid) for mid in sorted(defaults-{entry})],
-           '## Additional semantics',mapping_text,
-           'AST 可见条件、返回与显式抛出已登记，可按成员查询详细事实及原始证据。正文中的表达式保持原样；未进行运行时效果证明。',
-           '## Gaps and lookup','同名候选不是可信绑定。接收者类型、重载、局部遮蔽、导入和动态分派未完整解析；候选可能多收，也可能漏掉别名、反射、宏和未输入依赖。更深候选仅按需查询，不表示当前测试一定执行。',
-           f'当前任务有 {len(unresolved)} 处无输入内候选的语法引用（包括外部库及局部名称），详情在查询契约中。'+ ('\n'+missing if missing else ''),
-           '在工具已加入 PYTHONPATH 的环境下，从本材料目录运行：',
-           '```sh\n'+f'python -m cj_context read --bundle . --task {json.dumps(task)} --snapshot {doc["snapshot"]}'+'\n```',
-           '上述查询返回当前任务成员目录。用准确成员键加 --member 读取完整原文，加 --view facts / references / evidence 获取详细事实、候选或 AST。用 --file 相对路径读取完整文件。所有操作限当前任务。']
-    (out/'primary/fragment.md').write_bytes(('\n\n'.join(lines)+'\n').encode())
-    (out/'primary/skeleton.md').write_bytes(('# Target business declaration\n\n```cangjie\n'+(m['originalHeader'] or m['owner']+'.'+m['signature'])+'\n```\n\n所属包/类型：'+m['owner']+'。这里只提供业务接口声明，不生成测试骨架或槽位映射。骨架 Agent 继续读取外部提取器的原始测试骨架和槽位表。\n').encode())
+    detail['mode']='mapped' if mapping is not None else 'standalone'
+    save(out/'context-index.json',detail)
+    from .presentation import render
+    for rel,data in render(out,doc,detail).items():safe(out,rel).write_bytes(data)
+    save(out/'material-manifest.json',{rel:sha(safe(out,rel).read_bytes()) for rel in ['primary/fragment.md','primary/skeleton.md','context-index.json']+(['lookup/business-mapping-evidence.json'] if mapping is not None else [])})
     return {'status':'PARTIAL_SYNTAX_CONTEXT','members':len(defaults),'queryableMembers':len(selected),'task':task,'snapshot':doc['snapshot']}
 
-def read(bundle,task,mid=None,file=None,snapshot=None,max_bytes=2000000,view='source'):
+def read(bundle,task,mid=None,file=None,snapshot=None,max_bytes=2000000,view='source',_wire=False):
     bundle=Path(bundle);ctx=load(bundle/'context-index.json');doc=load(bundle/'lookup/index/index.json')
     if task!=ctx['task']:raise ValueError('OUT_OF_SCOPE_TASK')
     if ctx['snapshot']!=doc['snapshot']:raise ValueError('CONTEXT_SNAPSHOT_MISMATCH')
@@ -238,10 +234,14 @@ def read(bundle,task,mid=None,file=None,snapshot=None,max_bytes=2000000,view='so
         if mid not in ctx['allowedMembers']:raise ValueError('OUT_OF_SCOPE_MEMBER')
         m=doc['members'][mid]
         content=source(bundle/'lookup/index',doc,mid) if view=='source' else m if view=='declaration' else m[{'facts':'facts','references':'references','evidence':'ast'}[view]]
-    else:content={'context':ctx,'members':[{k:doc['members'][m][k] for k in ('id','owner','signature','file','span','returnType','binding')} for m in ctx['allowedMembers']]}
+    else:content={'context':ctx if view=='contract' else {k:ctx[k] for k in ('task','entry','snapshot','mode')},'members':[{k:doc['members'][m][k] for k in ('id','owner','signature','file','span','returnType','binding')} for m in ctx['allowedMembers']]}
     response={'task':task,'snapshot':ctx['snapshot'],'content':content}
-    if len(json.dumps(response,ensure_ascii=False).encode())>max_bytes:raise ValueError('QUERY_TOO_LARGE')
-    return response
+    wire=encode_response(response)
+    if len(wire)>max_bytes:raise ValueError('QUERY_TOO_LARGE')
+    return wire if _wire else response
+
+def encode_response(value):
+    return (json.dumps(value,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
 
 def verify(bundle,independent,expected):
     bundle=Path(bundle);ctx=load(bundle/'context-index.json');doc=load(bundle/'lookup/index/index.json');check_sources(bundle/'lookup/index',doc,independent)
@@ -250,10 +250,18 @@ def verify(bundle,independent,expected):
     if not set(e['required'])<=set(ctx['defaultMembers']):raise ValueError('MISSING_DEFAULT_MEMBER')
     if set(e.get('forbidden',[])) & set(ctx['defaultMembers']):raise ValueError('UNRELATED_DEFAULT_MEMBER')
     if ctx['task']!=e['task'] or ctx['entry']!=e['entry'] or not set(e['required'])<=set(ctx['allowedMembers']):raise ValueError('MISSING_REQUIRED_MEMBER')
+    from .validation import validate_material
     text=(bundle/'primary/fragment.md').read_bytes().decode('utf-8')
     for mid in e['required']:
+        m=doc['members'][mid]
+        if m['span'] is None:
+            raw=safe(independent,m['file']).read_bytes()
+            if e.get('fallbacks',{}).get(mid)!=sha(raw):raise ValueError('FALLBACK_EXPECTATION_REQUIRED')
+            if not any(g['member']==mid and g['fileQuery']==m['file'] for g in ctx['sourceGaps']):raise ValueError('FALLBACK_GAP_REQUIRED')
+            if read(bundle,ctx['task'],file=m['file'])['content'].encode()!=raw:raise ValueError('FALLBACK_FILE_MISMATCH')
+            continue
         value=read(bundle,ctx['task'],mid=mid,snapshot=ctx['snapshot'])['content']
-        m=doc['members'][mid];raw=safe(independent,m['file']).read_bytes();a,b=e['ranges'][mid]
+        raw=safe(independent,m['file']).read_bytes();a,b=e['ranges'][mid]
         if raw[a:b].decode('utf-8')!=value or value not in text:raise ValueError('INDEPENDENT_RANGE_OR_PRIMARY_SOURCE')
     for snippet in e.get('mustContain',[]):
         if snippet not in text:raise ValueError('MISSING_SEMANTICS')
@@ -262,19 +270,20 @@ def verify(bundle,independent,expected):
     for mid,identifier,target in e.get('references',[]):
         if not any(r['identifier']==identifier and target in r['candidates'] for r in doc['members'][mid]['references']):raise ValueError('MISSING_EXPECTED_REFERENCE')
     if not set(e.get('gaps',[]))<=set(ctx['gaps']):raise ValueError('MISSING_EXPECTED_GAP')
-    return {'status':'PASS_BOUNDED_STATIC','execution':'NOT_RUN','requiredMembers':len(e['required'])}
+    validate_material(bundle,doc,ctx,e,independent)
+    return {'status':'WITH_GAPS' if any(doc['members'][m]['span'] is None for m in e['required']) else 'PASS_BOUNDED_STATIC','execution':'NOT_RUN','requiredMembers':len(e['required'])}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     a=sub.add_parser('index');a.add_argument('--project',required=True);a.add_argument('--output',required=True);a.add_argument('--cjc',required=True);a.add_argument('--file',action='append');a.add_argument('--dependency',action='append',default=[]);a.add_argument('--c03')
     a=sub.add_parser('context');a.add_argument('--index',required=True);a.add_argument('--output',required=True);a.add_argument('--task',required=True);a.add_argument('--member',required=True);a.add_argument('--mapping');a.add_argument('--java-bundle')
-    a=sub.add_parser('read');a.add_argument('--bundle',required=True);a.add_argument('--task',required=True);a.add_argument('--member');a.add_argument('--file');a.add_argument('--snapshot');a.add_argument('--max-bytes',type=int,default=2000000);a.add_argument('--view',choices=['source','declaration','facts','references','evidence'],default='source')
+    a=sub.add_parser('read');a.add_argument('--bundle',required=True);a.add_argument('--task',required=True);a.add_argument('--member');a.add_argument('--file');a.add_argument('--snapshot');a.add_argument('--max-bytes',type=int,default=2000000);a.add_argument('--view',choices=['source','declaration','facts','references','evidence','contract'],default='source')
     a=sub.add_parser('verify');a.add_argument('--bundle',required=True);a.add_argument('--source',required=True);a.add_argument('--expected',required=True)
     a=p.parse_args()
     try:
         if a.command=='index':r=index(a.project,a.output,a.cjc,a.file,a.dependency,a.c03)
         elif a.command=='context':r=context(a.index,a.output,a.task,a.member,load(a.mapping) if a.mapping else None,a.java_bundle)
-        elif a.command=='read':r=read(a.bundle,a.task,a.member,a.file,a.snapshot,a.max_bytes,a.view)
+        elif a.command=='read':r=read(a.bundle,a.task,a.member,a.file,a.snapshot,a.max_bytes,a.view,True)
         else:r=verify(a.bundle,a.source,a.expected)
-        print(json.dumps(r,ensure_ascii=False,indent=2));return 0
+        sys.stdout.buffer.write(r if isinstance(r,bytes) else encode_response(r));return 0
     except Exception as e:print(json.dumps({'status':'BLOCKED','error':str(e)},ensure_ascii=False));return 2

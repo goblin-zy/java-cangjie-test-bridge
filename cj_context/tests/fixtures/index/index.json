@@ -1,0 +1,788 @@
+{
+  "schema": "cj-context-index-v1",
+  "snapshot": "b20089aaff2ed7e6316f998f33e9c637bcac169a30610e790e026462f9529f26",
+  "profile": "SDK1.2-UTF8_BYTE_COLUMN_1_BASED",
+  "fingerprint": {
+    "sources": {
+      "src/entry.cj": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "src/helper.cj": "68c365dfef6310f0df5a72c3a6505f3dc7e4e609da1012e184a2def7f99e91ab"
+    },
+    "config": {
+      "files": [
+        "src/entry.cj",
+        "src/helper.cj"
+      ],
+      "projectConfig": {
+        "cjpm.toml": "89aaf1ef2407adc62b3549e352bff24b10d198bff1a940d3cccbba8cb615cec9"
+      },
+      "dependencies": {},
+      "c03Hash": null
+    },
+    "sdk": "Cangjie Compiler: 1.2.0 (cjnative)\r\nTarget: x86_64-w64-mingw32\r\n",
+    "compilerHash": "0ba4c0ae79b75401e4f9573d3dea7d534224dcaa8577068724c7b477f8207236",
+    "adapterHash": "ec1dec3e9a36088217d5ed14951c56ee6e16d4f124635b7621f9d08fc162739e",
+    "readerHash": "9f15b20ed201bf8fef5ba656a6a4991ee396fa7285f51b3b56f6310a35975a8b",
+    "decoderHash": "d6bee166b23aede15d127810a023c47f76fc38ee61d302794a1deb3ca686e3a8",
+    "consumerHashes": {
+      "decoder.py": "d6bee166b23aede15d127810a023c47f76fc38ee61d302794a1deb3ca686e3a8",
+      "presentation.py": "2b8832e91cd8b08f00a1543a1904659c38d76b5be19973b0e3b4b655de34b738",
+      "tool.py": "9f15b20ed201bf8fef5ba656a6a4991ee396fa7285f51b3b56f6310a35975a8b",
+      "validation.py": "2a650f7859904539c5604c301c2f0f0034a51f97e27868b9ea78b90db7340c9f",
+      "__init__.py": "14af2d5c36e467b2c6ac86759c1cfcb94a5bb242dd15a72f69c38e87761014bd",
+      "__main__.py": "301c8baa8c42de454873cb367835a446767049a06b2dbbe6a3d5aec56b13737d"
+    }
+  },
+  "members": {
+    "M8f5377cbc0e5b130041499cb": {
+      "id": "M8f5377cbc0e5b130041499cb",
+      "file": "src/entry.cj",
+      "owner": "fixture",
+      "kind": "FuncDecl",
+      "signature": "bounded(Int64,Int64)",
+      "span": {
+        "start": 35,
+        "end": 143
+      },
+      "name": "bounded",
+      "parameters": [
+        {
+          "name": "d",
+          "type": "Int64",
+          "syntax": "d: Int64,"
+        },
+        {
+          "name": "limit",
+          "type": "Int64",
+          "syntax": "limit: Int64"
+        }
+      ],
+      "returnType": "Int64",
+      "modifiers": [
+        "public"
+      ],
+      "references": [
+        {
+          "nodePath": [
+            6,
+            0,
+            1,
+            0
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            6,
+            0,
+            1,
+            2
+          ],
+          "expression": "limit",
+          "identifier": "limit",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            6,
+            1,
+            1
+          ],
+          "expression": "normalize",
+          "identifier": "normalize",
+          "kind": "call",
+          "status": "SYNTAX_ONLY",
+          "candidates": [
+            "M3c999fee859f1bea832ed467"
+          ],
+          "argumentCount": 1,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            6,
+            1,
+            1,
+            1,
+            0
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        }
+      ],
+      "facts": [
+        {
+          "kind": "IfExpr",
+          "nodePath": [
+            6,
+            0
+          ],
+          "expression": "d > limit",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        },
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            6,
+            0,
+            2,
+            0
+          ],
+          "expression": "-1",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        },
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            6,
+            1
+          ],
+          "expression": "normalize d",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nFuncDecl {\n  -modifiers: 0, Modifier {\n    -keyword: Token {\n      value: \"public\"\n      kind: PUBLIC\n    }\n  }\n  -keyword: Token {\n    value: \"func\"\n    kind: FUNC\n  }\n  -identifier: Token {\n    value: \"bounded\"\n    kind: IDENTIFIER\n  }\n  -funcParams: 0, FuncParam {\n    -identifier: Token {\n      value: \"d\"\n      kind: IDENTIFIER\n    }\n    -colon: Token {\n      value: \":\"\n      kind: COLON\n    }\n    -paramType: PrimitiveType {\n      -keyword: Token {\n        value: \"Int64\"\n        kind: INT64\n      }\n    }\n  }\n  -funcParams: 1, FuncParam {\n    -identifier: Token {\n      value: \"limit\"\n      kind: IDENTIFIER\n    }\n    -colon: Token {\n      value: \":\"\n      kind: COLON\n    }\n    -paramType: PrimitiveType {\n      -keyword: Token {\n        value: \"Int64\"\n        kind: INT64\n      }\n    }\n  }\n  -declType: PrimitiveType {\n    -keyword: Token {\n      value: \"Int64\"\n      kind: INT64\n    }\n  }\n  -block: Block {\n    -nodes: 0, IfExpr {\n      -keywordI: Token {\n        value: \"if\"\n        kind: IF\n      }\n      -condition: BinaryExpr {\n        -leftExpr: RefExpr {\n          -identifier: Token {\n            value: \"d\"\n            kind: IDENTIFIER\n          }\n        }\n        -op: Token {\n          value: \">\"\n          kind: GT\n        }\n        -rightExpr: RefExpr {\n          -identifier: Token {\n            value: \"limit\"\n            kind: IDENTIFIER\n          }\n        }\n      }\n      -ifBlock: Block {\n        -nodes: 0, ReturnExpr {\n          -keyword: Token {\n            value: \"return\"\n            kind: RETURN\n          }\n          -expr: LitConstExpr {\n            -literal: Token {\n              value: \"-1\"\n              kind: INTEGER_LITERAL\n            }\n          }\n        }\n      }\n    }\n    -nodes: 1, ReturnExpr {\n      -keyword: Token {\n        value: \"return\"\n        kind: RETURN\n      }\n      -expr: CallExpr {\n        -callFunc: RefExpr {\n          -identifier: Token {\n            value: \"normalize\"\n            kind: IDENTIFIER\n          }\n        }\n        -arguments: 0, Argument {\n          -expr: RefExpr {\n            -identifier: Token {\n              value: \"d\"\n              kind: IDENTIFIER\n            }\n          }\n        }\n      }\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": {
+        "start": 86,
+        "end": 143
+      },
+      "originalHeader": "public func bounded(d: Int64, limit: Int64): Int64 ",
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "M0084fec98f4d961bfbf6de18": {
+      "id": "M0084fec98f4d961bfbf6de18",
+      "file": "src/entry.cj",
+      "owner": "fixture",
+      "kind": "FuncDecl",
+      "signature": "bounded(String)",
+      "span": {
+        "start": 145,
+        "end": 196
+      },
+      "name": "bounded",
+      "parameters": [
+        {
+          "name": "d",
+          "type": "String",
+          "syntax": "d: String"
+        }
+      ],
+      "returnType": "String",
+      "modifiers": [
+        "public"
+      ],
+      "references": [
+        {
+          "nodePath": [
+            5,
+            0,
+            1
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        }
+      ],
+      "facts": [
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            5,
+            0
+          ],
+          "expression": "d",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nFuncDecl {\n  -modifiers: 0, Modifier {\n    -keyword: Token {\n      value: \"public\"\n      kind: PUBLIC\n    }\n  }\n  -keyword: Token {\n    value: \"func\"\n    kind: FUNC\n  }\n  -identifier: Token {\n    value: \"bounded\"\n    kind: IDENTIFIER\n  }\n  -funcParams: 0, FuncParam {\n    -identifier: Token {\n      value: \"d\"\n      kind: IDENTIFIER\n    }\n    -colon: Token {\n      value: \":\"\n      kind: COLON\n    }\n    -paramType: RefType {\n      -identifier: Token {\n        value: \"String\"\n        kind: IDENTIFIER\n      }\n    }\n  }\n  -declType: RefType {\n    -identifier: Token {\n      value: \"String\"\n      kind: IDENTIFIER\n    }\n  }\n  -block: Block {\n    -nodes: 0, ReturnExpr {\n      -keyword: Token {\n        value: \"return\"\n        kind: RETURN\n      }\n      -expr: RefExpr {\n        -identifier: Token {\n          value: \"d\"\n          kind: IDENTIFIER\n        }\n      }\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": {
+        "start": 184,
+        "end": 196
+      },
+      "originalHeader": "public func bounded(d: String): String ",
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "Mf8d1325b6065cdda37dbf918": {
+      "id": "Mf8d1325b6065cdda37dbf918",
+      "file": "src/entry.cj",
+      "owner": "fixture",
+      "kind": "FuncDecl",
+      "signature": "unrelated()",
+      "span": {
+        "start": 198,
+        "end": 242
+      },
+      "name": "unrelated",
+      "parameters": [],
+      "returnType": "Int64",
+      "modifiers": [
+        "public"
+      ],
+      "references": [],
+      "facts": [
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            4,
+            0
+          ],
+          "expression": "91",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nFuncDecl {\n  -modifiers: 0, Modifier {\n    -keyword: Token {\n      value: \"public\"\n      kind: PUBLIC\n    }\n  }\n  -keyword: Token {\n    value: \"func\"\n    kind: FUNC\n  }\n  -identifier: Token {\n    value: \"unrelated\"\n    kind: IDENTIFIER\n  }\n  -declType: PrimitiveType {\n    -keyword: Token {\n      value: \"Int64\"\n      kind: INT64\n    }\n  }\n  -block: Block {\n    -nodes: 0, ReturnExpr {\n      -keyword: Token {\n        value: \"return\"\n        kind: RETURN\n      }\n      -expr: LitConstExpr {\n        -literal: Token {\n          value: \"91\"\n          kind: INTEGER_LITERAL\n        }\n      }\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": {
+        "start": 229,
+        "end": 242
+      },
+      "originalHeader": "public func unrelated(): Int64 ",
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "Mde500d789312173a9dfa9f67": {
+      "id": "Mde500d789312173a9dfa9f67",
+      "file": "src/entry.cj",
+      "owner": "fixture",
+      "kind": "FuncDecl",
+      "signature": "dispatch()",
+      "span": {
+        "start": 244,
+        "end": 298
+      },
+      "name": "dispatch",
+      "parameters": [],
+      "returnType": "Int64",
+      "modifiers": [
+        "public"
+      ],
+      "references": [
+        {
+          "nodePath": [
+            4,
+            0,
+            1
+          ],
+          "expression": "bounded",
+          "identifier": "bounded",
+          "kind": "call",
+          "status": "SYNTAX_ONLY",
+          "candidates": [
+            "M8f5377cbc0e5b130041499cb",
+            "M0084fec98f4d961bfbf6de18"
+          ],
+          "argumentCount": 2,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        }
+      ],
+      "facts": [
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            4,
+            0
+          ],
+          "expression": "bounded 1 2",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nFuncDecl {\n  -modifiers: 0, Modifier {\n    -keyword: Token {\n      value: \"public\"\n      kind: PUBLIC\n    }\n  }\n  -keyword: Token {\n    value: \"func\"\n    kind: FUNC\n  }\n  -identifier: Token {\n    value: \"dispatch\"\n    kind: IDENTIFIER\n  }\n  -declType: PrimitiveType {\n    -keyword: Token {\n      value: \"Int64\"\n      kind: INT64\n    }\n  }\n  -block: Block {\n    -nodes: 0, ReturnExpr {\n      -keyword: Token {\n        value: \"return\"\n        kind: RETURN\n      }\n      -expr: CallExpr {\n        -callFunc: RefExpr {\n          -identifier: Token {\n            value: \"bounded\"\n            kind: IDENTIFIER\n          }\n        }\n        -arguments: 0, Argument {\n          -expr: LitConstExpr {\n            -literal: Token {\n              value: \"1\"\n              kind: INTEGER_LITERAL\n            }\n          }\n        }\n        -arguments: 1, Argument {\n          -expr: LitConstExpr {\n            -literal: Token {\n              value: \"2\"\n              kind: INTEGER_LITERAL\n            }\n          }\n        }\n      }\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": {
+        "start": 274,
+        "end": 298
+      },
+      "originalHeader": "public func dispatch(): Int64 ",
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "M58950c9d704f7ed672ba510b": {
+      "id": "M58950c9d704f7ed672ba510b",
+      "file": "src/entry.cj",
+      "owner": "fixture",
+      "kind": "ClassDecl",
+      "signature": "Box",
+      "span": {
+        "start": 300,
+        "end": 481
+      },
+      "name": "Box",
+      "parameters": [],
+      "returnType": "",
+      "modifiers": [],
+      "references": [],
+      "facts": [],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nClassDecl {\n  -keyword: Token {\n    value: \"class\"\n    kind: CLASS\n  }\n  -identifier: Token {\n    value: \"Box\"\n    kind: IDENTIFIER\n  }\n  -body: Body {\n    -decls: 0, VarDecl {\n      -keyword: Token {\n        value: \"let\"\n        kind: LET\n      }\n      -identifier: Token {\n        value: \"state\"\n        kind: IDENTIFIER\n      }\n      -declType: PrimitiveType {\n        -keyword: Token {\n          value: \"Int64\"\n          kind: INT64\n        }\n      }\n      -assign: Token {\n        value: \"=\"\n        kind: ASSIGN\n      }\n      -expr: LitConstExpr {\n        -literal: Token {\n          value: \"2\"\n          kind: INTEGER_LITERAL\n        }\n      }\n    }\n    -decls: 1, VarDecl {\n      -keyword: Token {\n        value: \"let\"\n        kind: LET\n      }\n      -identifier: Token {\n        value: \"title\"\n        kind: IDENTIFIER\n      }\n      -declType: RefType {\n        -identifier: Token {\n          value: \"String\"\n          kind: IDENTIFIER\n        }\n      }\n      -assign: Token {\n        value: \"=\"\n        kind: ASSIGN\n      }\n      -expr: LitConstExpr {\n        -literal: Token {\n          value: \"中文😀\"\n          kind: STRING_LITERAL\n        }\n      }\n    }\n    -decls: 2, FuncDecl {\n      -keyword: Token {\n        value: \"init\"\n        kind: INIT\n      }\n      -identifier: Token {\n        value: \"init\"\n        kind: IDENTIFIER\n      }\n      -block: Block {\n      }\n    }\n    -decls: 3, FuncDecl {\n      -keyword: Token {\n        value: \"func\"\n        kind: FUNC\n      }\n      -identifier: Token {\n        value: \"check\"\n        kind: IDENTIFIER\n      }\n      -funcParams: 0, FuncParam {\n        -identifier: Token {\n          value: \"d\"\n          kind: IDENTIFIER\n        }\n        -colon: Token {\n          value: \":\"\n          kind: COLON\n        }\n        -paramType: PrimitiveType {\n          -keyword: Token {\n            value: \"Int64\"\n            kind: INT64\n          }\n        }\n      }\n      -declType: PrimitiveType {\n        -keyword: Token {\n          value: \"Int64\"\n          kind: INT64\n        }\n      }\n      -block: Block {\n        -nodes: 0, IfExpr {\n          -keywordI: Token {\n            value: \"if\"\n            kind: IF\n          }\n          -condition: BinaryExpr {\n            -leftExpr: RefExpr {\n              -identifier: Token {\n                value: \"d\"\n                kind: IDENTIFIER\n              }\n            }\n            -op: Token {\n              value: \"<\"\n              kind: LT\n            }\n            -rightExpr: RefExpr {\n              -identifier: Token {\n                value: \"state\"\n                kind: IDENTIFIER\n              }\n            }\n          }\n          -ifBlock: Block {\n            -nodes: 0, ThrowExpr {\n              -keyword: Token {\n                value: \"throw\"\n                kind: THROW\n              }\n              -expr: CallExpr {\n                -callFunc: RefExpr {\n                  -identifier: Token {\n                    value: \"Exception\"\n                    kind: IDENTIFIER\n                  }\n                }\n                -arguments: 0, Argument {\n                  -expr: LitConstExpr {\n                    -literal: Token {\n                      value: \"low\"\n                      kind: STRING_LITERAL\n                    }\n                  }\n                }\n              }\n            }\n          }\n        }\n        -nodes: 1, ReturnExpr {\n          -keyword: Token {\n            value: \"return\"\n            kind: RETURN\n          }\n          -expr: CallExpr {\n            -callFunc: RefExpr {\n              -identifier: Token {\n                value: \"normalize\"\n                kind: IDENTIFIER\n              }\n            }\n            -arguments: 0, Argument {\n              -expr: RefExpr {\n                -identifier: Token {\n                  value: \"d\"\n                  kind: IDENTIFIER\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": null,
+      "originalHeader": null,
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "M9a19de883cce0628e9832de9": {
+      "id": "M9a19de883cce0628e9832de9",
+      "file": "src/entry.cj",
+      "owner": "fixture.Box",
+      "kind": "VarDecl",
+      "signature": "state",
+      "span": {
+        "start": 314,
+        "end": 334
+      },
+      "name": "state",
+      "parameters": [],
+      "returnType": "Int64",
+      "modifiers": [],
+      "references": [],
+      "facts": [
+        {
+          "kind": "VarDecl",
+          "nodePath": [],
+          "expression": "2",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nVarDecl {\n  -keyword: Token {\n    value: \"let\"\n    kind: LET\n  }\n  -identifier: Token {\n    value: \"state\"\n    kind: IDENTIFIER\n  }\n  -declType: PrimitiveType {\n    -keyword: Token {\n      value: \"Int64\"\n      kind: INT64\n    }\n  }\n  -assign: Token {\n    value: \"=\"\n    kind: ASSIGN\n  }\n  -expr: LitConstExpr {\n    -literal: Token {\n      value: \"2\"\n      kind: INTEGER_LITERAL\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": null,
+      "originalHeader": null,
+      "declaredType": "Int64",
+      "discoveryGaps": []
+    },
+    "M2946c31bcd62703f27fd791a": {
+      "id": "M2946c31bcd62703f27fd791a",
+      "file": "src/entry.cj",
+      "owner": "fixture.Box",
+      "kind": "VarDecl",
+      "signature": "title",
+      "span": null,
+      "name": "title",
+      "parameters": [],
+      "returnType": "String",
+      "modifiers": [],
+      "references": [],
+      "facts": [
+        {
+          "kind": "VarDecl",
+          "nodePath": [],
+          "expression": "中文😀",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nVarDecl {\n  -keyword: Token {\n    value: \"let\"\n    kind: LET\n  }\n  -identifier: Token {\n    value: \"title\"\n    kind: IDENTIFIER\n  }\n  -declType: RefType {\n    -identifier: Token {\n      value: \"String\"\n      kind: IDENTIFIER\n    }\n  }\n  -assign: Token {\n    value: \"=\"\n    kind: ASSIGN\n  }\n  -expr: LitConstExpr {\n    -literal: Token {\n      value: \"中文😀\"\n      kind: STRING_LITERAL\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": null,
+      "originalHeader": null,
+      "declaredType": "String",
+      "discoveryGaps": []
+    },
+    "M3200e0f32bd1bd1dee4cd339": {
+      "id": "M3200e0f32bd1bd1dee4cd339",
+      "file": "src/entry.cj",
+      "owner": "fixture.Box",
+      "kind": "FuncDecl",
+      "signature": "init()",
+      "span": null,
+      "name": "init",
+      "parameters": [],
+      "returnType": "",
+      "modifiers": [],
+      "references": [],
+      "facts": [],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nFuncDecl {\n  -keyword: Token {\n    value: \"init\"\n    kind: INIT\n  }\n  -identifier: Token {\n    value: \"init\"\n    kind: IDENTIFIER\n  }\n  -block: Block {\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": null,
+      "originalHeader": null,
+      "declaredType": null,
+      "discoveryGaps": [
+        "RETURN_TYPE_INFERRED_OR_ABSENT"
+      ]
+    },
+    "Mfa7e01e59df70435e2a39b05": {
+      "id": "Mfa7e01e59df70435e2a39b05",
+      "file": "src/entry.cj",
+      "owner": "fixture.Box",
+      "kind": "FuncDecl",
+      "signature": "check(Int64)",
+      "span": {
+        "start": 384,
+        "end": 478
+      },
+      "name": "check",
+      "parameters": [
+        {
+          "name": "d",
+          "type": "Int64",
+          "syntax": "d: Int64"
+        }
+      ],
+      "returnType": "Int64",
+      "modifiers": [],
+      "references": [
+        {
+          "nodePath": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            4,
+            0,
+            1,
+            2
+          ],
+          "expression": "state",
+          "identifier": "state",
+          "kind": "field",
+          "status": "SYNTAX_ONLY",
+          "candidates": [
+            "M9a19de883cce0628e9832de9"
+          ],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            4,
+            0,
+            2,
+            0,
+            1
+          ],
+          "expression": "Exception",
+          "identifier": "Exception",
+          "kind": "call",
+          "status": "SYNTAX_ONLY",
+          "candidates": [],
+          "argumentCount": 1,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            4,
+            1,
+            1
+          ],
+          "expression": "normalize",
+          "identifier": "normalize",
+          "kind": "call",
+          "status": "SYNTAX_ONLY",
+          "candidates": [
+            "M3c999fee859f1bea832ed467"
+          ],
+          "argumentCount": 1,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            4,
+            1,
+            1,
+            1,
+            0
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        }
+      ],
+      "facts": [
+        {
+          "kind": "IfExpr",
+          "nodePath": [
+            4,
+            0
+          ],
+          "expression": "d < state",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        },
+        {
+          "kind": "ThrowExpr",
+          "nodePath": [
+            4,
+            0,
+            2,
+            0
+          ],
+          "expression": "Exception low",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        },
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            4,
+            1
+          ],
+          "expression": "normalize d",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nFuncDecl {\n  -keyword: Token {\n    value: \"func\"\n    kind: FUNC\n  }\n  -identifier: Token {\n    value: \"check\"\n    kind: IDENTIFIER\n  }\n  -funcParams: 0, FuncParam {\n    -identifier: Token {\n      value: \"d\"\n      kind: IDENTIFIER\n    }\n    -colon: Token {\n      value: \":\"\n      kind: COLON\n    }\n    -paramType: PrimitiveType {\n      -keyword: Token {\n        value: \"Int64\"\n        kind: INT64\n      }\n    }\n  }\n  -declType: PrimitiveType {\n    -keyword: Token {\n      value: \"Int64\"\n      kind: INT64\n    }\n  }\n  -block: Block {\n    -nodes: 0, IfExpr {\n      -keywordI: Token {\n        value: \"if\"\n        kind: IF\n      }\n      -condition: BinaryExpr {\n        -leftExpr: RefExpr {\n          -identifier: Token {\n            value: \"d\"\n            kind: IDENTIFIER\n          }\n        }\n        -op: Token {\n          value: \"<\"\n          kind: LT\n        }\n        -rightExpr: RefExpr {\n          -identifier: Token {\n            value: \"state\"\n            kind: IDENTIFIER\n          }\n        }\n      }\n      -ifBlock: Block {\n        -nodes: 0, ThrowExpr {\n          -keyword: Token {\n            value: \"throw\"\n            kind: THROW\n          }\n          -expr: CallExpr {\n            -callFunc: RefExpr {\n              -identifier: Token {\n                value: \"Exception\"\n                kind: IDENTIFIER\n              }\n            }\n            -arguments: 0, Argument {\n              -expr: LitConstExpr {\n                -literal: Token {\n                  value: \"low\"\n                  kind: STRING_LITERAL\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n    -nodes: 1, ReturnExpr {\n      -keyword: Token {\n        value: \"return\"\n        kind: RETURN\n      }\n      -expr: CallExpr {\n        -callFunc: RefExpr {\n          -identifier: Token {\n            value: \"normalize\"\n            kind: IDENTIFIER\n          }\n        }\n        -arguments: 0, Argument {\n          -expr: RefExpr {\n            -identifier: Token {\n              value: \"d\"\n              kind: IDENTIFIER\n            }\n          }\n        }\n      }\n    }\n  }\n}\n}",
+      "sourceHash": "d1da20c4e2081873e7d50d4f6dc75332f7adde6722809f7347c5024404dee057",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": {
+        "start": 412,
+        "end": 478
+      },
+      "originalHeader": "func check(d: Int64): Int64 ",
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "M3c999fee859f1bea832ed467": {
+      "id": "M3c999fee859f1bea832ed467",
+      "file": "src/helper.cj",
+      "owner": "fixture",
+      "kind": "FuncDecl",
+      "signature": "normalize(Int64)",
+      "span": {
+        "start": 41,
+        "end": 123
+      },
+      "name": "normalize",
+      "parameters": [
+        {
+          "name": "d",
+          "type": "Int64",
+          "syntax": "d: Int64"
+        }
+      ],
+      "returnType": "Int64",
+      "modifiers": [],
+      "references": [
+        {
+          "nodePath": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            4,
+            0,
+            2,
+            0,
+            1
+          ],
+          "expression": "normalize",
+          "identifier": "normalize",
+          "kind": "call",
+          "status": "SYNTAX_ONLY",
+          "candidates": [
+            "M3c999fee859f1bea832ed467"
+          ],
+          "argumentCount": 1,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            4,
+            0,
+            2,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        },
+        {
+          "nodePath": [
+            4,
+            1,
+            1
+          ],
+          "expression": "d",
+          "identifier": "d",
+          "kind": "field",
+          "status": "LEXICAL_PARAMETER",
+          "candidates": [],
+          "argumentCount": null,
+          "receiver": "",
+          "evidence": "MEMBER_AST_NODE_PATH",
+          "reason": "Syntax-name candidates only; receiver/type/overload/dynamic dispatch not resolved."
+        }
+      ],
+      "facts": [
+        {
+          "kind": "IfExpr",
+          "nodePath": [
+            4,
+            0
+          ],
+          "expression": "d < 0",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        },
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            4,
+            0,
+            2,
+            0
+          ],
+          "expression": "normalize - d",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        },
+        {
+          "kind": "ReturnExpr",
+          "nodePath": [
+            4,
+            1
+          ],
+          "expression": "d",
+          "representation": "AST_TOKEN_SPELLING",
+          "evidence": "raw AST node path within exact declaration; expression byte range not exported",
+          "boundTarget": null
+        }
+      ],
+      "ast": "PMTOOL_CJ_AST_1_2\nProgram {\nFuncDecl {\n  -keyword: Token {\n    value: \"func\"\n    kind: FUNC\n  }\n  -identifier: Token {\n    value: \"normalize\"\n    kind: IDENTIFIER\n  }\n  -funcParams: 0, FuncParam {\n    -identifier: Token {\n      value: \"d\"\n      kind: IDENTIFIER\n    }\n    -colon: Token {\n      value: \":\"\n      kind: COLON\n    }\n    -paramType: PrimitiveType {\n      -keyword: Token {\n        value: \"Int64\"\n        kind: INT64\n      }\n    }\n  }\n  -declType: PrimitiveType {\n    -keyword: Token {\n      value: \"Int64\"\n      kind: INT64\n    }\n  }\n  -block: Block {\n    -nodes: 0, IfExpr {\n      -keywordI: Token {\n        value: \"if\"\n        kind: IF\n      }\n      -condition: BinaryExpr {\n        -leftExpr: RefExpr {\n          -identifier: Token {\n            value: \"d\"\n            kind: IDENTIFIER\n          }\n        }\n        -op: Token {\n          value: \"<\"\n          kind: LT\n        }\n        -rightExpr: LitConstExpr {\n          -literal: Token {\n            value: \"0\"\n            kind: INTEGER_LITERAL\n          }\n        }\n      }\n      -ifBlock: Block {\n        -nodes: 0, ReturnExpr {\n          -keyword: Token {\n            value: \"return\"\n            kind: RETURN\n          }\n          -expr: CallExpr {\n            -callFunc: RefExpr {\n              -identifier: Token {\n                value: \"normalize\"\n                kind: IDENTIFIER\n              }\n            }\n            -arguments: 0, Argument {\n              -expr: UnaryExpr {\n                -op: Token {\n                  value: \"-\"\n                  kind: SUB\n                }\n                -expr: RefExpr {\n                  -identifier: Token {\n                    value: \"d\"\n                    kind: IDENTIFIER\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n    -nodes: 1, ReturnExpr {\n      -keyword: Token {\n        value: \"return\"\n        kind: RETURN\n      }\n      -expr: RefExpr {\n        -identifier: Token {\n          value: \"d\"\n          kind: IDENTIFIER\n        }\n      }\n    }\n  }\n}\n}",
+      "sourceHash": "68c365dfef6310f0df5a72c3a6505f3dc7e4e609da1012e184a2def7f99e91ab",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": {
+        "start": 73,
+        "end": 123
+      },
+      "originalHeader": "func normalize(d: Int64): Int64 ",
+      "declaredType": null,
+      "discoveryGaps": []
+    }
+  },
+  "gaps": [
+    {
+      "member": "M2946c31bcd62703f27fd791a",
+      "code": "PRECISE_DECLARATION_RANGE_UNAVAILABLE",
+      "fileQuery": "src/entry.cj"
+    },
+    {
+      "member": "M3200e0f32bd1bd1dee4cd339",
+      "code": "PRECISE_DECLARATION_RANGE_UNAVAILABLE",
+      "fileQuery": "src/entry.cj"
+    }
+  ],
+  "execution": "NOT_RUN",
+  "factsHash": "7749e4291d6bfc5ba323e0d2e287f33b676d1b907b7f4cf7ccedb942cee1495c"
+}

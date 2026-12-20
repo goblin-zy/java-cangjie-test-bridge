@@ -1,0 +1,1422 @@
+CJCTX_PROGRAM
+PMTOOL_CJ_AST_1_2
+Program {
+  -packageHeader: PackageHeader {
+      -keywordP: Token {
+        value: "package"
+        kind: PACKAGE
+      }
+      -packageIdentifier: Token {
+        value: "fixture"
+        kind: IDENTIFIER
+      }
+    }
+  -decls: 0, FuncDecl {
+    -modifiers: 0, Modifier {
+      -keyword: Token {
+        value: "public"
+        kind: PUBLIC
+      }
+    }
+    -keyword: Token {
+      value: "func"
+      kind: FUNC
+    }
+    -identifier: Token {
+      value: "bounded"
+      kind: IDENTIFIER
+    }
+    -funcParams: 0, FuncParam {
+      -identifier: Token {
+        value: "d"
+        kind: IDENTIFIER
+      }
+      -colon: Token {
+        value: ":"
+        kind: COLON
+      }
+      -paramType: PrimitiveType {
+        -keyword: Token {
+          value: "Int64"
+          kind: INT64
+        }
+      }
+    }
+    -funcParams: 1, FuncParam {
+      -identifier: Token {
+        value: "limit"
+        kind: IDENTIFIER
+      }
+      -colon: Token {
+        value: ":"
+        kind: COLON
+      }
+      -paramType: PrimitiveType {
+        -keyword: Token {
+          value: "Int64"
+          kind: INT64
+        }
+      }
+    }
+    -declType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+    -block: Block {
+      -nodes: 0, IfExpr {
+        -keywordI: Token {
+          value: "if"
+          kind: IF
+        }
+        -condition: BinaryExpr {
+          -leftExpr: RefExpr {
+            -identifier: Token {
+              value: "d"
+              kind: IDENTIFIER
+            }
+          }
+          -op: Token {
+            value: ">"
+            kind: GT
+          }
+          -rightExpr: RefExpr {
+            -identifier: Token {
+              value: "limit"
+              kind: IDENTIFIER
+            }
+          }
+        }
+        -ifBlock: Block {
+          -nodes: 0, ReturnExpr {
+            -keyword: Token {
+              value: "return"
+              kind: RETURN
+            }
+            -expr: LitConstExpr {
+              -literal: Token {
+                value: "-1"
+                kind: INTEGER_LITERAL
+              }
+            }
+          }
+        }
+      }
+      -nodes: 1, ReturnExpr {
+        -keyword: Token {
+          value: "return"
+          kind: RETURN
+        }
+        -expr: CallExpr {
+          -callFunc: RefExpr {
+            -identifier: Token {
+              value: "normalize"
+              kind: IDENTIFIER
+            }
+          }
+          -arguments: 0, Argument {
+            -expr: RefExpr {
+              -identifier: Token {
+                value: "d"
+                kind: IDENTIFIER
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  -decls: 1, FuncDecl {
+    -modifiers: 0, Modifier {
+      -keyword: Token {
+        value: "public"
+        kind: PUBLIC
+      }
+    }
+    -keyword: Token {
+      value: "func"
+      kind: FUNC
+    }
+    -identifier: Token {
+      value: "bounded"
+      kind: IDENTIFIER
+    }
+    -funcParams: 0, FuncParam {
+      -identifier: Token {
+        value: "d"
+        kind: IDENTIFIER
+      }
+      -colon: Token {
+        value: ":"
+        kind: COLON
+      }
+      -paramType: RefType {
+        -identifier: Token {
+          value: "String"
+          kind: IDENTIFIER
+        }
+      }
+    }
+    -declType: RefType {
+      -identifier: Token {
+        value: "String"
+        kind: IDENTIFIER
+      }
+    }
+    -block: Block {
+      -nodes: 0, ReturnExpr {
+        -keyword: Token {
+          value: "return"
+          kind: RETURN
+        }
+        -expr: RefExpr {
+          -identifier: Token {
+            value: "d"
+            kind: IDENTIFIER
+          }
+        }
+      }
+    }
+  }
+  -decls: 2, FuncDecl {
+    -modifiers: 0, Modifier {
+      -keyword: Token {
+        value: "public"
+        kind: PUBLIC
+      }
+    }
+    -keyword: Token {
+      value: "func"
+      kind: FUNC
+    }
+    -identifier: Token {
+      value: "unrelated"
+      kind: IDENTIFIER
+    }
+    -declType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+    -block: Block {
+      -nodes: 0, ReturnExpr {
+        -keyword: Token {
+          value: "return"
+          kind: RETURN
+        }
+        -expr: LitConstExpr {
+          -literal: Token {
+            value: "91"
+            kind: INTEGER_LITERAL
+          }
+        }
+      }
+    }
+  }
+  -decls: 3, FuncDecl {
+    -modifiers: 0, Modifier {
+      -keyword: Token {
+        value: "public"
+        kind: PUBLIC
+      }
+    }
+    -keyword: Token {
+      value: "func"
+      kind: FUNC
+    }
+    -identifier: Token {
+      value: "dispatch"
+      kind: IDENTIFIER
+    }
+    -declType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+    -block: Block {
+      -nodes: 0, ReturnExpr {
+        -keyword: Token {
+          value: "return"
+          kind: RETURN
+        }
+        -expr: CallExpr {
+          -callFunc: RefExpr {
+            -identifier: Token {
+              value: "bounded"
+              kind: IDENTIFIER
+            }
+          }
+          -arguments: 0, Argument {
+            -expr: LitConstExpr {
+              -literal: Token {
+                value: "1"
+                kind: INTEGER_LITERAL
+              }
+            }
+          }
+          -arguments: 1, Argument {
+            -expr: LitConstExpr {
+              -literal: Token {
+                value: "2"
+                kind: INTEGER_LITERAL
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  -decls: 4, ClassDecl {
+    -keyword: Token {
+      value: "class"
+      kind: CLASS
+    }
+    -identifier: Token {
+      value: "Box"
+      kind: IDENTIFIER
+    }
+    -body: Body {
+      -decls: 0, VarDecl {
+        -keyword: Token {
+          value: "let"
+          kind: LET
+        }
+        -identifier: Token {
+          value: "state"
+          kind: IDENTIFIER
+        }
+        -declType: PrimitiveType {
+          -keyword: Token {
+            value: "Int64"
+            kind: INT64
+          }
+        }
+        -assign: Token {
+          value: "="
+          kind: ASSIGN
+        }
+        -expr: LitConstExpr {
+          -literal: Token {
+            value: "2"
+            kind: INTEGER_LITERAL
+          }
+        }
+      }
+      -decls: 1, VarDecl {
+        -keyword: Token {
+          value: "let"
+          kind: LET
+        }
+        -identifier: Token {
+          value: "title"
+          kind: IDENTIFIER
+        }
+        -declType: RefType {
+          -identifier: Token {
+            value: "String"
+            kind: IDENTIFIER
+          }
+        }
+        -assign: Token {
+          value: "="
+          kind: ASSIGN
+        }
+        -expr: LitConstExpr {
+          -literal: Token {
+            value: "中文😀"
+            kind: STRING_LITERAL
+          }
+        }
+      }
+      -decls: 2, FuncDecl {
+        -keyword: Token {
+          value: "init"
+          kind: INIT
+        }
+        -identifier: Token {
+          value: "init"
+          kind: IDENTIFIER
+        }
+        -block: Block {
+        }
+      }
+      -decls: 3, FuncDecl {
+        -keyword: Token {
+          value: "func"
+          kind: FUNC
+        }
+        -identifier: Token {
+          value: "check"
+          kind: IDENTIFIER
+        }
+        -funcParams: 0, FuncParam {
+          -identifier: Token {
+            value: "d"
+            kind: IDENTIFIER
+          }
+          -colon: Token {
+            value: ":"
+            kind: COLON
+          }
+          -paramType: PrimitiveType {
+            -keyword: Token {
+              value: "Int64"
+              kind: INT64
+            }
+          }
+        }
+        -declType: PrimitiveType {
+          -keyword: Token {
+            value: "Int64"
+            kind: INT64
+          }
+        }
+        -block: Block {
+          -nodes: 0, IfExpr {
+            -keywordI: Token {
+              value: "if"
+              kind: IF
+            }
+            -condition: BinaryExpr {
+              -leftExpr: RefExpr {
+                -identifier: Token {
+                  value: "d"
+                  kind: IDENTIFIER
+                }
+              }
+              -op: Token {
+                value: "<"
+                kind: LT
+              }
+              -rightExpr: RefExpr {
+                -identifier: Token {
+                  value: "state"
+                  kind: IDENTIFIER
+                }
+              }
+            }
+            -ifBlock: Block {
+              -nodes: 0, ThrowExpr {
+                -keyword: Token {
+                  value: "throw"
+                  kind: THROW
+                }
+                -expr: CallExpr {
+                  -callFunc: RefExpr {
+                    -identifier: Token {
+                      value: "Exception"
+                      kind: IDENTIFIER
+                    }
+                  }
+                  -arguments: 0, Argument {
+                    -expr: LitConstExpr {
+                      -literal: Token {
+                        value: "low"
+                        kind: STRING_LITERAL
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          -nodes: 1, ReturnExpr {
+            -keyword: Token {
+              value: "return"
+              kind: RETURN
+            }
+            -expr: CallExpr {
+              -callFunc: RefExpr {
+                -identifier: Token {
+                  value: "normalize"
+                  kind: IDENTIFIER
+                }
+              }
+              -arguments: 0, Argument {
+                -expr: RefExpr {
+                  -identifier: Token {
+                    value: "d"
+                    kind: IDENTIFIER
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+CJCTX_MEMBERS
+CJCTX_MEMBER|
+CJCTX_TOKEN|declaration|2|19|PUBLIC|112,117,98,108,105,99,
+CJCTX_TOKEN|declaration|2|26|FUNC|102,117,110,99,
+CJCTX_TOKEN|declaration|2|31|IDENTIFIER|98,111,117,110,100,101,100,
+CJCTX_TOKEN|declaration|2|38|LPAREN|40,
+CJCTX_TOKEN|declaration|2|39|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|2|40|COLON|58,
+CJCTX_TOKEN|declaration|2|42|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|2|47|COMMA|44,
+CJCTX_TOKEN|declaration|2|49|IDENTIFIER|108,105,109,105,116,
+CJCTX_TOKEN|declaration|2|54|COLON|58,
+CJCTX_TOKEN|declaration|2|56|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|2|61|RPAREN|41,
+CJCTX_TOKEN|declaration|2|62|COLON|58,
+CJCTX_TOKEN|declaration|2|64|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|2|70|LCURL|123,
+CJCTX_TOKEN|declaration|2|71|NL|13,10,
+CJCTX_TOKEN|declaration|3|2|IF|105,102,
+CJCTX_TOKEN|declaration|3|5|LPAREN|40,
+CJCTX_TOKEN|declaration|3|6|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|3|8|GT|62,
+CJCTX_TOKEN|declaration|3|10|IDENTIFIER|108,105,109,105,116,
+CJCTX_TOKEN|declaration|3|15|RPAREN|41,
+CJCTX_TOKEN|declaration|3|17|LCURL|123,
+CJCTX_TOKEN|declaration|3|18|NL|13,10,
+CJCTX_TOKEN|declaration|3|19|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|3|26|SUB|45,
+CJCTX_TOKEN|declaration|3|27|INTEGER_LITERAL|49,
+CJCTX_TOKEN|declaration|3|28|NL|13,10,
+CJCTX_TOKEN|declaration|3|29|RCURL|125,
+CJCTX_TOKEN|declaration|3|30|NL|13,10,
+CJCTX_TOKEN|declaration|4|2|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|4|9|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|declaration|4|18|LPAREN|40,
+CJCTX_TOKEN|declaration|4|19|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|4|20|RPAREN|41,
+CJCTX_TOKEN|declaration|4|21|NL|13,10,
+CJCTX_TOKEN|declaration|5|1|RCURL|125,
+CJCTX_TOKEN|declaration|5|2|NL|13,10,
+CJCTX_TOKEN|body|2|70|LCURL|123,
+CJCTX_TOKEN|body|2|71|NL|13,10,
+CJCTX_TOKEN|body|3|2|IF|105,102,
+CJCTX_TOKEN|body|3|5|LPAREN|40,
+CJCTX_TOKEN|body|3|6|IDENTIFIER|100,
+CJCTX_TOKEN|body|3|8|GT|62,
+CJCTX_TOKEN|body|3|10|IDENTIFIER|108,105,109,105,116,
+CJCTX_TOKEN|body|3|15|RPAREN|41,
+CJCTX_TOKEN|body|3|17|LCURL|123,
+CJCTX_TOKEN|body|3|18|NL|13,10,
+CJCTX_TOKEN|body|3|19|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|3|26|SUB|45,
+CJCTX_TOKEN|body|3|27|INTEGER_LITERAL|49,
+CJCTX_TOKEN|body|3|28|NL|13,10,
+CJCTX_TOKEN|body|3|29|RCURL|125,
+CJCTX_TOKEN|body|3|30|NL|13,10,
+CJCTX_TOKEN|body|4|2|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|4|9|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|body|4|18|LPAREN|40,
+CJCTX_TOKEN|body|4|19|IDENTIFIER|100,
+CJCTX_TOKEN|body|4|20|RPAREN|41,
+CJCTX_TOKEN|body|4|21|NL|13,10,
+CJCTX_TOKEN|body|5|1|RCURL|125,
+CJCTX_TOKEN|body|5|2|NL|13,10,
+CJCTX_TOKEN|return|2|64|INT64|73,110,116,54,52,
+CJCTX_TOKEN|param0|2|39|IDENTIFIER|100,
+CJCTX_TOKEN|param0|2|40|COLON|58,
+CJCTX_TOKEN|param0|2|42|INT64|73,110,116,54,52,
+CJCTX_TOKEN|param0|2|47|COMMA|44,
+CJCTX_TOKEN|type0|2|42|INT64|73,110,116,54,52,
+CJCTX_TOKEN|param1|2|49|IDENTIFIER|108,105,109,105,116,
+CJCTX_TOKEN|param1|2|54|COLON|58,
+CJCTX_TOKEN|param1|2|56|INT64|73,110,116,54,52,
+CJCTX_TOKEN|type1|2|56|INT64|73,110,116,54,52,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+FuncDecl {
+  -modifiers: 0, Modifier {
+    -keyword: Token {
+      value: "public"
+      kind: PUBLIC
+    }
+  }
+  -keyword: Token {
+    value: "func"
+    kind: FUNC
+  }
+  -identifier: Token {
+    value: "bounded"
+    kind: IDENTIFIER
+  }
+  -funcParams: 0, FuncParam {
+    -identifier: Token {
+      value: "d"
+      kind: IDENTIFIER
+    }
+    -colon: Token {
+      value: ":"
+      kind: COLON
+    }
+    -paramType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+  }
+  -funcParams: 1, FuncParam {
+    -identifier: Token {
+      value: "limit"
+      kind: IDENTIFIER
+    }
+    -colon: Token {
+      value: ":"
+      kind: COLON
+    }
+    -paramType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+  }
+  -declType: PrimitiveType {
+    -keyword: Token {
+      value: "Int64"
+      kind: INT64
+    }
+  }
+  -block: Block {
+    -nodes: 0, IfExpr {
+      -keywordI: Token {
+        value: "if"
+        kind: IF
+      }
+      -condition: BinaryExpr {
+        -leftExpr: RefExpr {
+          -identifier: Token {
+            value: "d"
+            kind: IDENTIFIER
+          }
+        }
+        -op: Token {
+          value: ">"
+          kind: GT
+        }
+        -rightExpr: RefExpr {
+          -identifier: Token {
+            value: "limit"
+            kind: IDENTIFIER
+          }
+        }
+      }
+      -ifBlock: Block {
+        -nodes: 0, ReturnExpr {
+          -keyword: Token {
+            value: "return"
+            kind: RETURN
+          }
+          -expr: LitConstExpr {
+            -literal: Token {
+              value: "-1"
+              kind: INTEGER_LITERAL
+            }
+          }
+        }
+      }
+    }
+    -nodes: 1, ReturnExpr {
+      -keyword: Token {
+        value: "return"
+        kind: RETURN
+      }
+      -expr: CallExpr {
+        -callFunc: RefExpr {
+          -identifier: Token {
+            value: "normalize"
+            kind: IDENTIFIER
+          }
+        }
+        -arguments: 0, Argument {
+          -expr: RefExpr {
+            -identifier: Token {
+              value: "d"
+              kind: IDENTIFIER
+            }
+          }
+        }
+      }
+    }
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|
+CJCTX_TOKEN|declaration|6|1|PUBLIC|112,117,98,108,105,99,
+CJCTX_TOKEN|declaration|6|8|FUNC|102,117,110,99,
+CJCTX_TOKEN|declaration|6|13|IDENTIFIER|98,111,117,110,100,101,100,
+CJCTX_TOKEN|declaration|6|20|LPAREN|40,
+CJCTX_TOKEN|declaration|6|21|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|6|22|COLON|58,
+CJCTX_TOKEN|declaration|6|24|IDENTIFIER|83,116,114,105,110,103,
+CJCTX_TOKEN|declaration|6|30|RPAREN|41,
+CJCTX_TOKEN|declaration|6|31|COLON|58,
+CJCTX_TOKEN|declaration|6|33|IDENTIFIER|83,116,114,105,110,103,
+CJCTX_TOKEN|declaration|6|40|LCURL|123,
+CJCTX_TOKEN|declaration|6|41|NL|13,10,
+CJCTX_TOKEN|declaration|6|42|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|6|49|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|6|50|NL|13,10,
+CJCTX_TOKEN|declaration|6|51|RCURL|125,
+CJCTX_TOKEN|declaration|6|52|NL|13,10,
+CJCTX_TOKEN|body|6|40|LCURL|123,
+CJCTX_TOKEN|body|6|41|NL|13,10,
+CJCTX_TOKEN|body|6|42|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|6|49|IDENTIFIER|100,
+CJCTX_TOKEN|body|6|50|NL|13,10,
+CJCTX_TOKEN|body|6|51|RCURL|125,
+CJCTX_TOKEN|body|6|52|NL|13,10,
+CJCTX_TOKEN|return|6|33|IDENTIFIER|83,116,114,105,110,103,
+CJCTX_TOKEN|param0|6|21|IDENTIFIER|100,
+CJCTX_TOKEN|param0|6|22|COLON|58,
+CJCTX_TOKEN|param0|6|24|IDENTIFIER|83,116,114,105,110,103,
+CJCTX_TOKEN|type0|6|24|IDENTIFIER|83,116,114,105,110,103,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+FuncDecl {
+  -modifiers: 0, Modifier {
+    -keyword: Token {
+      value: "public"
+      kind: PUBLIC
+    }
+  }
+  -keyword: Token {
+    value: "func"
+    kind: FUNC
+  }
+  -identifier: Token {
+    value: "bounded"
+    kind: IDENTIFIER
+  }
+  -funcParams: 0, FuncParam {
+    -identifier: Token {
+      value: "d"
+      kind: IDENTIFIER
+    }
+    -colon: Token {
+      value: ":"
+      kind: COLON
+    }
+    -paramType: RefType {
+      -identifier: Token {
+        value: "String"
+        kind: IDENTIFIER
+      }
+    }
+  }
+  -declType: RefType {
+    -identifier: Token {
+      value: "String"
+      kind: IDENTIFIER
+    }
+  }
+  -block: Block {
+    -nodes: 0, ReturnExpr {
+      -keyword: Token {
+        value: "return"
+        kind: RETURN
+      }
+      -expr: RefExpr {
+        -identifier: Token {
+          value: "d"
+          kind: IDENTIFIER
+        }
+      }
+    }
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|
+CJCTX_TOKEN|declaration|7|1|PUBLIC|112,117,98,108,105,99,
+CJCTX_TOKEN|declaration|7|8|FUNC|102,117,110,99,
+CJCTX_TOKEN|declaration|7|13|IDENTIFIER|117,110,114,101,108,97,116,101,100,
+CJCTX_TOKEN|declaration|7|22|LPAREN|40,
+CJCTX_TOKEN|declaration|7|23|RPAREN|41,
+CJCTX_TOKEN|declaration|7|24|COLON|58,
+CJCTX_TOKEN|declaration|7|26|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|7|32|LCURL|123,
+CJCTX_TOKEN|declaration|7|33|NL|13,10,
+CJCTX_TOKEN|declaration|7|34|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|7|41|INTEGER_LITERAL|57,49,
+CJCTX_TOKEN|declaration|7|43|NL|13,10,
+CJCTX_TOKEN|declaration|7|44|RCURL|125,
+CJCTX_TOKEN|declaration|7|45|NL|13,10,
+CJCTX_TOKEN|body|7|32|LCURL|123,
+CJCTX_TOKEN|body|7|33|NL|13,10,
+CJCTX_TOKEN|body|7|34|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|7|41|INTEGER_LITERAL|57,49,
+CJCTX_TOKEN|body|7|43|NL|13,10,
+CJCTX_TOKEN|body|7|44|RCURL|125,
+CJCTX_TOKEN|body|7|45|NL|13,10,
+CJCTX_TOKEN|return|7|26|INT64|73,110,116,54,52,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+FuncDecl {
+  -modifiers: 0, Modifier {
+    -keyword: Token {
+      value: "public"
+      kind: PUBLIC
+    }
+  }
+  -keyword: Token {
+    value: "func"
+    kind: FUNC
+  }
+  -identifier: Token {
+    value: "unrelated"
+    kind: IDENTIFIER
+  }
+  -declType: PrimitiveType {
+    -keyword: Token {
+      value: "Int64"
+      kind: INT64
+    }
+  }
+  -block: Block {
+    -nodes: 0, ReturnExpr {
+      -keyword: Token {
+        value: "return"
+        kind: RETURN
+      }
+      -expr: LitConstExpr {
+        -literal: Token {
+          value: "91"
+          kind: INTEGER_LITERAL
+        }
+      }
+    }
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|
+CJCTX_TOKEN|declaration|8|1|PUBLIC|112,117,98,108,105,99,
+CJCTX_TOKEN|declaration|8|8|FUNC|102,117,110,99,
+CJCTX_TOKEN|declaration|8|13|IDENTIFIER|100,105,115,112,97,116,99,104,
+CJCTX_TOKEN|declaration|8|21|LPAREN|40,
+CJCTX_TOKEN|declaration|8|22|RPAREN|41,
+CJCTX_TOKEN|declaration|8|23|COLON|58,
+CJCTX_TOKEN|declaration|8|25|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|8|31|LCURL|123,
+CJCTX_TOKEN|declaration|8|32|NL|13,10,
+CJCTX_TOKEN|declaration|8|33|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|8|40|IDENTIFIER|98,111,117,110,100,101,100,
+CJCTX_TOKEN|declaration|8|47|LPAREN|40,
+CJCTX_TOKEN|declaration|8|48|INTEGER_LITERAL|49,
+CJCTX_TOKEN|declaration|8|49|COMMA|44,
+CJCTX_TOKEN|declaration|8|51|INTEGER_LITERAL|50,
+CJCTX_TOKEN|declaration|8|52|RPAREN|41,
+CJCTX_TOKEN|declaration|8|53|NL|13,10,
+CJCTX_TOKEN|declaration|8|54|RCURL|125,
+CJCTX_TOKEN|declaration|8|55|NL|13,10,
+CJCTX_TOKEN|body|8|31|LCURL|123,
+CJCTX_TOKEN|body|8|32|NL|13,10,
+CJCTX_TOKEN|body|8|33|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|8|40|IDENTIFIER|98,111,117,110,100,101,100,
+CJCTX_TOKEN|body|8|47|LPAREN|40,
+CJCTX_TOKEN|body|8|48|INTEGER_LITERAL|49,
+CJCTX_TOKEN|body|8|49|COMMA|44,
+CJCTX_TOKEN|body|8|51|INTEGER_LITERAL|50,
+CJCTX_TOKEN|body|8|52|RPAREN|41,
+CJCTX_TOKEN|body|8|53|NL|13,10,
+CJCTX_TOKEN|body|8|54|RCURL|125,
+CJCTX_TOKEN|body|8|55|NL|13,10,
+CJCTX_TOKEN|return|8|25|INT64|73,110,116,54,52,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+FuncDecl {
+  -modifiers: 0, Modifier {
+    -keyword: Token {
+      value: "public"
+      kind: PUBLIC
+    }
+  }
+  -keyword: Token {
+    value: "func"
+    kind: FUNC
+  }
+  -identifier: Token {
+    value: "dispatch"
+    kind: IDENTIFIER
+  }
+  -declType: PrimitiveType {
+    -keyword: Token {
+      value: "Int64"
+      kind: INT64
+    }
+  }
+  -block: Block {
+    -nodes: 0, ReturnExpr {
+      -keyword: Token {
+        value: "return"
+        kind: RETURN
+      }
+      -expr: CallExpr {
+        -callFunc: RefExpr {
+          -identifier: Token {
+            value: "bounded"
+            kind: IDENTIFIER
+          }
+        }
+        -arguments: 0, Argument {
+          -expr: LitConstExpr {
+            -literal: Token {
+              value: "1"
+              kind: INTEGER_LITERAL
+            }
+          }
+        }
+        -arguments: 1, Argument {
+          -expr: LitConstExpr {
+            -literal: Token {
+              value: "2"
+              kind: INTEGER_LITERAL
+            }
+          }
+        }
+      }
+    }
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|
+CJCTX_TOKEN|declaration|9|1|CLASS|99,108,97,115,115,
+CJCTX_TOKEN|declaration|9|7|IDENTIFIER|66,111,120,
+CJCTX_TOKEN|declaration|9|11|LCURL|123,
+CJCTX_TOKEN|declaration|486|36|NL|13,10,
+CJCTX_TOKEN|declaration|10|2|LET|108,101,116,
+CJCTX_TOKEN|declaration|10|6|IDENTIFIER|115,116,97,116,101,
+CJCTX_TOKEN|declaration|10|11|COLON|58,
+CJCTX_TOKEN|declaration|10|13|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|10|19|ASSIGN|61,
+CJCTX_TOKEN|declaration|10|21|INTEGER_LITERAL|50,
+CJCTX_TOKEN|declaration|10|22|NL|13,10,
+CJCTX_TOKEN|declaration|11|2|LET|108,101,116,
+CJCTX_TOKEN|declaration|11|6|IDENTIFIER|116,105,116,108,101,
+CJCTX_TOKEN|declaration|11|11|COLON|58,
+CJCTX_TOKEN|declaration|11|13|IDENTIFIER|83,116,114,105,110,103,
+CJCTX_TOKEN|declaration|11|20|ASSIGN|61,
+CJCTX_TOKEN|declaration|11|22|STRING_LITERAL|228,184,173,230,150,135,240,159,152,128,
+CJCTX_TOKEN|declaration|11|34|NL|13,10,
+CJCTX_TOKEN|declaration|12|2|INIT|105,110,105,116,
+CJCTX_TOKEN|declaration|12|6|LPAREN|40,
+CJCTX_TOKEN|declaration|12|7|RPAREN|41,
+CJCTX_TOKEN|declaration|12|9|LCURL|123,
+CJCTX_TOKEN|declaration|12|10|NL|13,10,
+CJCTX_TOKEN|declaration|12|11|RCURL|125,
+CJCTX_TOKEN|declaration|12|12|NL|13,10,
+CJCTX_TOKEN|declaration|13|2|FUNC|102,117,110,99,
+CJCTX_TOKEN|declaration|13|7|IDENTIFIER|99,104,101,99,107,
+CJCTX_TOKEN|declaration|13|12|LPAREN|40,
+CJCTX_TOKEN|declaration|13|13|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|13|14|COLON|58,
+CJCTX_TOKEN|declaration|13|16|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|13|21|RPAREN|41,
+CJCTX_TOKEN|declaration|13|22|COLON|58,
+CJCTX_TOKEN|declaration|13|24|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|13|30|LCURL|123,
+CJCTX_TOKEN|declaration|13|31|NL|13,10,
+CJCTX_TOKEN|declaration|13|32|IF|105,102,
+CJCTX_TOKEN|declaration|13|35|LPAREN|40,
+CJCTX_TOKEN|declaration|13|36|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|13|38|LT|60,
+CJCTX_TOKEN|declaration|13|40|IDENTIFIER|115,116,97,116,101,
+CJCTX_TOKEN|declaration|13|45|RPAREN|41,
+CJCTX_TOKEN|declaration|13|47|LCURL|123,
+CJCTX_TOKEN|declaration|13|48|NL|13,10,
+CJCTX_TOKEN|declaration|13|49|THROW|116,104,114,111,119,
+CJCTX_TOKEN|declaration|13|55|IDENTIFIER|69,120,99,101,112,116,105,111,110,
+CJCTX_TOKEN|declaration|13|64|LPAREN|40,
+CJCTX_TOKEN|declaration|13|65|STRING_LITERAL|108,111,119,
+CJCTX_TOKEN|declaration|13|70|RPAREN|41,
+CJCTX_TOKEN|declaration|13|71|NL|13,10,
+CJCTX_TOKEN|declaration|13|72|RCURL|125,
+CJCTX_TOKEN|declaration|13|73|NL|13,10,
+CJCTX_TOKEN|declaration|13|75|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|13|82|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|declaration|13|91|LPAREN|40,
+CJCTX_TOKEN|declaration|13|92|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|13|93|RPAREN|41,
+CJCTX_TOKEN|declaration|13|94|NL|13,10,
+CJCTX_TOKEN|declaration|13|95|RCURL|125,
+CJCTX_TOKEN|declaration|13|96|NL|13,10,
+CJCTX_TOKEN|declaration|14|1|RCURL|125,
+CJCTX_TOKEN|declaration|14|2|NL|13,10,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+ClassDecl {
+  -keyword: Token {
+    value: "class"
+    kind: CLASS
+  }
+  -identifier: Token {
+    value: "Box"
+    kind: IDENTIFIER
+  }
+  -body: Body {
+    -decls: 0, VarDecl {
+      -keyword: Token {
+        value: "let"
+        kind: LET
+      }
+      -identifier: Token {
+        value: "state"
+        kind: IDENTIFIER
+      }
+      -declType: PrimitiveType {
+        -keyword: Token {
+          value: "Int64"
+          kind: INT64
+        }
+      }
+      -assign: Token {
+        value: "="
+        kind: ASSIGN
+      }
+      -expr: LitConstExpr {
+        -literal: Token {
+          value: "2"
+          kind: INTEGER_LITERAL
+        }
+      }
+    }
+    -decls: 1, VarDecl {
+      -keyword: Token {
+        value: "let"
+        kind: LET
+      }
+      -identifier: Token {
+        value: "title"
+        kind: IDENTIFIER
+      }
+      -declType: RefType {
+        -identifier: Token {
+          value: "String"
+          kind: IDENTIFIER
+        }
+      }
+      -assign: Token {
+        value: "="
+        kind: ASSIGN
+      }
+      -expr: LitConstExpr {
+        -literal: Token {
+          value: "中文😀"
+          kind: STRING_LITERAL
+        }
+      }
+    }
+    -decls: 2, FuncDecl {
+      -keyword: Token {
+        value: "init"
+        kind: INIT
+      }
+      -identifier: Token {
+        value: "init"
+        kind: IDENTIFIER
+      }
+      -block: Block {
+      }
+    }
+    -decls: 3, FuncDecl {
+      -keyword: Token {
+        value: "func"
+        kind: FUNC
+      }
+      -identifier: Token {
+        value: "check"
+        kind: IDENTIFIER
+      }
+      -funcParams: 0, FuncParam {
+        -identifier: Token {
+          value: "d"
+          kind: IDENTIFIER
+        }
+        -colon: Token {
+          value: ":"
+          kind: COLON
+        }
+        -paramType: PrimitiveType {
+          -keyword: Token {
+            value: "Int64"
+            kind: INT64
+          }
+        }
+      }
+      -declType: PrimitiveType {
+        -keyword: Token {
+          value: "Int64"
+          kind: INT64
+        }
+      }
+      -block: Block {
+        -nodes: 0, IfExpr {
+          -keywordI: Token {
+            value: "if"
+            kind: IF
+          }
+          -condition: BinaryExpr {
+            -leftExpr: RefExpr {
+              -identifier: Token {
+                value: "d"
+                kind: IDENTIFIER
+              }
+            }
+            -op: Token {
+              value: "<"
+              kind: LT
+            }
+            -rightExpr: RefExpr {
+              -identifier: Token {
+                value: "state"
+                kind: IDENTIFIER
+              }
+            }
+          }
+          -ifBlock: Block {
+            -nodes: 0, ThrowExpr {
+              -keyword: Token {
+                value: "throw"
+                kind: THROW
+              }
+              -expr: CallExpr {
+                -callFunc: RefExpr {
+                  -identifier: Token {
+                    value: "Exception"
+                    kind: IDENTIFIER
+                  }
+                }
+                -arguments: 0, Argument {
+                  -expr: LitConstExpr {
+                    -literal: Token {
+                      value: "low"
+                      kind: STRING_LITERAL
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        -nodes: 1, ReturnExpr {
+          -keyword: Token {
+            value: "return"
+            kind: RETURN
+          }
+          -expr: CallExpr {
+            -callFunc: RefExpr {
+              -identifier: Token {
+                value: "normalize"
+                kind: IDENTIFIER
+              }
+            }
+            -arguments: 0, Argument {
+              -expr: RefExpr {
+                -identifier: Token {
+                  value: "d"
+                  kind: IDENTIFIER
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|.Box
+CJCTX_TOKEN|declaration|10|2|LET|108,101,116,
+CJCTX_TOKEN|declaration|10|6|IDENTIFIER|115,116,97,116,101,
+CJCTX_TOKEN|declaration|10|11|COLON|58,
+CJCTX_TOKEN|declaration|10|13|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|10|19|ASSIGN|61,
+CJCTX_TOKEN|declaration|10|21|INTEGER_LITERAL|50,
+CJCTX_TOKEN|declaration|10|22|NL|13,10,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+VarDecl {
+  -keyword: Token {
+    value: "let"
+    kind: LET
+  }
+  -identifier: Token {
+    value: "state"
+    kind: IDENTIFIER
+  }
+  -declType: PrimitiveType {
+    -keyword: Token {
+      value: "Int64"
+      kind: INT64
+    }
+  }
+  -assign: Token {
+    value: "="
+    kind: ASSIGN
+  }
+  -expr: LitConstExpr {
+    -literal: Token {
+      value: "2"
+      kind: INTEGER_LITERAL
+    }
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|.Box
+CJCTX_TOKEN|declaration|11|2|LET|108,101,116,
+CJCTX_TOKEN|declaration|11|6|IDENTIFIER|116,105,116,108,101,
+CJCTX_TOKEN|declaration|11|11|COLON|58,
+CJCTX_TOKEN|declaration|11|13|IDENTIFIER|83,116,114,105,110,103,
+CJCTX_TOKEN|declaration|11|20|ASSIGN|61,
+CJCTX_TOKEN|declaration|11|22|STRING_LITERAL|228,184,173,230,150,135,240,159,152,128,
+CJCTX_TOKEN|declaration|11|34|NL|13,10,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+VarDecl {
+  -keyword: Token {
+    value: "let"
+    kind: LET
+  }
+  -identifier: Token {
+    value: "title"
+    kind: IDENTIFIER
+  }
+  -declType: RefType {
+    -identifier: Token {
+      value: "String"
+      kind: IDENTIFIER
+    }
+  }
+  -assign: Token {
+    value: "="
+    kind: ASSIGN
+  }
+  -expr: LitConstExpr {
+    -literal: Token {
+      value: "中文😀"
+      kind: STRING_LITERAL
+    }
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|.Box
+CJCTX_TOKEN|declaration|12|2|INIT|105,110,105,116,
+CJCTX_TOKEN|declaration|12|6|LPAREN|40,
+CJCTX_TOKEN|declaration|12|7|RPAREN|41,
+CJCTX_TOKEN|declaration|12|9|LCURL|123,
+CJCTX_TOKEN|declaration|12|10|NL|13,10,
+CJCTX_TOKEN|declaration|12|11|RCURL|125,
+CJCTX_TOKEN|declaration|12|12|NL|13,10,
+CJCTX_TOKEN|body|12|9|LCURL|123,
+CJCTX_TOKEN|body|12|10|NL|13,10,
+CJCTX_TOKEN|body|12|11|RCURL|125,
+CJCTX_TOKEN|body|12|12|NL|13,10,
+CJCTX_ISSUE|RETURN_TYPE_INFERRED_OR_ABSENT
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+FuncDecl {
+  -keyword: Token {
+    value: "init"
+    kind: INIT
+  }
+  -identifier: Token {
+    value: "init"
+    kind: IDENTIFIER
+  }
+  -block: Block {
+  }
+}
+}
+CJCTX_END
+CJCTX_MEMBER|.Box
+CJCTX_TOKEN|declaration|13|2|FUNC|102,117,110,99,
+CJCTX_TOKEN|declaration|13|7|IDENTIFIER|99,104,101,99,107,
+CJCTX_TOKEN|declaration|13|12|LPAREN|40,
+CJCTX_TOKEN|declaration|13|13|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|13|14|COLON|58,
+CJCTX_TOKEN|declaration|13|16|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|13|21|RPAREN|41,
+CJCTX_TOKEN|declaration|13|22|COLON|58,
+CJCTX_TOKEN|declaration|13|24|INT64|73,110,116,54,52,
+CJCTX_TOKEN|declaration|13|30|LCURL|123,
+CJCTX_TOKEN|declaration|13|31|NL|13,10,
+CJCTX_TOKEN|declaration|13|32|IF|105,102,
+CJCTX_TOKEN|declaration|13|35|LPAREN|40,
+CJCTX_TOKEN|declaration|13|36|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|13|38|LT|60,
+CJCTX_TOKEN|declaration|13|40|IDENTIFIER|115,116,97,116,101,
+CJCTX_TOKEN|declaration|13|45|RPAREN|41,
+CJCTX_TOKEN|declaration|13|47|LCURL|123,
+CJCTX_TOKEN|declaration|13|48|NL|13,10,
+CJCTX_TOKEN|declaration|13|49|THROW|116,104,114,111,119,
+CJCTX_TOKEN|declaration|13|55|IDENTIFIER|69,120,99,101,112,116,105,111,110,
+CJCTX_TOKEN|declaration|13|64|LPAREN|40,
+CJCTX_TOKEN|declaration|13|65|STRING_LITERAL|108,111,119,
+CJCTX_TOKEN|declaration|13|70|RPAREN|41,
+CJCTX_TOKEN|declaration|13|71|NL|13,10,
+CJCTX_TOKEN|declaration|13|72|RCURL|125,
+CJCTX_TOKEN|declaration|13|73|NL|13,10,
+CJCTX_TOKEN|declaration|13|75|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|declaration|13|82|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|declaration|13|91|LPAREN|40,
+CJCTX_TOKEN|declaration|13|92|IDENTIFIER|100,
+CJCTX_TOKEN|declaration|13|93|RPAREN|41,
+CJCTX_TOKEN|declaration|13|94|NL|13,10,
+CJCTX_TOKEN|declaration|13|95|RCURL|125,
+CJCTX_TOKEN|declaration|13|96|NL|13,10,
+CJCTX_TOKEN|body|13|30|LCURL|123,
+CJCTX_TOKEN|body|13|31|NL|13,10,
+CJCTX_TOKEN|body|13|32|IF|105,102,
+CJCTX_TOKEN|body|13|35|LPAREN|40,
+CJCTX_TOKEN|body|13|36|IDENTIFIER|100,
+CJCTX_TOKEN|body|13|38|LT|60,
+CJCTX_TOKEN|body|13|40|IDENTIFIER|115,116,97,116,101,
+CJCTX_TOKEN|body|13|45|RPAREN|41,
+CJCTX_TOKEN|body|13|47|LCURL|123,
+CJCTX_TOKEN|body|13|48|NL|13,10,
+CJCTX_TOKEN|body|13|49|THROW|116,104,114,111,119,
+CJCTX_TOKEN|body|13|55|IDENTIFIER|69,120,99,101,112,116,105,111,110,
+CJCTX_TOKEN|body|13|64|LPAREN|40,
+CJCTX_TOKEN|body|13|65|STRING_LITERAL|108,111,119,
+CJCTX_TOKEN|body|13|70|RPAREN|41,
+CJCTX_TOKEN|body|13|71|NL|13,10,
+CJCTX_TOKEN|body|13|72|RCURL|125,
+CJCTX_TOKEN|body|13|73|NL|13,10,
+CJCTX_TOKEN|body|13|75|RETURN|114,101,116,117,114,110,
+CJCTX_TOKEN|body|13|82|IDENTIFIER|110,111,114,109,97,108,105,122,101,
+CJCTX_TOKEN|body|13|91|LPAREN|40,
+CJCTX_TOKEN|body|13|92|IDENTIFIER|100,
+CJCTX_TOKEN|body|13|93|RPAREN|41,
+CJCTX_TOKEN|body|13|94|NL|13,10,
+CJCTX_TOKEN|body|13|95|RCURL|125,
+CJCTX_TOKEN|body|13|96|NL|13,10,
+CJCTX_TOKEN|return|13|24|INT64|73,110,116,54,52,
+CJCTX_TOKEN|param0|13|13|IDENTIFIER|100,
+CJCTX_TOKEN|param0|13|14|COLON|58,
+CJCTX_TOKEN|param0|13|16|INT64|73,110,116,54,52,
+CJCTX_TOKEN|type0|13|16|INT64|73,110,116,54,52,
+CJCTX_AST
+PMTOOL_CJ_AST_1_2
+Program {
+FuncDecl {
+  -keyword: Token {
+    value: "func"
+    kind: FUNC
+  }
+  -identifier: Token {
+    value: "check"
+    kind: IDENTIFIER
+  }
+  -funcParams: 0, FuncParam {
+    -identifier: Token {
+      value: "d"
+      kind: IDENTIFIER
+    }
+    -colon: Token {
+      value: ":"
+      kind: COLON
+    }
+    -paramType: PrimitiveType {
+      -keyword: Token {
+        value: "Int64"
+        kind: INT64
+      }
+    }
+  }
+  -declType: PrimitiveType {
+    -keyword: Token {
+      value: "Int64"
+      kind: INT64
+    }
+  }
+  -block: Block {
+    -nodes: 0, IfExpr {
+      -keywordI: Token {
+        value: "if"
+        kind: IF
+      }
+      -condition: BinaryExpr {
+        -leftExpr: RefExpr {
+          -identifier: Token {
+            value: "d"
+            kind: IDENTIFIER
+          }
+        }
+        -op: Token {
+          value: "<"
+          kind: LT
+        }
+        -rightExpr: RefExpr {
+          -identifier: Token {
+            value: "state"
+            kind: IDENTIFIER
+          }
+        }
+      }
+      -ifBlock: Block {
+        -nodes: 0, ThrowExpr {
+          -keyword: Token {
+            value: "throw"
+            kind: THROW
+          }
+          -expr: CallExpr {
+            -callFunc: RefExpr {
+              -identifier: Token {
+                value: "Exception"
+                kind: IDENTIFIER
+              }
+            }
+            -arguments: 0, Argument {
+              -expr: LitConstExpr {
+                -literal: Token {
+                  value: "low"
+                  kind: STRING_LITERAL
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    -nodes: 1, ReturnExpr {
+      -keyword: Token {
+        value: "return"
+        kind: RETURN
+      }
+      -expr: CallExpr {
+        -callFunc: RefExpr {
+          -identifier: Token {
+            value: "normalize"
+            kind: IDENTIFIER
+          }
+        }
+        -arguments: 0, Argument {
+          -expr: RefExpr {
+            -identifier: Token {
+              value: "d"
+              kind: IDENTIFIER
+            }
+          }
+        }
+      }
+    }
+  }
+}
+}
+CJCTX_END
