@@ -32,3 +32,22 @@ DATA: D:/JTCC_experiment_artifacts/jtcc-mvp-20261215
 Read acceptance.json, tests.log, regression.log, source-smoke-retry.log and markdown-query-check.json.
 Final delivery has only tool source, usage, actual examples, assessment and development log.
 README for GitHub: docs/mvp/README_GITHUB.md; preview only, no upload.
+
+
+## Cangjie extension checkpoint — 2026-12-20
+
+Current stage: bounded Cangjie context delivery; stop expansion.
+Java MVP remains frozen at a21213d; no D0-D7 or C03 production changes.
+PASS: real DiffTest manual API mapping, 20 files / 179 declarations, two layers,
+9 default candidate members, 49 queryable members, independent original-source verification.
+PASS: 23 SDK integration/negative tests; Java regression 73 tests (196.090s).
+PARTIAL: syntax candidates only, no trusted Cangjie type/overload binding;
+external orchestration injection is documented but not deployed.
+Known gaps: 4 index declaration ranges, empty one-line bodies and literal endpoints;
+file fallback retained, expression byte spans unavailable.
+NOT_RUN: real model translation, project business runtime, fresh coverage collection.
+BLOCKED: original jmustache remains excluded from Java MVP.
+Artifacts: D:/JTCC_experiment_artifacts/cj-context-20261220
+Next action: user review, then a separately scoped Agent consumption/translation experiment.
+Actual commands and failures: actual samples/logs; assessment in docs/cangjie.
+Last checkpoint: tool source commit recorded in delivery logs/checkpoint.json.
