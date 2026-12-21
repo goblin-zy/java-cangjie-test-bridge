@@ -6,6 +6,17 @@ from orchestrator.review_task import run
 
 
 class NightTests(unittest.TestCase):
+    @unittest.skipUnless(Path('E:/cangjie/bin/cjc.exe').exists(),'SDK required')
+    def test_field_shadow_and_explicit_this(self):
+        from cj_native.tool import generate,task,read
+        with tempfile.TemporaryDirectory(prefix='scope-native-') as root:
+            root=Path(root);project=root/'project';(project/'src').mkdir(parents=True);(project/'test').mkdir()
+            (project/'src/business.cj').write_text('package scope\nclass Box { init() {} }')
+            code='import std.collection.*\nimport std.unittest.testmacro.*\n@Test\nclass Scope { var state=ArrayList<String>(["field"])\n@TestCase\nfunc check(): Unit { let state=ArrayList<String>(["local"]); @Assert(state.size,1); @Assert(this.state.size,1) } }'
+            (project/'test/test.cj').write_text(code);generate(project,root/'out',['test/test.cj'],'E:/cangjie/bin/cjc.exe')
+            a,_=read(root/'out','check','A0',0);b,_=read(root/'out','check','A1',0)
+            self.assertEqual([v['literal'] for v in a['origins'][0]['chain'] if v['op']=='literal'],['local'])
+            self.assertEqual([v['literal'] for v in b['origins'][0]['chain'] if v['op']=='literal'],['field'])
     def test_invalid_argument_is_rejected_before_bundle_io(self):
         from cj_native.tool import read
         for argument in [-1,True,0.5]:

@@ -59,7 +59,10 @@ class Origins:
         if kind in ('ParenExpr','TypeConvExpr'):
             base=child('expr');return self.value('conversion',spelling(node.first('targetType')) or self.values[base]['type'],[base])
         if kind=='MemberAccess':
-            base=child('baseExpr');name=token_value(node.first('field'));ty=self.values[base]['type'] or ''
+            name=token_value(node.first('field'));base_node=node.first('baseExpr')
+            if base_node and (base_node.kind=='ThisExpr' or (base_node.kind=='RefExpr' and token_value(base_node.first('identifier'))=='this')) and name in getattr(self,'fields',{}):
+                return self.value('field',self.values[self.fields[name]]['type'],[self.fields[name]],name=name,scope='this')
+            base=child('baseExpr');ty=self.values[base]['type'] or ''
             if type_name(ty) in ('ArrayList','Array') and name=='size':return self.value('count','Int64',[base])
             return self.unknown('MEMBER_ACCESS_UNRESOLVED:'+name,[base])
         if kind=='SubscriptExpr':
@@ -83,10 +86,10 @@ class Origins:
             if any(a.first('identifier') for a in arguments):return self.unknown('NAMED_ARGUMENTS_UNSUPPORTED',args)
             syntax=syntax_type(callee);receiver=None;owner=None;constructor=False
             if callee and callee.kind=='RefExpr':
-                if name=='ArrayList' and ('std.collection.*' in self.imports or 'std.collection.ArrayList' in self.imports):
-                    ty='ArrayList<'+(element_type(syntax) or 'Unknown')+'>'
+                if (name=='Array' or (name=='ArrayList' and ('std.collection.*' in self.imports or 'std.collection.ArrayList' in self.imports))):
+                    ty=name+'<'+(element_type(syntax) or 'Unknown')+'>'
                     if args and self.values[args[0]]['op']=='array' and element_type(ty)=='Unknown':ty='ArrayList<'+str(element_type(self.values[args[0]]['type']))+'>'
-                    return self.value('collection',ty,args)
+                    return self.value('collection' if name=='ArrayList' else 'array',ty,args)
                 owner=self.project_owner(name);constructor=True
             elif callee and callee.kind=='MemberAccess':
                 n=callee.first('baseExpr');simple=token_value(n.first('identifier')) if n and n.kind=='RefExpr' else None
@@ -157,6 +160,7 @@ class Origins:
             else:
                 self.gaps.append('UNSUPPORTED_STATEMENT:'+node.kind)
                 self.locals={k:self.unknown('CONTROL_OR_EFFECT_BOUNDARY:'+k) for k in self.locals}
+                self.fields={k:self.unknown('FIELD_EFFECT_BOUNDARY:'+k) for k in self.fields}
         result=dict(values=self.values,calls=self.calls,assertions=self.assertions,gaps=sorted(set(self.gaps)))
         if field_sources:result['fieldSources']=field_sources
         return result

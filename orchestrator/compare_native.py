@@ -18,6 +18,9 @@ def compare(java,native,review):
         if prior['review']!='MANUAL_REVIEWED' or prior['apis']!=r['apis'] or prior['operations']!=r['operations']:raise ValueError('REVIEW_RULES_CHANGED')
     native_idx=validate_archive(native)
     if modern and (r['nativeTestSnapshot']!=native_idx['snapshot'] or r['nativeTestSources']!=native_idx['fingerprint']['tests']):raise ValueError('STALE_NATIVE_TEST_REVIEW')
+    if modern:
+        expected_versions=dict(apis=t.sha(json.dumps(r['apis'],sort_keys=True).encode()),operations=t.sha(json.dumps(r['operations'],sort_keys=True).encode()))
+        if r.get('ruleVersions')!=expected_versions:raise ValueError('REVIEW_RULE_VERSION_MISMATCH')
     java_idx=t.load(Path(java)/'context-index.json')
     if not r.get('tests'):
         raise ValueError('EMPTY_COMPARISON')
@@ -33,6 +36,8 @@ def compare(java,native,review):
     for op in r['operations']:
         if 'review' in op and (op.get('review') or {}).get('status')!='MANUAL_REVIEWED':
             raise ValueError('OPERATION_NOT_APPROVED')
+    for rule in r['apis'].values():
+        if 'review' in rule and (rule.get('review') or {}).get('status')!='MANUAL_REVIEWED':raise ValueError('API_NOT_APPROVED')
     doc=t.load(Path(native)/'lookup/index/index.json');mapping=r['apis'];results=[]
     t.check_sources(Path(native)/'lookup/index',doc)
     eq=doc['members'][r['equalsMember']]
@@ -44,7 +49,10 @@ def compare(java,native,review):
             if not rule:return dict(unknown='UNREVIEWED_JAVA_API:'+v['api'])
             return dict(op='call',member=rule['member'],receiver=jnorm(v['receiver']) if v.get('receiver') else None,args=[jnorm(a) for a in v['args']])
         if op=='collection':return dict(op='collection',elements=[jnorm(x) for x in v['elements']])
-        if op=='literal':return dict(op='literal',value=str(v.get('value')).lower() if isinstance(v.get('value'),bool) else str(v.get('value')))
+        if op=='literal':
+            result=dict(op='literal',value=str(v.get('value')).lower() if isinstance(v.get('value'),bool) else str(v.get('value')))
+            if modern:result['literalKind']=v.get('literalKind')
+            return result
         if op in ('count','first','runtimeType'):return dict(op={'first':'index','runtimeType':'type','count':'count'}[op],receiver=jnorm(v['receiver']),args=[jnorm(a) for a in v['args']])
         return dict(unknown=v)
     for pair in r['tests']:
@@ -61,7 +69,10 @@ def compare(java,native,review):
             if op=='conversion':
                 base=values[inputs[0]]
                 return norm(inputs[0]) if v['type']=='Int64' and base.get('literalKind')=='INTEGER_LITERAL' else dict(unknown='UNPROVED_CONVERSION',type=v['type'])
-            if op=='literal':return dict(op='literal',value=v['literal'])
+            if op=='literal':
+                result=dict(op='literal',value=v['literal'])
+                if modern:result['literalKind']={'INTEGER_LITERAL':'INTEGER','STRING_LITERAL':'STRING','BOOL_LITERAL':'BOOLEAN'}.get(v.get('literalKind'),'UNKNOWN')
+                return result
             if op=='array':return dict(op='collection',elements=[norm(i) for i in inputs])
             if op=='collection':return norm(inputs[0]) if inputs else dict(op='collection',elements=[])
             if op in ('call','construct'):
@@ -70,6 +81,12 @@ def compare(java,native,review):
             if op in ('count','index'):return dict(op=op,receiver=norm(inputs[0]),args=[norm(i) for i in inputs[1:]])
             return dict(unknown=op)
         expected_pairs=pair['assertions']
+        if modern:
+            selected_java=[x['java'] for x in expected_pairs if x.get('java') is not None]
+            selected_native=[x['native'] for x in expected_pairs if x.get('native') is not None]
+            if (len(selected_java)!=len(set(selected_java)) or len(selected_native)!=len(set(selected_native))
+                or set(selected_java)!={a['assertionId'] for a in data['assertions']}
+                or set(selected_native)!={a['id'] for a in facts['assertions']}):raise ValueError('EXPLICIT_COMPLETE_ASSERTION_SCOPE_REQUIRED')
         if not modern and (not expected_pairs or len(expected_pairs)!=len(facts['assertions'])):
             raise ValueError('ASSERTION_CARDINALITY_MISMATCH')
         if not modern and ({x['java'] for x in expected_pairs}!={a['assertionId'] for a in data['assertions']} or {x['native'] for x in expected_pairs}!={a['id'] for a in facts['assertions']} or len(expected_pairs)!=len(data['assertions'])):raise ValueError('COMPLETE_ONE_TO_ONE_ASSERTIONS_REQUIRED')
@@ -113,6 +130,10 @@ def compare(java,native,review):
             status='UNKNOWN' if unknown else 'PRESERVED_WITH_ADAPTATION' if source==target and adaptation else 'PRESERVED' if source==target else 'MISMATCH'
             row=dict(javaAssertion=a['assertionId'],nativeAssertion=b['id'],status=status,adaptation=adaptation,javaOrigin=source,nativeOrigin=target)
             if modern:
+                if (status=='MISMATCH' and isinstance(source,dict) and isinstance(target,dict)
+                        and isinstance(source.get('actual'),dict) and isinstance(target.get('actual'),dict)
+                        and source['actual'].get('op') in ('count','call','index') and target['actual'].get('op')=='literal'):
+                    row['reason']='LOST_BUSINESS_DEPENDENCY'
                 def first_difference(left,right,path=()):
                     if type(left)!=type(right):return list(path)
                     if isinstance(left,dict):

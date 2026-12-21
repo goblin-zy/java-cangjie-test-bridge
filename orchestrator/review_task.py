@@ -33,6 +33,23 @@ def run(request,output):
             result=dict(status=status,counts=counts)
         response=dict(status=status,mode=r['mode'],denominator=denominator,result=result,entry=entry,
                       evidence='DISABLED' if not r.get('dynamicJava') else 'OPTIONAL',unresolved=['STATIC_STRUCTURE_IS_NOT_RUNTIME_EQUIVALENCE'])
+        if r.get('dynamicEvidence'):
+            from coverage_adapter.query import read
+            response['evidence']={}
+            for language,record in r['dynamicEvidence'].items():
+                try:
+                    if r['mode']=='native':raise ValueError('NATIVE_CONTEXT_HAS_NO_DYNAMIC_PREREQUISITE')
+                    if language=='CANGJIE':
+                        idx=t.load(native/'context-index.json')
+                        if record['testSha256'] not in idx['fingerprint']['tests'].values():raise ValueError('STALE_TEST_TRANSLATION')
+                    elif language=='JAVA':
+                        idx=t.load(path(r['java'])/'context-index.json')
+                        if record['testSha256'] not in {f['sourceHash'] for f in idx['fragments']}:raise ValueError('STALE_JAVA_TEST')
+                    else:raise ValueError('DYNAMIC_LANGUAGE_UNKNOWN')
+                    doc,_=read(path(record['bundle']),record['runId'],record['testId'],test_sha=record['testSha256'],snapshot=record['snapshot'])
+                    if doc['provenance']=='SYNTHETIC':raise ValueError('SYNTHETIC_NOT_FOR_AGENT')
+                    response['evidence'][language]=dict(status=doc['status'],scope=doc['scope'],testId=doc['testId'])
+                except Exception as exc:response['evidence'][language]=dict(status='UNAVAILABLE',reason=str(exc))
         t.save(stage/'result.json',response)
         if not stage.resolve().is_relative_to(output.parent.resolve()) or output.exists():raise ValueError('PUBLICATION_CONFLICT')
         stage.rename(output)

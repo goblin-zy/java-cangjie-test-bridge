@@ -192,3 +192,20 @@ E pending: final-source regressions, expanded semantic matrix, independent packa
 Initial130-test run had one test-harness wrong root path; fixed targeted17 regression passes;
 remaining129 passed. Do not report the initial run as fully green.
 No remote push,paid model,coverage collection or global configuration changes.
+
+## Night D/E freeze candidate
+
+A original7/22 SDK PASS; original17 negative regressions PASS.
+B24/35/101 independent source inventory PASS; fields/support/AST superTypes added.
+Native input and support scopes isolated; empty/missing/conflicting paths rejected.
+C14 real source variants extracted+compiled+executed; old mappings rejected, experimental
+rebinding with source-test snapshot and API/operation digests;01 loss,02 no false positives;
+11 missing,12 extra;05/06/14 UNKNOWN (not retained), remain semantic limitations.
+D unified atomic review_task native/before/after tested incl Chinese-space requests;
+fresh-Java before input succeeded after independently locating new task ID (old ID rejected).
+Brief queries measured on141/232; no token or model-benefit claims.
+Spare holdout frozen before generation: Chunk getLines and Patch getDeltas,2 cases/3 assertions,
+Array/ArrayList overloads traced without gaps. No assertion-expected feedback into selection.
+Fresh Java analysis generated from unchanged source, original test runtime5/5.
+Remaining E: final130+1-test collection,73 Java regressions, current-source packets,
+four final reading samples and clean package replay; explicit PARTIAL semantics.
