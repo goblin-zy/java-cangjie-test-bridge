@@ -35,6 +35,7 @@ def offset(raw,line,column):
 def parse(raw,dump,path):
     full,records=dump.split('CJCTX_MEMBERS\n',1)
     program=decode_dump(full.split('CJCTX_PROGRAM\n',1)[1]);package=spelling(program.first('packageHeader')).replace('package ','').strip()
+    if package in ('public default','default'):package=''
     result=[];gaps=[]
     for block in records.split('CJCTX_MEMBER|')[1:]:
         owner,block=block.split('\n',1);tokens,ast=block.split('CJCTX_AST\n',1);ast=ast.split('\nCJCTX_END',1)[0]

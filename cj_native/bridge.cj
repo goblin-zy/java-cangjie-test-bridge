@@ -3,6 +3,21 @@ import std.fs.*
 import std.io.*
 
 func emit(d: Decl, owner: String, marks: String, original: Tokens): Unit {
+    if (let Some(v) <- (d as VarDecl)) {
+        println("CJN_FIELD|${owner}")
+        for (tk in original) {
+            print("CJN_FTOKEN|${tk.pos.line}|${tk.pos.column}|${tk.kind}|")
+            for (b in tk.value.toArray()) { print("${b},") }
+            println("")
+        }
+        println("CJN_FIELD_AST")
+        println("PMTOOL_CJ_AST_1_2")
+        println("Program {")
+        v.dump()
+        println("}")
+        println("CJN_FIELD_END")
+        return
+    }
     if (let Some(m) <- (d as MacroExpandDecl)) {
         println("CJA_DECL_MACRO|${m.identifier.value}")
         emit(parseDecl(m.macroInputs), owner, marks + "," + m.identifier.value, original)

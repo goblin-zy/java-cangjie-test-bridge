@@ -16,7 +16,7 @@ def material_path(root, output):
 
 
 def assemble(java, material, extraction, output, slot_map=None, target_skeleton=None, expected=None,
-             dynamic_java=None, dynamic_cangjie=None, dynamic_cj_source=None):
+             dynamic_java=None, dynamic_cangjie=None, dynamic_cj_source=None,published_output=None):
     java, material, extraction, output = map(Path, (java, material, extraction, output))
     if output.exists():
         raise ValueError('NEW_ASSEMBLY_OUTPUT_REQUIRED')
@@ -42,7 +42,7 @@ def assemble(java, material, extraction, output, slot_map=None, target_skeleton=
     if t.sha(primary) != fragment['primaryHash']:
         raise ValueError('JAVA_PRIMARY_HASH')
     header = 'Current task: ' + plan['task'] + '\nCurrent source member: ' + member['id'] + '\n'
-    header += 'Material roots relative to this input: Java ' + material_path(java,output)
+    header += 'Material roots relative to this input: Java ' + material_path(java,published_output or output)
     header += '; Cangjie ' + material_path(material,output) + '. Run dot-root queries from their material root.\n'
     sk = header + '\nCreate only the selected test declaration and one mapped body slot; do not translate the body.\n'
     sk += '\nExternal Java skeleton:\n' + t.safe(extraction, skeleton_file).read_text(encoding='utf-8')

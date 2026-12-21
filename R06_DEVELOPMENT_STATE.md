@@ -173,3 +173,22 @@ new native CLI rejects cache inputs by having no cache-import interface.
 NOT_RUN: coverage sorting, model benefit experiments, new model calls.
 Next: freeze source, independently unpack/replay native4/19 and dual5/20, publish five
 parts with actual Git SHA and verification log; wait for missing reference sample.
+
+## Night integration 2026-12-22 — A/B/C checkpoint
+
+Authorized A-E plus bounded spare queue. Baseline2d41889; artifacts D:/JTCC_experiment_artifacts/night-20261222.
+A PASS: provided candidate patch checked in external baseline;17 negatives rejected,
+original reference freshly generated7/22 and external accept.py passed. Missing input resolved.
+B discovery PASS:24 files/35 cases/101 assertion source expressions matched independent inventory.
+Fields and explicit support-index implemented;231/232 and341/342 track class initializers,
+SubEqualizer01/02 and three-parameter DiffUtils candidates via direct AST superTypes.
+PARTIAL: checked casts, unknown mutations/control/effect boundaries remain explicit.
+C: all14 source variants freshly extracted,compiled,executed. Original review rejected;
+experimental rebinding explicitly labelled, not promoted to manual approval.
+01 constant mismatch,02 alias no false positives; missing/extra assertions preserved.
+D in progress: focused primary with necessary fields/sorting/support; brief queries;
+atomic review_task native/before/after, relative request paths,JSON stdout.
+E pending: final-source regressions, expanded semantic matrix, independent package replay.
+Initial130-test run had one test-harness wrong root path; fixed targeted17 regression passes;
+remaining129 passed. Do not report the initial run as fully green.
+No remote push,paid model,coverage collection or global configuration changes.

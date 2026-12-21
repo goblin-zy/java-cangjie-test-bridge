@@ -29,6 +29,18 @@ def parse(raw, dump, version):
         if not raw[first[0]:].startswith(first[1]) or not raw[last[0]:].startswith(last[1]):raise ValueError('NATIVE_DECLARATION_RANGE_MISMATCH')
         f.update(span=dict(start=first[0],end=last[0]+len(last[1])),annotations=[x for x in meta[1].split(',') if x],arity=int(meta[2]))
     envelope['bridgeHash']=t.sha(BRIDGE.read_bytes())
+    fields=[]
+    for match in re.finditer(r'(?ms)^CJN_FIELD\|([^\n]*)\n(.*?)^CJN_FIELD_END',dump):
+        tokens,ast=match[2].split('CJN_FIELD_AST\n',1);points=[]
+        for line in tokens.splitlines():
+            if line.startswith('CJN_FTOKEN|'):
+                _,ln,col,kind,value=line.split('|',4);literal=bytes(int(x) for x in value.split(',') if x)
+                if int(ln) and literal.strip():points.append((t.offset(raw,int(ln),int(col)),literal))
+        if points:
+            first,last=min(points),max(points)
+            fields.append(dict(owner=match[1].strip('.'),span=dict(start=first[0],end=last[0]+len(last[1])),ast=__import__('dataclasses').asdict(decode_dump(ast).children[0])))
+    envelope['fields']=fields
+    envelope['nativeProfile']=2
     return envelope
 
 

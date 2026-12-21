@@ -33,7 +33,7 @@ class Origins:
 
     def project_owner(self,name):
         owners={m['owner'] for m in self.doc['members'].values() if m['owner'].split('.')[-1]==name}
-        allowed={o for o in owners if o.rsplit('.',1)[0]==self.package or o in self.imports or o.rsplit('.',1)[0]+'.*' in self.imports}
+        allowed={o for o in owners if '.' not in o or o.rsplit('.',1)[0]==self.package or o in self.imports or o.rsplit('.',1)[0]+'.*' in self.imports}
         return next(iter(allowed)) if len(allowed)==1 else None
 
     def expr(self,node,path=()):
@@ -43,9 +43,12 @@ class Origins:
         if kind=='RefExpr':
             name=token_value(node.first('identifier'))
             if name in self.locals:return self.value('local',self.values[self.locals[name]]['type'],[self.locals[name]],name=name)
+            if name in getattr(self,'fields',{}):return self.value('field',self.values[self.fields[name]]['type'],[self.fields[name]],name=name)
             return self.unknown('NONLOCAL_OR_UNASSIGNED:'+name)
         if kind=='LitConstExpr':
-            token=node.first('literal');text=token_value(token);tk=token.attributes.get('kind')
+            token=node.first('literal')
+            if token is None:return self.unknown('UNSUPPORTED_LITERAL_FORM')
+            text=token_value(token);tk=token.attributes.get('kind')
             ty='String' if tk=='STRING_LITERAL' else 'Int64' if tk=='INTEGER_LITERAL' else 'Bool' if tk=='BOOL_LITERAL' else None
             if not ty:return self.unknown('UNSUPPORTED_LITERAL:'+str(tk))
             return self.value('literal',ty,literal=text,literalKind=tk)
@@ -67,6 +70,9 @@ class Origins:
             return self.unknown('INDEX_RECEIVER_UNPROVED',[base,*indices])
         if kind=='IsExpr':
             base=child('expr');return self.value('typeTest','Bool',[base],targetType=syntax_type(node.first('shiftType')))
+        if kind=='AsExpr':
+            base=child('expr');self.gaps.append('CHECKED_CAST_MAY_FAIL')
+            return self.value('checkedCast','Option<'+syntax_type(node.first('shiftType'))+'>',[base])
         if kind in ('BinaryExpr','BinaryOperation'):
             args=[self.expr(c,(*path,i)) for i,c in enumerate(node.children) if c.kind!='Token']
             return self.value('binary','Bool',args,operator=spelling(node.first('operator')))
@@ -90,16 +96,32 @@ class Origins:
                     if type_name(ty) in ('ArrayList','Array') and name in ('get','isEmpty','toArray','toString'):
                         out='Option<'+str(element_type(ty))+'>' if name=='get' else 'Bool' if name=='isEmpty' else 'Array<'+str(element_type(ty))+'>' if name=='toArray' else 'String'
                         return self.value(name,out,[receiver,*args])
-                    if type_name(ty)=='Option' and name=='getOrThrow':return self.value('unwrap',element_type(ty),[receiver],gap='OPTION_UNWRAP_MAY_THROW')
+                    if type_name(ty)=='Option' and name=='getOrThrow':
+                        self.gaps.append('OPTION_UNWRAP_MAY_THROW')
+                        return self.value('unwrap',element_type(ty),[receiver],gap='OPTION_UNWRAP_MAY_THROW')
                     owner=self.project_owner(type_name(ty))
             candidates=[m for m in self.doc['members'].values() if owner and m['owner']==owner
                         and m['name']==('init' if constructor else name) and len(m.get('parameters',[]))==len(args)
                         and m['kind'] in ('FuncDecl','PrimaryCtorDecl')]
             if len(candidates)>1:
+                def compatible(actual,formal):
+                    if not actual:return True
+                    if type_name(actual)==type_name(formal):
+                        farg=element_type(formal)
+                        return farg in (None,'T','V','E') or element_type(actual)==farg
+                    classes=[m for m in self.doc['members'].values() if m['kind'] in ('ClassDecl','InterfaceDecl') and m['name']==type_name(actual)]
+                    from cj_context.decoder import decode_dump
+                    return any(type_name(formal) in [syntax_type(s) .split('<')[0] for s in decode_dump(m['ast']).children[0].children_named('superTypes')] for m in classes)
                 candidates=[m for m in candidates if all(not self.values[a]['type'] or type_name(p['type']) in ('T','V','E')
-                    or type_name(p['type'])==type_name(self.values[a]['type']) for p,a in zip(m['parameters'],args))]
+                    or compatible(self.values[a]['type'],p['type']) for p,a in zip(m['parameters'],args))]
+            if constructor and not candidates and owner:
+                classes=[m for m in self.doc['members'].values() if (m['owner']+'.'+m['name']).strip('.')==owner and m['kind']=='ClassDecl']
+                if len(classes)==1 and not args:
+                    event=dict(id='C'+str(len(self.calls)),member=classes[0]['id'],owner=owner,name=name,receiver=None,arguments=[],constructor=True,nodePath=list(path),location=dict(statement=self.current['ordinal'],span=self.current['span']),binding='IMPLICIT_CONSTRUCTOR_SYNTAX')
+                    self.calls.append(event);return self.value('construct',owner,member=classes[0]['id'],call=event['id'])
             if len(candidates)!=1:return self.unknown('CALL_CANDIDATE_UNRESOLVED:'+str(owner)+'.'+name,[*([receiver] if receiver else []),*args])
             member=candidates[0];ty=owner if constructor else member['returnType']
+            if constructor and self.envelope.get('nativeProfile') and element_type(syntax):ty=owner+'<'+element_type(syntax)+'>'
             if 'T' in ty:
                 inferred={element_type(self.values[a]['type'] or '') for a in ([receiver] if receiver else args)}-{None,'Unknown'}
                 element=next(iter(inferred)) if len(inferred)==1 else None
@@ -108,10 +130,17 @@ class Origins:
                        receiver=receiver,arguments=args,constructor=constructor,nodePath=list(path),
                        location=dict(statement=self.current['ordinal'],span=self.current['span']),binding='SYNTAX_TYPE_CANDIDATE')
             self.calls.append(event)
+            if self.envelope.get('nativeProfile'):
+                event.update(argumentTypes=[self.values[a]['type'] for a in args],parameterTypes=[p['type'] for p in member['parameters']],resolution='UNIQUE_VISIBLE_TYPE_CANDIDATE_NOT_COMPILER_PROOF')
             return self.value('construct' if constructor else 'call',ty,[*([receiver] if receiver else []),*args],member=member['id'],call=event['id'])
         return self.unknown('UNSUPPORTED_AST:'+kind)
 
     def run(self):
+        self.fields={};field_sources=[]
+        for f in self.envelope.get('fields',[]):
+            if f['owner']!=self.test['owner']:continue
+            self.current=dict(ordinal=-1,span=f['span']);node=tree(f['ast']);name=token_value(node.first('identifier'))
+            self.fields[name]=self.expr(node.first('expr'));field_sources.append(dict(name=name,span=f['span'],value=self.fields[name]))
         macro_import=('std.unittest.testmacro.*' in self.imports or 'std.unittest.testmacro.Assert' in self.imports)
         for record in self.test['nodes']:
             self.current=record;node=tree(record['ast'])
@@ -128,7 +157,9 @@ class Origins:
             else:
                 self.gaps.append('UNSUPPORTED_STATEMENT:'+node.kind)
                 self.locals={k:self.unknown('CONTROL_OR_EFFECT_BOUNDARY:'+k) for k in self.locals}
-        return dict(values=self.values,calls=self.calls,assertions=self.assertions,gaps=sorted(set(self.gaps)))
+        result=dict(values=self.values,calls=self.calls,assertions=self.assertions,gaps=sorted(set(self.gaps)))
+        if field_sources:result['fieldSources']=field_sources
+        return result
 
 
 def closure(values,root):

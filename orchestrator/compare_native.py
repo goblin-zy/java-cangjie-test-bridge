@@ -2,14 +2,37 @@
 import argparse,json
 from pathlib import Path
 from cj_context import tool as t
-from cj_context.java_tasks import task_data,JavaOrigins
-from cj_native.tool import task
+from cj_context.java_tasks import task_data,JavaOrigins,walk_value
+from cj_native.tool import task,validate_archive
 from cj_native.origins import type_name
 
 
 def compare(java,native,review):
     r=t.load(review)
-    if r['review']!='MANUAL_REVIEWED':raise ValueError('REVIEW_REQUIRED')
+    modern=r.get('schema')=='jtcc-comparison-v2'
+    if r['review']!='MANUAL_REVIEWED':
+        if not modern or r['review']!='EXPERIMENTAL_REBIND':raise ValueError('REVIEW_REQUIRED')
+        base=Path(review).parent/r['baseline']['path']
+        if t.sha(base.read_bytes())!=r['baseline']['sha256']:raise ValueError('BASELINE_REVIEW_HASH')
+        prior=t.load(base)
+        if prior['review']!='MANUAL_REVIEWED' or prior['apis']!=r['apis'] or prior['operations']!=r['operations']:raise ValueError('REVIEW_RULES_CHANGED')
+    native_idx=validate_archive(native)
+    if modern and (r['nativeTestSnapshot']!=native_idx['snapshot'] or r['nativeTestSources']!=native_idx['fingerprint']['tests']):raise ValueError('STALE_NATIVE_TEST_REVIEW')
+    java_idx=t.load(Path(java)/'context-index.json')
+    if not r.get('tests'):
+        raise ValueError('EMPTY_COMPARISON')
+    for side,scope in [('java',[x['fragmentId'] for x in java_idx['fragments']]),
+                       ('native',[x['id'] for x in native_idx['tests']])]:
+        actual=[pair[side] for pair in r['tests']]
+        if len(actual)!=len(set(actual)) or sorted(actual)!=sorted(scope):
+            raise ValueError('FULL_UNIQUE_TEST_SCOPE_REQUIRED:'+side)
+    # Legacy plans use document-level approval when the operation has no local review.
+    keys=[op['javaElementKey'] for op in r['operations']]
+    if len(keys)!=len(set(keys)) or set(keys)&set(r['apis']):
+        raise ValueError('DUPLICATE_OPERATION')
+    for op in r['operations']:
+        if 'review' in op and (op.get('review') or {}).get('status')!='MANUAL_REVIEWED':
+            raise ValueError('OPERATION_NOT_APPROVED')
     doc=t.load(Path(native)/'lookup/index/index.json');mapping=r['apis'];results=[]
     t.check_sources(Path(native)/'lookup/index',doc)
     eq=doc['members'][r['equalsMember']]
@@ -34,7 +57,10 @@ def compare(java,native,review):
                          or doc['members'][rule['member']]['sourceHash']!=rule['cangjieSourceHash']):raise ValueError('STALE_API_SOURCE_REVIEW')
         def norm(vid):
             v=values[vid];op=v['op'];inputs=v['inputs']
-            if op in ('local','conversion'):return norm(inputs[0])
+            if op=='local':return norm(inputs[0])
+            if op=='conversion':
+                base=values[inputs[0]]
+                return norm(inputs[0]) if v['type']=='Int64' and base.get('literalKind')=='INTEGER_LITERAL' else dict(unknown='UNPROVED_CONVERSION',type=v['type'])
             if op=='literal':return dict(op='literal',value=v['literal'])
             if op=='array':return dict(op='collection',elements=[norm(i) for i in inputs])
             if op=='collection':return norm(inputs[0]) if inputs else dict(op='collection',elements=[])
@@ -44,11 +70,25 @@ def compare(java,native,review):
             if op in ('count','index'):return dict(op=op,receiver=norm(inputs[0]),args=[norm(i) for i in inputs[1:]])
             return dict(unknown=op)
         expected_pairs=pair['assertions']
-        if {x['java'] for x in expected_pairs}!={a['assertionId'] for a in data['assertions']} or {x['native'] for x in expected_pairs}!={a['id'] for a in facts['assertions']} or len(expected_pairs)!=len(data['assertions']):raise ValueError('COMPLETE_ONE_TO_ONE_ASSERTIONS_REQUIRED')
+        if not modern and (not expected_pairs or len(expected_pairs)!=len(facts['assertions'])):
+            raise ValueError('ASSERTION_CARDINALITY_MISMATCH')
+        if not modern and ({x['java'] for x in expected_pairs}!={a['assertionId'] for a in data['assertions']} or {x['native'] for x in expected_pairs}!={a['id'] for a in facts['assertions']} or len(expected_pairs)!=len(data['assertions'])):raise ValueError('COMPLETE_ONE_TO_ONE_ASSERTIONS_REQUIRED')
         rows=[]
         for match in expected_pairs:
+            if match.get('java') is None or match.get('native') is None:
+                rows.append(dict(javaAssertion=match.get('java'),nativeAssertion=match.get('native'),status='MISSING' if match.get('native') is None else 'EXTRA',adaptation=None));continue
             a=next(a for a in data['assertions'] if a['assertionId']==match['java']);b=next(a for a in facts['assertions'] if a['id']==match['native']);args=b['arguments']
             expected=graph.value(a['expectedValueId']) if a['expectedValueId'] else None;actual=graph.value(a['actualValueId']);adaptation=None
+            is_type=a['kind']=='NOT_NULL' or a['observation']=='EXACT_RUNTIME_CLASS'
+            if is_type:
+                if len(args) not in (1,2) or (len(args)==2 and not (
+                        values[args[1]]['op']=='literal' and values[args[1]]['type']=='Bool'
+                        and values[args[1]].get('literal')=='true')):
+                    if not modern:raise ValueError('UNREVIEWED_TYPE_PREDICATE_POLARITY')
+                    rows.append(dict(javaAssertion=a['assertionId'],nativeAssertion=b['id'],status='MISMATCH',reason='TYPE_PREDICATE_POLARITY_OR_ARITY'));continue
+            elif len(args)!=2:
+                if not modern:raise ValueError('UNREVIEWED_ASSERTION_ARITY')
+                rows.append(dict(javaAssertion=a['assertionId'],nativeAssertion=b['id'],status='MISMATCH',reason='ASSERTION_ARITY'));continue
             if a['kind']=='NOT_NULL':
                 v=values[args[0]];target=norm(v['inputs'][0]) if v['op']=='typeTest' else dict(unknown='NULL_ADAPTATION');source=jnorm(actual);adaptation='TYPE_ADAPTED'
                 rule=mapping.get(actual.get('api'))
@@ -56,6 +96,8 @@ def compare(java,native,review):
             elif a['observation']=='EXACT_RUNTIME_CLASS':
                 v=values[args[0]];target=norm(v['inputs'][0]) if v['op']=='typeTest' else dict(unknown='TYPE_ADAPTATION');source=jnorm(actual.get('receiver',{}));adaptation='PARTIAL_EXACT_CLASS_TO_TYPE_TEST'
                 if type_name(v.get('targetType',''))!=expected.get('syntax'):target=dict(unknown='WRONG_TYPE_TARGET')
+                inferred={dict(STRING='String',BOOLEAN='Bool').get(x.get('literalKind')) for x in walk_value(actual) if x.get('op')=='literal'}-{None}
+                if '<' in v.get('targetType','') and (len(inferred)!=1 or v['targetType'].split('<',1)[1]!=next(iter(inferred))+'>' ):target=dict(unknown='GENERIC_TYPE_NOT_REVIEWED',type=v['targetType'])
             elif a['kind']=='OBJECT_EQUALS':
                 v=values[args[0]];event=next((c for c in facts['calls'] if c['id']==v.get('call')),None)
                 if (event and event['member']==r['equalsMember'] and event['receiver'] and len(event['arguments'])==1
@@ -63,9 +105,41 @@ def compare(java,native,review):
                     target=dict(actual=norm(event['receiver']),expected=norm(event['arguments'][0]));source=dict(actual=jnorm(actual),expected=jnorm(expected));adaptation='PARTIAL_OBJECT_EQUALS_TO_EXPLICIT_EQUALS'
                 else:target=dict(unknown='OBJECT_COMPARISON_NOT_REVIEWED');source=jnorm(actual);adaptation='UNKNOWN'
             else:target=dict(actual=norm(args[1]),expected=norm(args[0]));source=dict(actual=jnorm(actual),expected=jnorm(expected))
-            unknown='unknown' in json.dumps([source,target])
+            def contains_unknown(obj):
+                if isinstance(obj,dict):
+                    return 'unknown' in obj or any(map(contains_unknown,obj.values()))
+                return isinstance(obj,list) and any(map(contains_unknown,obj))
+            unknown=contains_unknown([source,target])
             status='UNKNOWN' if unknown else 'PRESERVED_WITH_ADAPTATION' if source==target and adaptation else 'PRESERVED' if source==target else 'MISMATCH'
-            rows.append(dict(javaAssertion=a['assertionId'],nativeAssertion=b['id'],status=status,adaptation=adaptation,javaOrigin=source,nativeOrigin=target))
+            row=dict(javaAssertion=a['assertionId'],nativeAssertion=b['id'],status=status,adaptation=adaptation,javaOrigin=source,nativeOrigin=target)
+            if modern:
+                def first_difference(left,right,path=()):
+                    if type(left)!=type(right):return list(path)
+                    if isinstance(left,dict):
+                        for key in sorted(set(left)|set(right)):
+                            if key not in left or key not in right:return list((*path,key))
+                            if left[key]!=right[key]:return first_difference(left[key],right[key],(*path,key))
+                    elif isinstance(left,list):
+                        for i,(l,r0) in enumerate(zip(left,right)):
+                            if l!=r0:return first_difference(l,r0,(*path,i))
+                        if len(left)!=len(right):return list((*path,'length'))
+                    return list(path)
+                anchor=data['facts']['evidenceMap']['entries'][a['sourceAnchorRef']]['anchor'];span=anchor.get('byteSpan')
+                row.update(firstDifference=first_difference(source,target) if source!=target else None,javaLocation=anchor,nativeLocation=b['location'],
+                           javaSource=data['source'][span['start']:span['end']].decode() if span else None,
+                           nativeSource=t.safe(Path(native)/'lookup/test-source',test['file']).read_bytes()[b['location']['span']['start']:b['location']['span']['end']].decode(),
+                           reviewAction='Inspect both source expressions and their value chains; adaptations are not equivalence proofs.')
+            rows.append(row)
+        if modern:
+            raw=t.safe(Path(native)/'lookup/test-source',test['file']).read_bytes()
+            for row in rows:
+                if row.get('javaAssertion'):
+                    ja=next(a for a in data['assertions'] if a['assertionId']==row['javaAssertion']);anchor=data['facts']['evidenceMap']['entries'][ja['sourceAnchorRef']]['anchor'];span=anchor.get('byteSpan')
+                    row.setdefault('javaLocation',anchor);row.setdefault('javaSource',data['source'][span['start']:span['end']].decode() if span else None)
+                if row.get('nativeAssertion'):
+                    na=next(a for a in facts['assertions'] if a['id']==row['nativeAssertion']);span=na['location']['span'];row.setdefault('nativeLocation',na['location']);row.setdefault('nativeSource',raw[span['start']:span['end']].decode())
+                row.setdefault('firstDifference',row.get('reason','ASSERTION_CARDINALITY') if row['status'] in ('MISSING','EXTRA','MISMATCH','UNKNOWN') else None)
+                row['lookup']=dict(nativeTest=test['id'],assertion=row.get('nativeAssertion'),view='brief')
         results.append(dict(java=pair['java'],native=test['id'],assertions=rows,gaps=facts['gaps']))
     return dict(status='PARTIAL_STATIC_COMPARISON',tests=results,assertions=sum(len(x['assertions']) for x in results),runtimeEquivalence='NOT_PROVED',coverage='DISABLED',pairing='MANUAL_REVIEWED')
 
