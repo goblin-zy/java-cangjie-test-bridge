@@ -40,7 +40,7 @@ def parse(raw, dump, version):
             first,last=min(points),max(points)
             fields.append(dict(owner=match[1].strip('.'),span=dict(start=first[0],end=last[0]+len(last[1])),ast=__import__('dataclasses').asdict(decode_dump(ast).children[0])))
     envelope['fields']=fields
-    envelope['nativeProfile']=2
+    envelope['nativeProfile']=3
     return envelope
 
 

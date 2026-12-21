@@ -106,7 +106,7 @@ class Origins:
             candidates=[m for m in self.doc['members'].values() if owner and m['owner']==owner
                         and m['name']==('init' if constructor else name) and len(m.get('parameters',[]))==len(args)
                         and m['kind'] in ('FuncDecl','PrimaryCtorDecl')]
-            if len(candidates)>1:
+            if len(candidates)>1 or (candidates and self.envelope.get('nativeProfile',1)>=3):
                 def compatible(actual,formal):
                     if not actual:return True
                     if type_name(actual)==type_name(formal):

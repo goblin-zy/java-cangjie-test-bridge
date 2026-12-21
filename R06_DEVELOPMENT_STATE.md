@@ -224,3 +224,10 @@ all original project declarations and full-file fallback for unresolved scopes.
 Remaining final export: regenerate current-code V3 packets, read four samples,
 unpack portable source and replay new SDK/reference/inventory/variant comparisons.
 Final status remains PARTIAL for general semantics, no model benefit claims.
+
+Night final gate: added independent same-file/different-class identity SDK regression,
+and concrete generic mismatch on a single visible method. Native profile3 now applies
+type compatibility even for a single candidate; legacy profile2 remains readable.
+Prior131 suite passed; the two added focused SDK tests pass separately. Final combined
+collection expected133, actual result must be read from final-suite.log before delivery.
+Current package work must use post-profile3 generated packets, not old cached snapshots.

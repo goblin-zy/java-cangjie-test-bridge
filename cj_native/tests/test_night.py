@@ -7,6 +7,24 @@ from orchestrator.review_task import run
 
 class NightTests(unittest.TestCase):
     @unittest.skipUnless(Path('E:/cangjie/bin/cjc.exe').exists(),'SDK required')
+    def test_unique_method_generic_mismatch_stays_unknown(self):
+        from cj_native.tool import generate,read
+        with tempfile.TemporaryDirectory(prefix='native-type-') as root:
+            root=Path(root);project=root/'project';(project/'src').mkdir(parents=True);(project/'test').mkdir()
+            (project/'src/body.cj').write_text('package sample\nimport std.collection.*\nclass B { public static func f(a: ArrayList<String>): Int64 { return 1 } }')
+            (project/'test/cases.cj').write_text('package sample\nimport std.collection.*\nimport std.unittest.testmacro.*\n@Test class Checks { @TestCase func check(): Unit { let bad=B.f(ArrayList<Int64>([1])); @Assert(bad,1) } }')
+            generate(project,root/'out',['test/cases.cj'],'E:/cangjie/bin/cjc.exe');result,_=read(root/'out','check','A0',0)
+            self.assertTrue(any(v['op']=='unknown' for v in result['origins'][0]['chain']))
+    @unittest.skipUnless(Path('E:/cangjie/bin/cjc.exe').exists(),'SDK required')
+    def test_same_file_same_method_different_class_identity(self):
+        from cj_native.tool import generate,checked,task
+        with tempfile.TemporaryDirectory(prefix='native-owner-') as root:
+            root=Path(root);project=root/'project';(project/'src').mkdir(parents=True);(project/'test').mkdir()
+            (project/'src/body.cj').write_text('package sample\nclass Body {}')
+            (project/'test/cases.cj').write_text('import std.unittest.testmacro.*\n@Test class A { @TestCase func check(): Unit { @Assert(0,0) } }\n@Test class B { @TestCase func check(): Unit { @Assert(0,0) } }')
+            generate(project,root/'out',['test/cases.cj'],'E:/cangjie/bin/cjc.exe');tests=checked(root/'out')['tests'];self.assertEqual(len(tests),2);self.assertNotEqual(tests[0]['id'],tests[1]['id']);self.assertEqual({t0['owner'] for t0 in tests},{'A','B'})
+            with self.assertRaisesRegex(ValueError,'UNIQUE_NATIVE_TEST_ID'):task(root/'out','check')
+    @unittest.skipUnless(Path('E:/cangjie/bin/cjc.exe').exists(),'SDK required')
     def test_field_shadow_and_explicit_this(self):
         from cj_native.tool import generate,task,read
         with tempfile.TemporaryDirectory(prefix='scope-native-') as root:
