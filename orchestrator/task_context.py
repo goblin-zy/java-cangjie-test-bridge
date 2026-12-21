@@ -2,11 +2,17 @@
 import argparse
 import json
 import os
+import tempfile
 from pathlib import Path
 from cj_context import tool as t
 from cj_context import tasks
 from cj_context.java_tasks import task_data, external_identity
 from .slot_handoff import validate as validate_slot
+
+
+def material_path(root, output):
+    try:return Path(os.path.relpath(root,output)).as_posix()
+    except ValueError:return Path(root).resolve().as_posix()
 
 
 def assemble(java, material, extraction, output, slot_map=None, target_skeleton=None, expected=None,
@@ -36,13 +42,12 @@ def assemble(java, material, extraction, output, slot_map=None, target_skeleton=
     if t.sha(primary) != fragment['primaryHash']:
         raise ValueError('JAVA_PRIMARY_HASH')
     header = 'Current task: ' + plan['task'] + '\nCurrent source member: ' + member['id'] + '\n'
-    header += 'Material roots relative to this input: Java ' + Path(os.path.relpath(java, output)).as_posix()
-    header += '; Cangjie ' + Path(os.path.relpath(material, output)).as_posix() + '. Run dot-root queries from their material root.\n'
+    header += 'Material roots relative to this input: Java ' + material_path(java,output)
+    header += '; Cangjie ' + material_path(material,output) + '. Run dot-root queries from their material root.\n'
     sk = header + '\nCreate only the selected test declaration and one mapped body slot; do not translate the body.\n'
     sk += '\nExternal Java skeleton:\n' + t.safe(extraction, skeleton_file).read_text(encoding='utf-8')
     sk += '\nReviewed target declarations and type constraints:\n' + (material / 'primary/skeleton.md').read_text(encoding='utf-8')
-    output.mkdir(parents=True)
-    (output / 'skeleton-agent-input.md').write_bytes(sk.encode())
+    payload={'skeleton-agent-input.md':sk.encode()}
     if slot:
         text = header + '\nTranslate only this complete test into its mapped slot. Current assertion count: '
         text += str(len(plan['assertions'])) + '. Preserve inputs, direction and each assertion observation.\n'
@@ -58,23 +63,34 @@ def assemble(java, material, extraction, output, slot_map=None, target_skeleton=
                 if not bundle:continue
                 try:
                     evidence=t.load(Path(bundle)/'evidence.json')
+                    if not isinstance(evidence,dict):raise ValueError('INVALID_DYNAMIC_EVIDENCE_OBJECT')
                     if language=='CANGJIE' and not dynamic_cj_source:
                         raise ValueError('CURRENT_TRANSLATION_REQUIRED_FOR_CANGJIE_EVIDENCE')
                     if evidence['language']!=language:raise ValueError('DYNAMIC_LANGUAGE_MISMATCH')
                     source_hash=data['fragment']['sourceHash']
                     if language=='CANGJIE':source_hash=t.sha(Path(dynamic_cj_source).read_bytes())
                     members={c['mapping']['javaElementKey'] if language=='JAVA' else c['targetMember'] for c in plan['calls']}
+                    expected_test=(data['test']['className']+'#'+data['test']['name'] if language=='JAVA'
+                                   else slot['target_class']+'.'+slot['target_member'])
                     supplements.append(hint(bundle,evidence['runId'],plan['task'],
-                                            plan['javaSnapshot'] if language=='JAVA' else plan['cangjieSnapshot'],source_hash,members))
-                except (OSError,ValueError,KeyError) as exc:
+                                            plan['javaSnapshot'] if language=='JAVA' else plan['cangjieSnapshot'],source_hash,members,expected_test))
+                except Exception as exc:
                     supplements.append('Optional dynamic evidence unavailable: '+str(exc)+'. Static context remains valid.')
             text+='\nOptional dynamic evidence (not a translation verdict):\n'+'\n'.join(supplements)+'\n'
-        (output / 'fragment-agent-input.md').write_bytes(text.encode())
-    t.save(output / 'assembly-manifest.json', dict(task=plan['task'], sourceMember=member['id'],
+        payload['fragment-agent-input.md']=text.encode()
+    manifest=dict(task=plan['task'], sourceMember=member['id'],
            javaSnapshot=plan['javaSnapshot'], cangjieSnapshot=plan['cangjieSnapshot'],
            validation='INDEPENDENT_EXPECTED_VERIFIED' if expected else 'CONSTRUCTION_AND_MAPPING_CHECKED',
            modelInvocation='NOT_RUN_BY_ADAPTER',
-           files={p.name: t.sha(p.read_bytes()) for p in output.iterdir() if p.is_file()}))
+           files={name:t.sha(raw) for name,raw in payload.items()})
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.jtcc-assembly-',dir=output.parent) as temporary:
+        stage=Path(temporary)/'ready';stage.mkdir()
+        for name,raw in payload.items():(stage/name).write_bytes(raw)
+        t.save(stage/'assembly-manifest.json',manifest)
+        if output.exists() or not stage.resolve().is_relative_to(output.parent.resolve()):
+            raise ValueError('ASSEMBLY_PUBLICATION_CONFLICT')
+        stage.rename(output)
     return dict(status='PASS_TASK_ASSEMBLY', task=plan['task'], sourceMember=member['id'], fragmentInput=bool(slot))
 
 

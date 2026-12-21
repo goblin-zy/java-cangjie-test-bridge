@@ -35,6 +35,11 @@ def load(path):
     return json.loads(Path(path).read_bytes())
 
 
+def object_(value, label):
+    require(isinstance(value, dict), 'INVALID_OBJECT:' + label)
+    return value
+
+
 def save(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

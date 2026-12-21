@@ -23,19 +23,20 @@ def native_unit(raw, m, record):
         require(label in headers and ntpath.normcase(ntpath.normpath(headers[label].strip()))==expected,'FOREIGN_NATIVE_BUILD:'+label,'MISMATCH')
 
 
-def execution_identity(root, e):
+def execution_identity(root, e, reader=None):
+    reader = reader or (lambda record: checked(root,record))
     if e.get('format') == 'JUNIT_XML':
         actual=[];skipped=failed=discovered=0
         require(e.get('identityReports'), 'EXECUTION_IDENTITY_REPORT_MISSING')
         for record in e['identityReports']:
-            raw=checked(root,record);require(b'<!ENTITY' not in raw.upper(),'XML_ENTITY_NOT_SUPPORTED')
+            raw=reader(record);require(b'<!ENTITY' not in raw.upper(),'XML_ENTITY_NOT_SUPPORTED')
             for t in ET.fromstring(raw).findall('.//testcase'):
                 discovered+=1
                 if t.find('skipped') is not None:skipped+=1;continue
                 actual.append(t.get('classname')+'#'+t.get('name').split('(')[0])
                 failed+=int(t.find('failure') is not None or t.find('error') is not None)
     elif e.get('format') == 'CANGJIE_LOG':
-        text=re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',checked(root,e['log']).decode('utf-8'))
+        text=re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',reader(e['log']).decode('utf-8'))
         owners=re.findall(r'TCS:\s*(\w+)',text);cases=re.findall(r'(?:PASSED|FAILED)\s*\]\s*CASE:\s*(\w+)',text)
         counts={k:int(v) for k,v in re.findall(r'(TOTAL|PASSED|SKIPPED|ERROR|FAILED):\s*(\d+)',text)}
         require(len(owners)==1 and set(counts)=={'TOTAL','PASSED','SKIPPED','ERROR','FAILED'},'EXECUTION_LOG_UNSUPPORTED')
@@ -66,6 +67,8 @@ def validate(m, root, static):
     for member in static['members']:
         require(member['file'] not in sources or sources[member['file']] == member['sourceSha256'], 'MEMBER_BUILD_MISMATCH', 'MISMATCH')
     execution = m['execution']; checked(root, execution['log'])
+    if execution.get('format') in ('JUNIT_XML','CANGJIE_LOG'):
+        execution_identity(root,execution)
     for n in ('discovered','executed','skipped','failed'):
         require(type(execution[n]) is int and execution[n] >= 0, 'INVALID_TEST_COUNTS')
     actual = execution['actualTests']

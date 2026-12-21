@@ -29,7 +29,21 @@ def decode_dump(text: str) -> DumpNode:
     marker = "PMTOOL_CJ_AST_1_2"
     if marker not in text:
         raise ValueError("缺少仓颉桥接协议标记，不能按 std.ast 1.2 解码")
-    lines = text.split(marker, 1)[1].strip().splitlines()
+    source_lines = text.split(marker, 1)[1].strip().splitlines()
+    # SDK macro-input NL tokens can dump literal newlines inside a quoted value.
+    # Fold dump attributes before interpreting braces; this is not source parsing.
+    lines=[];pending=None;prefix=''
+    for raw in source_lines:
+        if pending is not None:
+            pending+='\n'+raw
+            if raw.endswith('"') and not raw.endswith('\\"'):
+                lines.append(prefix+json.dumps(pending[1:-1],ensure_ascii=False));pending=None
+            continue
+        head,sep,value=raw.partition('value: ')
+        if sep and value.startswith('"') and (len(value)==1 or not value.endswith('"')):
+            prefix=head+sep;pending=value
+        else:lines.append(raw)
+    if pending is not None:raise ValueError('AST dump quoted value is incomplete')
     stack, root = [], None
     # These expressions parse dump labels, not source-language method boundaries.
     opening = re.compile(r"^(?:(-?[\w]+)(?:\s*:\s*\d+[, :]*)?\s*:\s*|(-?[\w]+):\s*\d+,\s*(?:[\w]+:\s*)?)?([\w]+)\s*\{$")

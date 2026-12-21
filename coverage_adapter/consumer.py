@@ -1,7 +1,7 @@
 """Read reports and publish an isolated evidence bundle; never modify static files."""
 from pathlib import Path
 import xml.etree.ElementTree as ET
-from .common import load, save, sha, checked, safe, require, EvidenceError
+from .common import load, save, sha, checked, safe, require, EvidenceError, object_
 from .static import catalog
 from .run_manifest import validate, execution_identity
 from . import jacoco, cjcov
@@ -10,7 +10,7 @@ from . import jacoco, cjcov
 def ingest(run, static_root, output):
     run, output = Path(run), Path(output)
     require(not output.exists(), 'NEW_EVIDENCE_OUTPUT_REQUIRED')
-    m = load(run)
+    m = object_(load(run), 'RUN_MANIFEST')
     require(m.get('language') in ('JAVA','CANGJIE') and bool(m.get('runId')), 'RUN_IDENTITY_REQUIRED')
     doc = dict(schema='jtcc-coverage-evidence-v1', language=m['language'], provenance=m.get('provenance','ARCHIVE'),
                runId=m['runId'], status='UNAVAILABLE', scope='UNKNOWN', snapshot=m.get('snapshot'),
@@ -31,6 +31,9 @@ def ingest(run, static_root, output):
         primary = [(r,raw) for r,raw in reports if r['tool'] == expected]
         require(len(primary) == 1, 'UNIQUE_PRIMARY_REPORT_REQUIRED', 'MISMATCH')
         normalized = (jacoco if expected == 'jacoco' else cjcov).parse(primary[0][1], source_map)
+        require(any(v['file'] in normalized['files'] or (v.get('jvm') in normalized['methods']
+                and normalized['methods'][v['jvm']]['file']==v['file']) for v in static['members']),
+                'NO_LINKABLE_REPORT_RECORDS')
         verified_classes=jacoco.class_ids(reports) if expected=='jacoco' and m['provenance']=='LIVE' else None
         if verified_classes is not None:
             for identity,method in normalized['methods'].items():
@@ -47,7 +50,8 @@ def ingest(run, static_root, output):
                 gaps.append('STATIC_MEMBER_NOT_IN_BUILD:'+member['memberId']);continue
             row = {k:v for k,v in member.items() if k != 'jvm'}
             hitlines = normalized['files'].get(file, {})
-            row.update(hitLines=sorted(int(n) for n in hitlines if member['firstLine'] <= int(n) <= member['lastLine']),
+            row.update(hitLines=sorted(int(n) for n,v in hitlines.items() if member['firstLine'] <= int(n) <= member['lastLine']
+                                      and (m['language'] != 'JAVA' or v['ci'] > 0)),
                        methodHit='UNKNOWN', methodBasis='UNKNOWN', nativeCalled=None, countBasis='UNAVAILABLE')
             if m['language'] == 'JAVA':
                 found = normalized['methods'].get(member['jvm'])
@@ -69,7 +73,7 @@ def ingest(run, static_root, output):
         for i,(r,raw) in enumerate(reports):
             rel = 'lookup/reports/' + str(i) + Path(r['path']).suffix
             copied.append((rel,raw)); doc['reports'].append(dict(tool=r['tool'], version=r.get('version'), path=rel, sha256=sha(raw)))
-    except (EvidenceError, OSError, ValueError, KeyError, TypeError, IndexError, ET.ParseError) as exc:
+    except (EvidenceError, OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, ET.ParseError) as exc:
         doc.update(status=getattr(exc,'status','UNAVAILABLE'), members=[], gaps=[str(exc)])
         details.update(normalized=None, native=[], unlinked=[])
     output.mkdir(parents=True)
@@ -77,7 +81,8 @@ def ingest(run, static_root, output):
     save(output/'evidence.json',doc);save(output/'lookup/details.json',details)
     save(output/'lookup/run-manifest.json',m)
     # Capture the independent execution and identity inputs, not only report hashes.
-    for field in (m.get('execution',{}).get('log'), m.get('test',{}).get('source')):
+    for field in [m.get('execution',{}).get('log'), m.get('test',{}).get('source'),
+                  *m.get('execution',{}).get('identityReports',[])]:
         if field:
             try:
                 raw = checked(run.parent, field); target='lookup/inputs/'+sha(raw)

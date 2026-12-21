@@ -1,0 +1,1 @@
+These are the original four diff01 files plus three explicitly added regression methods (cloneOne, cloneTwo, actualOnRight). 7/22 is DERIVED regression scope; it is not the missing user review reference sample. Original unchanged scope is 4/19.

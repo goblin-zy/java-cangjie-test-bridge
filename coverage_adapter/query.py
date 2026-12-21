@@ -1,13 +1,15 @@
 from pathlib import Path
-from .common import load, safe, sha, require, encode_response
+from .common import load, safe, sha, require, encode_response, object_
 
 
 def read(bundle, run_id, test_id=None, member=None, test_sha=None, snapshot=None, max_bytes=200000, view='summary'):
-    bundle=Path(bundle);manifest=load(bundle/'manifest.json')
+    bundle=Path(bundle);manifest=object_(load(bundle/'manifest.json'),'BUNDLE_MANIFEST')
+    object_(manifest.get('files'),'BUNDLE_FILES')
     require(manifest['runId'] == run_id, 'WRONG_RUN_ID', 'MISMATCH')
     for rel,digest in manifest['files'].items():
         require(sha(safe(bundle,rel).read_bytes()) == digest, 'EVIDENCE_BUNDLE_HASH', 'MISMATCH')
-    doc=load(bundle/'evidence.json')
+    doc=object_(load(bundle/'evidence.json'),'EVIDENCE')
+    require(isinstance(doc.get('members'),list) and all(isinstance(m,dict) for m in doc['members']),'INVALID_MEMBERS')
     require(doc['runId'] == run_id, 'RUN_ID_CONFLICT', 'MISMATCH')
     if snapshot:require(snapshot == doc['snapshot'], 'STALE_QUERY_SNAPSHOT', 'MISMATCH')
     if test_id:
@@ -33,11 +35,22 @@ def read(bundle, run_id, test_id=None, member=None, test_sha=None, snapshot=None
     return doc,wire
 
 
-def hint(bundle, run_id, task, snapshot, test_sha, members):
+def hint(bundle, run_id, task, snapshot, test_sha, members, expected_test_id=None):
     """No raw reports and no coverage-based translation verdict."""
     try:
-        doc,_=read(bundle,run_id,test_sha=test_sha,snapshot=snapshot)
-        meta=load(Path(bundle)/'lookup/details.json')
+        require(bool(expected_test_id),'EXPECTED_TEST_ID_REQUIRED')
+        doc,_=read(bundle,run_id,test_id=expected_test_id,test_sha=test_sha,snapshot=snapshot)
+        require(doc['provenance'] != 'SYNTHETIC','SYNTHETIC_NOT_FOR_AGENT')
+        from .run_manifest import execution_identity
+        run=object_(load(Path(bundle)/'lookup/run-manifest.json'),'RUN_MANIFEST')
+        def identity_input(record):
+            raw=safe(bundle,'lookup/inputs/'+record['sha256']).read_bytes()
+            require(sha(raw)==record['sha256'],'IDENTITY_INPUT_HASH','MISMATCH')
+            return raw
+        execution_identity(bundle,run['execution'],identity_input)
+        require(run['test']['id']==expected_test_id and run['execution']['actualTests']==[expected_test_id],
+                'HISTORICAL_TARGET_TEST_MISMATCH','MISMATCH')
+        meta=object_(load(Path(bundle)/'lookup/details.json'),'DETAILS')
         require(meta['taskId']==task, 'DYNAMIC_TASK_MISMATCH', 'MISMATCH')
         require(doc['scope']=='SINGLE_TEST', 'SINGLE_TEST_HINT_UNAVAILABLE')
         require(doc['status'] in ('AVAILABLE','PARTIAL'), 'DYNAMIC_EVIDENCE_UNAVAILABLE')
@@ -54,5 +67,5 @@ def hint(bundle, run_id, task, snapshot, test_sha, members):
                 +'; '.join(parts)+'. Within-run evidence includes initialization/framework activity; no assertion or call-site attribution. '
                 +'Query (PowerShell): python -m coverage_adapter read --bundle '+quote(Path(bundle).resolve())+' --run-id '+quote(run_id)
                 +' --test-id '+quote(doc['testId'])+' --test-sha256 '+test_sha)
-    except (OSError, ValueError, KeyError) as exc:
+    except Exception as exc:
         return 'Optional dynamic evidence unavailable: '+str(exc)+'. Static context remains valid.'

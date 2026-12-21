@@ -133,3 +133,43 @@ Docs: docs/coverage/使用说明.md, 开发评估报告.md, 开发日志.md.
 Artifacts: D:/JTCC_experiment_artifacts/coverage-20261221; final-runs is the strict live set.
 Next: source freeze, independent extracted-package archive/live replay, unified five-part
 ZIP verification recorded in delivery log; then await review, no feature expansion.
+
+## Native follow-up in progress (dc5464a review)
+
+Artifacts: D:/JTCC_experiment_artifacts/native-context-20261221.
+P0 implemented: ci>0 hit lines; dynamic object checks, empty-report rejection,
+expected test identity from validated slot/Java contract, SYNTHETIC excluded,
+archive log conflict checks and atomic role-input publication; cross-drive root fallback.
+Verified: unmodified supplied review/probes.py has no CRASH; all optional failures
+still publish complete static inputs. Java reimport has9 members, XML ci>0 differences0.
+P0 no-SDK tests92 passed (original88 retained +4 focused regressions).
+Native implementation: cj_native generate/list/read/verify, fresh SDK1.2 bridge,
+file/range-scoped cases, value DAG, both assertion sides, count/index0..3 and
+diff/getDeltas/getOriginal/getRevised/getLines syntax/type candidate chains.
+Actual original four diff01 files discovered4 cases/19 assertions; 141 original/revised
+object queries work. Fixing implicit default package display; still need final regeneration.
+Supplied guide/native fixture7 cases/22 assertions NOT_AVAILABLE_YET; requested path.
+Do not alter original tests to claim the missing7/22 reference scope passed.
+Next: independent native regression fixtures + no-Java isolation, exact141 delivery,
+then five-Java/twenty-assertion comparison; document partials with concrete causes.
+Coverage remains DISABLED during all native work. Frozen dc5464a files untouched.
+
+## Native follow-up checkpoint — implemented, reference scope PARTIAL
+
+PASS: supplied probes.py unchanged, no CRASH; reimported all4 evidence bundles,
+Java9 members match raw XML ci>0 exactly. Original frozen inputs not modified.
+PASS: native generate/list/read/verify; original4/19, both141 object chains;
+minimal no-Java/no-coverage module isolation; only fresh SDK/bridge processes.
+PASS: explicitly DERIVED regression scope4 files/7 cases/22 assertions, SDK9 tests;
+same classes, identical bodies, both assertion sides, indices0..3 and rehashed deletion.
+PASS: combined124 tests; Java original73 regression passed (see java-regression.log).
+PASS: five native translated tests/20 assertions generated; Cangjie no-coverage runtime5/5.
+PARTIAL: external reviewed comparison20/20 structural origins (5 direct,15 adapted);
+null/type/exact-class and object-equals adaptations do not establish full equivalence.
+BLOCKED_REFERENCE_INPUT: user-mentioned independent guide/native7/22 not supplied;
+available original four diff01 files are4/19. Derived fixture is not a substitute.
+PARTIAL: full old AST replay trust proof and general compiler binding not implemented;
+new native CLI rejects cache inputs by having no cache-import interface.
+NOT_RUN: coverage sorting, model benefit experiments, new model calls.
+Next: freeze source, independently unpack/replay native4/19 and dual5/20, publish five
+parts with actual Git SHA and verification log; wait for missing reference sample.

@@ -70,6 +70,38 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual({v['memberId']:v['methodHit'] for v in d['members']},{v['memberId'].replace('demo/Counter#','demo.Counter#'):v['methodHit'] for v in expected['members']})
         self.assertTrue(all(v['nativeCalled'] is None for v in d['members']))
 
+    def test_java_hit_lines_use_covered_instructions(self):
+        self.fixture('JAVA');doc,bundle=self.import_();rows={m['memberId']:m for m in doc['members']}
+        self.assertEqual(rows['demo.Counter#count(I)I']['hitLines'],[3])
+        other='demo.Counter#count(Ljava/lang/String;)I';self.assertEqual(rows[other]['hitLines'],[])
+        response,_=read(bundle,doc['runId'],member=other,view='details')
+        self.assertEqual(response['details'][0]['lines']['4']['ci'],0)
+        self.assertEqual(response['details'][0]['lines']['4']['mi'],3)
+
+    def test_java_partial_line_and_missing_ci(self):
+        m=self.fixture('JAVA');raw=(self.run/'jacoco.xml').read_bytes().replace(b'mi="0" ci="2"',b'mi="1" ci="1"').replace(b' ci="0"',b'')
+        m['reports'][0].update(self.record('jacoco.xml',raw));doc,_=self.import_()
+        self.assertEqual([r['hitLines'] for r in doc['members']],[[3],[]])
+
+    def test_empty_and_array_reports_are_unavailable_but_empty_hit_file_is_valid(self):
+        self.fixture();self.m['reports']=self.m['reports'][:1]
+        for raw in (b'[]',b'{"fileLists":[]}'):
+            self.m['reports'][0].update(self.record('coverage.json',raw));doc,_=self.import_()
+            self.assertEqual(doc['status'],'UNAVAILABLE');self.assertEqual(doc['members'],[])
+        self.m['reports'][0].update(self.record('coverage.json',b'{"fileLists":[{"filepath":"src/patch.cj","hitLines":[]}]}'))
+        doc,_=self.import_();self.assertEqual(doc['status'],'PARTIAL');self.assertEqual(doc['members'][0]['hitLines'],[])
+
+    def test_synthetic_and_conflicting_archive_cannot_prompt(self):
+        self.fixture();self.m['provenance']='SYNTHETIC';doc,b=self.import_()
+        result=hint(b,doc['runId'],'task',doc['snapshot'],doc['testSha256'],[doc['members'][0]['memberId']],'Review.test')
+        self.assertIn('SYNTHETIC_NOT_FOR_AGENT',result)
+        self.m['provenance']='ARCHIVE';self.m['execution']['format']='CANGJIE_LOG'
+        self.m['execution']['log']=self.record('execution.log',b'TCS: Review\n[ PASSED ] CASE: test\nTOTAL: 1\nPASSED: 1, SKIPPED: 0, ERROR: 0\nFAILED: 0\n')
+        doc,b=self.import_();result=hint(b,doc['runId'],'task',doc['snapshot'],doc['testSha256'],[doc['members'][0]['memberId']],'Review.test')
+        self.assertIn('Optional CANGJIE dynamic evidence',result)
+        self.m['test']['id']=self.m['execution']['requestedTest']='Review.wrong';self.m['execution']['actualTests']=['Review.wrong']
+        doc,_=self.import_();self.assertEqual(doc['status'],'MISMATCH')
+
     def test_no_native_does_not_become_zero(self):
         self.fixture();self.m['reports']=self.m['reports'][:1];d,_=self.import_()
         self.assertEqual(d['members'][0]['hitLines'],[34,35,36]);self.assertIsNone(d['members'][0]['nativeCalled'])

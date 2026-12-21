@@ -1,0 +1,132 @@
+{
+  "tests": 7,
+  "assertions": 22,
+  "files": [
+    "test/HLT/DiffUtils/test_DiffUtils_diff01_01.cj",
+    "test/HLT/DiffUtils/test_DiffUtils_diff01_02.cj",
+    "test/HLT/DiffUtils/test_DiffUtils_diff01_03.cj",
+    "test/HLT/DiffUtils/test_DiffUtils_diff01_04.cj"
+  ],
+  "cases": [
+    {
+      "file": "test/HLT/DiffUtils/test_DiffUtils_diff01_01.cj",
+      "name": "testDiffUtilsDiff111",
+      "assertions": 1,
+      "origins": []
+    },
+    {
+      "file": "test/HLT/DiffUtils/test_DiffUtils_diff01_02.cj",
+      "name": "testDiffUtilsDiff121",
+      "assertions": 1,
+      "origins": []
+    },
+    {
+      "file": "test/HLT/DiffUtils/test_DiffUtils_diff01_03.cj",
+      "name": "testDiffUtilsDiff131",
+      "assertions": 13,
+      "origins": [
+        {
+          "assertion": "A2",
+          "argument": 0,
+          "calls": [
+            "diff",
+            "getDeltas",
+            "getOriginal",
+            "getLines"
+          ],
+          "indices": [
+            "0"
+          ]
+        },
+        {
+          "assertion": "A5",
+          "argument": 0,
+          "calls": [
+            "diff",
+            "getDeltas",
+            "getOriginal",
+            "getLines"
+          ],
+          "indices": [
+            "1"
+          ]
+        },
+        {
+          "assertion": "A8",
+          "argument": 0,
+          "calls": [
+            "diff",
+            "getDeltas",
+            "getOriginal",
+            "getLines"
+          ],
+          "indices": [
+            "2"
+          ]
+        },
+        {
+          "assertion": "A11",
+          "argument": 0,
+          "calls": [
+            "diff",
+            "getDeltas",
+            "getOriginal",
+            "getLines"
+          ],
+          "indices": [
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/HLT/DiffUtils/test_DiffUtils_diff01_04.cj",
+      "name": "testDiffUtilsDiff141",
+      "assertions": 4,
+      "origins": [
+        {
+          "assertion": "A2",
+          "argument": 0,
+          "calls": [
+            "diff",
+            "getDeltas",
+            "getOriginal",
+            "getLines"
+          ],
+          "indices": [
+            "0"
+          ]
+        },
+        {
+          "assertion": "A3",
+          "argument": 0,
+          "calls": [
+            "diff",
+            "getDeltas",
+            "getRevised",
+            "getLines"
+          ],
+          "indices": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/HLT/DiffUtils/test_DiffUtils_diff01_01.cj",
+      "name": "cloneOne",
+      "assertions": 1
+    },
+    {
+      "file": "test/HLT/DiffUtils/test_DiffUtils_diff01_01.cj",
+      "name": "cloneTwo",
+      "assertions": 1
+    },
+    {
+      "file": "test/HLT/DiffUtils/test_DiffUtils_diff01_01.cj",
+      "name": "actualOnRight",
+      "assertions": 1
+    }
+  ],
+  "provenance": "DERIVED_REGRESSION_NOT_USER_REFERENCE_PROJECT"
+}

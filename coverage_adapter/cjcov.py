@@ -1,13 +1,15 @@
 """cjcov line hits and optional native counts; start-line matches remain candidates."""
 import json
 import re
-from .common import key, require
+from .common import key, require, object_
 
 
 def parse(raw, source_map):
-    doc = json.loads(raw); require(isinstance(doc.get('fileLists'), list), 'NOT_CJCOV_JSON')
+    doc = object_(json.loads(raw), 'CJCOV_REPORT'); require(isinstance(doc.get('fileLists'), list), 'NOT_CJCOV_JSON')
     files = {}; unresolved = []
     for record in doc['fileLists']:
+        object_(record, 'CJCOV_FILE')
+        require(isinstance(record.get('filepath'),str), 'INVALID_CJCOV_PATH')
         name = key(record['filepath']); file = source_map.get(name)
         if not file:
             unresolved.append('UNMAPPED_SOURCE:' + name); continue

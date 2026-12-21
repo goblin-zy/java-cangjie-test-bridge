@@ -1,5 +1,7 @@
 # Java → 仓颉测试迁移统一架构仓库（`repo`）
 
+仓颉独立测试上下文：[cj_native](cj_native/README.md)，输入本端源码与SDK，支持 generate/list/read/verify，不依赖Java或覆盖率。本轮范围和未完成项见[评估报告](docs/native/开发评估报告.md)。
+
 可选双端覆盖率证据入口：[coverage_adapter](coverage_adapter/README.md)。Java 使用 JaCoCo，仓颉使用 cjcov 和可选 LLVM gcov；默认关闭，不改变静态选材或两层材料，完整用法见[使用说明](docs/coverage/使用说明.md)。
 
 R06 独立静态工具入口：[`python -m r06`](r06/README.md)。输入 Java 工程或冻结索引，输出片段源码、必要源码上下文和语义补充，以及按需查询的完整材料；不依赖模型、目标骨架或总控。见 [控制与命令](docs/r06/01_控制流程与命令行.md)、[算法与双层材料](docs/r06/02_算法与材料结构.md)、[配置和片段协议](docs/r06/03_配置与片段接口.md)。研发恢复入口为 [R06_DEVELOPMENT_STATE.md](R06_DEVELOPMENT_STATE.md)。下文为保留的整体翻译系统兼容说明。
