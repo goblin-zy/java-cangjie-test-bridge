@@ -69,7 +69,10 @@ def render(root,test,facts,doc):
     for mid in facts['directMembers']:
         defaults.update(c for r in doc['members'][mid]['references'] for c in r['candidates'] if doc['members'][c]['kind'] in ('VarDecl','PropDecl','PrimaryCtorDecl') or doc['members'][c]['name']=='init')
         from cj_context.decoder import decode_dump,token_value
-        for node,_ in t.walk(decode_dump(doc['members'][mid]['ast'])):
+        ast=decode_dump(doc['members'][mid]['ast'])
+        callees={id(node.first('callFunc')) for node,_ in t.walk(ast) if node.kind=='CallExpr'}
+        for node,_ in t.walk(ast):
+            if id(node) in callees:continue
             base=node.first('baseExpr') if node.kind=='MemberAccess' else None
             if base and base.kind=='RefExpr':
                 classes=[m for m in doc['members'].values() if m['kind']=='ClassDecl' and m['name']==token_value(base.first('identifier'))]
