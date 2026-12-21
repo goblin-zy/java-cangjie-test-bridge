@@ -108,3 +108,28 @@ Replay evidence: release-14c240e/package-no-sdk.log and package-replay/replay-re
 Next action: final document-only freeze/export with actual commit in RELEASE_MANIFEST and delivery log;
 no further feature work. Final outer ZIP verification is recorded in the delivery log.
 The source manifest records the actual release SHA; do not substitute an old package.
+
+## 2026-12-21 optional dual-end coverage evidence — bounded freeze
+
+Current stage: COVERAGE_A_B_IMPLEMENTED_VERIFIED; stop at optional evidence consumption.
+Baseline: ef98715d2cbfab06dfc478b538f9378fba45822f, branch codex/jtcc-r06.
+PASS: offline JaCoCo/cjcov/optional gcov readers, unified schema, trusted-run checks,
+descriptor/range linking, single-test and member queries, final UTF-8 response limits.
+PASS: missing/corrupt/stale/cross-task/cross-build/merged/zero/skipped/Class-ID negatives.
+PASS: collector disabled before config/tool I/O; old/default assembly byte-identical;
+static bundle file hashes unchanged. D0-D7 and static selection/origin logic untouched.
+PASS: actual Java original single test with JaCoCo0.8.12; actual Cangjie1.2.0 normal,
+constant, intermediate single tests; four fresh builds, no skipped cases.
+PASS: three Cangjie binary hit sets equal (23 native symbols,109 lines); getDeltas
+start-line candidate counts 2/1/1; only independent static origin audit rejects constant.
+PASS: 26 new +85 existing context tests =111; Java regressions73. No-SDK subset88.
+PASS: optional role overlays, before-translation Java only, current-Cj-source hash check,
+missing/stale evidence degrades without blocking static assembly.
+PARTIAL: native candidate not compiler binding; no assertion/call-site attribution,
+Java catalogue limited to declarations in existing facts; bounded external build profiles.
+NOT_RUN: C fixed-model benefit experiment, new model translation calls.
+BLOCKED: jmustache unchanged. No coverage service or general build-system integration.
+Docs: docs/coverage/使用说明.md, 开发评估报告.md, 开发日志.md.
+Artifacts: D:/JTCC_experiment_artifacts/coverage-20261221; final-runs is the strict live set.
+Next: source freeze, independent extracted-package archive/live replay, unified five-part
+ZIP verification recorded in delivery log; then await review, no feature expansion.

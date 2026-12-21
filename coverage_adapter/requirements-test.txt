@@ -1,0 +1,2 @@
+# Optional schema conformance test only. Production adapter uses the standard library.
+jsonschema==4.23.0

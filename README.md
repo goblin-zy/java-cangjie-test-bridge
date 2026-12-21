@@ -1,5 +1,7 @@
 # Java → 仓颉测试迁移统一架构仓库（`repo`）
 
+可选双端覆盖率证据入口：[coverage_adapter](coverage_adapter/README.md)。Java 使用 JaCoCo，仓颉使用 cjcov 和可选 LLVM gcov；默认关闭，不改变静态选材或两层材料，完整用法见[使用说明](docs/coverage/使用说明.md)。
+
 R06 独立静态工具入口：[`python -m r06`](r06/README.md)。输入 Java 工程或冻结索引，输出片段源码、必要源码上下文和语义补充，以及按需查询的完整材料；不依赖模型、目标骨架或总控。见 [控制与命令](docs/r06/01_控制流程与命令行.md)、[算法与双层材料](docs/r06/02_算法与材料结构.md)、[配置和片段协议](docs/r06/03_配置与片段接口.md)。研发恢复入口为 [R06_DEVELOPMENT_STATE.md](R06_DEVELOPMENT_STATE.md)。下文为保留的整体翻译系统兼容说明。
 
 JTCC 最新入口：[R05 工具调用、材料格式和交付文件用途](docs/R05_工具使用与交付文件说明.md)。R05 保留 R04 接线和默认格式，增加可选阅读视图；验收与限制见 [阶段报告](docs/R05_阶段成果与诊断报告.md)。

@@ -1,0 +1,5 @@
+function _CN12diffUtils4cj5PatchIG_E9getDeltasHv called 1 returned 100% blocks executed 100%
+        1:   34:    public func getDeltas(): ArrayList<Delta<T>> {
+        1:   35:        sort(deltas, by: DeltaComparator<T>.deltaComparator, descending: false)
+        1:   36:        return deltas
+        -:   37:    }

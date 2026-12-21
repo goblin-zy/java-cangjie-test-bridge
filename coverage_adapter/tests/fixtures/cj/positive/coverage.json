@@ -1,0 +1,224 @@
+{
+  "fileLists": [
+    {
+      "filepath": "src\\change_delta.cj",
+      "totalLines": 40,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\chunk.cj",
+      "totalLines": 40,
+      "hitLines": [
+        24,
+        25,
+        26,
+        82,
+        83
+      ]
+    },
+    {
+      "filepath": "src\\current_test.cj",
+      "totalLines": 6,
+      "hitLines": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "filepath": "src\\delete_delta.cj",
+      "totalLines": 26,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\delta.cj",
+      "totalLines": 20,
+      "hitLines": [
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "filepath": "src\\delta_comparator.cj",
+      "totalLines": 9,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\diff_exception.cj",
+      "totalLines": 4,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\diff_node.cj",
+      "totalLines": 8,
+      "hitLines": [
+        25,
+        26,
+        29,
+        30,
+        33,
+        43,
+        44
+      ]
+    },
+    {
+      "filepath": "src\\diff_row.cj",
+      "totalLines": 24,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\diff_row_generator.cj",
+      "totalLines": 194,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\differentiation_failedexception.cj",
+      "totalLines": 4,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\diffutils.cj",
+      "totalLines": 164,
+      "hitLines": [
+        12,
+        24,
+        25,
+        39,
+        41
+      ]
+    },
+    {
+      "filepath": "src\\insert_delta.cj",
+      "totalLines": 27,
+      "hitLines": [
+        21,
+        22
+      ]
+    },
+    {
+      "filepath": "src\\myers_diff.cj",
+      "totalLines": 87,
+      "hitLines": [
+        12,
+        20,
+        21,
+        63,
+        65,
+        66,
+        67,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        102,
+        103,
+        104,
+        110,
+        112,
+        114,
+        116,
+        120,
+        124,
+        126,
+        127,
+        130,
+        132,
+        133,
+        153,
+        154,
+        155,
+        156,
+        159,
+        160,
+        163,
+        164,
+        166,
+        167,
+        168,
+        170,
+        171,
+        173,
+        174,
+        180,
+        181,
+        185,
+        188,
+        189,
+        192,
+        193,
+        195,
+        196,
+        200
+      ]
+    },
+    {
+      "filepath": "src\\patch.cj",
+      "totalLines": 23,
+      "hitLines": [
+        13,
+        14,
+        23,
+        24,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "filepath": "src\\path_faulled_exception.cj",
+      "totalLines": 6,
+      "hitLines": []
+    },
+    {
+      "filepath": "src\\path_node.cj",
+      "totalLines": 30,
+      "hitLines": [
+        27,
+        28,
+        29,
+        30,
+        48,
+        49,
+        59,
+        60,
+        61,
+        63,
+        64,
+        66,
+        95,
+        96,
+        97,
+        98
+      ]
+    },
+    {
+      "filepath": "src\\snake.cj",
+      "totalLines": 4,
+      "hitLines": [
+        20,
+        21
+      ]
+    },
+    {
+      "filepath": "src\\string_utils.cj",
+      "totalLines": 40,
+      "hitLines": []
+    }
+  ]
+}

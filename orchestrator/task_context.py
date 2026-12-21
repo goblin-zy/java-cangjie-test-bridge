@@ -9,7 +9,8 @@ from cj_context.java_tasks import task_data, external_identity
 from .slot_handoff import validate as validate_slot
 
 
-def assemble(java, material, extraction, output, slot_map=None, target_skeleton=None, expected=None):
+def assemble(java, material, extraction, output, slot_map=None, target_skeleton=None, expected=None,
+             dynamic_java=None, dynamic_cangjie=None, dynamic_cj_source=None):
     java, material, extraction, output = map(Path, (java, material, extraction, output))
     if output.exists():
         raise ValueError('NEW_ASSEMBLY_OUTPUT_REQUIRED')
@@ -49,6 +50,25 @@ def assemble(java, material, extraction, output, slot_map=None, target_skeleton=
         text += '\nTarget skeleton:\n' + Path(target_skeleton).read_text(encoding='utf-8')
         text += '\nJava default material (current body appears once):\n' + primary.decode()
         text += '\nTask-selected target context:\n' + (material / 'primary/fragment.md').read_text(encoding='utf-8')
+        if dynamic_java or dynamic_cangjie:
+            # Optional overlays are assembled here, never written into sealed static material.
+            from coverage_adapter.query import hint
+            supplements=[]
+            for language,bundle in [('JAVA',dynamic_java),('CANGJIE',dynamic_cangjie)]:
+                if not bundle:continue
+                try:
+                    evidence=t.load(Path(bundle)/'evidence.json')
+                    if language=='CANGJIE' and not dynamic_cj_source:
+                        raise ValueError('CURRENT_TRANSLATION_REQUIRED_FOR_CANGJIE_EVIDENCE')
+                    if evidence['language']!=language:raise ValueError('DYNAMIC_LANGUAGE_MISMATCH')
+                    source_hash=data['fragment']['sourceHash']
+                    if language=='CANGJIE':source_hash=t.sha(Path(dynamic_cj_source).read_bytes())
+                    members={c['mapping']['javaElementKey'] if language=='JAVA' else c['targetMember'] for c in plan['calls']}
+                    supplements.append(hint(bundle,evidence['runId'],plan['task'],
+                                            plan['javaSnapshot'] if language=='JAVA' else plan['cangjieSnapshot'],source_hash,members))
+                except (OSError,ValueError,KeyError) as exc:
+                    supplements.append('Optional dynamic evidence unavailable: '+str(exc)+'. Static context remains valid.')
+            text+='\nOptional dynamic evidence (not a translation verdict):\n'+'\n'.join(supplements)+'\n'
         (output / 'fragment-agent-input.md').write_bytes(text.encode())
     t.save(output / 'assembly-manifest.json', dict(task=plan['task'], sourceMember=member['id'],
            javaSnapshot=plan['javaSnapshot'], cangjieSnapshot=plan['cangjieSnapshot'],
@@ -65,6 +85,9 @@ def main():
     p.add_argument('--slot-map')
     p.add_argument('--target-skeleton')
     p.add_argument('--expected')
+    p.add_argument('--dynamic-java')
+    p.add_argument('--dynamic-cangjie')
+    p.add_argument('--dynamic-cj-source')
     a = p.parse_args()
     out = Path(a.output)
     try:
@@ -74,7 +97,7 @@ def main():
         if not result['autoDispatch']:
             print(json.dumps(result)); return 2
         result = assemble(a.java, out / 'context', a.extraction, out / 'agent-inputs',
-                          a.slot_map, a.target_skeleton, a.expected)
+                          a.slot_map, a.target_skeleton, a.expected,a.dynamic_java,a.dynamic_cangjie,a.dynamic_cj_source)
         print(json.dumps(result)); return 0
     except Exception as exc:
         print(json.dumps(dict(status='BLOCKED', error=str(exc)))); return 2

@@ -1,0 +1,55 @@
+{
+  "schema": "jtcc-coverage-evidence-v1",
+  "language": "JAVA",
+  "provenance": "SYNTHETIC",
+  "runId": "java-parser-unit",
+  "status": "PARTIAL",
+  "scope": "UNKNOWN",
+  "snapshot": null,
+  "buildId": null,
+  "testId": null,
+  "testSha256": null,
+  "executed": null,
+  "outcome": "NOT_RUN",
+  "releaseGate": false,
+  "reports": [
+    {
+      "tool": "JaCoCo XML fixture",
+      "version": null,
+      "path": "java/jacoco.synthetic.xml",
+      "sha256": "c3dfcb1c0870c431023848c94741a173bf0a634676885527b7afe800e9b21539"
+    }
+  ],
+  "members": [
+    {
+      "memberId": "demo/Counter#count(I)I",
+      "file": "Counter.java",
+      "sourceSha256": "c9f47d8623036f5c19ee649fd726ed9dc494f4c6c1d05ee4ebf3b262c28a9a8e",
+      "firstLine": 3,
+      "lastLine": 3,
+      "hitLines": [
+        3
+      ],
+      "methodHit": "HIT",
+      "methodBasis": "JVM_DESCRIPTOR",
+      "nativeCalled": null,
+      "countBasis": "UNAVAILABLE"
+    },
+    {
+      "memberId": "demo/Counter#count(Ljava/lang/String;)I",
+      "file": "Counter.java",
+      "sourceSha256": "c9f47d8623036f5c19ee649fd726ed9dc494f4c6c1d05ee4ebf3b262c28a9a8e",
+      "firstLine": 4,
+      "lastLine": 4,
+      "hitLines": [],
+      "methodHit": "NOT_HIT",
+      "methodBasis": "JVM_DESCRIPTOR",
+      "nativeCalled": null,
+      "countBasis": "UNAVAILABLE"
+    }
+  ],
+  "gaps": [
+    "SYNTHETIC_PARSER_FIXTURE",
+    "NOT_TASK_EVIDENCE"
+  ]
+}

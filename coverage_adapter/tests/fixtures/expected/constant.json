@@ -1,0 +1,53 @@
+{
+  "schema": "jtcc-coverage-evidence-v1",
+  "language": "CANGJIE",
+  "provenance": "ARCHIVE",
+  "runId": "ef98715-constant",
+  "status": "PARTIAL",
+  "scope": "SINGLE_TEST",
+  "snapshot": "a2b278a11405e94280987d09329bbdb21f4b427da62537d3d8581018b38c8393",
+  "buildId": null,
+  "testId": "TranslatedTask.testDiff_EmptyListWithNonEmpty",
+  "testSha256": "ca4229a475ffcc5473ecc17d1e3b0d305f0091befaa40e6f5545bbb35611c12a",
+  "executed": 1,
+  "outcome": "PASSED",
+  "releaseGate": false,
+  "reports": [
+    {
+      "tool": "cjcov",
+      "version": null,
+      "path": "cj/constant/coverage.json",
+      "sha256": "d2fb3f493d2c78c2a35797f60f73736ab24825a6a847fcfc0381ab6645ed6aa2"
+    },
+    {
+      "tool": "llvm-cov gcov excerpt",
+      "version": null,
+      "path": "cj/constant/patch.gcov.extract.txt",
+      "sha256": "e5cc469a676429c28690451130eea47eb90726240acf5b85e4054b94610b4a59"
+    }
+  ],
+  "members": [
+    {
+      "memberId": "M8585b58b9126afa6bb51d470",
+      "file": "src/patch.cj",
+      "sourceSha256": "bf38d6f130f132c1dcead038831c3845566b44c129a3704ec41039081ccc42fb",
+      "firstLine": 34,
+      "lastLine": 37,
+      "hitLines": [
+        34,
+        35,
+        36
+      ],
+      "methodHit": "UNKNOWN",
+      "methodBasis": "UNKNOWN",
+      "nativeCalled": 1,
+      "countBasis": "GCOV_START_LINE_CANDIDATE"
+    }
+  ],
+  "gaps": [
+    "ARCHIVE_SUBSET",
+    "NO_BUILD_ID",
+    "TOOL_VERSION_NOT_RECORDED",
+    "NATIVE_BINDING_NOT_PROVED"
+  ]
+}

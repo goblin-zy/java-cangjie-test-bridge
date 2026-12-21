@@ -1,0 +1,18 @@
+{
+  "language": "JAVA",
+  "runId": "new-java-run-id",
+  "taskId": "JAVA_FRAGMENT_ID",
+  "static": "D:/context/java",
+  "businessRoot": "D:/project/src/main/java",
+  "businessPrefix": "src/main/java",
+  "testSource": "D:/project/src/test/java/demo/SampleTest.java",
+  "testId": "demo.SampleTest#testCase",
+  "tools": {
+    "javaHome": "C:/Program Files/Java/jdk-17",
+    "junitJar": "D:/dependencies/junit-platform-console-standalone-1.9.2.jar",
+    "junitVersion": "1.9.2",
+    "agentJar": "D:/dependencies/jacoco-agent-0.8.12.jar",
+    "cliJar": "D:/dependencies/jacoco-cli-0.8.12.jar",
+    "jacocoVersion": "0.8.12"
+  }
+}

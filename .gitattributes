@@ -17,3 +17,4 @@ tools/jtcc/prototypes/jtcc/scripts/agent_context/business_preview.py whitespace=
 tools/jtcc/prototypes/java-test-context-v2/vendor/licenses/** -whitespace
 
 cj_context/tests/fixtures/** -text
+coverage_adapter/tests/fixtures/** -text

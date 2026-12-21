@@ -1,0 +1,16 @@
+{
+  "language": "CANGJIE",
+  "runId": "new-cangjie-run-id",
+  "taskId": "JAVA_FRAGMENT_ID",
+  "static": "D:/context/cangjie",
+  "businessRoot": "D:/project-cj/src",
+  "businessPrefix": "src",
+  "testSource": "D:/translation/current_test.cj",
+  "testId": "SampleTest.testCase",
+  "tools": {
+    "cjc": "E:/cangjie/bin/cjc.exe",
+    "cjcov": "E:/cangjie/tools/bin/cjcov.exe",
+    "llvmCov": "E:/cangjie/third_party/llvm/bin/llvm-cov.exe",
+    "sdkVersion": "1.2.0"
+  }
+}
