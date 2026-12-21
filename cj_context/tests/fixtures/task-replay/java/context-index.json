@@ -1,0 +1,243 @@
+{
+  "snapshot": "20df092003b78139d603a111e10faff9558738a7383cadbb8d61716676f77116",
+  "fragments": [
+    {
+      "fragmentId": "F9f0e269e253384f223a7",
+      "consumerFragmentId": null,
+      "sourceSnapshotId": "20df092003b78139d603a111e10faff9558738a7383cadbb8d61716676f77116",
+      "environmentId": "E0135e6de8762c00c0274f8fd",
+      "fileId": "cef7ef303ab7da5c9be36e7355bcdf50",
+      "sourcePath": "src/test/java/diffutils/DiffTest.java",
+      "sourceHash": "b2c3237aa7ab840c7fcd4111442c64217064ae28c2622c8f53c503bec53b4ed5",
+      "ownerSymbolId": "7f71048ee2d25e4a9a601fe56b9e9842",
+      "kind": "method",
+      "span": {
+        "start": 2060,
+        "end": 2254,
+        "unit": "utf16"
+      },
+      "byteSpan": {
+        "start": 2060,
+        "end": 2254
+      },
+      "nestedMembers": [],
+      "partitionReason": "COMPLETE_MEMBER_BODY",
+      "primary": "primary/fragments/F9f0e269e253384f223a7.md",
+      "analysis": "lookup/tasks/F9f0e269e253384f223a7.json",
+      "primaryHash": "acccb266002c4445b477f71fe9c9e9a6f5463cbc8985de80c37899dd9339b758",
+      "status": "WITH_GAPS",
+      "reading": {
+        "requiredQueries": [],
+        "unavailable": [
+          "CLASS_INITIALIZATION_NOT_EXECUTED",
+          "INSTANCE_INITIALIZATION_NOT_EXECUTED",
+          "MAY_WRITE_BARRIER"
+        ],
+        "gapCount": 9,
+        "gapKinds": {
+          "initialization": 6,
+          "semantic": 3
+        },
+        "provided": [
+          "primary/fragments/F9f0e269e253384f223a7.md"
+        ],
+        "optionalQueries": [
+          "contract:F9f0e269e253384f223a7",
+          "task:F9f0e269e253384f223a7",
+          "Fcef7ef303ab7da5c9be36e7355bcdf50",
+          "Sb79cc8e412b99a9509ebfd0f4375321b",
+          "S31ae6e5f974ac181957b2f017f7c99fe",
+          "S1cb4b9e905f02d2dad3b6e2422a7a79b",
+          "S03401979ce0e5e4c165d630b8330acc1",
+          "S4c81812ae5cb20db6578349fdab0d097",
+          "S3ece139287c363fa433e643d932ea5c6",
+          "S46bf4b28afa752e0c35628a9b668913e",
+          "Sb3bf093c2a54144e91593de064b7aa63",
+          "S6293e1be8514173b12f0c648c2799b4a",
+          "Secd806de54753f51878209389764e30d",
+          "Sccda9452e092d6859b69c0d487141d5d"
+        ]
+      },
+      "lookup": {
+        "contract": "contract:F9f0e269e253384f223a7",
+        "currentSource": "fragment-source:F9f0e269e253384f223a7",
+        "sourceFile": "Fcef7ef303ab7da5c9be36e7355bcdf50",
+        "members": {
+          "difflib.DiffUtils#diff(List<T>,List<T>)": "Sb79cc8e412b99a9509ebfd0f4375321b",
+          "difflib.Patch#getDeltas()": "S31ae6e5f974ac181957b2f017f7c99fe",
+          "difflib.DiffUtils#diff(List<T>,List<T>,DiffAlgorithm<T>)": "S1cb4b9e905f02d2dad3b6e2422a7a79b",
+          "difflib.myers.MyersDiff#<init>()": "S03401979ce0e5e4c165d630b8330acc1",
+          "difflib.Patch#field:deltas": "S4c81812ae5cb20db6578349fdab0d097",
+          "difflib.DeltaComparator#field:INSTANCE": "S3ece139287c363fa433e643d932ea5c6",
+          "difflib.DiffAlgorithm#diff(List<T>,List<T>)": "S46bf4b28afa752e0c35628a9b668913e",
+          "difflib.myers.MyersDiff#field:DEFAULT_EQUALIZER": "Sb3bf093c2a54144e91593de064b7aa63",
+          "difflib.myers.MyersDiff#<init>(Equalizer<T>)": "S6293e1be8514173b12f0c648c2799b4a",
+          "difflib.myers.MyersDiff#field:equalizer": "Secd806de54753f51878209389764e30d",
+          "difflib.DeltaComparator#<init>()": "Sccda9452e092d6859b69c0d487141d5d"
+        },
+        "gaps": [
+          "gap:F9f0e269e253384f223a7:G076d5aa94884cb369710db56",
+          "gap:F9f0e269e253384f223a7:G27611e80ae5dd9761aac6a15",
+          "gap:F9f0e269e253384f223a7:G29cad426c1c68238dd363842",
+          "gap:F9f0e269e253384f223a7:G2b8076b7474f3408def5eddb",
+          "gap:F9f0e269e253384f223a7:G3a36b06c3f4c51bab006f72a",
+          "gap:F9f0e269e253384f223a7:G3ea3d39dff69172383b547ae",
+          "gap:F9f0e269e253384f223a7:G4552af4ea7cf4933df8c9f88",
+          "gap:F9f0e269e253384f223a7:Gc0c400524fb9af1d908870f6",
+          "gap:F9f0e269e253384f223a7:Gd8a64b7349c10bdcf2b1ac41"
+        ]
+      },
+      "limits": {
+        "maxDepth": 8,
+        "maxNodes": 128
+      }
+    },
+    {
+      "fragmentId": "Fc2d872b19c94031b866f",
+      "consumerFragmentId": null,
+      "sourceSnapshotId": "20df092003b78139d603a111e10faff9558738a7383cadbb8d61716676f77116",
+      "environmentId": "E0135e6de8762c00c0274f8fd",
+      "fileId": "cef7ef303ab7da5c9be36e7355bcdf50",
+      "sourcePath": "src/test/java/diffutils/DiffTest.java",
+      "sourceHash": "b2c3237aa7ab840c7fcd4111442c64217064ae28c2622c8f53c503bec53b4ed5",
+      "ownerSymbolId": "89643402620551de29dfdc227f096ba8",
+      "kind": "method",
+      "span": {
+        "start": 2307,
+        "end": 2621,
+        "unit": "utf16"
+      },
+      "byteSpan": {
+        "start": 2307,
+        "end": 2621
+      },
+      "nestedMembers": [],
+      "partitionReason": "COMPLETE_MEMBER_BODY",
+      "primary": "primary/fragments/Fc2d872b19c94031b866f.md",
+      "analysis": "lookup/tasks/Fc2d872b19c94031b866f.json",
+      "primaryHash": "a3feabae7a15059a5a4b609ec72b8dfce88ac9f57b153718c20bdac1971c0379",
+      "status": "WITH_GAPS",
+      "reading": {
+        "requiredQueries": [],
+        "unavailable": [
+          "CLASS_INITIALIZATION_NOT_EXECUTED",
+          "INSTANCE_INITIALIZATION_NOT_EXECUTED",
+          "MAY_WRITE_BARRIER"
+        ],
+        "gapCount": 12,
+        "gapKinds": {
+          "initialization": 6,
+          "semantic": 6
+        },
+        "provided": [
+          "primary/fragments/Fc2d872b19c94031b866f.md"
+        ],
+        "optionalQueries": [
+          "contract:Fc2d872b19c94031b866f",
+          "task:Fc2d872b19c94031b866f",
+          "Fcef7ef303ab7da5c9be36e7355bcdf50",
+          "Sb79cc8e412b99a9509ebfd0f4375321b",
+          "S31ae6e5f974ac181957b2f017f7c99fe",
+          "S1cb4b9e905f02d2dad3b6e2422a7a79b",
+          "S03401979ce0e5e4c165d630b8330acc1",
+          "S4c81812ae5cb20db6578349fdab0d097",
+          "S3ece139287c363fa433e643d932ea5c6",
+          "S46bf4b28afa752e0c35628a9b668913e",
+          "Sb3bf093c2a54144e91593de064b7aa63",
+          "S6293e1be8514173b12f0c648c2799b4a",
+          "Secd806de54753f51878209389764e30d",
+          "Sccda9452e092d6859b69c0d487141d5d"
+        ]
+      },
+      "lookup": {
+        "contract": "contract:Fc2d872b19c94031b866f",
+        "currentSource": "fragment-source:Fc2d872b19c94031b866f",
+        "sourceFile": "Fcef7ef303ab7da5c9be36e7355bcdf50",
+        "members": {
+          "difflib.DiffUtils#diff(List<T>,List<T>)": "Sb79cc8e412b99a9509ebfd0f4375321b",
+          "difflib.Patch#getDeltas()": "S31ae6e5f974ac181957b2f017f7c99fe",
+          "difflib.DiffUtils#diff(List<T>,List<T>,DiffAlgorithm<T>)": "S1cb4b9e905f02d2dad3b6e2422a7a79b",
+          "difflib.myers.MyersDiff#<init>()": "S03401979ce0e5e4c165d630b8330acc1",
+          "difflib.Patch#field:deltas": "S4c81812ae5cb20db6578349fdab0d097",
+          "difflib.DeltaComparator#field:INSTANCE": "S3ece139287c363fa433e643d932ea5c6",
+          "difflib.DiffAlgorithm#diff(List<T>,List<T>)": "S46bf4b28afa752e0c35628a9b668913e",
+          "difflib.myers.MyersDiff#field:DEFAULT_EQUALIZER": "Sb3bf093c2a54144e91593de064b7aa63",
+          "difflib.myers.MyersDiff#<init>(Equalizer<T>)": "S6293e1be8514173b12f0c648c2799b4a",
+          "difflib.myers.MyersDiff#field:equalizer": "Secd806de54753f51878209389764e30d",
+          "difflib.DeltaComparator#<init>()": "Sccda9452e092d6859b69c0d487141d5d"
+        },
+        "gaps": [
+          "gap:Fc2d872b19c94031b866f:G076d5aa94884cb369710db56",
+          "gap:Fc2d872b19c94031b866f:G153400bd0ff8b322d3372929",
+          "gap:Fc2d872b19c94031b866f:G29cad426c1c68238dd363842",
+          "gap:Fc2d872b19c94031b866f:G2b8076b7474f3408def5eddb",
+          "gap:Fc2d872b19c94031b866f:G2c5aaa0dffaa42d61fccaf55",
+          "gap:Fc2d872b19c94031b866f:G3a36b06c3f4c51bab006f72a",
+          "gap:Fc2d872b19c94031b866f:G3ea3d39dff69172383b547ae",
+          "gap:Fc2d872b19c94031b866f:G4552af4ea7cf4933df8c9f88",
+          "gap:Fc2d872b19c94031b866f:G4a1f55d298cfe48e4bb56e4d",
+          "gap:Fc2d872b19c94031b866f:G89b0e74589e9b6f0a2b0e408",
+          "gap:Fc2d872b19c94031b866f:Ge41be54bb5b875c04661819c",
+          "gap:Fc2d872b19c94031b866f:Ge55bb8f048a42282fda0df7b"
+        ]
+      },
+      "limits": {
+        "maxDepth": 8,
+        "maxNodes": 128
+      }
+    }
+  ],
+  "resources": {
+    "contract:F9f0e269e253384f223a7": {
+      "kind": "fragment_contract",
+      "path": "facts.json",
+      "fileHash": "26a782f9c08d142ffa695a522495cd3b70f8e031cb1adb54bfd98c326f8e5078",
+      "fragmentIds": [
+        "F9f0e269e253384f223a7"
+      ],
+      "testIds": [
+        "931299fcfcc6ac15dcf6551b8fd7cf8e"
+      ],
+      "candidates": [
+        "03401979ce0e5e4c165d630b8330acc1",
+        "1cb4b9e905f02d2dad3b6e2422a7a79b",
+        "31ae6e5f974ac181957b2f017f7c99fe",
+        "3ece139287c363fa433e643d932ea5c6",
+        "46bf4b28afa752e0c35628a9b668913e",
+        "4c81812ae5cb20db6578349fdab0d097",
+        "6293e1be8514173b12f0c648c2799b4a",
+        "7f71048ee2d25e4a9a601fe56b9e9842",
+        "b3bf093c2a54144e91593de064b7aa63",
+        "b79cc8e412b99a9509ebfd0f4375321b",
+        "ccda9452e092d6859b69c0d487141d5d",
+        "ecd806de54753f51878209389764e30d"
+      ]
+    },
+    "contract:Fc2d872b19c94031b866f": {
+      "kind": "fragment_contract",
+      "path": "facts.json",
+      "fileHash": "26a782f9c08d142ffa695a522495cd3b70f8e031cb1adb54bfd98c326f8e5078",
+      "fragmentIds": [
+        "Fc2d872b19c94031b866f"
+      ],
+      "testIds": [
+        "fbd1779e51d535e3f235f2e20974002d"
+      ],
+      "candidates": [
+        "03401979ce0e5e4c165d630b8330acc1",
+        "1cb4b9e905f02d2dad3b6e2422a7a79b",
+        "31ae6e5f974ac181957b2f017f7c99fe",
+        "3ece139287c363fa433e643d932ea5c6",
+        "46bf4b28afa752e0c35628a9b668913e",
+        "4c81812ae5cb20db6578349fdab0d097",
+        "6293e1be8514173b12f0c648c2799b4a",
+        "89643402620551de29dfdc227f096ba8",
+        "b3bf093c2a54144e91593de064b7aa63",
+        "b79cc8e412b99a9509ebfd0f4375321b",
+        "ccda9452e092d6859b69c0d487141d5d",
+        "ecd806de54753f51878209389764e30d"
+      ]
+    }
+  },
+  "replayProvenance": "Subset of original compiler-confirmed facts, not new synthetic binding evidence."
+}

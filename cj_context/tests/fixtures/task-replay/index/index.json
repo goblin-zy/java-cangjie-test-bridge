@@ -1,0 +1,117 @@
+{
+  "snapshot": "eb719be87cef94862d7b521dfa412808af46d1ad1fca1d68239d2d72b5ba7cad",
+  "fingerprint": {
+    "sources": {
+      "src/diffutils.cj": "8b6c51547dba1b9b5156240af7419b10781de90bcb0a1c07d599f95180a98dda",
+      "src/insert_delta.cj": "7c946ea3f8687f7d2f001b4fb9646359344e3f229b54650dae142f449b9cb9ba",
+      "src/patch.cj": "bf38d6f130f132c1dcead038831c3845566b44c129a3704ec41039081ccc42fb"
+    },
+    "profile": "DECLARATION_METADATA_REPLAY_ONLY"
+  },
+  "members": {
+    "M92a17526d64e719b963d823d": {
+      "id": "M92a17526d64e719b963d823d",
+      "file": "src/diffutils.cj",
+      "owner": "diffUtils4cj.DiffUtils",
+      "kind": "FuncDecl",
+      "signature": "diff(ArrayList<T>,ArrayList<T>)",
+      "span": {
+        "start": 708,
+        "end": 899
+      },
+      "name": "diff",
+      "parameters": [
+        {
+          "name": "original",
+          "type": "ArrayList<T>",
+          "syntax": "original: ArrayList<T>,"
+        },
+        {
+          "name": "revised",
+          "type": "ArrayList<T>",
+          "syntax": "revised: ArrayList<T>"
+        }
+      ],
+      "returnType": "Patch<T>",
+      "modifiers": [
+        "public",
+        "static"
+      ],
+      "references": [],
+      "facts": [],
+      "ast": "DECLARATION_METADATA_REPLAY_ONLY",
+      "sourceHash": "8b6c51547dba1b9b5156240af7419b10781de90bcb0a1c07d599f95180a98dda",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "T",
+      "bodySpan": {
+        "start": 824,
+        "end": 899
+      },
+      "originalHeader": "public static func diff<T>( original: ArrayList<T>, revised: ArrayList<T>): Patch<T> where T <: Equal<T> & ToString ",
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "M8c1ac69476f306f37c7a4e75": {
+      "id": "M8c1ac69476f306f37c7a4e75",
+      "file": "src/insert_delta.cj",
+      "owner": "diffUtils4cj",
+      "kind": "ClassDecl",
+      "signature": "InsertDelta",
+      "span": {
+        "start": 220,
+        "end": 2655
+      },
+      "name": "InsertDelta",
+      "parameters": [],
+      "returnType": "",
+      "modifiers": [
+        "public"
+      ],
+      "references": [],
+      "facts": [],
+      "ast": "DECLARATION_METADATA_REPLAY_ONLY",
+      "sourceHash": "7c946ea3f8687f7d2f001b4fb9646359344e3f229b54650dae142f449b9cb9ba",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "T",
+      "bodySpan": {
+        "start": 290,
+        "end": 2655
+      },
+      "originalHeader": "public class InsertDelta<T> <: Delta<T> where T <: Equal<T> & ToString",
+      "declaredType": null,
+      "discoveryGaps": []
+    },
+    "M8585b58b9126afa6bb51d470": {
+      "id": "M8585b58b9126afa6bb51d470",
+      "file": "src/patch.cj",
+      "owner": "diffUtils4cj.Patch",
+      "kind": "FuncDecl",
+      "signature": "getDeltas()",
+      "span": {
+        "start": 693,
+        "end": 850
+      },
+      "name": "getDeltas",
+      "parameters": [],
+      "returnType": "ArrayList<Delta<T>>",
+      "modifiers": [
+        "public"
+      ],
+      "references": [],
+      "facts": [],
+      "ast": "DECLARATION_METADATA_REPLAY_ONLY",
+      "sourceHash": "bf38d6f130f132c1dcead038831c3845566b44c129a3704ec41039081ccc42fb",
+      "binding": "SYNTAX_ONLY",
+      "genericSyntax": "",
+      "bodySpan": {
+        "start": 738,
+        "end": 850
+      },
+      "originalHeader": "public func getDeltas(): ArrayList<Delta<T>> ",
+      "declaredType": null,
+      "discoveryGaps": []
+    }
+  },
+  "gaps": [],
+  "factsHash": "cb6734f099c0927c294b0eeccba2834e374afeaa78d59745771e4b6ae296a690"
+}

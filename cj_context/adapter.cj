@@ -14,6 +14,9 @@ func tokens(label: String, node: Node): Unit {
 func emit(d: Decl, owner: String): Unit {
     println("CJCTX_MEMBER|${owner}")
     tokens("declaration", d)
+    if (let Some(c) <- (d as ClassDecl)) { tokens("body", c.body) }
+    if (let Some(c) <- (d as StructDecl)) { tokens("body", c.body) }
+    if (let Some(c) <- (d as InterfaceDecl)) { tokens("body", c.body) }
     if (let Some(f) <- (d as FuncDecl)) {
         try { tokens("body", f.block) }
         catch (e: ASTException) { println("CJCTX_ISSUE|BODY_UNAVAILABLE") }

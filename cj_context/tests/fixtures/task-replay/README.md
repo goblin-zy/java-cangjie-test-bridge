@@ -1,0 +1,1 @@
+Replay fixture: two original Java contracts and compiler bindings, plus a declaration-only Cangjie catalogue. Original Java snapshot and source bytes are retained. Dependencies are deliberately outside this unit fixture; full-project acceptance is delivered separately. No selector output is used as the oracle.

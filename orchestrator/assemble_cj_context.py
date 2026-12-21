@@ -28,7 +28,7 @@ def assemble(java,cangjie,extraction,task,out,slot_map=None,target_skeleton=None
     sk=header+'Produce one Cangjie test skeleton with one body slot; preserve the external member identity. Do not translate the body.\n\nExternal Java skeleton:\n'+t.safe(extraction,skeleton_file).read_text(encoding='utf-8')+'\n\nTarget business declaration:\n'+(cj/'primary/skeleton.md').read_text(encoding='utf-8')
     out.mkdir(parents=True);(out/'skeleton-agent-input.md').write_bytes(sk.encode())
     mapping_proof=None
-    supplement='Patch.getDeltas mapping: UNKNOWN; do not infer it from diff mapping.'
+    supplement='Additional assertion API mappings are UNKNOWN unless independently supplied.'
     if assertion_mapping:
         am=t.load(assertion_mapping);mapping_proof=t.validate_mapping(am,java,task)
         if not assertion_context:raise ValueError('ASSERTION_CONTEXT_REQUIRED')
@@ -47,7 +47,7 @@ def assemble(java,cangjie,extraction,task,out,slot_map=None,target_skeleton=None
         slot=slots[0];target=Path(target_skeleton).read_text(encoding='utf-8')
         for marker in ('FRAGMENT_BEGIN:','FRAGMENT_END:'):
             if target.count(marker+slot['slot_id'])!=1:raise ValueError('SLOT_MARKER_MISMATCH')
-        text=header+'Translate the current complete Java test into the designated body slot. Preserve business inputs, calls, and both assertion intents. Query when uncertain.\n\nSlot mapping:\n'+json.dumps(slot,ensure_ascii=False,indent=2)+'\n\nTarget skeleton:\n'+target+'\n\nJava default material (includes the complete current test exactly once):\n'+jprimary.decode()+'\n\nCangjie business material:\n'+(cj/'primary/fragment.md').read_text(encoding='utf-8')+'\n\nAssertion API:\n'+supplement
+        text=header+'Translate the current complete Java test into the designated body slot. Preserve business inputs, calls, and all current-source assertion intents. Query when uncertain.\n\nSlot mapping:\n'+json.dumps(slot,ensure_ascii=False,indent=2)+'\n\nTarget skeleton:\n'+target+'\n\nJava default material (includes the complete current test exactly once):\n'+jprimary.decode()+'\n\nCangjie business material:\n'+(cj/'primary/fragment.md').read_text(encoding='utf-8')+'\n\nAssertion API:\n'+supplement
         (out/'fragment-agent-input.md').write_bytes(text.encode())
     t.save(out/'assembly-manifest.json',{'task':task,'sourceMember':member['id'],'javaSnapshot':ji['snapshot'],'cangjieSnapshot':ctx['snapshot'],'modelInvocation':'NOT_RUN_BY_ADAPTER','files':{p.name:t.sha(p.read_bytes()) for p in out.iterdir() if p.is_file()}})
     return {'status':'PASS_ASSEMBLED','task':task,'fragmentInput':bool(slot_map)}

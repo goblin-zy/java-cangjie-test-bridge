@@ -65,3 +65,15 @@ PARTIAL: target non-null assertion is a type adaptation; type/overload bindings 
 NOT_IMPLEMENTED: automatic cross-language assertion-origin verification.
 Final source commit and package verification: D:/JTCC_experiment_artifacts/cj-context-20261221/logs/checkpoint.json
 Artifacts and resume evidence: same root, actual samples and logs. Do not expand projects or integrate coverage in this round.
+
+## 2026-12-21 new feature round — P1 complete, P2 in progress
+Baseline: 91234c2. New authorization: task-driven reusable API mappings and bounded assertion lineage.
+P1 implemented: task selection, per-call assertion uses, source deduplication, scoped queries,
+reviewed registry, external range identity and existing slot validator reuse.
+P1 verified: 10 new task tests + 57 prior context tests = 67 passing runs (shared cases noted).
+Actual two tasks selected 2/3 calls and 2 unique API declarations with one registry.
+Fresh Java local-renaming analysis/extraction reused unchanged API rules (new snapshot/call IDs).
+In progress: AST-based Cangjie origin evaluator, positive/negative translated variants and runtime checks.
+NOT_RUN this round yet: complete variant runtime matrix and optional coverage comparison.
+Artifacts: D:/JTCC_experiment_artifacts/cj-feature-20261221
+Next: finish P2 without pausing; independent expected, SDK/no-SDK tests, real runtime matrix, package replay.

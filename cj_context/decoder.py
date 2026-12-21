@@ -35,6 +35,8 @@ def decode_dump(text: str) -> DumpNode:
     opening = re.compile(r"^(?:(-?[\w]+)(?:\s*:\s*\d+[, :]*)?\s*:\s*|(-?[\w]+):\s*\d+,\s*(?:[\w]+:\s*)?)?([\w]+)\s*\{$")
     for raw in lines:
         line = raw.strip()
+        # SDK 1.2 uses both "macroInputs:0:" and "macroInputs 0:".
+        line = re.sub(r"^(-?\w+)\s+(\d+):\s+(\w+)\s*\{$", r"\1:\2: \3 {", line)
         if not line:
             continue
         if line == "}":

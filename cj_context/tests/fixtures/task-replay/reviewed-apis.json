@@ -1,0 +1,149 @@
+{
+  "schema": "jtcc-reviewed-apis-v1",
+  "cangjieSnapshot": "eb719be87cef94862d7b521dfa412808af46d1ad1fca1d68239d2d72b5ba7cad",
+  "scope": "API declaration hashes, target snapshot; per-task source snapshot and call bindings validated afresh.",
+  "apis": [
+    {
+      "javaElementKey": "difflib.DiffUtils#diff(Ljava/util/List;Ljava/util/List;)Ldifflib/Patch;",
+      "javaDeclarationHash": "810115f36d48b2d178fccde8434bd8164f77690ffad1f83efd30b1d019c5410f",
+      "javaDeclaredSignature": "difflib.DiffUtils.diff(java.util.List<T>,java.util.List<T>)",
+      "targetMember": "M92a17526d64e719b963d823d",
+      "targetOwner": "diffUtils4cj.DiffUtils",
+      "targetSignature": "diff(ArrayList<T>,ArrayList<T>)",
+      "callMode": "static",
+      "argumentOrder": [
+        0,
+        1
+      ],
+      "parameterAdaptation": "Preserve original and revised argument order; adapt Java List<String> to ArrayList<String>.",
+      "returnAdaptation": {
+        "shape": "object",
+        "type": "diffUtils4cj.Patch",
+        "syntax": "Patch<T>",
+        "nonOptional": true
+      },
+      "assertionKinds": [
+        "NOT_NULL",
+        "PRIMITIVE_EQUALS",
+        "OBJECT_EQUALS"
+      ],
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Compared frozen Java compiler declaration and raw Cangjie declaration; no task or call IDs in this reusable rule."
+      }
+    },
+    {
+      "javaElementKey": "difflib.Patch#getDeltas()Ljava/util/List;",
+      "javaDeclarationHash": "3bbe7eaead43a124934bb7fa59c505e2aa6c2b88bc0786540b4f89ba64e60179",
+      "javaDeclaredSignature": "difflib.Patch.getDeltas()",
+      "targetMember": "M8585b58b9126afa6bb51d470",
+      "targetOwner": "diffUtils4cj.Patch",
+      "targetSignature": "getDeltas()",
+      "callMode": "instance",
+      "argumentOrder": [],
+      "parameterAdaptation": "No positional arguments; use the receiver produced by the current business call.",
+      "returnAdaptation": {
+        "shape": "collection",
+        "type": "std.collection.ArrayList",
+        "elementType": "diffUtils4cj.Delta",
+        "syntax": "ArrayList<Delta<T>>",
+        "nonOptional": true
+      },
+      "assertionKinds": [
+        "NOT_NULL",
+        "PRIMITIVE_EQUALS",
+        "OBJECT_EQUALS"
+      ],
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Compared frozen Java compiler declaration and raw Cangjie declaration; no task or call IDs in this reusable rule."
+      }
+    }
+  ],
+  "types": [
+    {
+      "javaSyntax": "InsertDelta",
+      "targetMember": "M8c1ac69476f306f37c7a4e75",
+      "targetOwner": "diffUtils4cj",
+      "targetSignature": "InsertDelta",
+      "applicableJavaSourceHashes": [
+        "b2c3237aa7ab840c7fcd4111442c64217064ae28c2622c8f53c503bec53b4ed5"
+      ],
+      "strength": "PARTIAL_TYPE_COMPARISON",
+      "javaDeclaration": {
+        "path": "registry-evidence/InsertDelta.java",
+        "sourceHash": "484cd92d4c31db01a3d325bbde6030c7681157b5ed44764e5043c7df943168db"
+      },
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Independent manual type correspondence. Java CLASS_LITERAL is syntax-only in this frozen fact set; target is uses assignability and is not promoted to exact-runtime-class proof."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "javaElementKey": "java.util.ArrayList#<init>()V",
+      "operation": "collection",
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Established Java collection contracts and Cangjie SDK 1.2 forms; bounded literal collections and direct count/first/type observations only."
+      }
+    },
+    {
+      "javaElementKey": "java.util.Arrays#asList([Ljava/lang/Object;)Ljava/util/List;",
+      "operation": "collection",
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Established Java collection contracts and Cangjie SDK 1.2 forms; bounded literal collections and direct count/first/type observations only."
+      }
+    },
+    {
+      "javaElementKey": "java.util.List#size()I",
+      "operation": "count",
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Established Java collection contracts and Cangjie SDK 1.2 forms; bounded literal collections and direct count/first/type observations only."
+      }
+    },
+    {
+      "javaElementKey": "java.util.List#get(I)Ljava/lang/Object;",
+      "operation": "first",
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Established Java collection contracts and Cangjie SDK 1.2 forms; bounded literal collections and direct count/first/type observations only."
+      }
+    },
+    {
+      "javaElementKey": "java.lang.Object#getClass()Ljava/lang/Class;",
+      "operation": "runtimeType",
+      "review": {
+        "status": "MANUAL_REVIEWED",
+        "basis": "Established Java collection contracts and Cangjie SDK 1.2 forms; bounded literal collections and direct count/first/type observations only."
+      }
+    }
+  ],
+  "cangjieOperations": {
+    "collectionConstructors": [
+      "ArrayList"
+    ],
+    "countProperties": [
+      "size"
+    ],
+    "numericCasts": [
+      "Int64",
+      "Int32"
+    ],
+    "assertMacros": [
+      "Assert",
+      "Expect"
+    ],
+    "requiredImports": [
+      "std.collection.*",
+      "std.unittest.testmacro.*"
+    ]
+  },
+  "review": {
+    "status": "MANUAL_REVIEWED",
+    "basis": "Established Java collection contracts and Cangjie SDK 1.2 forms; bounded literal collections and direct count/first/type observations only."
+  }
+}
