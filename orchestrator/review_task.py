@@ -27,7 +27,7 @@ def run(request,output):
             if not native:
                 from cj_native.tool import generate
                 generate(path(r['project']),stage/'native',r['tests'],str(path(r['cjc'])),r.get('support',[]));native=stage/'native'
-            result=compare(path(r['java']),native,path(r['review']));t.save(stage/'comparison.json',result);entry='comparison.json';denominator=dict(tests=len(result['tests']),assertions=result['assertions'])
+            result=compare(path(r['java']),native,path(r['review']));t.save(stage/'comparison.json',result);entry='comparison.json';denominator=dict(tests=len(result['tests']),assertions=result['assertions'],javaAssertions=sum(t0.get('denominator',{}).get('java',len(t0['assertions'])) for t0 in result['tests']),nativeAssertions=sum(t0.get('denominator',{}).get('native',len(t0['assertions'])) for t0 in result['tests']))
             counts={s:sum(a['status']==s for test in result['tests'] for a in test['assertions']) for s in ['PRESERVED','PRESERVED_WITH_ADAPTATION','MISMATCH','UNKNOWN','MISSING','EXTRA']}
             status='DIFFERENCES' if any(counts[s] for s in ('MISMATCH','MISSING','EXTRA')) else 'PARTIAL_STATIC'
             result=dict(status=status,counts=counts)
@@ -41,9 +41,11 @@ def run(request,output):
                     if r['mode']=='native':raise ValueError('NATIVE_CONTEXT_HAS_NO_DYNAMIC_PREREQUISITE')
                     if language=='CANGJIE':
                         idx=t.load(native/'context-index.json')
+                        if record['snapshot']!=idx['fingerprint']['businessSnapshot']:raise ValueError('STALE_DYNAMIC_SNAPSHOT')
                         if record['testSha256'] not in idx['fingerprint']['tests'].values():raise ValueError('STALE_TEST_TRANSLATION')
                     elif language=='JAVA':
                         idx=t.load(path(r['java'])/'context-index.json')
+                        if record['snapshot']!=idx['snapshot']:raise ValueError('STALE_DYNAMIC_SNAPSHOT')
                         if record['testSha256'] not in {f['sourceHash'] for f in idx['fragments']}:raise ValueError('STALE_JAVA_TEST')
                     else:raise ValueError('DYNAMIC_LANGUAGE_UNKNOWN')
                     doc,_=read(path(record['bundle']),record['runId'],record['testId'],test_sha=record['testSha256'],snapshot=record['snapshot'])

@@ -9,7 +9,7 @@ from .origins import Origins,closure
 def analysis_doc(root):
     doc=t.load(Path(root)/'lookup/index/index.json')
     idx=Path(root)/'context-index.json'
-    doc=dict(doc,_presentationVersion=t.load(idx)['fingerprint'].get('presentationVersion',1) if idx.exists() else 2)
+    doc=dict(doc,_presentationVersion=t.load(idx)['fingerprint'].get('presentationVersion',1) if idx.exists() else 3)
     if (Path(root)/'lookup/support-index/index.json').exists():
         support=t.load(Path(root)/'lookup/support-index/index.json')
         t.check_sources(Path(root)/'lookup/support-index',support)
@@ -53,17 +53,27 @@ def related(doc, calls):
 
 
 def render(root,test,facts,doc):
+    if doc.get('_presentationVersion')==2:
+        from .legacy2 import render as v2_render
+        return v2_render(root,test,facts,doc)
     if doc.get('_presentationVersion',1)==1:
         from .legacy import render as old_render
         return old_render(root,test,facts,doc)
     raw=t.safe(root/'lookup/test-source',test['file']).read_bytes();span=test['span'];current=raw[span['start']:span['end']].decode('utf-8')
     lines=['# '+test['qualifiedName'],'','## Source','','```cangjie',current,'```','','## Required source context','']
+    lines[2:2]=['Package: '+(test.get('package') or '(default)'),'Imports: '+', '.join(test.get('imports',[])),'']
     fallbacks={doc['members'][mid]['file'] for mid in facts['requiredMembers'] if not doc['members'][mid].get('span')}
     for file in sorted(fallbacks):
         lines+=['Full file retained: declaration range unavailable. '+file,'```cangjie',t.safe(root/'lookup/index/source',file).read_text(encoding='utf-8'),'```','']
     defaults=set(facts['directMembers'])
     for mid in facts['directMembers']:
-        defaults.update(c for r in doc['members'][mid]['references'] for c in r['candidates'] if doc['members'][c]['kind'] in ('VarDecl','PropDecl') or doc['members'][c]['name'] in ('sort','deltaComparator'))
+        defaults.update(c for r in doc['members'][mid]['references'] for c in r['candidates'] if doc['members'][c]['kind'] in ('VarDecl','PropDecl','PrimaryCtorDecl') or doc['members'][c]['name']=='init')
+        from cj_context.decoder import decode_dump,token_value
+        for node,_ in t.walk(decode_dump(doc['members'][mid]['ast'])):
+            base=node.first('baseExpr') if node.kind=='MemberAccess' else None
+            if base and base.kind=='RefExpr':
+                classes=[m for m in doc['members'].values() if m['kind']=='ClassDecl' and m['name']==token_value(base.first('identifier'))]
+                if len(classes)==1:defaults.add(classes[0]['id'])
     defaults.update(mid for mid in facts['requiredMembers'] if doc['members'][mid].get('support'))
     for field in facts.get('fieldSources',[]):
         sp=field['span'];lines+=['Class field initialization (not an executed-state proof):','```cangjie',raw[sp['start']:sp['end']].decode(),'```','']
@@ -73,6 +83,8 @@ def render(root,test,facts,doc):
         why='Used by current source expression; syntax/type candidate.' if mid in facts['directMembers'] else 'Conservative support dependency; syntax candidate, not confirmed dispatch.'
         lines += [m['owner']+'.'+m['signature']+' — '+why,'```cangjie',member_source(root,doc,mid),'```','']
     lines += ['## Additional semantics','','Both assertion argument positions retain independent value chains; no fixed expected/actual side.','ArrayList count/index/get and Option unwrap are limited library models; index values are retained.','Project calls are syntax/type candidates, not compiler-confirmed overload or dynamic-dispatch bindings.','Type predicates do not prove exact runtime-class equality; runtime effects and fixture execution are not proved.','','## Gaps and lookup','']
+    if any(r['identifier']=='sort' for mid in facts['directMembers'] for r in doc['members'][mid]['references']):
+        lines+=['A required declaration calls sort. Comparator syntax candidates are retained where visible; standard-library sorting effects and exact dispatch are not proved.']
     lines += [str(g) for g in facts['gaps']] or ['No supported-expression gaps; full compiler/effects proof remains unavailable.']
     lines+=['Remaining conservative dependencies are queryable. Initialization, helper effects and dispatch are not execution proofs.']
     for assertion in facts['assertions']:
@@ -96,7 +108,7 @@ def generate(project,output,tests,cjc,support=()):
         doc=analysis_doc(stage);exe,version=backend.build(cjc,work)
         catalog=[];fingerprint=dict(businessSnapshot=doc['snapshot'],tests={},sdk=version,bridgeHash=t.sha(backend.BRIDGE.read_bytes()),
                                    implementation={p.name:t.sha(p.read_bytes()) for p in Path(__file__).parent.glob('*.py')},javaInputs=False,coverage=False)
-        fingerprint['presentationVersion']=2
+        fingerprint['presentationVersion']=3
         if support:fingerprint['support']={p:t.sha(t.safe(project,p).read_bytes()) for p in support}
         for rel in tests:
             raw=t.safe(project,rel).read_bytes();raw.decode('utf-8');fingerprint['tests'][rel]=t.sha(raw)
@@ -111,6 +123,7 @@ def generate(project,output,tests,cjc,support=()):
                 tid='N'+t.sha(json.dumps(identity,sort_keys=True).encode())[:24]
                 qualified='.'.join(s for s in (envelope['package'],f['owner'],f['name']) if s)
                 test=dict(id=tid,**identity,qualifiedName=qualified,primary='primary/tests/'+tid+'.md',facts='lookup/tests/'+tid+'.json')
+                test.update(package=envelope['package'],imports=envelope['imports'])
                 facts=Origins(doc,envelope,f).run();direct,required=related(doc,facts['calls']);facts.update(test=tid,directMembers=direct,requiredMembers=required)
                 if f['arity']:facts['gaps'].append('PARAMETERIZED_TEST_EXECUTION_NOT_PROVED')
                 for a in facts['assertions']:
@@ -204,6 +217,7 @@ def validate_archive(root):
             if (row['qualifiedName']!=qualified or row['primary']!='primary/tests/'+tid+'.md'
                     or row['facts']!='lookup/tests/'+tid+'.json'):
                 raise ValueError('NATIVE_ARCHIVE_ROUTE')
+            if fp.get('presentationVersion',1)>=3 and (row.get('package')!=env['package'] or row.get('imports')!=env['imports']):raise ValueError('NATIVE_IMPORT_IDENTITY')
             rebuilt=Origins(doc,env,f).run()
             rebuilt['directMembers'],rebuilt['requiredMembers']=related(doc,rebuilt['calls'])
             rebuilt['test']=tid

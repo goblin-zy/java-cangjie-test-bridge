@@ -1,5 +1,7 @@
 # 仓颉独立测试上下文
 
+夜间集成版已实测原件7/22、扩展24/35/101，并新增字段/support、可信重提取、brief及总控接口。最新命令与限制见[阶段说明](../docs/night/使用说明.md)，旧接口仍可用。
+
 只输入仓颉业务源码、明确选择的原生测试文件及 SDK1.2.0。generate 不读取 Java 事实、跨语言注册表、断言配对、覆盖率或旧 AST。沿用两层材料，静态工具不执行项目测试。需 Python3.11+，建议新的 ASCII 输出目录。
 
 ```powershell
@@ -25,4 +27,4 @@ python -m orchestrator.compare_native --java D:/java-material --native D:/transl
 python -m unittest cj_native.tests.test_native -v
 ```
 
-真实原工程 diff01 四文件是4用例/19断言。源码内测试夹具显式新增三个回归方法，得到7/22，专门验证同正文不同方法及实际值换侧；它不是用户报告中尚未取得的7/22参考样例。状态和证据见[本轮评估](../docs/native/开发评估报告.md)。
+原diff01四文件仍为4/19，源码派生回归7/22单列。此前缺失的原件现已取得，包含parseUnifiedDiff_02，已SDK新验7/22，不与派生夹具混算。历史评估见docs/native，最新结论以docs/night为准。

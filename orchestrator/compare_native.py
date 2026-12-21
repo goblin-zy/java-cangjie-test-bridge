@@ -161,7 +161,9 @@ def compare(java,native,review):
                     na=next(a for a in facts['assertions'] if a['id']==row['nativeAssertion']);span=na['location']['span'];row.setdefault('nativeLocation',na['location']);row.setdefault('nativeSource',raw[span['start']:span['end']].decode())
                 row.setdefault('firstDifference',row.get('reason','ASSERTION_CARDINALITY') if row['status'] in ('MISSING','EXTRA','MISMATCH','UNKNOWN') else None)
                 row['lookup']=dict(nativeTest=test['id'],assertion=row.get('nativeAssertion'),view='brief')
-        results.append(dict(java=pair['java'],native=test['id'],assertions=rows,gaps=facts['gaps']))
+        entry=dict(java=pair['java'],native=test['id'],assertions=rows,gaps=facts['gaps'])
+        if modern:entry['denominator']=dict(java=len(data['assertions']),native=len(facts['assertions']))
+        results.append(entry)
     return dict(status='PARTIAL_STATIC_COMPARISON',tests=results,assertions=sum(len(x['assertions']) for x in results),runtimeEquivalence='NOT_PROVED',coverage='DISABLED',pairing='MANUAL_REVIEWED')
 
 

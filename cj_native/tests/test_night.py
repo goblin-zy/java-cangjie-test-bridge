@@ -35,8 +35,9 @@ class NightTests(unittest.TestCase):
 
     def test_no_sdk_fails_without_success_marker(self):
         with tempfile.TemporaryDirectory() as root:
-            root=Path(root);t.save(root/'request.json',dict(mode='native',project='.',tests=['test.cj'],cjc='absent'))
-            with self.assertRaises(Exception):run(root/'request.json',root/'out')
+            root=Path(root);(root/'project/src').mkdir(parents=True);(root/'project/src/body.cj').write_text('package sample\nclass Body {}');(root/'project/test.cj').write_text('import std.unittest.testmacro.*\n@TestCase func test(): Unit {}')
+            t.save(root/'request.json',dict(mode='native',project='project',tests=['test.cj'],cjc='absent'))
+            with self.assertRaises(FileNotFoundError):run(root/'request.json',root/'out')
             self.assertFalse((root/'out/result.json').exists())
 
     def test_old_output_cannot_be_overwritten(self):
