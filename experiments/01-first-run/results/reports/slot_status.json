@@ -1,0 +1,1086 @@
+{
+  "project_id": "03-jmustache",
+  "updated_at": "2026-12-20T21:02:29+08:00",
+  "total_slots": 134,
+  "status_counts": {
+    "translated": 37,
+    "need_context": 61,
+    "unsupported": 8,
+    "deferred": 27,
+    "compile_fail": 1
+  },
+  "slots": [
+    {
+      "slot_id": "C001_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C001_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C001_T003",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T004",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T005",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T006",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T007",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T008",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T009",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T010",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T011",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T012",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T013",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T014",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:31+08:00"
+    },
+    {
+      "slot_id": "C001_T015",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T016",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标节执行路径直接处理 DataModelSeq，未提供 Java Collector.toIterator 对应的自定义迭代分派。预先将 Optional 转为序列会绕过被测收集器行为。",
+      "updated_at": "2026-12-20T19:44:33+08:00"
+    },
+    {
+      "slot_id": "C001_T017",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T018",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T019",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T020",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T021",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T022",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T023",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T024",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标未提供 Lambda 节回调分派，无法在回调中通过 Fragment.context() 区分 Foo、Bar 和其他对象并动态执行对应模板。预计算输出无法保留该测试行为。",
+      "updated_at": "2026-12-20T19:44:33+08:00"
+    },
+    {
+      "slot_id": "C001_T025",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T026",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T027",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T028",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T029",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T030",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    {
+      "slot_id": "C001_T031",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    {
+      "slot_id": "C001_T032",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    {
+      "slot_id": "C001_T033",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    {
+      "slot_id": "C001_T034",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    {
+      "slot_id": "C001_T035",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    {
+      "slot_id": "C001_T036",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    {
+      "slot_id": "C001_T037",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T038",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    {
+      "slot_id": "C001_T039",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T040",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T041",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T042",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T043",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T044",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T045",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T046",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T047",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T048",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T049",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T050",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T051",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T052",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T053",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T054",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T055",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T056",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T057",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    {
+      "slot_id": "C001_T058",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T059",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T060",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T061",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T062",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T063",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T064",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T065",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T066",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T067",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T068",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T069",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T070",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T071",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T072",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T073",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    {
+      "slot_id": "C001_T074",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T075",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T076",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T077",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T078",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T079",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T080",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T081",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T082",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T083",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T084",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T085",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T086",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T087",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T088",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T089",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T090",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T091",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T092",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T093",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T094",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T095",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T096",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T097",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T098",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    {
+      "slot_id": "C001_T099",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T100",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T101",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T102",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T103",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T104",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T105",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T106",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T107",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T108",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T109",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T110",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T111",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T112",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T113",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T114",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T115",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T116",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T117",
+      "status": "compile_fail",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T21:02:29+08:00"
+    },
+    {
+      "slot_id": "C001_T118",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T119",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T120",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "所给目标实现未提供 Lambda 接口及普通节回调分派，无法验证依次写入 <b>、执行绑定片段、写入 </b> 的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T121",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标缺少 Lambda 节回调分派，无法保留三次片段执行及根据执行结果动态查找字符串的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T122",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标缺少 Lambda、InvertibleLambda 及正反向节回调分派，无法验证 execute、executeInverse 和普通 Lambda 在反向节中的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T123",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标未提供 Lambda 接口及普通节回调分派机制，无法验证两个回调分别使用独立上下文执行 Fragment 的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T124",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标虽有 Fragment.decomplie，但缺少 Lambda 回调分派机制，无法等价执行原有四组反编译测试，包括标签空白、自定义分隔符和节换行保留检查。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T125",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "目标提供 Fragment.execute 和 executeTemplate，但缺少 Lambda 回调入口，无法保留根据片段内容动态选择模板、非法内容失败及两次渲染断言的完整行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C001_T126",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C002_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C002_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C002_T003",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C002_T004",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C002_T005",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C002_T006",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    {
+      "slot_id": "C002_T007",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    {
+      "slot_id": "C002_T008",
+      "status": "need_context",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    }
+  ]
+}

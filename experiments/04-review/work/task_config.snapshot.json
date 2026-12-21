@@ -1,0 +1,44 @@
+{
+  "project_id": "03-jmustache",
+  "env_profile": "WORKSPACE\\java-cangjie-test-bridge\\repo\\configs\\env_profile.json",
+  "paths": {
+    "java_project": "WORKSPACE\\java-cangjie-test-bridge\\benchmarks\\03-jmustache\\java",
+    "cangjie_business": "WORKSPACE\\java-cangjie-test-bridge\\benchmarks\\03-jmustache\\cangjie",
+    "cangjie_extra_deps": [],
+    "java_extra_jars": [],
+    "run_dir": "WORKSPACE\\SA-optimization\\round2\\03-review"
+  },
+  "scope": {
+    "test_files": "auto",
+    "test_support_files": [],
+    "exclude": [
+      "target/**",
+      "build/**"
+    ],
+    "java_release": 17
+  },
+  "batching": {
+    "max_methods": 12,
+    "max_lines": 250
+  },
+  "codex": {
+    "mode": "cli",
+    "concurrency": 2,
+    "draft_model": "gpt-6.3-astra",
+    "fix_model": "gpt-6.3-astra",
+    "timeout_sec": 600,
+    "max_fix_rounds": 2,
+    "skeleton_model": "gpt-6.2-sol",
+    "translation_model": "gpt-6.2-sol",
+    "stage_timeouts": {
+      "05_skeleton": 1200,
+      "project_materials": 900
+    }
+  },
+  "policy": {
+    "coverage_mode": "off",
+    "static_validation": "disabled",
+    "retranslate_weak_warnings": false,
+    "context_static_only": true
+  }
+}

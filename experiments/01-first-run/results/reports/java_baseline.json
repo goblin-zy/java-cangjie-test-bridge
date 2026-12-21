@@ -1,0 +1,641 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "counts": {
+    "passed": 126,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": {
+    "com.samskivert.mustache.MustacheTest#testNonStandardDefaultDelims": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testOptionalSupportingCollector": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testTrimBlank": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testDelimiterChange": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPrimitiveArrayIndexOutOfBoundsVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testFirstLast": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCompoundVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testSectionWithFalseyEmptyString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingValueWithDefaultSubstitution2": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNullSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testLambda1": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingValueWithDefaultNonEmptyString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingValueWithDefault": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedPartialIndent": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingComponentInCompoundVariableWithDefault": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testEmptyListSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingStrictSectionNullValue": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testIteratorIndexOutOfBoundsSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testIteratorIndexSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingValue": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testUserDefinedEscaping": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCustomFormatter": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCharSequenceVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testShadowedContextWithNull": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testVisit": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCommentWithFunnyChars": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.ThreadSafetyTest#testTemplateLoading": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testSectionWithFalseyZero": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNotFirst": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingValueWithDefaultSubstitution": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testShadowedContext": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testOneShotSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testDefaultMethodVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testSectionWithNonFalseyZero": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testIndex": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialIndentWithBlock": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testBooleanPropertyVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedContexts": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testSkipVoidReturn": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testArraySection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedPartialBlankLines": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testInverseFirstLastCombo": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingValueWithNullDefault": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMapEntriesSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testArrayItemSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialPlusNestedContext": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testInvertibleLambda": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialIndentWithBlockAtStart": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testUnescapeHTML": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testLambdaWithContext": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testLast": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testStandardsModeWithNullValuesInInverseLoop": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testDanglingTag": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedNullThis": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNewlineNonSkipping": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPrimitiveArrayVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNoTrimNewlineFromNestedTagAt0": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCompilingDoesntChangeCompilersDelimiters": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testEmptyIteratorSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testListIndexSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPrimitiveArrayIndexVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCustomContext": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testComment": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMapEntriesPlusReflectSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNewlineSkippingCRLF": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPrimitiveBooleanPropertyVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMethodVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNoAccesCoercion": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPropertyVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedIndex": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedThis": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNullComponentInCompoundVariableWithDefault": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testSectionWithNonFalseyEmptyString": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testFirst": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCallSiteChange": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testTopLevelThis": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedPartialBlankLinesCRLF": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNewlineSkippingDelimsTag": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testStandardsModeWithDotValue": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialIndentInBlock": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testEmptyArraySection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNullValueGetsDefault": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testEscapeHTML": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingStrictSectionDefaultValue": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testSimpleVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingNonStrictSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialDelimiterMatch": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingComponentInCompoundVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testFalseSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testStandardsModeWithNoParentContextSearching": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testListSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingStrictSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testStandardsModeWithNullValuesInLoop": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testVisitNested": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testListItemSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testFieldVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testArrayIndexOutOfBoundsSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testLambdaDecompile": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialIndent": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testInvalidTripleMustache": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testStrayTagCharacters": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testFirstLastCombo": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testLineReporting": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testMissingValueWithDefaultSubstitution3": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.ThreadSafetyTest#testPartialThreadSafe": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNullValueGetsNullDefault": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNullComponentInCompoundVariable": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCallSiteReuse": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testInvalidUnescapeHTML": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testLambda2": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialIndentWithInlineBlock": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testArrayIndexSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testLambdaFragExecTemplate": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNotLast": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testContextPokingLambda": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialBlankLines": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialIndentWithVariableAtTheStart": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartial": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testPartialUseWhenUnconfigured": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNestedListSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testRecursivePartial": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testListIndexOutOfBoundsSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testNewlineSkipping": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testCompoundVariableAsPlain": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testIteratorSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    },
+    "com.samskivert.mustache.MustacheTest#testIteratorItemSection": {
+      "instances": 1,
+      "status": "passed",
+      "failures": []
+    }
+  }
+}

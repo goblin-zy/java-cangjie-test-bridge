@@ -5,7 +5,7 @@ const filters = [
   ["all","全部"], ["waiting","等待翻译"], ["translated","已翻译"], ["verified","验证通过"],
   ["fixed","已修复"], ["difference","目标库差异"], ["blocked","受阻"],
 ];
-const stageAliases = {"03b_on_demand_coverage":"03_context","08b_mutation":"08_runtime_validation"};
+const stageAliases = {"project_materials":"context","08_java_baseline":"08_runtime_validation","08b_mutation":"08_runtime_validation"};
 const number = new Intl.NumberFormat("zh-CN", {maximumFractionDigits:1});
 const bytes = size => size < 1024 ? size + " B" : number.format(size/1024) + " KiB";
 const leaf = path => String(path || "").split("/").at(-1);
@@ -16,7 +16,7 @@ const formatTime = seconds => {
 
 export function createWorkbench({view,state,api,esc,icon,badge,codeCard,diffCard,resultBadge,empty,notice,run,stopJob,connectJob}) {
   let data = null, selection = null, generation = 0, filter = "all", testClass = "", query = "", follow = true;
-  let stageKey = "00_preflight", batchSize = "12", currentText = "", expandedTerminal = true;
+  let stageKey = "01_test_scope", batchSize = "12", currentText = "", expandedTerminal = true;
   let refreshTimer, fileTimer, fetching = false, refreshAgain = false, active = false;
   const expanded = new Set();
   const $ = selector => view.querySelector(selector);
@@ -258,7 +258,7 @@ export function createWorkbench({view,state,api,esc,icon,badge,codeCard,diffCard
     generation++;
     active = true;
     if (key!==selection) {
-      selection=key; stageKey="00_preflight"; testClass=""; query=""; filter="all"; expanded.clear(); data=null;
+      selection=key; stageKey="01_test_scope"; testClass=""; query=""; filter="all"; expanded.clear(); data=null;
     }
     frame();
     await refreshSnapshot(true);

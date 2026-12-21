@@ -2,11 +2,11 @@
   "project_id": "08-base32",
   "env_profile": "./env_profile.json",
   "paths": {
-    "java_project": "../../benchmarks/projects/08-base32/input/java",
-    "cangjie_business": "../../benchmarks/projects/08-base32/input/cangjie",
+    "java_project": "../../benchmarks/08-base32/java",
+    "cangjie_business": "../../benchmarks/08-base32/cangjie",
     "cangjie_extra_deps": [],
     "java_extra_jars": [],
-    "run_dir": "../../runs/08-base32/run-01"
+    "run_dir": "../../runs/08-base32/run-optimized"
   },
   "scope": {
     "test_files": "auto",
@@ -25,15 +25,21 @@
   "codex": {
     "mode": "cli",
     "concurrency": 2,
-    "draft_model": null,
-    "fix_model": null,
-    "timeout_sec": 300,
-    "max_fix_rounds": 2
+    "draft_model": "gpt-6.3-astra",
+    "fix_model": "gpt-6.3-astra",
+    "timeout_sec": 600,
+    "max_fix_rounds": 2,
+    "skeleton_model": "gpt-6.2-sol",
+    "translation_model": "gpt-6.2-sol",
+    "stage_timeouts": {
+      "05_skeleton": 1200,
+      "project_materials": 900
+    }
   },
   "policy": {
-    "preflight_filter": true,
-    "coverage_mode": "on_demand",
-    "static_validation": "on_warning",
-    "retranslate_weak_warnings": false
+    "coverage_mode": "off",
+    "static_validation": "disabled",
+    "retranslate_weak_warnings": false,
+    "context_static_only": true
   }
 }

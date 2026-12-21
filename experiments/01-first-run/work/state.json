@@ -1,0 +1,1723 @@
+{
+  "schema_version": "1.0",
+  "project_id": "03-jmustache",
+  "created_at": "2026-12-20T18:04:30+08:00",
+  "updated_at": "2026-12-20T21:02:29+08:00",
+  "stages": {
+    "01_test_scope": {
+      "status": "done",
+      "updated_at": "2026-12-20T19:00:47+08:00",
+      "artifacts": [
+        "work/01-test-scope/selected_tests.json",
+        "work/translation_config.json"
+      ],
+      "selected_tests": 2,
+      "support_files": 4
+    },
+    "prepare": {
+      "status": "done",
+      "updated_at": "2026-12-20T19:19:50+08:00"
+    },
+    "02_java_skeleton": {
+      "status": "done",
+      "updated_at": "2026-12-20T19:00:51+08:00",
+      "members": 175
+    },
+    "03_context": {
+      "status": "done",
+      "updated_at": "2026-12-20T19:04:36+08:00",
+      "coverage": {
+        "requested": 126,
+        "collected": 126
+      }
+    },
+    "project_materials": {
+      "status": "done",
+      "updated_at": "2026-12-20T19:19:50+08:00",
+      "pending": 0,
+      "reviewed_files": 21
+    },
+    "05_cangjie_skeleton": {
+      "status": "done",
+      "updated_at": "2026-12-20T19:32:04+08:00",
+      "packets": 7
+    },
+    "05_skeleton": {
+      "status": "done",
+      "updated_at": "2026-12-20T19:34:04+08:00",
+      "pending": 0,
+      "completed": 7
+    },
+    "06_batch_translation": {
+      "status": "failed",
+      "updated_at": "2026-12-20T19:46:53+08:00",
+      "reason": "translate_fragments 执行失败，07_batch_B05e6ce04a836 停止调度，模型额度不足"
+    },
+    "07_batch_Bc991a091a072": {
+      "status": "waiting",
+      "updated_at": "2026-12-20T19:35:22+08:00",
+      "pending": 2
+    },
+    "translate": {
+      "status": "failed",
+      "updated_at": "2026-12-20T19:46:53+08:00",
+      "reason": "translate_fragments 执行失败，07_batch_B05e6ce04a836 停止调度，模型额度不足"
+    },
+    "07_fragment_translation": {
+      "status": "done",
+      "updated_at": "2026-12-20T21:02:11+08:00",
+      "generated_files": [
+        "MustacheTest_test.cj",
+        "ThreadSafetyTest_test.cj"
+      ],
+      "results_tests_dir": "WORKSPACE\\java-cangjie-test-bridge\\runs\\03-jmustache\\run-01\\results\\tests",
+      "mapped_slot_lines": 38,
+      "isolated_slots": [
+        {
+          "slot_id": "C001_T003",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T004",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T005",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T006",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T007",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T008",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T009",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T010",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T011",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T012",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T013",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T015",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T016",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T017",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T018",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T019",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T020",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T021",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T022",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T023",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T024",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T025",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T026",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T027",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T042",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T043",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T044",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T045",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T046",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T047",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T048",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T049",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T050",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T051",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T052",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T053",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T054",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T055",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T056",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T057",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T058",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T059",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T060",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T061",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T062",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T063",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T064",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T065",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T066",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T067",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T068",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T069",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T070",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T071",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T072",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T073",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T074",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T084",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T087",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T088",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T090",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T091",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T092",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T093",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T094",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T095",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T096",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T097",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T098",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T099",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T100",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T101",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T102",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T103",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T104",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T105",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T106",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T107",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T108",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T109",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T110",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T111",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T112",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T113",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T114",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T115",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T116",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T118",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T119",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T120",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T121",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T122",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T123",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T124",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T125",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C002_T008",
+          "file": "ThreadSafetyTest_test.cj"
+        }
+      ]
+    },
+    "verification": {
+      "status": "failed",
+      "updated_at": "2026-12-20T21:02:29+08:00",
+      "rounds": 0,
+      "static": "unavailable",
+      "runtime": "failed",
+      "issues": [
+        "运行验证未通过 compile_failed",
+        "装配隔离槽位 [{'slot_id': 'C001_T003', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T004', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T005', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T006', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T007', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T008', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T009', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T010', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T011', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T012', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T013', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T015', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T016', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T017', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T018', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T019', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T020', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T021', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T022', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T023', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T024', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T025', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T026', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T027', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T042', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T043', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T044', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T045', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T046', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T047', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T048', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T049', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T050', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T051', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T052', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T053', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T054', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T055', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T056', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T057', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T058', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T059', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T060', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T061', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T062', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T063', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T064', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T065', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T066', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T067', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T068', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T069', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T070', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T071', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T072', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T073', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T074', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T084', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T087', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T088', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T090', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T091', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T092', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T093', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T094', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T095', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T096', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T097', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T098', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T099', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T100', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T101', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T102', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T103', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T104', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T105', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T106', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T107', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T108', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T109', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T110', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T111', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T112', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T113', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T114', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T115', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T116', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T118', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T119', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T120', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T121', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T122', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T123', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T124', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T125', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C002_T008', 'file': 'ThreadSafetyTest_test.cj'}]",
+        "未解决槽位 ['C001_T016', 'C001_T018', 'C001_T019', 'C001_T020', 'C001_T021', 'C001_T022', 'C001_T023', 'C001_T024', 'C001_T084', 'C001_T099', 'C001_T100', 'C001_T101', 'C001_T102', 'C001_T103', 'C001_T104', 'C001_T105', 'C001_T106', 'C001_T107', 'C001_T108', 'C001_T109', 'C001_T110', 'C001_T111', 'C001_T112', 'C001_T113', 'C001_T114', 'C001_T115', 'C001_T116', 'C001_T118', 'C001_T119', 'C001_T120', 'C001_T121', 'C001_T122', 'C001_T123', 'C001_T124', 'C001_T125']",
+        "本轮未启用静态验证"
+      ]
+    }
+  },
+  "slots": {
+    "C001_T001": {
+      "status": "translated",
+      "batch_id": "Bc991a091a072",
+      "weak_assertion_flag": false,
+      "packet_sha256": "8d2b6d5ecbc1e2481a157f1e313a4551390138cb134d78e62e98e59011f23892",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C001_T002": {
+      "status": "translated",
+      "batch_id": "Bc991a091a072",
+      "weak_assertion_flag": false,
+      "packet_sha256": "8d2b6d5ecbc1e2481a157f1e313a4551390138cb134d78e62e98e59011f23892",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C002_T001": {
+      "status": "translated",
+      "batch_id": "B4b26b3ac7b58",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ffac579338b14eb711b640ea5d92e7de590dd08ed3abac3f45725ac53f0cddbe",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C002_T002": {
+      "status": "translated",
+      "batch_id": "B4b26b3ac7b58",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ffac579338b14eb711b640ea5d92e7de590dd08ed3abac3f45725ac53f0cddbe",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C002_T003": {
+      "status": "translated",
+      "batch_id": "B4b26b3ac7b58",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ffac579338b14eb711b640ea5d92e7de590dd08ed3abac3f45725ac53f0cddbe",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C002_T004": {
+      "status": "translated",
+      "batch_id": "B4b26b3ac7b58",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ffac579338b14eb711b640ea5d92e7de590dd08ed3abac3f45725ac53f0cddbe",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C002_T005": {
+      "status": "translated",
+      "batch_id": "B4b26b3ac7b58",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ffac579338b14eb711b640ea5d92e7de590dd08ed3abac3f45725ac53f0cddbe",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C002_T007": {
+      "status": "translated",
+      "batch_id": "B4b26b3ac7b58",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ffac579338b14eb711b640ea5d92e7de590dd08ed3abac3f45725ac53f0cddbe",
+      "updated_at": "2026-12-20T19:37:02+08:00"
+    },
+    "C001_T003": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.MapVariableFetcher#get(DataModel,String)",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T004": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Collector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T005": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Collector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T006": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.CustomContext",
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Compiler#withCollector(Collector)",
+        "cjmustache.Collector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T007": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Formatter#format(DataModel)",
+        "cjmustache.VariableSegment#execute(Template,Context,OutputStream)",
+        "stdx.serialization.serialization.DataModel",
+        "stdx.serialization.serialization.DataModelMap"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T008": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Collector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T009": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Collector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T010": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Collector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T011": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Collector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T012": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Template#getValueIn(DataModel,String,Int64)",
+        "cjmustache.Key#equals(Key)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T013": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Template#getValueIn(DataModel,String,Int64)",
+        "cjmustache.Key#equals(Key)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T014": {
+      "status": "translated",
+      "batch_id": "B7d133ec14e13",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e55060f5fb3e859c7cc2d848436e11a478575f4c5b67a5a0ede91e9a41fef69b",
+      "updated_at": "2026-12-20T19:44:31+08:00"
+    },
+    "C001_T015": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelMap",
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.Compiler#isFalsey(DataModel)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T016": {
+      "status": "unsupported",
+      "note": "目标节执行路径直接处理 DataModelSeq，未提供 Java Collector.toIterator 对应的自定义迭代分派。预先将 Optional 转为序列会绕过被测收集器行为。",
+      "updated_at": "2026-12-20T19:44:33+08:00"
+    },
+    "C001_T017": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.BasicCollector#createFetcher(DataModel,String)",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T018": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:34+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T019": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:34+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T020": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:34+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T021": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:34+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T022": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelMap",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:34+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T023": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelMap",
+        "stdx.serialization.serialization.DataModelString",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:34+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T024": {
+      "status": "unsupported",
+      "note": "目标未提供 Lambda 节回调分派，无法在回调中通过 Fragment.context() 区分 Foo、Bar 和其他对象并动态执行对应模板。预计算输出无法保留该测试行为。",
+      "updated_at": "2026-12-20T19:44:33+08:00"
+    },
+    "C001_T025": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModel",
+        "stdx.serialization.serialization.DataModelStruct",
+        "cjmustache.DefaultFormatter#format(DataModel)",
+        "cjmustache.Formatter"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T026": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.MapVariableFetcher#get(DataModel,String)",
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "stdx.serialization.serialization.DataModelMap"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T027": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.DefaultCollector#field:_allowAccessCoercion",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T028": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    "C001_T029": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    "C001_T030": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:34+08:00"
+    },
+    "C001_T031": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    "C001_T032": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    "C001_T033": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    "C001_T034": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    "C001_T035": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    "C001_T036": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    "C001_T037": {
+      "status": "translated",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.DefaultCollector#createFetcher(DataModel,String)",
+        "cjmustache.BasicCollector#createFetcher(DataModel,String)",
+        "cjmustache.Formatter#format(DataModel)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00",
+      "batch_id": "Bbd55a141e3b3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e1bff76a6a43378b0791cdd61992a0afb0746805119c086401a8f884f8393a61"
+    },
+    "C001_T038": {
+      "status": "translated",
+      "batch_id": "B508076d98961",
+      "weak_assertion_flag": false,
+      "packet_sha256": "2d7cdea606e6d41b5e2c7bb708564bbefbf82acc45f500449f3f8fe6d190f5e9",
+      "updated_at": "2026-12-20T19:44:35+08:00"
+    },
+    "C001_T039": {
+      "status": "translated",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Compiler#compile(String)",
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00",
+      "batch_id": "Bbd55a141e3b3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e1bff76a6a43378b0791cdd61992a0afb0746805119c086401a8f884f8393a61"
+    },
+    "C001_T040": {
+      "status": "translated",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Compiler#compile(String)",
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00",
+      "batch_id": "Bbd55a141e3b3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e1bff76a6a43378b0791cdd61992a0afb0746805119c086401a8f884f8393a61"
+    },
+    "C001_T041": {
+      "status": "translated",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Compiler#compile(String)",
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00",
+      "batch_id": "Bbd55a141e3b3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e1bff76a6a43378b0791cdd61992a0afb0746805119c086401a8f884f8393a61"
+    },
+    "C001_T042": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelSeq",
+        "cjmustache.IterVariableFetcher#get(DataModel,String)",
+        "cjmustache.BasicCollector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T043": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelSeq",
+        "cjmustache.IterVariableFetcher#get(DataModel,String)",
+        "cjmustache.BasicCollector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T044": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelSeq",
+        "cjmustache.IterVariableFetcher#get(DataModel,String)",
+        "cjmustache.BasicCollector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T045": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelSeq",
+        "cjmustache.IterVariableFetcher#get(DataModel,String)",
+        "cjmustache.BasicCollector#createFetcher(DataModel,String)"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T046": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T047": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T048": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T049": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelBool"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T050": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T051": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T052": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelMap"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T053": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelMap"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T054": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelMap"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T055": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelMap"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T056": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T057": {
+      "status": "need_context",
+      "context_rounds": 2,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:46:53+08:00"
+    },
+    "C001_T058": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T059": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T060": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.DefenseTemplateLoader#getTemplate(String)",
+        "cjmustache.Compiler#loadTemplate(String)",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T061": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString",
+        "cjmustache.TemplateLoader",
+        "cjmustache.MustacheTest#partials"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T062": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString",
+        "cjmustache.TemplateLoader",
+        "cjmustache.MustacheTest#partials"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T063": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T064": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T065": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T066": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T067": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T068": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelBool",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T069": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelBool"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T070": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelBool",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T071": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelBool"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T072": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T073": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelNull",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:36+08:00"
+    },
+    "C001_T074": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T075": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T076": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T077": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T078": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T079": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T080": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T081": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T082": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T083": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T084": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelNull",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.Option#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T085": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T086": {
+      "status": "translated",
+      "batch_id": "B84f6530aa5ea",
+      "weak_assertion_flag": false,
+      "packet_sha256": "fb30e1ff2bd900b24ae80c40fba0fba761dc7faa440522fb76a0e043f74ac25e",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T087": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T088": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelBool"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T089": {
+      "status": "translated",
+      "batch_id": "Bec3328efc888",
+      "weak_assertion_flag": false,
+      "packet_sha256": "c3168b5d3d28d522d0f6591d696c52c9c08eee96e93d65c105a77b66ff5a5155",
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T090": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "com.samskivert.mustache.SharedTests.GetKeysVisitor",
+        "cjmustache.Visitor",
+        "cjmustache.GetKeysVisitor"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T091": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "com.samskivert.mustache.SharedTests.GetKeysVisitor",
+        "cjmustache.Visitor",
+        "cjmustache.GetKeysVisitor"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T092": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelBool"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T093": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T094": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T095": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T096": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T097": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T098": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template#execute(DataModel)",
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:37+08:00"
+    },
+    "C001_T099": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T100": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T101": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T102": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T103": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelSeq",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T104": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "cjmustache.MustacheException#message"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T105": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T106": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T107": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T108": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T109": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T110": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.Serializable#serialize()"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T111": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T112": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T113": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T114": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T115": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T116": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T117": {
+      "status": "compile_fail",
+      "batch_id": "Bea74978b8941",
+      "weak_assertion_flag": false,
+      "packet_sha256": "779d6508ca6805f5f69b0550fa42a931165f3d3c0e8dca79538e706b43aac04a",
+      "updated_at": "2026-12-20T21:02:29+08:00"
+    },
+    "C001_T118": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString",
+        "stdx.serialization.serialization.DataModelNull"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T119": {
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "stdx.serialization.serialization.DataModelStruct",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00",
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T120": {
+      "status": "unsupported",
+      "note": "所给目标实现未提供 Lambda 接口及普通节回调分派，无法验证依次写入 <b>、执行绑定片段、写入 </b> 的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C001_T121": {
+      "status": "unsupported",
+      "note": "目标缺少 Lambda 节回调分派，无法保留三次片段执行及根据执行结果动态查找字符串的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C001_T122": {
+      "status": "unsupported",
+      "note": "目标缺少 Lambda、InvertibleLambda 及正反向节回调分派，无法验证 execute、executeInverse 和普通 Lambda 在反向节中的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C001_T123": {
+      "status": "unsupported",
+      "note": "目标未提供 Lambda 接口及普通节回调分派机制，无法验证两个回调分别使用独立上下文执行 Fragment 的行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C001_T124": {
+      "status": "unsupported",
+      "note": "目标虽有 Fragment.decomplie，但缺少 Lambda 回调分派机制，无法等价执行原有四组反编译测试，包括标签空白、自定义分隔符和节换行保留检查。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C001_T125": {
+      "status": "unsupported",
+      "note": "目标提供 Fragment.execute 和 executeTemplate，但缺少 Lambda 回调入口，无法保留根据片段内容动态选择模板、非法内容失败及两次渲染断言的完整行为。",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C001_T126": {
+      "status": "translated",
+      "batch_id": "B064cab37bd7a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "637bb6095ea4ea7e9272e100e0149c93f806b168bc4e4d51a2c4b2fa241afd05",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C002_T006": {
+      "status": "translated",
+      "batch_id": "B4176829960ca",
+      "weak_assertion_flag": false,
+      "packet_sha256": "cb5868654d092e996cae72bfa26ec9636821a9ae2beb0ea02607fb769556c254",
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    },
+    "C002_T008": {
+      "status": "need_context",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader",
+        "cjmustache.DefenseTemplateLoader",
+        "cjmustache.Compiler#withLoader(TemplateLoader)"
+      ],
+      "updated_at": "2026-12-20T19:44:39+08:00"
+    }
+  }
+}

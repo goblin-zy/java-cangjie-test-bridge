@@ -9,10 +9,11 @@ from artifacts import bounded, excerpt, read_text, strip_ansi
 
 
 STAGE_FILES = {
-    "00_preflight": ("work/00-preflight", "work/translation_config.json"),
+    "01_test_scope": ("work/01-test-scope", "work/translation_config.json"),
     "02_java_skeleton": ("work/02-java-skeleton", "logs/java_skeleton.log", "logs/02-java-skeleton.log"),
     "03_context": ("work/03-context", "logs/context*.log"),
-    "01_java_baseline": ("work/01-java-baseline", "results/reports/java_baseline.json", "logs/java_*.log"),
+    "08_java_baseline": ("work/08-runtime-build/java", "results/reports/java_baseline.json", "logs/java_*.log"),
+    "context": ("materials", "work/material_agents", "work/handoff_prompts/context*", "work/handoff_prompts/project_materials*"),
     "05_cangjie_skeleton": ("work/05-cangjie-skeleton", "work/handoff_prompts/05*", "logs/check_skeleton.log",
                             "logs/codex/*_skeleton_response.codex.log"),
     "05_batch_packing": ("work/07-fragment-translation/batches", "work/07-fragment-translation/batch_manifest.json",
@@ -31,7 +32,6 @@ STAGE_FILES = {
     "09_feedback": ("work/08-runtime-build/fix_packets", "work/08-runtime-build/*verification_history.json",
                     "work/handoff_prompts/09*", "logs/codex/R*.codex.log", "logs/verification"),
 }
-STAGE_FILES["03b_on_demand_coverage"] = STAGE_FILES["03_context"]
 STAGE_FILES["08b_mutation"] = ("results/reports/mutation_report.json", "work/08-runtime-build/mutants", "logs/mutants")
 
 

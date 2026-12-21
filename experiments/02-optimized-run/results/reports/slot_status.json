@@ -1,0 +1,1085 @@
+{
+  "project_id": "03-jmustache",
+  "updated_at": "2026-12-21T02:52:21+08:00",
+  "total_slots": 134,
+  "status_counts": {
+    "translated": 8,
+    "pass_verified": 97,
+    "unsupported": 9,
+    "deferred": 20
+  },
+  "slots": [
+    {
+      "slot_id": "C001_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C001_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C001_T003",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T004",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试验证默认收集器按模板变量名查找并调用对象的 foo() 方法。已给出的默认收集器只处理 DataModel 的结构或索引查找，缺少对象方法发现与调用机制。",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T005",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试验证默认收集器将变量 foo 解析为 JavaBean getter getFoo()。已给出的收集器没有 getter 命名解析或动态调用机制。",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T006",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T007",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T008",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试要求模板查找并调用两个接口的默认 getter，以及调用覆盖后的 getter。目标默认收集器没有接口方法发现和动态分派入口。",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T009",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试验证变量 foo 能调用返回装箱 Boolean 的 isFoo()。目标默认收集器没有布尔 getter 解析和动态调用机制。",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T010",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试验证变量 foo 能调用返回原始 boolean 的 isFoo() 并渲染 false。目标默认收集器没有布尔 getter 解析和动态调用机制。",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T011",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试验证默认收集器按返回类型跳过 void foo()，随后选择 getFoo()。目标收集器没有方法候选发现、返回类型检查或 getter 回退机制。",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T012",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T013",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "原测试在同一模板上先通过对象 getter 取值，再切换到另一种对象的字段取值。两种输入映射为 DataModelStruct 后会共用 MAP_FETCHER，无法覆盖原测试要求的取值器切换。",
+      "updated_at": "2026-12-21T02:23:53+08:00"
+    },
+    {
+      "slot_id": "C001_T014",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T015",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T016",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:23:55+08:00"
+    },
+    {
+      "slot_id": "C001_T017",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T018",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T019",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T020",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T021",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T022",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T023",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T024",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:23:56+08:00"
+    },
+    {
+      "slot_id": "C001_T025",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:23:57+08:00"
+    },
+    {
+      "slot_id": "C001_T026",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "该测试要求模板访问映射的 entrySet，再反射读取条目的 key 和 value。目标采集器只提供结构字段及索引访问，缺少映射条目视图和条目反射访问。",
+      "updated_at": "2026-12-21T02:23:56+08:00"
+    },
+    {
+      "slot_id": "C001_T027",
+      "status": "unsupported",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "该测试要求用同一个上下文验证方法调用、嵌套字段访问，以及关闭访问强制后私有字段变为缺失。目标采集器通过 DataModel 字段取值，所给实现中的访问强制标志不参与取值，也没有对应的成员可见性机制。",
+      "updated_at": "2026-12-21T02:23:56+08:00"
+    },
+    {
+      "slot_id": "C001_T028",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T029",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T030",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T031",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T032",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T033",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T034",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T035",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T036",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T037",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认结构取值器是否支持从原始映射动态获取 entrySet，以及如何表示条目。手动添加 entrySet 字段会绕过被测行为。",
+      "updated_at": "2026-12-21T02:38:35+08:00"
+    },
+    {
+      "slot_id": "C001_T038",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T039",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T040",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T041",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T042",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要节渲染实现和迭代器取值器定义，以确认如何传入可消费的迭代器上下文。DataModelSeq 会测试序列遍历。",
+      "updated_at": "2026-12-21T02:38:35+08:00"
+    },
+    {
+      "slot_id": "C001_T043",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认迭代器输入所用的数据模型，以及索引 0 如何经迭代器解析为节上下文。",
+      "updated_at": "2026-12-21T02:38:35+08:00"
+    },
+    {
+      "slot_id": "C001_T044",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认迭代器输入所用的数据模型，以及迭代器耗尽时取值器如何向节渲染报告索引缺失。",
+      "updated_at": "2026-12-21T02:38:35+08:00"
+    },
+    {
+      "slot_id": "C001_T045",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要确认迭代器输入所用的数据模型，以保留先取迭代器索引 0、再解析 bar 的取值路径。",
+      "updated_at": "2026-12-21T02:38:35+08:00"
+    },
+    {
+      "slot_id": "C001_T046",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T047",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T048",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "需要节渲染实现和迭代器取值器定义，以确认如何传入空迭代器并覆盖节的迭代器耗尽分支。",
+      "updated_at": "2026-12-21T02:38:35+08:00"
+    },
+    {
+      "slot_id": "C001_T049",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T050",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T051",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T052",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T053",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T054",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T055",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T056",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T057",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T058",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T059",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T060",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "执行路径会将默认加载器抛出的 UnsupportedException 包装为 MustacheException。需要确认 cause 的可见性和读取方式，才能断言原始异常类型并保留显式失败分支。",
+      "updated_at": "2026-12-21T02:38:35+08:00"
+    },
+    {
+      "slot_id": "C001_T061",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T062",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T063",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T064",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T065",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T066",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T067",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T068",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T069",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T070",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T071",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T072",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T073",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "新增可用的单方法测试辅助类",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T074",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T075",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T076",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T077",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T078",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T079",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T080",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T081",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T082",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T083",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T084",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T085",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T086",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T087",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T088",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T089",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:30:48+08:00"
+    },
+    {
+      "slot_id": "C001_T090",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:38:36+08:00"
+    },
+    {
+      "slot_id": "C001_T091",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:38:36+08:00"
+    },
+    {
+      "slot_id": "C001_T092",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T093",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T094",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T095",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T096",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T097",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T098",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T099",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T100",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T101",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T102",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:20+08:00"
+    },
+    {
+      "slot_id": "C001_T103",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T104",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 1,
+      "note": "仓颉异常通过 message 属性获取异常信息，将 Java 风格的 e.getMessage() 改为 e.message，保留原测试的异常类型检查及行号断言。",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T105",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T106",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T107",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T108",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T109",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T110",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T111",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T112",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T113",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T114",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T115",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T116",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T117",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T118",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T119",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C001_T120",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:42:11+08:00"
+    },
+    {
+      "slot_id": "C001_T121",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:42:11+08:00"
+    },
+    {
+      "slot_id": "C001_T122",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:42:12+08:00"
+    },
+    {
+      "slot_id": "C001_T123",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:42:12+08:00"
+    },
+    {
+      "slot_id": "C001_T124",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:42:13+08:00"
+    },
+    {
+      "slot_id": "C001_T125",
+      "status": "deferred",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "补查未获得新证据，停止重复请求",
+      "updated_at": "2026-12-21T02:42:13+08:00"
+    },
+    {
+      "slot_id": "C001_T126",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C002_T001",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C002_T002",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C002_T003",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C002_T004",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C002_T005",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C002_T006",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    },
+    {
+      "slot_id": "C002_T007",
+      "status": "translated",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:10:23+08:00"
+    },
+    {
+      "slot_id": "C002_T008",
+      "status": "pass_verified",
+      "weak_assertion_flag": false,
+      "fix_rounds": 0,
+      "note": "",
+      "updated_at": "2026-12-21T02:52:21+08:00"
+    }
+  ]
+}

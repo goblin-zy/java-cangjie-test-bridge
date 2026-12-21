@@ -22,7 +22,7 @@ STATIC = (Path(__file__).resolve().parent / "static").resolve()
 ASSETS = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
           "/styles.css": ("styles.css", "text/css"), "/app.js": ("app.js", "application/javascript"),
           "/workbench.js": ("workbench.js", "application/javascript")}
-COMMANDS = frozenset({"run", "preflight", "prepare", "skeleton", "translate", "verify", "mutate"})
+COMMANDS = frozenset({"run", "discover", "prepare", "skeleton", "translate", "verify", "mutate"})
 PYTHON = ENV / "python" / "python.exe"
 ORCHESTRATOR = REPO / "orchestrator" / "orchestrator.py"
 WINDOWS_TARGET = "windows_x86_64_cjnative"
@@ -65,7 +65,7 @@ def prepare_job(runs, project, command, batch_max_methods):
         raise ValueError("SDK 路径超出工作区及只读环境")
     previous = project.read("work/task_config.snapshot.json", {})
     task["codex"] = {**task.get("codex", {}), **previous.get("codex", {})}
-    if command in {"run", "skeleton", "translate"}:
+    if command in {"run", "prepare", "skeleton", "translate"}:
         task["codex"]["mode"] = "cli"
     task["codex"]["reasoning_effort"] = "medium"
     task["batching"] = {**task.get("batching", {}), **previous.get("batching", {})}

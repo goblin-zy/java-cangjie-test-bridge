@@ -16,7 +16,7 @@ from artifacts import REPO, bounded, read_json, strip_ansi
 
 
 WATCH = (
-    "work/state.json", "work/02-java-skeleton/members.json",
+    "materials", "work/state.json", "work/02-java-skeleton/members.json",
     "work/05-cangjie-skeleton/member_mapping.json", "work/07-fragment-translation/results",
     "work/07-fragment-translation/batch_history.json", "work/07-fragment-translation/slot_lines.json",
     "results/tests", "results/reports/compile_report.json", "results/reports/comparison_report.json",

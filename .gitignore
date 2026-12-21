@@ -17,3 +17,9 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+
+!/env/manifest.json
+!/benchmarks/*/
+/repo/configs/local-*.json
+/env-windows-x64.zip*
+**/.build/

@@ -42,15 +42,15 @@ ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[()
 IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}")
 RUN_NAME = re.compile(r"run-(\d{2,8})")
 STEP_INFO = (
-    ("前置门控", "program", "00_preflight", "按目标公开签名筛选源端测试"),
+    ("测试发现", "program", "01_test_scope", "识别 Java 测试与辅助文件"),
     ("Java 骨架", "program", "02_java_skeleton", "提取 Java 成员、测试入口与源位置"),
     ("上下文索引", "program", "03_context", "索引源代码并按需收集覆盖"),
-    ("Java 基准", "program", "01_java_baseline", "编译源端项目并记录 JUnit 结果"),
+    ("材料整理", "agent", "context", "整理项目约定与影响翻译的测试上下文"),
     ("仓颉骨架", "agent", "05_cangjie_skeleton", "由独立 SubAgent 生成骨架并做结构校验"),
     ("Batch 装箱", "program", "05_batch_packing", "先装配基建，再按槽位数与代码行数切片"),
     ("片段翻译", "agent", "06_batch_translation", "无状态 SubAgent 按 Batch 返回槽位译文"),
     ("译文装配", "program", "07_fragment_translation", "清洗译文，生成测试与行号反查表"),
-    ("编译实跑", "program", "08_runtime_validation", "执行仓颉测试、逐例对账与变异检出"),
+    ("编译实跑", "program", "08_runtime_validation", "运行 Java 基准和仓颉测试并逐例对账"),
     ("单槽位反馈", "feedback", "09_feedback", "将编译与运行诊断定位到具体槽位"),
 )
 
@@ -197,7 +197,7 @@ class Project:
         java = self.report("java_baseline")
         cj = self.report("cangjie_run")
         compilation = self.report("compile_report")
-        selection = self.read("work/00-preflight/selected_tests.json", {}).get("counts", {})
+        selection = self.read("work/01-test-scope/selected_tests.json", {}).get("counts", {})
         mutation = self.report("mutation_report")
         distribution = dict.fromkeys(TIERS, 0)
         distribution.update(comparison.get("tier_counts", {}))
@@ -216,7 +216,7 @@ class Project:
             "java_passed": java.get("counts", {}).get("passed"), "java_counts": java.get("counts", {}),
             "cj_passed": sum(value == "passed" for value in cj.get("cases", {}).values()) if cj else None,
             "cj_total": cj.get("discovered_cases"), "compile_status": compilation.get("status"),
-            "test_classes": selection.get("selected_tests"), "filtered": selection.get("skipped_unsupported"),
+            "test_classes": selection.get("selected_tests"),
             "support_files": selection.get("support_files"), "mutation_score": mutation.get("mutation_score"),
             "mutation_killed": mutation.get("killed"), "mutation_valid": mutation.get("valid_mutants"),
         }
@@ -236,8 +236,8 @@ class Project:
 
     def overview(self):
         kpi = self.listing()
-        symbols = self.read("work/00-preflight/cangjie_symbols.json", {})
-        selection = self.read("work/00-preflight/selected_tests.json", {})
+        symbols = self.read("materials/target_signatures.json", {})
+        selection = self.read("work/01-test-scope/selected_tests.json", {})
         reports = {name: self.report(name) for name in (
             "comparison_report", "compile_report", "cangjie_run", "java_baseline", "slot_status", "mutation_report")}
         state = self.read("work/state.json", {})
@@ -276,8 +276,8 @@ class Project:
         grouped = {
             0: {"counts": selection.get("counts", {}), "symbols": len(symbols.get("types", [])) + len(symbols.get("callables", []))},
             1: members,
-            2: statuses.get("03b_on_demand_coverage", {}),
-            3: kpi["java_counts"],
+            2: statuses.get("03_context", {}).get("coverage", {}),
+            3: {"project_materials": statuses.get("project_materials", {}), "context": statuses.get("context", {})},
             4: {**statuses.get("05_cangjie_skeleton", {}), "parts": skeleton_parts},
             5: {"batches": len(batches), "slots": kpi["batch_slots"]},
             6: {"batches_with_response": sum(row["has_response"] for row in batches), "agent_calls": kpi["agent_calls"]},

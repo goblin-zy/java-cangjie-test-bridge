@@ -2,11 +2,11 @@
   "project_id": "02-aho-corasick",
   "env_profile": "./env_profile.json",
   "paths": {
-    "java_project": "../../benchmarks/projects/02-aho-corasick/input/java",
-    "cangjie_business": "../../benchmarks/projects/02-aho-corasick/input/cangjie",
+    "java_project": "../../benchmarks/02-aho-corasick/java",
+    "cangjie_business": "../../benchmarks/02-aho-corasick/cangjie",
     "cangjie_extra_deps": [],
     "java_extra_jars": [],
-    "run_dir": "../../runs/02-aho-corasick/run-01"
+    "run_dir": "../../runs/02-aho-corasick/run-optimized"
   },
   "scope": {
     "test_files": "auto",
@@ -24,15 +24,22 @@
   "codex": {
     "mode": "cli",
     "concurrency": 2,
-    "draft_model": null,
-    "fix_model": null,
-    "timeout_sec": 300,
-    "max_fix_rounds": 2
+    "draft_model": "gpt-6.3-astra",
+    "fix_model": "gpt-6.3-astra",
+    "timeout_sec": 600,
+    "stage_timeouts": {
+      "05_skeleton": 1200,
+      "project_materials": 900
+    },
+    "max_fix_rounds": 2,
+    "skeleton_model": "gpt-6.2-sol",
+    "translation_model": "gpt-6.2-sol"
   },
   "policy": {
-    "preflight_filter": true,
-    "coverage_mode": "on_demand",
-    "static_validation": "on_warning",
+    "coverage_mode": "off",
+    "coverage_workers": 4,
+    "context_static_only": true,
+    "static_validation": "disabled",
     "retranslate_weak_warnings": false
   }
 }

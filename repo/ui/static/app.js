@@ -184,7 +184,7 @@ function showOverview(data) {
     </section>
     <div class="kpi-grid">
       ${kpi("可迁移通过率","check",pct(p.pass_rate),p.has_comparison ? `${num(p.passing_methods)} / ${num(p.eligible)} 个方法 · 排除 ${num(d.BLOCKED_UNSUPPORTED)} 项受阻` : "等待运行对账","green")}
-      ${kpi("筛选与 Batch 装箱","layers",p.batch_count == null ? "—" : `${num(p.batch_count)} 包`,`准入 ${num(p.test_classes)} 类 · 过滤 ${num(p.filtered)} 类 · ${num(p.agent_calls)} 次调用`,"purple")}
+      ${kpi("测试与 Batch 装箱","layers",p.batch_count == null ? "—" : `${num(p.batch_count)} 包`,`测试 ${num(p.test_classes)} 类 · ${num(p.agent_calls)} 次调用`,"purple")}
       ${kpi("编译错误收敛","build",p.compile_final_errors == null ? "—" : p.compile_first_errors == null ? `${num(p.compile_final_errors)} 项` : `${num(p.compile_first_errors)} → ${num(p.compile_final_errors)}`,
             p.compile_first_errors == null ? "留档未包含首轮编译诊断" : `${num(p.feedback_fixed)} 个槽位经反馈修复`)}
       ${kpi("质量护栏 · 变异检出","shield",pct(p.mutation_score),`弱断言 ${num(d.PASS_WEAK_WARNING)} · 漏跑 ${num(d.COUNT_MISMATCH)} · 检出 ${num(p.mutation_killed)}/${num(p.mutation_valid)}`,"amber")}
@@ -223,10 +223,10 @@ function stepContents(data, step) {
   switch (step.step) {
     case 0: {
       const symbols = [...(data.symbols.types || []),...(data.symbols.callables || [])].filter(row => (row.modifiers || []).includes("public"));
-      return facts([["准入类",num(p.test_classes)],["过滤类",num(p.filtered)],["辅助文件",num(p.support_files)],["公开签名",symbols.length]])
-        + `<div class="split-list">${listBox("准入与辅助文件",[...(data.selection.selected_test_files || []),...(data.selection.test_support_files || [])])}
-          ${listBox("过滤文件",(data.selection.skipped_unsupported || []).map(x => x.file))}</div>`
-        + `<details class="fold"><summary>查看 C03 公开签名</summary>${listBox("真实目标签名",symbols.map(x => `${x.qualified_name} · ${x.signature}`))}</details>`;
+      return facts([["测试类",num(p.test_classes)],["辅助文件",num(p.support_files)],["公开签名",symbols.length]])
+        + `<div class="split-list">${listBox("测试文件",data.selection.selected_test_files || [])}
+          ${listBox("辅助文件",data.selection.test_support_files || [])}</div>`
+        + `<details class="fold"><summary>查看项目材料中的公开签名</summary>${listBox("真实目标签名",symbols.map(x => `${x.qualified_name} · ${x.signature}`))}</details>`;
     }
     case 1: return showFacts([["文件","files"],["类","classes"],["成员","members"]]);
     case 2: return showFacts([["覆盖请求","requested"],["覆盖采集","collected"]]);
@@ -249,7 +249,7 @@ function stepContents(data, step) {
 }
 function showPipeline(data) {
   const active = data.steps[state.step];
-  view.innerHTML = heading("流水线与降耗","从 Step 0 前置门控到 Step 9 单槽位反馈 · 点击步骤查看真实产物")
+  view.innerHTML = heading("流水线与降耗","从 Step 0 测试发现到 Step 9 单槽位反馈 · 点击步骤查看真实产物")
     + `<div class="step-legend">${badge("0-Token 程序执行","info",true)}${badge("无状态 Batch SubAgent","violet",true)}${badge("单槽位反馈","good",true)}</div>
       <div class="step-strip" aria-label="流程步骤">${data.steps.map(row => `<button class="step ${row.kind} ${row.step === state.step ? "selected" : ""}" type="button" data-step="${row.step}" aria-pressed="${row.step === state.step}">
         <span class="step-num">STEP ${row.step}</span><b>${esc(row.name)}</b><small>${row.status === "done" ? "已记录" : "暂无记录"}</small></button>`).join("")}</div>
@@ -411,7 +411,7 @@ function runnerStatus() {
 }
 function showRunner(data) {
   const commands = [
-    ["preflight","filter","现场跑 Preflight","签名提取和前置筛选","约 3 秒"],
+    ["discover","filter","发现测试","查找测试及依赖","约 3 秒"],
     ["verify","check","现场跑 Verify","编译已发布测试并实跑对账","约 3–5 秒"],
     ["mutate","shield","现场跑 Mutate","在隔离副本中执行轻量变异","约 15 秒"],
   ];

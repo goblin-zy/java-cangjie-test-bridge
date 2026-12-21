@@ -1,0 +1,23 @@
+{
+  "project_root": "WORKSPACE\\java-cangjie-test-bridge\\benchmarks\\03-jmustache\\java",
+  "output_dir": "WORKSPACE\\SA-optimization\\round2\\03-review\\work",
+  "test_files": [
+    "src/test/java/com/samskivert/mustache/MustacheTest.java",
+    "src/test/java/com/samskivert/mustache/ThreadSafetyTest.java"
+  ],
+  "test_support_files": [
+    "src/test/java/com/samskivert/mustache/SharedTests.java",
+    "src/test/java/com/samskivert/mustache/specs/Spec.java",
+    "src/test/java/com/samskivert/mustache/specs/SpecAwareTemplateLoader.java",
+    "src/test/java/com/samskivert/mustache/specs/SpecTest.java"
+  ],
+  "target_sources": [
+    "WORKSPACE\\java-cangjie-test-bridge\\benchmarks\\03-jmustache\\cangjie"
+  ],
+  "target_package": "cjmustache",
+  "exclude": [
+    "target/**",
+    "build/**"
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,255 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "failed_slots": [],
+  "diagnostics": [
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 560,
+      "column": 39,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 560,
+      "column": 98,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 560,
+      "column": 105,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 598,
+      "column": 39,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 598,
+      "column": 98,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 598,
+      "column": 105,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 635,
+      "column": 39,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 635,
+      "column": 98,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 635,
+      "column": 105,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 641,
+      "column": 39,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 641,
+      "column": 98,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 641,
+      "column": 105,
+      "severity": "warning",
+      "message": "unsecure character:\\u{240D}",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 28,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "ThreadSafetyTest_test.cj",
+      "line": 28,
+      "column": 24,
+      "severity": "warning",
+      "message": "unused variable:'templateB'",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 48,
+      "column": 10,
+      "severity": "warning",
+      "message": "unused variable:'ii'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 49,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_000_basic_collector.cj",
+      "line": 65,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'toString'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_000_basic_collector.cj",
+      "line": 87,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'toString'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 96,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'createFragment'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_000_basic_collector.cj",
+      "line": 114,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'toString'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 302,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'allowsWhitespace'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 402,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'hashCode'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 406,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'equals'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 480,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'withFormatter'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 501,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'withCollector'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 506,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 517,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'execute'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_006_template.cj",
+      "line": 560,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'decomplie'",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 654,
+      "column": 11,
+      "severity": "warning",
+      "message": "unused variable:'text'",
+      "slot_id": null
+    },
+    {
+      "file": "MustacheTest_test.cj",
+      "line": 682,
+      "column": 11,
+      "severity": "warning",
+      "message": "unused variable:'text'",
+      "slot_id": null
+    },
+    {
+      "file": "bus_004_mustache.cj",
+      "line": 1686,
+      "column": 5,
+      "severity": "warning",
+      "message": "unused function:'ToString'",
+      "slot_id": null
+    }
+  ]
+}

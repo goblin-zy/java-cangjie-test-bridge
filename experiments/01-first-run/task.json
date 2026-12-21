@@ -1,0 +1,44 @@
+{
+  "project_id": "03-jmustache",
+  "env_profile": "./env.json",
+  "paths": {
+    "java_project": "WORKSPACE\\java-cangjie-test-bridge\\benchmarks\\03-jmustache\\java",
+    "cangjie_business": "WORKSPACE\\java-cangjie-test-bridge\\runs\\03-jmustache\\run-01\\input\\cangjie",
+    "cangjie_extra_deps": [],
+    "java_extra_jars": [
+      "WORKSPACE\\java-cangjie-test-bridge\\runs\\03-jmustache\\run-01\\deps\\snakeyaml-2.7.jar"
+    ],
+    "run_dir": "WORKSPACE\\java-cangjie-test-bridge\\runs\\03-jmustache\\run-01"
+  },
+  "scope": {
+    "test_files": "auto",
+    "test_support_files": [],
+    "exclude": [
+      "target/**",
+      "build/**"
+    ],
+    "java_release": 17
+  },
+  "batching": {
+    "max_methods": 12,
+    "max_lines": 250
+  },
+  "codex": {
+    "mode": "cli",
+    "concurrency": 2,
+    "draft_model": null,
+    "fix_model": null,
+    "timeout_sec": 300,
+    "max_fix_rounds": 0,
+    "stage_timeouts": {
+      "project_materials": 600
+    }
+  },
+  "policy": {
+    "coverage_mode": "on_demand",
+    "static_validation": "disabled",
+    "retranslate_weak_warnings": false,
+    "context_static_only": true,
+    "coverage_workers": 4
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "round": 0,
+  "directory": "WORKSPACE\\java-cangjie-test-bridge\\runs\\03-jmustache\\run-01\\work\\08-runtime-build\\review-lutc9iu4\\round_0",
+  "outcome": {
+    "compile": {
+      "status": "compile_failed",
+      "exit_code": 1,
+      "failed_slots": [
+        "C001_T117"
+      ],
+      "diagnostics": [
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 49,
+          "column": 43,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 49,
+          "column": 102,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 49,
+          "column": 109,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 173,
+          "column": 38,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 173,
+          "column": 97,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 173,
+          "column": 104,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 196,
+          "column": 38,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 196,
+          "column": 97,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 196,
+          "column": 104,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 209,
+          "column": 38,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 209,
+          "column": 97,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 209,
+          "column": 104,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 222,
+          "column": 38,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 222,
+          "column": 97,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 222,
+          "column": 104,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 383,
+          "column": 42,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 383,
+          "column": 101,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 383,
+          "column": 108,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 402,
+          "column": 42,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 402,
+          "column": 101,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 402,
+          "column": 108,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 425,
+          "column": 42,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 425,
+          "column": 101,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 425,
+          "column": 108,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 487,
+          "column": 38,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 487,
+          "column": 97,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 487,
+          "column": 104,
+          "severity": "warning",
+          "message": "unsecure character:\\u{240D}",
+          "slot_id": null
+        },
+        {
+          "file": "MustacheTest_test.cj",
+          "line": 489,
+          "column": 9,
+          "severity": "error",
+          "message": "expected declaration, found keyword 'try'",
+          "slot_id": "C001_T117"
+        }
+      ]
+    },
+    "execution": null,
+    "comparison": null
+  },
+  "static": "unavailable",
+  "status": "failed",
+  "runtime": "failed",
+  "needs_fix": true,
+  "unresolved": [
+    "运行验证未通过 compile_failed",
+    "装配隔离槽位 [{'slot_id': 'C001_T003', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T004', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T005', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T006', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T007', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T008', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T009', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T010', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T011', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T012', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T013', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T015', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T016', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T017', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T018', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T019', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T020', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T021', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T022', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T023', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T024', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T025', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T026', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T027', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T042', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T043', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T044', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T045', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T046', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T047', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T048', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T049', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T050', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T051', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T052', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T053', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T054', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T055', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T056', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T057', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T058', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T059', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T060', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T061', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T062', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T063', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T064', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T065', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T066', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T067', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T068', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T069', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T070', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T071', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T072', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T073', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T074', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T084', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T087', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T088', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T090', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T091', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T092', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T093', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T094', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T095', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T096', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T097', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T098', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T099', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T100', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T101', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T102', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T103', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T104', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T105', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T106', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T107', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T108', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T109', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T110', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T111', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T112', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T113', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T114', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T115', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T116', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T118', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T119', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T120', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T121', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T122', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T123', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T124', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T125', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C002_T008', 'file': 'ThreadSafetyTest_test.cj'}]",
+    "未解决槽位 ['C001_T016', 'C001_T018', 'C001_T019', 'C001_T020', 'C001_T021', 'C001_T022', 'C001_T023', 'C001_T024', 'C001_T084', 'C001_T099', 'C001_T100', 'C001_T101', 'C001_T102', 'C001_T103', 'C001_T104', 'C001_T105', 'C001_T106', 'C001_T107', 'C001_T108', 'C001_T109', 'C001_T110', 'C001_T111', 'C001_T112', 'C001_T113', 'C001_T114', 'C001_T115', 'C001_T116', 'C001_T118', 'C001_T119', 'C001_T120', 'C001_T121', 'C001_T122', 'C001_T123', 'C001_T124', 'C001_T125']",
+    "本轮未启用静态验证"
+  ]
+}

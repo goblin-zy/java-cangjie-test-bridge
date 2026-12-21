@@ -1,0 +1,1434 @@
+{
+  "schema_version": "1.0",
+  "project_id": "03-jmustache",
+  "created_at": "2026-12-21T01:25:28+08:00",
+  "updated_at": "2026-12-21T02:52:21+08:00",
+  "stages": {
+    "01_test_scope": {
+      "status": "done",
+      "updated_at": "2026-12-21T01:25:28+08:00",
+      "artifacts": [
+        "work/01-test-scope/selected_tests.json",
+        "work/translation_config.json"
+      ],
+      "selected_tests": 2,
+      "support_files": 4
+    },
+    "prepare": {
+      "status": "done",
+      "updated_at": "2026-12-21T02:01:20+08:00"
+    },
+    "02_java_skeleton": {
+      "status": "done",
+      "updated_at": "2026-12-21T01:25:32+08:00",
+      "members": 175
+    },
+    "03_context": {
+      "status": "done",
+      "updated_at": "2026-12-21T01:26:36+08:00",
+      "coverage": {
+        "requested": 0,
+        "collected": 0,
+        "reason": "disabled"
+      }
+    },
+    "05_cangjie_skeleton": {
+      "status": "done",
+      "updated_at": "2026-12-21T02:07:35+08:00",
+      "packets": 7
+    },
+    "07_fragment_translation": {
+      "status": "done",
+      "updated_at": "2026-12-21T02:52:12+08:00",
+      "generated_files": [
+        "MustacheTest_test.cj",
+        "ThreadSafetyTest_test.cj"
+      ],
+      "results_tests_dir": "WORKSPACE\\java-cangjie-test-bridge\\runs\\03-jmustache\\run-optimized\\results\\tests",
+      "mapped_slot_lines": 105,
+      "isolated_slots": [
+        {
+          "slot_id": "C001_T004",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T005",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T006",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T008",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T009",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T010",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T011",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T013",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T016",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T024",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T025",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T026",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T027",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T037",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T042",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T043",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T044",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T045",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T048",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T060",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T089",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T090",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T091",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T120",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T121",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T122",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T123",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T124",
+          "file": "MustacheTest_test.cj"
+        },
+        {
+          "slot_id": "C001_T125",
+          "file": "MustacheTest_test.cj"
+        }
+      ]
+    },
+    "verification": {
+      "status": "failed",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "rounds": 1,
+      "static": "unavailable",
+      "runtime": "failed",
+      "issues": [
+        "运行验证未通过 {'COUNT_MISMATCH': 20, 'BLOCKED_UNSUPPORTED': 9}",
+        "装配隔离槽位 [{'slot_id': 'C001_T004', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T005', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T006', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T008', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T009', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T010', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T011', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T013', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T016', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T024', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T025', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T026', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T027', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T037', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T042', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T043', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T044', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T045', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T048', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T060', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T089', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T090', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T091', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T120', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T121', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T122', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T123', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T124', 'file': 'MustacheTest_test.cj'}, {'slot_id': 'C001_T125', 'file': 'MustacheTest_test.cj'}]",
+        "未解决槽位 ['C001_T004', 'C001_T005', 'C001_T006', 'C001_T008', 'C001_T009', 'C001_T010', 'C001_T011', 'C001_T013', 'C001_T016', 'C001_T024', 'C001_T025', 'C001_T026', 'C001_T027', 'C001_T037', 'C001_T042', 'C001_T043', 'C001_T044', 'C001_T045', 'C001_T048', 'C001_T060', 'C001_T089', 'C001_T090', 'C001_T091', 'C001_T120', 'C001_T121', 'C001_T122', 'C001_T123', 'C001_T124', 'C001_T125']",
+        "本轮未启用静态验证"
+      ]
+    }
+  },
+  "slots": {
+    "C001_T001": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "Bbaeecd64d20b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "bac15eea48b7f225083c335939f03a274d1c5111ebc54486fbcff86b582fbaa0"
+    },
+    "C001_T002": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "Bbaeecd64d20b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "bac15eea48b7f225083c335939f03a274d1c5111ebc54486fbcff86b582fbaa0"
+    },
+    "C001_T003": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B2c4cb8316b08",
+      "weak_assertion_flag": false,
+      "packet_sha256": "14b67aefa427205854ad41dee83bd581518394ab2d23e18de139ac4f5699aa47"
+    },
+    "C001_T004": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Collector",
+        "cjmustache.VariableFetcher#get(DataModel,String)"
+      ],
+      "note": "原测试验证默认收集器按模板变量名查找并调用对象的 foo() 方法。已给出的默认收集器只处理 DataModel 的结构或索引查找，缺少对象方法发现与调用机制。"
+    },
+    "C001_T005": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Collector",
+        "cjmustache.VariableFetcher#get(DataModel,String)"
+      ],
+      "note": "原测试验证默认收集器将变量 foo 解析为 JavaBean getter getFoo()。已给出的收集器没有 getter 命名解析或动态调用机制。"
+    },
+    "C001_T006": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.CustomContext",
+        "cjmustache.Template#getValue（变量查找实现及传递给上下文的按名称回调入口，如有）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T007": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.StringBuilder",
+        "cjmustache.Formatter",
+        "cjmustache.VariableSegment#execute(Template,Context,OutputStream)",
+        "stdx.serialization.serialization.DataModelString"
+      ],
+      "batch_id": "Bf047030cf0ab",
+      "weak_assertion_flag": false,
+      "packet_sha256": "a33a7a5327bbf2fa878e1fcef4af8de51e4d6fded4fd1a24bdd91484db52b526"
+    },
+    "C001_T008": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Collector",
+        "cjmustache.VariableFetcher#get(DataModel,String)",
+        "cjmustache.HasDefault",
+        "cjmustache.Interloper"
+      ],
+      "note": "原测试要求模板查找并调用两个接口的默认 getter，以及调用覆盖后的 getter。目标默认收集器没有接口方法发现和动态分派入口。"
+    },
+    "C001_T009": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Collector",
+        "cjmustache.VariableFetcher#get(DataModel,String)"
+      ],
+      "note": "原测试验证变量 foo 能调用返回装箱 Boolean 的 isFoo()。目标默认收集器没有布尔 getter 解析和动态调用机制。"
+    },
+    "C001_T010": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Collector",
+        "cjmustache.VariableFetcher#get(DataModel,String)"
+      ],
+      "note": "原测试验证变量 foo 能调用返回原始 boolean 的 isFoo() 并渲染 false。目标默认收集器没有布尔 getter 解析和动态调用机制。"
+    },
+    "C001_T011": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Collector",
+        "cjmustache.VariableFetcher#get(DataModel,String)"
+      ],
+      "note": "原测试验证默认收集器按返回类型跳过 void foo()，随后选择 getFoo()。目标收集器没有方法候选发现、返回类型检查或 getter 回退机制。"
+    },
+    "C001_T012": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template",
+        "cjmustache.Collector",
+        "cjmustache.Key",
+        "cjmustache.VariableFetcher#get(DataModel,String)"
+      ],
+      "batch_id": "Bf047030cf0ab",
+      "weak_assertion_flag": false,
+      "packet_sha256": "a33a7a5327bbf2fa878e1fcef4af8de51e4d6fded4fd1a24bdd91484db52b526"
+    },
+    "C001_T013": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:53+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.Template",
+        "cjmustache.Collector",
+        "cjmustache.Key",
+        "cjmustache.VariableFetcher#get(DataModel,String)"
+      ],
+      "note": "原测试在同一模板上先通过对象 getter 取值，再切换到另一种对象的字段取值。两种输入映射为 DataModelStruct 后会共用 MAP_FETCHER，无法覆盖原测试要求的取值器切换。"
+    },
+    "C001_T014": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B2c4cb8316b08",
+      "weak_assertion_flag": false,
+      "packet_sha256": "14b67aefa427205854ad41dee83bd581518394ab2d23e18de139ac4f5699aa47"
+    },
+    "C001_T015": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T016": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:55+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Collector#toIterator(DataModel)",
+        "cjmustache.BasicCollector#toIterator(DataModel)",
+        "cjmustache.DefaultCollector#toIterator(DataModel)",
+        "cjmustache.DefaultCollector（是否允许测试子类覆盖节迭代）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T017": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T018": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T019": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T020": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T021": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T022": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T023": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B18f28da663ec",
+      "weak_assertion_flag": false,
+      "packet_sha256": "9cc16c65aa902d1f2bf47ac034f78992229bf2ede126dc74a38ef93fd2cef54a"
+    },
+    "C001_T024": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:56+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Lambda",
+        "cjmustache.SectionSegment#execute(Template, Context, OutputStream)",
+        "cjmustache.DataModel（承载节回调的目标类型或注册入口，如有）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T025": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:57+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache 中可在测试方法体内构造的 Formatter 实现或回调适配器",
+        "stdx.serialization.serialization 中可由 Formatter 识别的日期模型构造方式及对应的 UTC 日期格式化接口"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T026": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:56+08:00",
+      "status": "unsupported",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.DefaultCollector",
+        "cjmustache.BasicCollector",
+        "cjmustache.Collector"
+      ],
+      "note": "该测试要求模板访问映射的 entrySet，再反射读取条目的 key 和 value。目标采集器只提供结构字段及索引访问，缺少映射条目视图和条目反射访问。"
+    },
+    "C001_T027": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:23:56+08:00",
+      "status": "unsupported",
+      "note": "该测试要求用同一个上下文验证方法调用、嵌套字段访问，以及关闭访问强制后私有字段变为缺失。目标采集器通过 DataModel 字段取值，所给实现中的访问强制标志不参与取值，也没有对应的成员可见性机制。"
+    },
+    "C001_T028": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T029": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T030": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T031": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T032": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T033": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T034": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T035": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T036": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B77b45127603b",
+      "weak_assertion_flag": false,
+      "packet_sha256": "409ce44b787ae0778bdef169e8a6d0bd271924f9d8a1abdd5d3b077250fed66e"
+    },
+    "C001_T037": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:35+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector",
+        "cjmustache.BasicCollector"
+      ],
+      "note": "需要确认结构取值器是否支持从原始映射动态获取 entrySet，以及如何表示条目。手动添加 entrySet 字段会绕过被测行为。"
+    },
+    "C001_T038": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bcd09ebc7aac3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "736e4e80c04bde4e283a5aa140420abd80a1e2dbc62dd8541a2cc801ce8c5bb6"
+    },
+    "C001_T039": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bcd09ebc7aac3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "736e4e80c04bde4e283a5aa140420abd80a1e2dbc62dd8541a2cc801ce8c5bb6"
+    },
+    "C001_T040": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bcd09ebc7aac3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "736e4e80c04bde4e283a5aa140420abd80a1e2dbc62dd8541a2cc801ce8c5bb6"
+    },
+    "C001_T041": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bcd09ebc7aac3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "736e4e80c04bde4e283a5aa140420abd80a1e2dbc62dd8541a2cc801ce8c5bb6"
+    },
+    "C001_T042": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:35+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector",
+        "cjmustache.BasicCollector"
+      ],
+      "note": "需要节渲染实现和迭代器取值器定义，以确认如何传入可消费的迭代器上下文。DataModelSeq 会测试序列遍历。"
+    },
+    "C001_T043": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:35+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector",
+        "cjmustache.BasicCollector"
+      ],
+      "note": "需要确认迭代器输入所用的数据模型，以及索引 0 如何经迭代器解析为节上下文。"
+    },
+    "C001_T044": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:35+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector",
+        "cjmustache.BasicCollector"
+      ],
+      "note": "需要确认迭代器输入所用的数据模型，以及迭代器耗尽时取值器如何向节渲染报告索引缺失。"
+    },
+    "C001_T045": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:35+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector",
+        "cjmustache.BasicCollector"
+      ],
+      "note": "需要确认迭代器输入所用的数据模型，以保留先取迭代器索引 0、再解析 bar 的取值路径。"
+    },
+    "C001_T046": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bcd09ebc7aac3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "736e4e80c04bde4e283a5aa140420abd80a1e2dbc62dd8541a2cc801ce8c5bb6"
+    },
+    "C001_T047": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bcd09ebc7aac3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "736e4e80c04bde4e283a5aa140420abd80a1e2dbc62dd8541a2cc801ce8c5bb6"
+    },
+    "C001_T048": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:35+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.DefaultCollector",
+        "cjmustache.BasicCollector"
+      ],
+      "note": "需要节渲染实现和迭代器取值器定义，以确认如何传入空迭代器并覆盖节的迭代器耗尽分支。"
+    },
+    "C001_T049": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T050": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T051": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T052": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T053": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T054": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T055": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T056": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T057": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T058": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T059": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B698fdd34fd81",
+      "weak_assertion_flag": false,
+      "packet_sha256": "78de8f460dbd6743ef25e8b2d4d4d4aeaf99d7ff43a782a0a4e15ea7501e4859"
+    },
+    "C001_T060": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:35+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Mustache#field:FAILING_LOADER",
+        "cjmustache.DefenseTemplateLoader#getTemplate(String)",
+        "cjmustache.MustacheException"
+      ],
+      "note": "执行路径会将默认加载器抛出的 UnsupportedException 包装为 MustacheException。需要确认 cause 的可见性和读取方式，才能断言原始异常类型并保留显式失败分支。"
+    },
+    "C001_T061": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的已有可配置实现或测试工厂"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "Bb7380db80d6e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "0c4f10b698300ab4f27cdb9e618e33398dcbf3183fb92f4a81a02f351ba03c1c"
+    },
+    "C001_T062": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的已有可配置实现或测试工厂"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "Bb7380db80d6e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "0c4f10b698300ab4f27cdb9e618e33398dcbf3183fb92f4a81a02f351ba03c1c"
+    },
+    "C001_T063": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的已有可配置实现或测试工厂"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "Bb7380db80d6e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "0c4f10b698300ab4f27cdb9e618e33398dcbf3183fb92f4a81a02f351ba03c1c"
+    },
+    "C001_T064": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的已有可配置实现或测试工厂"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "Bb7380db80d6e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "0c4f10b698300ab4f27cdb9e618e33398dcbf3183fb92f4a81a02f351ba03c1c"
+    },
+    "C001_T065": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的已有可配置实现或测试工厂"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "Bb7380db80d6e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "0c4f10b698300ab4f27cdb9e618e33398dcbf3183fb92f4a81a02f351ba03c1c"
+    },
+    "C001_T066": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T067": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T068": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T069": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T070": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T071": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T072": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T073": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.TemplateLoader 的测试实现及构造签名"
+      ],
+      "note": "新增可用的单方法测试辅助类",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T074": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Ba60a9523ab66",
+      "weak_assertion_flag": false,
+      "packet_sha256": "05e98069774dc701e68089c8f6d9d5c992b1f5c66e16c1c3b4bf87db22af9f31"
+    },
+    "C001_T075": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Ba60a9523ab66",
+      "weak_assertion_flag": false,
+      "packet_sha256": "05e98069774dc701e68089c8f6d9d5c992b1f5c66e16c1c3b4bf87db22af9f31"
+    },
+    "C001_T076": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Ba60a9523ab66",
+      "weak_assertion_flag": false,
+      "packet_sha256": "05e98069774dc701e68089c8f6d9d5c992b1f5c66e16c1c3b4bf87db22af9f31"
+    },
+    "C001_T077": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Ba60a9523ab66",
+      "weak_assertion_flag": false,
+      "packet_sha256": "05e98069774dc701e68089c8f6d9d5c992b1f5c66e16c1c3b4bf87db22af9f31"
+    },
+    "C001_T078": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T079": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T080": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T081": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T082": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T083": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T084": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T085": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T086": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T087": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T088": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Bb45592ce4576",
+      "weak_assertion_flag": false,
+      "packet_sha256": "3b829215c85c2e8ed17477374511e2f86d4079cad5d6eb0686e76eea45f2eed4"
+    },
+    "C001_T089": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:30:48+08:00",
+      "status": "deferred",
+      "context_rounds": 1,
+      "queries": [
+        "cjmustache.StringSegment"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T090": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:36+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.GetKeysVisitor"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T091": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:38:36+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.GetKeysVisitor"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T092": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T093": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T094": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T095": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T096": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T097": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T098": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T099": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T100": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T101": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "Baf6194caa35e",
+      "weak_assertion_flag": false,
+      "packet_sha256": "81f58adee86ea49706b642fbecae43416c35cff616fbaed2143ecf78a27be1c3"
+    },
+    "C001_T102": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:20+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T103": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6d744d659f6a",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ebcc1ed551521d144edfe7cc0e8c6669316f164009084b62207ceb909c3fe29b"
+    },
+    "C001_T104": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4",
+      "fix_rounds": 1,
+      "last_error_sig": "COMPILE_FAIL:'getMessage' is not a member of class 'MustacheException'",
+      "note": "仓颉异常通过 message 属性获取异常信息，将 Java 风格的 e.getMessage() 改为 e.message，保留原测试的异常类型检查及行号断言。"
+    },
+    "C001_T105": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T106": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T107": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T108": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T109": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T110": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T111": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T112": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T113": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T114": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T115": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B6627ecc4e3c3",
+      "weak_assertion_flag": false,
+      "packet_sha256": "925b9ca8a756019bac91f52cbc3a4a187e68df72ffe8f14dbfe72f508511d2e4"
+    },
+    "C001_T116": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B19f5de888446",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e992dafb0f514094c3fda5e9256ab9cacdeea7913e683203aea684f6d70dc177"
+    },
+    "C001_T117": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B19f5de888446",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e992dafb0f514094c3fda5e9256ab9cacdeea7913e683203aea684f6d70dc177"
+    },
+    "C001_T118": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B19f5de888446",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e992dafb0f514094c3fda5e9256ab9cacdeea7913e683203aea684f6d70dc177"
+    },
+    "C001_T119": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B19f5de888446",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e992dafb0f514094c3fda5e9256ab9cacdeea7913e683203aea684f6d70dc177"
+    },
+    "C001_T120": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:42:11+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Lambda",
+        "cjmustache.Template（普通节的回调分派及回调在 DataModel 中的绑定方式）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T121": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:42:11+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Lambda",
+        "cjmustache.Template（普通节的回调分派及回调在 DataModel 中的绑定方式）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T122": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:42:12+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Lambda",
+        "cjmustache.InvertibleLambda",
+        "cjmustache.Template（普通节与反向节的回调分派及回调在 DataModel 中的绑定方式）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T123": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:42:12+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Lambda",
+        "cjmustache.Template（普通节的回调分派及回调在 DataModel 中的绑定方式）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T124": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:42:13+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Lambda",
+        "cjmustache.Fragment.decompile()",
+        "cjmustache.TemplateFragment.decompile()",
+        "cjmustache.Template（普通节的回调分派及回调在 DataModel 中的绑定方式）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T125": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:42:13+08:00",
+      "status": "deferred",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.Lambda",
+        "cjmustache.Template（普通节的回调分派及回调在 DataModel 中的绑定方式）"
+      ],
+      "note": "补查未获得新证据，停止重复请求"
+    },
+    "C001_T126": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B19f5de888446",
+      "weak_assertion_flag": false,
+      "packet_sha256": "e992dafb0f514094c3fda5e9256ab9cacdeea7913e683203aea684f6d70dc177"
+    },
+    "C002_T001": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "B4602a63c20b1",
+      "weak_assertion_flag": false,
+      "packet_sha256": "978fdb161c1fb2d8f2d5da7c905b83ebbd009e869cf7591ea03e9a7cee3b6cf0"
+    },
+    "C002_T002": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "B4602a63c20b1",
+      "weak_assertion_flag": false,
+      "packet_sha256": "978fdb161c1fb2d8f2d5da7c905b83ebbd009e869cf7591ea03e9a7cee3b6cf0"
+    },
+    "C002_T003": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "B4602a63c20b1",
+      "weak_assertion_flag": false,
+      "packet_sha256": "978fdb161c1fb2d8f2d5da7c905b83ebbd009e869cf7591ea03e9a7cee3b6cf0"
+    },
+    "C002_T004": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "B4602a63c20b1",
+      "weak_assertion_flag": false,
+      "packet_sha256": "978fdb161c1fb2d8f2d5da7c905b83ebbd009e869cf7591ea03e9a7cee3b6cf0"
+    },
+    "C002_T005": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "B4602a63c20b1",
+      "weak_assertion_flag": false,
+      "packet_sha256": "978fdb161c1fb2d8f2d5da7c905b83ebbd009e869cf7591ea03e9a7cee3b6cf0"
+    },
+    "C002_T006": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "batch_id": "B59f4d3231db1",
+      "weak_assertion_flag": false,
+      "packet_sha256": "ffa6537398836aaa93dad93e1e803006e7f1b06bb5108104095b430e111494aa"
+    },
+    "C002_T007": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:10:23+08:00",
+      "status": "translated",
+      "batch_id": "B4602a63c20b1",
+      "weak_assertion_flag": false,
+      "packet_sha256": "978fdb161c1fb2d8f2d5da7c905b83ebbd009e869cf7591ea03e9a7cee3b6cf0"
+    },
+    "C002_T008": {
+      "target_evidence_revision": "a942781b6cc4a3ca5911f3fcde49f5cf69e93af6151c8f1c9ce019ddaf5a7a5c",
+      "updated_at": "2026-12-21T02:52:21+08:00",
+      "status": "pass_verified",
+      "context_rounds": 2,
+      "queries": [
+        "cjmustache.TemplateLoader#getTemplate(String) 的现有实现中，是否有可接收 (String) -> InputStream 回调的适配器？请提供完整构造签名，或提供允许追加文件级 TemplateLoader 实现的槽位。",
+        "请提供仓颉 1.2.0 中支持 64 个工作线程、关闭提交后继续处理排队任务，以及最长等待 10_000 毫秒的执行器接口或等价实现示例。"
+      ],
+      "batch_id": "B4e959eacef45",
+      "weak_assertion_flag": false,
+      "packet_sha256": "cfcd13caca65195a208c35d573a650c6528026c5216c6899fe7354d569459727"
+    }
+  }
+}

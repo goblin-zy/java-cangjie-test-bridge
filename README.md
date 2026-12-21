@@ -1,49 +1,41 @@
-# Java → 仓颉自动化测试迁移平台（`cj-platform`）
+# Java → 仓颉测试迁移 · 新版 SA
 
-本分支提供完整的 **Java → Cangjie (仓颉 1.2.0) 测试迁移与运行验证平台** 标准根目录结构，采用纯 ASCII 四分区设计，集成**命令行总控流水线**与**零 CDN 本地实时 Web 工作台**。
+将 Java 测试迁移到已有的仓颉业务实现。程序选择测试、收集证据、检查结构、装配和执行。模型负责跨语言约定、骨架、方法体及定点修复。
 
----
+**只看结果**　打开 [实验索引](experiments/README.md)，无需安装或登录。03 的两次主试跑分别止于编译失败和 97 项通过。后续复用译文定向复验达到 100/126，仍有 26 项未完成。
 
-## 一、根目录结构
+## Windows x64 快速开始
 
-```text
-cj-platform/
-├── 启动工作台.bat              # Windows 一键双击启动本地 Web 工作台
-├── env/                        # 离线执行环境（体积过大不入 Git，详见 env/README.md）
-│   └── README.md
-├── benchmarks/                 # 只读基准评测项目集（外部项目源码不入 Git，详见 benchmarks/README.md）
-│   └── README.md
-├── runs/                       # 运行产物与日志目录（按项目/轮次自动生成，不入 Git，详见 runs/README.md）
-│   └── README.md
-└── repo/                       # 平台全部源码、配置、前端与技术文档（完整托管在本仓库）
-    ├── README.md
-    ├── configs/                # 便携相对路径配置（env_profile.json + 8 组 task_config.json）
-    ├── orchestrator/           # 纯总控调度层（orchestrator.py / common.py / codex_runner.py / tool_adapters.py / prompts / schemas）
-    ├── tools/                  # 全部 11 个独立阶段工具（Step 0 → Step 9 完整归位）
-    ├── ui/                     # 本地实时演示 Web 工作台（HTTP + SSE）
-    └── docs/                   # 架构说明、队友工具接口规约、SubAgent 协议与运行验证文档
-```
+1. 将本分支放到纯英文短路径（例如 D:\sa）。[配套下载](https://github.com/goblin-zy/java-cangjie-test-bridge/releases/tag/hzy-week15-new_SA-v1)中选择 env-windows-x64.zip，放到根目录，或用初始化脚本自动下载。详见[环境说明](env/README.md)。
+2. 双击「初始化环境.bat」，已有工具链可直接双击「检查环境.bat」。检查通过后先在根目录用 PowerShell 做一次免费范围检查。
+3. 完整翻译前安装并登录 Codex CLI，确认账号可用模型。模型请求会发送所选代码和材料并消耗额度。完整运行用新配置和空目录，避免占用已有结果。
 
-> **为什么 `env/`、`benchmarks/`、`runs/` 只保留 `README.md`？**  
-> 三者分别属于超大二进制工具链（~1.16 GB）、外部第三方评测代码库与本地运行产物，已通过根目录 `.gitignore` 排除，避免撑爆 Git 仓库；每个目录内均附详细 `README.md` 说明获取与摆放方式。
+~~~powershell
+$py = ".\env\python\python.exe"
+$sa = "repo/orchestrator/orchestrator.py"
+$cfg = "repo/configs/task_03_jmustache.json"
+& $py -B $sa discover --config $cfg
+~~~
 
----
+**确认要调用模型后**，在同一窗口执行以下命令。每次生成独立配置，保留原来的配置和实验。
 
-## 二、快速上手
+~~~powershell
+$id = Get-Date -Format yyyyMMdd-HHmmss
+$copy = "repo/configs/local-$id.json"
+& $py -c "import sys,json,pathlib; p,q,i=sys.argv[1:]; t=json.loads(pathlib.Path(p).read_text(encoding='utf8')); t['paths']['run_dir']='../../runs/03-jmustache/'+i; pathlib.Path(q).write_text(json.dumps(t),encoding='utf8')" $cfg $copy $id
+& $py -B $sa run --config $copy
+& $py -B $sa status --config $copy
+~~~
 
-1. **拉取本仓库到纯英文（ASCII）路径**（如 `D:\cj-platform`），避免仓颉 `cjc`/`cjpm` 对中文路径不兼容。
-2. **准备本地环境与项目**：分别参照 [env/README.md](env/README.md) 与 [benchmarks/README.md](benchmarks/README.md) 放置工具链与基准项目（或修改 `repo/configs/env_profile.json` 指向本机已安装路径）。
-3. **启动方式**：
-   - **可视化 Web 工作台**：直接双击根目录 `启动工作台.bat`（或 `repo/ui/start_ui.bat`）。
-   - **命令行端到端运行**：详见 [repo/README.md](repo/README.md)。
+## 按任务阅读
 
----
+| 需求 | 首选入口 |
+|---|---|
+| 理解模块、定位代码 | [架构设计](repo/docs/架构设计.md) |
+| 新接或替换工具 | [工具接入说明](repo/docs/工具接入说明.md) |
+| 分阶段调试、判断结果 | [运行流程](repo/docs/运行流程.md) |
+| 修改路径、模型、开关 | [配置说明](repo/docs/配置说明.md) |
+| 已知限制与版本变化 | [已知问题](repo/docs/已知问题.md) · [更新记录](CHANGELOG.md) |
+| 测试输入及来源 | [基准项目](benchmarks/README.md) |
 
-## 三、核心文档索引
-
-- [平台代码仓库说明](repo/README.md)
-- [01 总体架构与数据流说明](repo/docs/01_总体架构与数据流说明.md)
-- [02 各工具接口规约与队友对接清单](repo/docs/02_各工具接口规约与队友优化指南.md)
-- [03 Codex SubAgent 协议与输出处理规约](repo/docs/03_Codex_SubAgent协议与输出处理规约.md)
-- [04 运行验证模块说明](repo/docs/04_运行验证模块说明.md)
-- [tools/ 11 个独立工具导航](repo/tools/README.md)
+优先使用以上 CLI。旧版工作台保留供开发参考，尚未验证对新版流程的完整支持。历史编号文档及旧修改记录中的布局和命令以本页链接的新版说明为准。
