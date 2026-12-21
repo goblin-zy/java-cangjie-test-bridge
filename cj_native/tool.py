@@ -68,6 +68,7 @@ def render(root,test,facts,doc):
     defaults=set(facts['directMembers'])
     for mid in facts['directMembers']:
         defaults.update(c for r in doc['members'][mid]['references'] for c in r['candidates'] if doc['members'][c]['kind'] in ('VarDecl','PropDecl','PrimaryCtorDecl') or doc['members'][c]['name']=='init')
+        defaults.update(c for r in doc['members'][mid]['references'] if r['kind']=='call' for c in r['candidates'] if doc['members'][c]['owner']==doc['members'][mid]['owner'])
         from cj_context.decoder import decode_dump,token_value
         ast=decode_dump(doc['members'][mid]['ast'])
         callees={id(node.first('callFunc')) for node,_ in t.walk(ast) if node.kind=='CallExpr'}
