@@ -80,7 +80,7 @@ Next: finish P2 without pausing; independent expected, SDK/no-SDK tests, real ru
 
 ## 2026-12-21 new feature round — bounded feature freeze
 
-Current stage: P1_AND_P2_IMPLEMENTED_VERIFIED; final packaging and unpacked replay tracked in delivery log.
+Current stage: COMPLETE_BOUNDED_FEATURE_TRIAL; STOP expansion and await review.
 Baseline: 91234c228e1db46d3093a0abe09f81d8cbda3808.
 P1 commit: 33cdf07e0714fbb51daee371684c8ec036deabfd.
 PASS: reusable reviewed API registry, Java fragment-driven multi-call selection, per-call uses,
@@ -100,6 +100,11 @@ BLOCKED: jmustache remains outside the MVP gates.
 Unchanged: original Java production analysis and C03; no formal coverage integration.
 Docs: docs/cangjie/新增功能使用说明.md, 新增功能开发评估.md, 新增功能开发日志.md.
 Artifacts: D:/JTCC_experiment_artifacts/cj-feature-20261221.
-Next actions: independently unpack final source, replay selection/fill/audit/runtime,
-write actual package verification and final commit into delivery logs, then STOP expansion.
+Last code checkpoint: 14c240efcb15a5aa6244508da522c48a1d016600.
+PASS: independently extracted source + samples; all archived hashes verified, no-SDK 62 tests;
+fresh index, selection, expected verification, complete input assembly, 12 fresh fills/audits,
+12 Cangjie runtime variants and 2 original Java tests replayed successfully.
+Replay evidence: release-14c240e/package-no-sdk.log and package-replay/replay-result.json under artifacts.
+Next action: final document-only freeze/export with actual commit in RELEASE_MANIFEST and delivery log;
+no further feature work. Final outer ZIP verification is recorded in the delivery log.
 The source manifest records the actual release SHA; do not substitute an old package.
