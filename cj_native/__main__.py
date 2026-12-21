@@ -12,6 +12,7 @@ def main():
     for parser in [sub.choices['generate']]:parser.add_argument('--support',nargs='*',default=[])
     sub.choices['verify'].add_argument('--cjc')
     sub.choices['read']._option_string_actions['--view'].choices.append('brief')
+    sub.choices['read']._option_string_actions['--view'].choices.append('catalog')
     a=p.parse_args()
     try:
         if a.command=='generate':result=tool.generate(a.project,a.output,a.tests,a.cjc,a.support)

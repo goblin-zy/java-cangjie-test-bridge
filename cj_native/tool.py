@@ -159,8 +159,14 @@ def read(root,test_id=None,assertion=None,argument=None,member=None,call=None,vi
                     arguments=[dict(argument=i,chain=[dict(op=v['op'],member=v.get('member'),index=v.get('indexValue'),local=v.get('name'),reason=v.get('reason')) for v in closure(facts['values'],vid) if v['op'] not in ('literal','array')]) for i,vid in args],
                     next='python -m cj_native read --bundle . --test '+test['id']+' --assertion '+a['id'])
         elif member:
-            if member not in facts['requiredMembers']:raise ValueError('MEMBER_OUTSIDE_NATIVE_TASK')
-            doc=analysis_doc(root);result.update(member=doc['members'][member],source=member_source(root,doc,member))
+            if member not in facts['requiredMembers'] and view!='catalog':raise ValueError('MEMBER_OUTSIDE_NATIVE_TASK')
+            doc=analysis_doc(root)
+            if member not in doc['members']:raise ValueError('MEMBER_OUTSIDE_PROJECT')
+            m=doc['members'][member]
+            if m.get('span'):result.update(member=m,source=member_source(root,doc,member))
+            else:
+                base=root/('lookup/support-index/source' if m.get('support') else 'lookup/index/source')
+                result.update(member=m,source=t.safe(base,m['file']).read_text(encoding='utf-8'),fullFileFallback=True)
         elif call:
             matches=[c for c in facts['calls'] if c['id']==call]
             if len(matches)!=1:raise ValueError('CALL_NOT_IN_TEST')
@@ -168,6 +174,7 @@ def read(root,test_id=None,assertion=None,argument=None,member=None,call=None,vi
         elif view=='source':result['source']=t.safe(root,test['primary']).read_text(encoding='utf-8')
         elif view=='contract':result['contract']=facts
         elif view=='members':result.update(direct=facts['directMembers'],required=facts['requiredMembers'])
+        elif view=='catalog':result['members']=[{k:m.get(k) for k in ('id','owner','signature','file','span')} for m in analysis_doc(root)['members'].values()]
         else:result.update(assertions=facts['assertions'],calls=facts['calls'])
     wire=t.encode_response(result)
     if max_bytes<=0 or len(wire)>max_bytes:raise ValueError('NATIVE_QUERY_TOO_LARGE')

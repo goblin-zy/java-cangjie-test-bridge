@@ -209,3 +209,18 @@ Array/ArrayList overloads traced without gaps. No assertion-expected feedback in
 Fresh Java analysis generated from unchanged source, original test runtime5/5.
 Remaining E: final130+1-test collection,73 Java regressions, current-source packets,
 four final reading samples and clean package replay; explicit PARTIAL semantics.
+
+## Night acceptance before final export
+
+Release-source tests131 PASS (131/0 skip in release-tests.log); Java original73 PASS.
+Fresh Java and Cangjie baseline5/20 comparison:5 direct,15 adapted; both source-side
+runtime paths executed (Java5/5, Cangjie variants separately with exact logs).
+Source variants14 final matrix and per-assertion original snippets refreshed under
+modern protocol; no unaffected-case false positives in known fixtures; UNKNOWN remains.
+Actual constant diagnosis MISMATCH/LOST_BUSINESS_DEPENDENCY vs alias preserved.
+New focused layout retains package/imports,fields,constructors,visible comparator;
+V1/V2 read compatibility maintained, V3 is current. Explicit catalog query provides
+all original project declarations and full-file fallback for unresolved scopes.
+Remaining final export: regenerate current-code V3 packets, read four samples,
+unpack portable source and replay new SDK/reference/inventory/variant comparisons.
+Final status remains PARTIAL for general semantics, no model benefit claims.
