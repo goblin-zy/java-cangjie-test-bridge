@@ -3,18 +3,21 @@ import json
 from . import tool as t
 
 
-def render(bundle,doc,ctx):
-    root=bundle/'lookup/index';entry=doc['members'][ctx['entry']]
-    def priority(mid):
-        m=doc['members'][mid];scores=[]
+def member_priority(doc, mid, entries):
+    m=doc['members'][mid];scores=[]
+    for entry in entries:
         for r in entry['references']:
             if mid not in r['candidates']:continue
             ctor=m['name']=='init' and m['owner'].split('.')[-1]==r.get('identifier')
             qualified=m['owner'].split('.')[-1]==r.get('receiver')
             arity=r.get('argumentCount')==len(m.get('parameters',[]))
             scores.append((0 if ctor else 1 if qualified else 2,0 if arity else 1))
-        return (*min(scores,default=(3,1)),m['owner'],m['signature'])
-    ordered=sorted(ctx['defaultMembers'],key=priority)
+    return (*min(scores,default=(3,1)),m['owner'],m['signature'])
+
+
+def render(bundle,doc,ctx):
+    root=bundle/'lookup/index';entry=doc['members'][ctx['entry']]
+    ordered=sorted(ctx['defaultMembers'],key=lambda mid: member_priority(doc, mid, [entry]))
     def section(mid):
         m=doc['members'][mid]
         if m['span'] is None:

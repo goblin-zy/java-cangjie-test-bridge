@@ -1,0 +1,1 @@
+Actual SDK 1.2.0 AST dumps from authored target test variants. Expected outcomes are handwritten in test_origins.py, not copied from reports. Replay verifies source hash and semantic token order and reparses raw dumps. No SDK is needed to run this suite.

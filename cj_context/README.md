@@ -2,7 +2,9 @@
 
 输入 Java 冻结上下文、仓颉业务工程和外部骨架成员表。静态工具交付两层材料后结束；总控装配、模型调用和运行器保持职责独立。
 
-本轮仅验收 DiffTest.testDiff_EmptyList。需要 Python 3.11+、JDK 17、仓颉 SDK 1.2.0。原 Java MVP 命令和 C03 保持不变。
+最新一轮已增加 Java 片段驱动的多 API 选材和有限断言来源核查，验收 DiffTest.testDiff_EmptyList 与 testDiff_EmptyListWithNonEmpty。新入口、两层材料、角色消费文件及完整回放见[新增功能使用说明](../docs/cangjie/新增功能使用说明.md)，实际能力和局限见[开发评估](../docs/cangjie/新增功能开发评估.md)。需要 Python 3.11+、JDK 17、仓颉 SDK 1.2.0。原 Java MVP 命令和 C03 保持不变。
+
+以下保留上一轮单入口试用流程，旧命令仍可使用；最新交付应优先阅读上面的说明。
 
 ## 先看哪些文件
 

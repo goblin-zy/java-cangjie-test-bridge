@@ -1,0 +1,15 @@
+{
+  "pairing": "MANUAL_REVIEWED",
+  "task": "F9f0e269e253384f223a7",
+  "basis": "Current Codex reviewed source assertion order against authored target assertions; this only pairs them, it does not judge lineage.",
+  "pairs": [
+    {
+      "javaAssertionId": "3b95ec4fa578ee12723ce19a19bc844e",
+      "targetAssertionIndex": 0
+    },
+    {
+      "javaAssertionId": "c703cb388b8f78125181a49195434c6e",
+      "targetAssertionIndex": 1
+    }
+  ]
+}

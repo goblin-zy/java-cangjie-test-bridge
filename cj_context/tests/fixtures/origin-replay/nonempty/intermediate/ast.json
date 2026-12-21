@@ -1,0 +1,868 @@
+{
+  "schema": "cj-origin-ast-v1",
+  "sdk": "Cangjie Compiler: 1.2.0 (cjnative)\r\nTarget: x86_64-w64-mingw32\r\n",
+  "sourceHash": "461849c277c6253a02dd1ba46d76fc746ba16531e7fb50866d61a49b1b6e32d5",
+  "bridgeHash": "3515f20236991a2804a430b18b922c721a189863e0497b116b319c80b52c142e",
+  "imports": [
+    "std.collection.*",
+    "std.unittest.*",
+    "std.unittest.testmacro.*"
+  ],
+  "declarationMacros": [
+    "Test",
+    "TestCase"
+  ],
+  "functions": [
+    {
+      "owner": "TranslatedTask",
+      "name": "testDiff_EmptyListWithNonEmpty",
+      "nodes": [
+        {
+          "ordinal": 0,
+          "kind": "STATEMENT",
+          "span": {
+            "start": 226,
+            "end": 312
+          },
+          "ast": {
+            "kind": "VarDecl",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "Token",
+                "field_name": "keyword",
+                "attributes": {
+                  "value": "\"let\"",
+                  "kind": "LET"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "identifier",
+                "attributes": {
+                  "value": "\"produced\"",
+                  "kind": "IDENTIFIER"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "assign",
+                "attributes": {
+                  "value": "\"=\"",
+                  "kind": "ASSIGN"
+                },
+                "children": []
+              },
+              {
+                "kind": "CallExpr",
+                "field_name": "expr",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "MemberAccess",
+                    "field_name": "callFunc",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "RefExpr",
+                        "field_name": "baseExpr",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "identifier",
+                            "attributes": {
+                              "value": "\"DiffUtils\"",
+                              "kind": "IDENTIFIER"
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Token",
+                        "field_name": "dot",
+                        "attributes": {
+                          "value": "\".\"",
+                          "kind": "DOT"
+                        },
+                        "children": []
+                      },
+                      {
+                        "kind": "Token",
+                        "field_name": "field",
+                        "attributes": {
+                          "value": "\"diff\"",
+                          "kind": "IDENTIFIER"
+                        },
+                        "children": []
+                      },
+                      {
+                        "kind": "RefType",
+                        "field_name": "typeArguments",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "identifier",
+                            "attributes": {
+                              "value": "\"String\"",
+                              "kind": "IDENTIFIER"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Argument",
+                    "field_name": "arguments",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "CallExpr",
+                        "field_name": "expr",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "RefExpr",
+                            "field_name": "callFunc",
+                            "attributes": {},
+                            "children": [
+                              {
+                                "kind": "Token",
+                                "field_name": "identifier",
+                                "attributes": {
+                                  "value": "\"ArrayList\"",
+                                  "kind": "IDENTIFIER"
+                                },
+                                "children": []
+                              },
+                              {
+                                "kind": "RefType",
+                                "field_name": "typeArguments",
+                                "attributes": {},
+                                "children": [
+                                  {
+                                    "kind": "Token",
+                                    "field_name": "identifier",
+                                    "attributes": {
+                                      "value": "\"String\"",
+                                      "kind": "IDENTIFIER"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Argument",
+                    "field_name": "arguments",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "CallExpr",
+                        "field_name": "expr",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "RefExpr",
+                            "field_name": "callFunc",
+                            "attributes": {},
+                            "children": [
+                              {
+                                "kind": "Token",
+                                "field_name": "identifier",
+                                "attributes": {
+                                  "value": "\"ArrayList\"",
+                                  "kind": "IDENTIFIER"
+                                },
+                                "children": []
+                              },
+                              {
+                                "kind": "RefType",
+                                "field_name": "typeArguments",
+                                "attributes": {},
+                                "children": [
+                                  {
+                                    "kind": "Token",
+                                    "field_name": "identifier",
+                                    "attributes": {
+                                      "value": "\"String\"",
+                                      "kind": "IDENTIFIER"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "Argument",
+                            "field_name": "arguments",
+                            "attributes": {},
+                            "children": [
+                              {
+                                "kind": "ArrayLiteral",
+                                "field_name": "expr",
+                                "attributes": {},
+                                "children": [
+                                  {
+                                    "kind": "LitConstExpr",
+                                    "field_name": "elements",
+                                    "attributes": {},
+                                    "children": [
+                                      {
+                                        "kind": "Token",
+                                        "field_name": "literal",
+                                        "attributes": {
+                                          "value": "\"aaa\"",
+                                          "kind": "STRING_LITERAL"
+                                        },
+                                        "children": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "kind": "STATEMENT",
+          "span": {
+            "start": 321,
+            "end": 341
+          },
+          "ast": {
+            "kind": "VarDecl",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "Token",
+                "field_name": "keyword",
+                "attributes": {
+                  "value": "\"let\"",
+                  "kind": "LET"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "identifier",
+                "attributes": {
+                  "value": "\"alias\"",
+                  "kind": "IDENTIFIER"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "assign",
+                "attributes": {
+                  "value": "\"=\"",
+                  "kind": "ASSIGN"
+                },
+                "children": []
+              },
+              {
+                "kind": "RefExpr",
+                "field_name": "expr",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "Token",
+                    "field_name": "identifier",
+                    "attributes": {
+                      "value": "\"produced\"",
+                      "kind": "IDENTIFIER"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "kind": "MACRO:Assert",
+          "span": {
+            "start": 350,
+            "end": 381
+          },
+          "ast": {
+            "kind": "CallExpr",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "RefExpr",
+                "field_name": "callFunc",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "Token",
+                    "field_name": "identifier",
+                    "attributes": {
+                      "value": "\"__assert_args\"",
+                      "kind": "IDENTIFIER"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "kind": "Argument",
+                "field_name": "arguments",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "IsExpr",
+                    "field_name": "expr",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "RefExpr",
+                        "field_name": "expr",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "identifier",
+                            "attributes": {
+                              "value": "\"alias\"",
+                              "kind": "IDENTIFIER"
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Token",
+                        "field_name": "keyword",
+                        "attributes": {
+                          "value": "\"is\"",
+                          "kind": "IS"
+                        },
+                        "children": []
+                      },
+                      {
+                        "kind": "RefType",
+                        "field_name": "shiftType",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "identifier",
+                            "attributes": {
+                              "value": "\"Patch\"",
+                              "kind": "IDENTIFIER"
+                            },
+                            "children": []
+                          },
+                          {
+                            "kind": "RefType",
+                            "field_name": "typeArguments",
+                            "attributes": {},
+                            "children": [
+                              {
+                                "kind": "Token",
+                                "field_name": "identifier",
+                                "attributes": {
+                                  "value": "\"String\"",
+                                  "kind": "IDENTIFIER"
+                                },
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "kind": "STATEMENT",
+          "span": {
+            "start": 390,
+            "end": 421
+          },
+          "ast": {
+            "kind": "VarDecl",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "Token",
+                "field_name": "keyword",
+                "attributes": {
+                  "value": "\"let\"",
+                  "kind": "LET"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "identifier",
+                "attributes": {
+                  "value": "\"changes\"",
+                  "kind": "IDENTIFIER"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "assign",
+                "attributes": {
+                  "value": "\"=\"",
+                  "kind": "ASSIGN"
+                },
+                "children": []
+              },
+              {
+                "kind": "CallExpr",
+                "field_name": "expr",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "MemberAccess",
+                    "field_name": "callFunc",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "RefExpr",
+                        "field_name": "baseExpr",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "identifier",
+                            "attributes": {
+                              "value": "\"alias\"",
+                              "kind": "IDENTIFIER"
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Token",
+                        "field_name": "dot",
+                        "attributes": {
+                          "value": "\".\"",
+                          "kind": "DOT"
+                        },
+                        "children": []
+                      },
+                      {
+                        "kind": "Token",
+                        "field_name": "field",
+                        "attributes": {
+                          "value": "\"getDeltas\"",
+                          "kind": "IDENTIFIER"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ordinal": 4,
+          "kind": "STATEMENT",
+          "span": {
+            "start": 430,
+            "end": 454
+          },
+          "ast": {
+            "kind": "VarDecl",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "Token",
+                "field_name": "keyword",
+                "attributes": {
+                  "value": "\"let\"",
+                  "kind": "LET"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "identifier",
+                "attributes": {
+                  "value": "\"count\"",
+                  "kind": "IDENTIFIER"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "assign",
+                "attributes": {
+                  "value": "\"=\"",
+                  "kind": "ASSIGN"
+                },
+                "children": []
+              },
+              {
+                "kind": "MemberAccess",
+                "field_name": "expr",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "RefExpr",
+                    "field_name": "baseExpr",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "Token",
+                        "field_name": "identifier",
+                        "attributes": {
+                          "value": "\"changes\"",
+                          "kind": "IDENTIFIER"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Token",
+                    "field_name": "dot",
+                    "attributes": {
+                      "value": "\".\"",
+                      "kind": "DOT"
+                    },
+                    "children": []
+                  },
+                  {
+                    "kind": "Token",
+                    "field_name": "field",
+                    "attributes": {
+                      "value": "\"size\"",
+                      "kind": "IDENTIFIER"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ordinal": 5,
+          "kind": "MACRO:Assert",
+          "span": {
+            "start": 463,
+            "end": 487
+          },
+          "ast": {
+            "kind": "CallExpr",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "RefExpr",
+                "field_name": "callFunc",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "Token",
+                    "field_name": "identifier",
+                    "attributes": {
+                      "value": "\"__assert_args\"",
+                      "kind": "IDENTIFIER"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "kind": "Argument",
+                "field_name": "arguments",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "TypeConvExpr",
+                    "field_name": "expr",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "PrimitiveType",
+                        "field_name": "targetType",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "keyword",
+                            "attributes": {
+                              "value": "\"Int64\"",
+                              "kind": "INT64"
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "LitConstExpr",
+                        "field_name": "expr",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "literal",
+                            "attributes": {
+                              "value": "\"1\"",
+                              "kind": "INTEGER_LITERAL"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "Argument",
+                "field_name": "arguments",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "RefExpr",
+                    "field_name": "expr",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "Token",
+                        "field_name": "identifier",
+                        "attributes": {
+                          "value": "\"count\"",
+                          "kind": "IDENTIFIER"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ordinal": 6,
+          "kind": "STATEMENT",
+          "span": {
+            "start": 496,
+            "end": 518
+          },
+          "ast": {
+            "kind": "VarDecl",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "Token",
+                "field_name": "keyword",
+                "attributes": {
+                  "value": "\"let\"",
+                  "kind": "LET"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "identifier",
+                "attributes": {
+                  "value": "\"first\"",
+                  "kind": "IDENTIFIER"
+                },
+                "children": []
+              },
+              {
+                "kind": "Token",
+                "field_name": "assign",
+                "attributes": {
+                  "value": "\"=\"",
+                  "kind": "ASSIGN"
+                },
+                "children": []
+              },
+              {
+                "kind": "SubscriptExpr",
+                "field_name": "expr",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "RefExpr",
+                    "field_name": "baseExpr",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "Token",
+                        "field_name": "identifier",
+                        "attributes": {
+                          "value": "\"changes\"",
+                          "kind": "IDENTIFIER"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "LitConstExpr",
+                    "field_name": "indexList",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "Token",
+                        "field_name": "literal",
+                        "attributes": {
+                          "value": "\"0\"",
+                          "kind": "INTEGER_LITERAL"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ordinal": 7,
+          "kind": "MACRO:Assert",
+          "span": {
+            "start": 527,
+            "end": 564
+          },
+          "ast": {
+            "kind": "CallExpr",
+            "field_name": "",
+            "attributes": {},
+            "children": [
+              {
+                "kind": "RefExpr",
+                "field_name": "callFunc",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "Token",
+                    "field_name": "identifier",
+                    "attributes": {
+                      "value": "\"__assert_args\"",
+                      "kind": "IDENTIFIER"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "kind": "Argument",
+                "field_name": "arguments",
+                "attributes": {},
+                "children": [
+                  {
+                    "kind": "IsExpr",
+                    "field_name": "expr",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "kind": "RefExpr",
+                        "field_name": "expr",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "identifier",
+                            "attributes": {
+                              "value": "\"first\"",
+                              "kind": "IDENTIFIER"
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Token",
+                        "field_name": "keyword",
+                        "attributes": {
+                          "value": "\"is\"",
+                          "kind": "IS"
+                        },
+                        "children": []
+                      },
+                      {
+                        "kind": "RefType",
+                        "field_name": "shiftType",
+                        "attributes": {},
+                        "children": [
+                          {
+                            "kind": "Token",
+                            "field_name": "identifier",
+                            "attributes": {
+                              "value": "\"InsertDelta\"",
+                              "kind": "IDENTIFIER"
+                            },
+                            "children": []
+                          },
+                          {
+                            "kind": "RefType",
+                            "field_name": "typeArguments",
+                            "attributes": {},
+                            "children": [
+                              {
+                                "kind": "Token",
+                                "field_name": "identifier",
+                                "attributes": {
+                                  "value": "\"String\"",
+                                  "kind": "IDENTIFIER"
+                                },
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "rawDump": "CJA_PROGRAM\nPMTOOL_CJ_AST_1_2\nProgram {\n  -packageHeader: PackageHeader {\n      -keywordP: Token {\n        value: \"package\"\n        kind: PACKAGE\n      }\n      -packageIdentifier: Token {\n        value: \"diffUtils4cj\"\n        kind: IDENTIFIER\n      }\n    }\n  -importLists: 0, ImportList {\n    -keywordI: Token {\n      value: \"import\"\n      kind: IMPORT\n    }\n    -importKind: All\n    prefixPath: 0: Token {\n      value: \"std\"\n      kind: IDENTIFIER\n    }\n    prefixPath: 1: Token {\n      value: \"collection\"\n      kind: IDENTIFIER\n    }\n    -identifier: Token {\n      value: \"*\"\n      kind: MUL\n    }\n  }\n  -importLists: 1, ImportList {\n    -keywordI: Token {\n      value: \"import\"\n      kind: IMPORT\n    }\n    -importKind: All\n    prefixPath: 0: Token {\n      value: \"std\"\n      kind: IDENTIFIER\n    }\n    prefixPath: 1: Token {\n      value: \"unittest\"\n      kind: IDENTIFIER\n    }\n    -identifier: Token {\n      value: \"*\"\n      kind: MUL\n    }\n  }\n  -importLists: 2, ImportList {\n    -keywordI: Token {\n      value: \"import\"\n      kind: IMPORT\n    }\n    -importKind: All\n    prefixPath: 0: Token {\n      value: \"std\"\n      kind: IDENTIFIER\n    }\n    prefixPath: 1: Token {\n      value: \"unittest\"\n      kind: IDENTIFIER\n    }\n    prefixPath: 2: Token {\n      value: \"testmacro\"\n      kind: IDENTIFIER\n    }\n    -identifier: Token {\n      value: \"*\"\n      kind: MUL\n    }\n  }\n  -decls: 0, MacroExpandDecl {\n    -identifier: Token {\n      value: \"Test\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 0: Token {\n      value: \"class\"\n      kind: CLASS\n    }\n    -macroInputs 1: Token {\n      value: \"TranslatedTask\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 2: Token {\n      value: \"{\"\n      kind: LCURL\n    }\n    -macroInputs 3: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 4: Token {\n      value: \"@\"\n      kind: AT\n    }\n    -macroInputs 5: Token {\n      value: \"TestCase\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 6: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 7: Token {\n      value: \"func\"\n      kind: FUNC\n    }\n    -macroInputs 8: Token {\n      value: \"testDiff_EmptyListWithNonEmpty\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 9: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 10: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 11: Token {\n      value: \":\"\n      kind: COLON\n    }\n    -macroInputs 12: Token {\n      value: \"Unit\"\n      kind: UNIT\n    }\n    -macroInputs 13: Token {\n      value: \"{\"\n      kind: LCURL\n    }\n    -macroInputs 14: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 15: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 16: Token {\n      value: \"let\"\n      kind: LET\n    }\n    -macroInputs 17: Token {\n      value: \"produced\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 18: Token {\n      value: \"=\"\n      kind: ASSIGN\n    }\n    -macroInputs 19: Token {\n      value: \"DiffUtils\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 20: Token {\n      value: \".\"\n      kind: DOT\n    }\n    -macroInputs 21: Token {\n      value: \"diff\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 22: Token {\n      value: \"<\"\n      kind: LT\n    }\n    -macroInputs 23: Token {\n      value: \"String\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 24: Token {\n      value: \">\"\n      kind: GT\n    }\n    -macroInputs 25: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 26: Token {\n      value: \"ArrayList\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 27: Token {\n      value: \"<\"\n      kind: LT\n    }\n    -macroInputs 28: Token {\n      value: \"String\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 29: Token {\n      value: \">\"\n      kind: GT\n    }\n    -macroInputs 30: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 31: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 32: Token {\n      value: \",\"\n      kind: COMMA\n    }\n    -macroInputs 33: Token {\n      value: \"ArrayList\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 34: Token {\n      value: \"<\"\n      kind: LT\n    }\n    -macroInputs 35: Token {\n      value: \"String\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 36: Token {\n      value: \">\"\n      kind: GT\n    }\n    -macroInputs 37: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 38: Token {\n      value: \"[\"\n      kind: LSQUARE\n    }\n    -macroInputs 39: Token {\n      value: \"aaa\"\n      kind: STRING_LITERAL\n    }\n    -macroInputs 40: Token {\n      value: \"]\"\n      kind: RSQUARE\n    }\n    -macroInputs 41: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 42: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 43: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 44: Token {\n      value: \"let\"\n      kind: LET\n    }\n    -macroInputs 45: Token {\n      value: \"alias\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 46: Token {\n      value: \"=\"\n      kind: ASSIGN\n    }\n    -macroInputs 47: Token {\n      value: \"produced\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 48: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 49: Token {\n      value: \"@\"\n      kind: AT\n    }\n    -macroInputs 50: Token {\n      value: \"Assert\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 51: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 52: Token {\n      value: \"alias\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 53: Token {\n      value: \"is\"\n      kind: IS\n    }\n    -macroInputs 54: Token {\n      value: \"Patch\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 55: Token {\n      value: \"<\"\n      kind: LT\n    }\n    -macroInputs 56: Token {\n      value: \"String\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 57: Token {\n      value: \">\"\n      kind: GT\n    }\n    -macroInputs 58: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 59: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 60: Token {\n      value: \"let\"\n      kind: LET\n    }\n    -macroInputs 61: Token {\n      value: \"changes\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 62: Token {\n      value: \"=\"\n      kind: ASSIGN\n    }\n    -macroInputs 63: Token {\n      value: \"alias\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 64: Token {\n      value: \".\"\n      kind: DOT\n    }\n    -macroInputs 65: Token {\n      value: \"getDeltas\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 66: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 67: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 68: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 69: Token {\n      value: \"let\"\n      kind: LET\n    }\n    -macroInputs 70: Token {\n      value: \"count\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 71: Token {\n      value: \"=\"\n      kind: ASSIGN\n    }\n    -macroInputs 72: Token {\n      value: \"changes\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 73: Token {\n      value: \".\"\n      kind: DOT\n    }\n    -macroInputs 74: Token {\n      value: \"size\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 75: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 76: Token {\n      value: \"@\"\n      kind: AT\n    }\n    -macroInputs 77: Token {\n      value: \"Assert\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 78: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 79: Token {\n      value: \"Int64\"\n      kind: INT64\n    }\n    -macroInputs 80: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 81: Token {\n      value: \"1\"\n      kind: INTEGER_LITERAL\n    }\n    -macroInputs 82: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 83: Token {\n      value: \",\"\n      kind: COMMA\n    }\n    -macroInputs 84: Token {\n      value: \"count\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 85: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 86: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 87: Token {\n      value: \"let\"\n      kind: LET\n    }\n    -macroInputs 88: Token {\n      value: \"first\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 89: Token {\n      value: \"=\"\n      kind: ASSIGN\n    }\n    -macroInputs 90: Token {\n      value: \"changes\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 91: Token {\n      value: \"[\"\n      kind: LSQUARE\n    }\n    -macroInputs 92: Token {\n      value: \"0\"\n      kind: INTEGER_LITERAL\n    }\n    -macroInputs 93: Token {\n      value: \"]\"\n      kind: RSQUARE\n    }\n    -macroInputs 94: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 95: Token {\n      value: \"@\"\n      kind: AT\n    }\n    -macroInputs 96: Token {\n      value: \"Assert\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 97: Token {\n      value: \"(\"\n      kind: LPAREN\n    }\n    -macroInputs 98: Token {\n      value: \"first\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 99: Token {\n      value: \"is\"\n      kind: IS\n    }\n    -macroInputs 100: Token {\n      value: \"InsertDelta\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 101: Token {\n      value: \"<\"\n      kind: LT\n    }\n    -macroInputs 102: Token {\n      value: \"String\"\n      kind: IDENTIFIER\n    }\n    -macroInputs 103: Token {\n      value: \">\"\n      kind: GT\n    }\n    -macroInputs 104: Token {\n      value: \")\"\n      kind: RPAREN\n    }\n    -macroInputs 105: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 106: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 107: Token {\n      value: \"}\"\n      kind: RCURL\n    }\n    -macroInputs 108: Token {\n      value: \"\\n\"\n      kind: NL\n    }\n    -macroInputs 109: Token {\n      value: \"}\"\n      kind: RCURL\n    }\n    -macroInputDecl: ClassDecl {\n      -keyword: Token {\n        value: \"class\"\n        kind: CLASS\n      }\n      -identifier: Token {\n        value: \"TranslatedTask\"\n        kind: IDENTIFIER\n      }\n      -body: Body {\n        -decls: 0, MacroExpandDecl {\n          -identifier: Token {\n            value: \"TestCase\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 0: Token {\n            value: \"func\"\n            kind: FUNC\n          }\n          -macroInputs 1: Token {\n            value: \"testDiff_EmptyListWithNonEmpty\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 2: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 3: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 4: Token {\n            value: \":\"\n            kind: COLON\n          }\n          -macroInputs 5: Token {\n            value: \"Unit\"\n            kind: UNIT\n          }\n          -macroInputs 6: Token {\n            value: \"{\"\n            kind: LCURL\n          }\n          -macroInputs 7: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 8: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 9: Token {\n            value: \"let\"\n            kind: LET\n          }\n          -macroInputs 10: Token {\n            value: \"produced\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 11: Token {\n            value: \"=\"\n            kind: ASSIGN\n          }\n          -macroInputs 12: Token {\n            value: \"DiffUtils\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 13: Token {\n            value: \".\"\n            kind: DOT\n          }\n          -macroInputs 14: Token {\n            value: \"diff\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 15: Token {\n            value: \"<\"\n            kind: LT\n          }\n          -macroInputs 16: Token {\n            value: \"String\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 17: Token {\n            value: \">\"\n            kind: GT\n          }\n          -macroInputs 18: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 19: Token {\n            value: \"ArrayList\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 20: Token {\n            value: \"<\"\n            kind: LT\n          }\n          -macroInputs 21: Token {\n            value: \"String\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 22: Token {\n            value: \">\"\n            kind: GT\n          }\n          -macroInputs 23: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 24: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 25: Token {\n            value: \",\"\n            kind: COMMA\n          }\n          -macroInputs 26: Token {\n            value: \"ArrayList\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 27: Token {\n            value: \"<\"\n            kind: LT\n          }\n          -macroInputs 28: Token {\n            value: \"String\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 29: Token {\n            value: \">\"\n            kind: GT\n          }\n          -macroInputs 30: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 31: Token {\n            value: \"[\"\n            kind: LSQUARE\n          }\n          -macroInputs 32: Token {\n            value: \"aaa\"\n            kind: STRING_LITERAL\n          }\n          -macroInputs 33: Token {\n            value: \"]\"\n            kind: RSQUARE\n          }\n          -macroInputs 34: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 35: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 36: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 37: Token {\n            value: \"let\"\n            kind: LET\n          }\n          -macroInputs 38: Token {\n            value: \"alias\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 39: Token {\n            value: \"=\"\n            kind: ASSIGN\n          }\n          -macroInputs 40: Token {\n            value: \"produced\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 41: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 42: Token {\n            value: \"@\"\n            kind: AT\n          }\n          -macroInputs 43: Token {\n            value: \"Assert\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 44: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 45: Token {\n            value: \"alias\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 46: Token {\n            value: \"is\"\n            kind: IS\n          }\n          -macroInputs 47: Token {\n            value: \"Patch\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 48: Token {\n            value: \"<\"\n            kind: LT\n          }\n          -macroInputs 49: Token {\n            value: \"String\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 50: Token {\n            value: \">\"\n            kind: GT\n          }\n          -macroInputs 51: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 52: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 53: Token {\n            value: \"let\"\n            kind: LET\n          }\n          -macroInputs 54: Token {\n            value: \"changes\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 55: Token {\n            value: \"=\"\n            kind: ASSIGN\n          }\n          -macroInputs 56: Token {\n            value: \"alias\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 57: Token {\n            value: \".\"\n            kind: DOT\n          }\n          -macroInputs 58: Token {\n            value: \"getDeltas\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 59: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 60: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 61: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 62: Token {\n            value: \"let\"\n            kind: LET\n          }\n          -macroInputs 63: Token {\n            value: \"count\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 64: Token {\n            value: \"=\"\n            kind: ASSIGN\n          }\n          -macroInputs 65: Token {\n            value: \"changes\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 66: Token {\n            value: \".\"\n            kind: DOT\n          }\n          -macroInputs 67: Token {\n            value: \"size\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 68: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 69: Token {\n            value: \"@\"\n            kind: AT\n          }\n          -macroInputs 70: Token {\n            value: \"Assert\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 71: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 72: Token {\n            value: \"Int64\"\n            kind: INT64\n          }\n          -macroInputs 73: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 74: Token {\n            value: \"1\"\n            kind: INTEGER_LITERAL\n          }\n          -macroInputs 75: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 76: Token {\n            value: \",\"\n            kind: COMMA\n          }\n          -macroInputs 77: Token {\n            value: \"count\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 78: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 79: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 80: Token {\n            value: \"let\"\n            kind: LET\n          }\n          -macroInputs 81: Token {\n            value: \"first\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 82: Token {\n            value: \"=\"\n            kind: ASSIGN\n          }\n          -macroInputs 83: Token {\n            value: \"changes\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 84: Token {\n            value: \"[\"\n            kind: LSQUARE\n          }\n          -macroInputs 85: Token {\n            value: \"0\"\n            kind: INTEGER_LITERAL\n          }\n          -macroInputs 86: Token {\n            value: \"]\"\n            kind: RSQUARE\n          }\n          -macroInputs 87: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 88: Token {\n            value: \"@\"\n            kind: AT\n          }\n          -macroInputs 89: Token {\n            value: \"Assert\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 90: Token {\n            value: \"(\"\n            kind: LPAREN\n          }\n          -macroInputs 91: Token {\n            value: \"first\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 92: Token {\n            value: \"is\"\n            kind: IS\n          }\n          -macroInputs 93: Token {\n            value: \"InsertDelta\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 94: Token {\n            value: \"<\"\n            kind: LT\n          }\n          -macroInputs 95: Token {\n            value: \"String\"\n            kind: IDENTIFIER\n          }\n          -macroInputs 96: Token {\n            value: \">\"\n            kind: GT\n          }\n          -macroInputs 97: Token {\n            value: \")\"\n            kind: RPAREN\n          }\n          -macroInputs 98: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 99: Token {\n            value: \"\\n\"\n            kind: NL\n          }\n          -macroInputs 100: Token {\n            value: \"}\"\n            kind: RCURL\n          }\n          -macroInputDecl: FuncDecl {\n            -keyword: Token {\n              value: \"func\"\n              kind: FUNC\n            }\n            -identifier: Token {\n              value: \"testDiff_EmptyListWithNonEmpty\"\n              kind: IDENTIFIER\n            }\n            -declType: PrimitiveType {\n              -keyword: Token {\n                value: \"Unit\"\n                kind: UNIT\n              }\n            }\n            -block: Block {\n              -nodes: 0, VarDecl {\n                -keyword: Token {\n                  value: \"let\"\n                  kind: LET\n                }\n                -identifier: Token {\n                  value: \"produced\"\n                  kind: IDENTIFIER\n                }\n                -assign: Token {\n                  value: \"=\"\n                  kind: ASSIGN\n                }\n                -expr: CallExpr {\n                  -callFunc: MemberAccess {\n                    -baseExpr: RefExpr {\n                      -identifier: Token {\n                        value: \"DiffUtils\"\n                        kind: IDENTIFIER\n                      }\n                    }\n                    -dot: Token {\n                      value: \".\"\n                      kind: DOT\n                    }\n                    -field: Token {\n                      value: \"diff\"\n                      kind: IDENTIFIER\n                    }\n                    -typeArguments: 0, RefType {\n                      -identifier: Token {\n                        value: \"String\"\n                        kind: IDENTIFIER\n                      }\n                    }\n                  }\n                  -arguments: 0, Argument {\n                    -expr: CallExpr {\n                      -callFunc: RefExpr {\n                        -identifier: Token {\n                          value: \"ArrayList\"\n                          kind: IDENTIFIER\n                        }\n                        typeArguments: 0, RefType {\n                          -identifier: Token {\n                            value: \"String\"\n                            kind: IDENTIFIER\n                          }\n                        }\n                      }\n                    }\n                  }\n                  -arguments: 1, Argument {\n                    -expr: CallExpr {\n                      -callFunc: RefExpr {\n                        -identifier: Token {\n                          value: \"ArrayList\"\n                          kind: IDENTIFIER\n                        }\n                        typeArguments: 0, RefType {\n                          -identifier: Token {\n                            value: \"String\"\n                            kind: IDENTIFIER\n                          }\n                        }\n                      }\n                      -arguments: 0, Argument {\n                        -expr: ArrayLiteral {\n                          -elements: 0, LitConstExpr {\n                            -literal: Token {\n                              value: \"aaa\"\n                              kind: STRING_LITERAL\n                            }\n                          }\n                        }\n                      }\n                    }\n                  }\n                }\n              }\n              -nodes: 1, VarDecl {\n                -keyword: Token {\n                  value: \"let\"\n                  kind: LET\n                }\n                -identifier: Token {\n                  value: \"alias\"\n                  kind: IDENTIFIER\n                }\n                -assign: Token {\n                  value: \"=\"\n                  kind: ASSIGN\n                }\n                -expr: RefExpr {\n                  -identifier: Token {\n                    value: \"produced\"\n                    kind: IDENTIFIER\n                  }\n                }\n              }\n              -nodes: 2, MacroExpandExpr {\n                -packageIdentifier: Token {\n                  value: \"Assert\"\n                  kind: IDENTIFIER\n                }\n                -identifier: Token {\n                  value: \"Assert\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:0: Token {\n                  value: \"alias\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:1: Token {\n                  value: \"is\"\n                  kind: IS\n                }\n                -macroInputs:2: Token {\n                  value: \"Patch\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:3: Token {\n                  value: \"<\"\n                  kind: LT\n                }\n                -macroInputs:4: Token {\n                  value: \"String\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:5: Token {\n                  value: \">\"\n                  kind: GT\n                }\n              }\n              -nodes: 3, VarDecl {\n                -keyword: Token {\n                  value: \"let\"\n                  kind: LET\n                }\n                -identifier: Token {\n                  value: \"changes\"\n                  kind: IDENTIFIER\n                }\n                -assign: Token {\n                  value: \"=\"\n                  kind: ASSIGN\n                }\n                -expr: CallExpr {\n                  -callFunc: MemberAccess {\n                    -baseExpr: RefExpr {\n                      -identifier: Token {\n                        value: \"alias\"\n                        kind: IDENTIFIER\n                      }\n                    }\n                    -dot: Token {\n                      value: \".\"\n                      kind: DOT\n                    }\n                    -field: Token {\n                      value: \"getDeltas\"\n                      kind: IDENTIFIER\n                    }\n                  }\n                }\n              }\n              -nodes: 4, VarDecl {\n                -keyword: Token {\n                  value: \"let\"\n                  kind: LET\n                }\n                -identifier: Token {\n                  value: \"count\"\n                  kind: IDENTIFIER\n                }\n                -assign: Token {\n                  value: \"=\"\n                  kind: ASSIGN\n                }\n                -expr: MemberAccess {\n                  -baseExpr: RefExpr {\n                    -identifier: Token {\n                      value: \"changes\"\n                      kind: IDENTIFIER\n                    }\n                  }\n                  -dot: Token {\n                    value: \".\"\n                    kind: DOT\n                  }\n                  -field: Token {\n                    value: \"size\"\n                    kind: IDENTIFIER\n                  }\n                }\n              }\n              -nodes: 5, MacroExpandExpr {\n                -packageIdentifier: Token {\n                  value: \"Assert\"\n                  kind: IDENTIFIER\n                }\n                -identifier: Token {\n                  value: \"Assert\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:0: Token {\n                  value: \"Int64\"\n                  kind: INT64\n                }\n                -macroInputs:1: Token {\n                  value: \"(\"\n                  kind: LPAREN\n                }\n                -macroInputs:2: Token {\n                  value: \"1\"\n                  kind: INTEGER_LITERAL\n                }\n                -macroInputs:3: Token {\n                  value: \")\"\n                  kind: RPAREN\n                }\n                -macroInputs:4: Token {\n                  value: \",\"\n                  kind: COMMA\n                }\n                -macroInputs:5: Token {\n                  value: \"count\"\n                  kind: IDENTIFIER\n                }\n              }\n              -nodes: 6, VarDecl {\n                -keyword: Token {\n                  value: \"let\"\n                  kind: LET\n                }\n                -identifier: Token {\n                  value: \"first\"\n                  kind: IDENTIFIER\n                }\n                -assign: Token {\n                  value: \"=\"\n                  kind: ASSIGN\n                }\n                -expr: SubscriptExpr {\n                  -baseExpr: RefExpr {\n                    -identifier: Token {\n                      value: \"changes\"\n                      kind: IDENTIFIER\n                    }\n                  }\n                  -indexList: 0, LitConstExpr {\n                    -literal: Token {\n                      value: \"0\"\n                      kind: INTEGER_LITERAL\n                    }\n                  }\n                }\n              }\n              -nodes: 7, MacroExpandExpr {\n                -packageIdentifier: Token {\n                  value: \"Assert\"\n                  kind: IDENTIFIER\n                }\n                -identifier: Token {\n                  value: \"Assert\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:0: Token {\n                  value: \"first\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:1: Token {\n                  value: \"is\"\n                  kind: IS\n                }\n                -macroInputs:2: Token {\n                  value: \"InsertDelta\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:3: Token {\n                  value: \"<\"\n                  kind: LT\n                }\n                -macroInputs:4: Token {\n                  value: \"String\"\n                  kind: IDENTIFIER\n                }\n                -macroInputs:5: Token {\n                  value: \">\"\n                  kind: GT\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\nCJA_FUNCTIONS\nCJA_DECL_MACRO|Test\nCJA_DECL_MACRO|TestCase\nCJA_FUNCTION|.TranslatedTask|testDiff_EmptyListWithNonEmpty\nCJA_NODE|0|STATEMENT\nCJA_TOKEN|10|1|LET|108,101,116,\nCJA_TOKEN|10|5|IDENTIFIER|112,114,111,100,117,99,101,100,\nCJA_TOKEN|10|14|ASSIGN|61,\nCJA_TOKEN|10|16|IDENTIFIER|68,105,102,102,85,116,105,108,115,\nCJA_TOKEN|10|25|DOT|46,\nCJA_TOKEN|10|26|IDENTIFIER|100,105,102,102,\nCJA_TOKEN|10|30|LT|60,\nCJA_TOKEN|10|31|IDENTIFIER|83,116,114,105,110,103,\nCJA_TOKEN|10|37|GT|62,\nCJA_TOKEN|10|38|LPAREN|40,\nCJA_TOKEN|10|39|IDENTIFIER|65,114,114,97,121,76,105,115,116,\nCJA_TOKEN|10|48|LT|60,\nCJA_TOKEN|10|49|IDENTIFIER|83,116,114,105,110,103,\nCJA_TOKEN|10|55|GT|62,\nCJA_TOKEN|10|56|LPAREN|40,\nCJA_TOKEN|10|57|RPAREN|41,\nCJA_TOKEN|10|58|COMMA|44,\nCJA_TOKEN|10|60|IDENTIFIER|65,114,114,97,121,76,105,115,116,\nCJA_TOKEN|10|69|LT|60,\nCJA_TOKEN|10|70|IDENTIFIER|83,116,114,105,110,103,\nCJA_TOKEN|10|76|GT|62,\nCJA_TOKEN|10|77|LPAREN|40,\nCJA_TOKEN|10|78|LSQUARE|91,\nCJA_TOKEN|10|79|STRING_LITERAL|97,97,97,\nCJA_TOKEN|10|84|RSQUARE|93,\nCJA_TOKEN|10|85|RPAREN|41,\nCJA_TOKEN|10|86|RPAREN|41,\nCJA_TOKEN|10|87|NL|13,10,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nVarDecl {\n  -keyword: Token {\n    value: \"let\"\n    kind: LET\n  }\n  -identifier: Token {\n    value: \"produced\"\n    kind: IDENTIFIER\n  }\n  -assign: Token {\n    value: \"=\"\n    kind: ASSIGN\n  }\n  -expr: CallExpr {\n    -callFunc: MemberAccess {\n      -baseExpr: RefExpr {\n        -identifier: Token {\n          value: \"DiffUtils\"\n          kind: IDENTIFIER\n        }\n      }\n      -dot: Token {\n        value: \".\"\n        kind: DOT\n      }\n      -field: Token {\n        value: \"diff\"\n        kind: IDENTIFIER\n      }\n      -typeArguments: 0, RefType {\n        -identifier: Token {\n          value: \"String\"\n          kind: IDENTIFIER\n        }\n      }\n    }\n    -arguments: 0, Argument {\n      -expr: CallExpr {\n        -callFunc: RefExpr {\n          -identifier: Token {\n            value: \"ArrayList\"\n            kind: IDENTIFIER\n          }\n          typeArguments: 0, RefType {\n            -identifier: Token {\n              value: \"String\"\n              kind: IDENTIFIER\n            }\n          }\n        }\n      }\n    }\n    -arguments: 1, Argument {\n      -expr: CallExpr {\n        -callFunc: RefExpr {\n          -identifier: Token {\n            value: \"ArrayList\"\n            kind: IDENTIFIER\n          }\n          typeArguments: 0, RefType {\n            -identifier: Token {\n              value: \"String\"\n              kind: IDENTIFIER\n            }\n          }\n        }\n        -arguments: 0, Argument {\n          -expr: ArrayLiteral {\n            -elements: 0, LitConstExpr {\n              -literal: Token {\n                value: \"aaa\"\n                kind: STRING_LITERAL\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_NODE|1|STATEMENT\nCJA_TOKEN|11|9|LET|108,101,116,\nCJA_TOKEN|11|13|IDENTIFIER|97,108,105,97,115,\nCJA_TOKEN|11|19|ASSIGN|61,\nCJA_TOKEN|11|21|IDENTIFIER|112,114,111,100,117,99,101,100,\nCJA_TOKEN|11|29|NL|13,10,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nVarDecl {\n  -keyword: Token {\n    value: \"let\"\n    kind: LET\n  }\n  -identifier: Token {\n    value: \"alias\"\n    kind: IDENTIFIER\n  }\n  -assign: Token {\n    value: \"=\"\n    kind: ASSIGN\n  }\n  -expr: RefExpr {\n    -identifier: Token {\n      value: \"produced\"\n      kind: IDENTIFIER\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_NODE|2|MACRO:Assert\nCJA_TOKEN|12|9|AT|64,\nCJA_TOKEN|12|10|IDENTIFIER|65,115,115,101,114,116,\nCJA_TOKEN|12|16|LPAREN|40,\nCJA_TOKEN|12|17|IDENTIFIER|97,108,105,97,115,\nCJA_TOKEN|12|23|IS|105,115,\nCJA_TOKEN|12|26|IDENTIFIER|80,97,116,99,104,\nCJA_TOKEN|12|31|LT|60,\nCJA_TOKEN|12|32|IDENTIFIER|83,116,114,105,110,103,\nCJA_TOKEN|12|38|GT|62,\nCJA_TOKEN|12|39|RPAREN|41,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nCallExpr {\n  -callFunc: RefExpr {\n    -identifier: Token {\n      value: \"__assert_args\"\n      kind: IDENTIFIER\n    }\n  }\n  -arguments: 0, Argument {\n    -expr: IsExpr {\n      -expr: RefExpr {\n        -identifier: Token {\n          value: \"alias\"\n          kind: IDENTIFIER\n        }\n      }\n      -keyword: Token {\n        value: \"is\"\n        kind: IS\n      }\n      -shiftType: RefType {\n        -identifier: Token {\n          value: \"Patch\"\n          kind: IDENTIFIER\n        }\n        -typeArguments: 0, RefType {\n          -identifier: Token {\n            value: \"String\"\n            kind: IDENTIFIER\n          }\n        }\n      }\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_NODE|3|STATEMENT\nCJA_TOKEN|13|9|LET|108,101,116,\nCJA_TOKEN|13|13|IDENTIFIER|99,104,97,110,103,101,115,\nCJA_TOKEN|13|21|ASSIGN|61,\nCJA_TOKEN|13|23|IDENTIFIER|97,108,105,97,115,\nCJA_TOKEN|13|28|DOT|46,\nCJA_TOKEN|13|29|IDENTIFIER|103,101,116,68,101,108,116,97,115,\nCJA_TOKEN|13|38|LPAREN|40,\nCJA_TOKEN|13|39|RPAREN|41,\nCJA_TOKEN|13|40|NL|13,10,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nVarDecl {\n  -keyword: Token {\n    value: \"let\"\n    kind: LET\n  }\n  -identifier: Token {\n    value: \"changes\"\n    kind: IDENTIFIER\n  }\n  -assign: Token {\n    value: \"=\"\n    kind: ASSIGN\n  }\n  -expr: CallExpr {\n    -callFunc: MemberAccess {\n      -baseExpr: RefExpr {\n        -identifier: Token {\n          value: \"alias\"\n          kind: IDENTIFIER\n        }\n      }\n      -dot: Token {\n        value: \".\"\n        kind: DOT\n      }\n      -field: Token {\n        value: \"getDeltas\"\n        kind: IDENTIFIER\n      }\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_NODE|4|STATEMENT\nCJA_TOKEN|14|9|LET|108,101,116,\nCJA_TOKEN|14|13|IDENTIFIER|99,111,117,110,116,\nCJA_TOKEN|14|19|ASSIGN|61,\nCJA_TOKEN|14|21|IDENTIFIER|99,104,97,110,103,101,115,\nCJA_TOKEN|14|28|DOT|46,\nCJA_TOKEN|14|29|IDENTIFIER|115,105,122,101,\nCJA_TOKEN|14|33|NL|13,10,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nVarDecl {\n  -keyword: Token {\n    value: \"let\"\n    kind: LET\n  }\n  -identifier: Token {\n    value: \"count\"\n    kind: IDENTIFIER\n  }\n  -assign: Token {\n    value: \"=\"\n    kind: ASSIGN\n  }\n  -expr: MemberAccess {\n    -baseExpr: RefExpr {\n      -identifier: Token {\n        value: \"changes\"\n        kind: IDENTIFIER\n      }\n    }\n    -dot: Token {\n      value: \".\"\n      kind: DOT\n    }\n    -field: Token {\n      value: \"size\"\n      kind: IDENTIFIER\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_NODE|5|MACRO:Assert\nCJA_TOKEN|15|9|AT|64,\nCJA_TOKEN|15|10|IDENTIFIER|65,115,115,101,114,116,\nCJA_TOKEN|15|16|LPAREN|40,\nCJA_TOKEN|15|17|INT64|73,110,116,54,52,\nCJA_TOKEN|15|22|LPAREN|40,\nCJA_TOKEN|15|23|INTEGER_LITERAL|49,\nCJA_TOKEN|15|24|RPAREN|41,\nCJA_TOKEN|15|25|COMMA|44,\nCJA_TOKEN|15|27|IDENTIFIER|99,111,117,110,116,\nCJA_TOKEN|15|32|RPAREN|41,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nCallExpr {\n  -callFunc: RefExpr {\n    -identifier: Token {\n      value: \"__assert_args\"\n      kind: IDENTIFIER\n    }\n  }\n  -arguments: 0, Argument {\n    -expr: TypeConvExpr {\n      -targetType: PrimitiveType {\n        -keyword: Token {\n          value: \"Int64\"\n          kind: INT64\n        }\n      }\n      -expr: LitConstExpr {\n        -literal: Token {\n          value: \"1\"\n          kind: INTEGER_LITERAL\n        }\n      }\n    }\n  }\n  -arguments: 1, Argument {\n    -expr: RefExpr {\n      -identifier: Token {\n        value: \"count\"\n        kind: IDENTIFIER\n      }\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_NODE|6|STATEMENT\nCJA_TOKEN|16|9|LET|108,101,116,\nCJA_TOKEN|16|13|IDENTIFIER|102,105,114,115,116,\nCJA_TOKEN|16|19|ASSIGN|61,\nCJA_TOKEN|16|21|IDENTIFIER|99,104,97,110,103,101,115,\nCJA_TOKEN|16|28|LSQUARE|91,\nCJA_TOKEN|16|29|INTEGER_LITERAL|48,\nCJA_TOKEN|16|30|RSQUARE|93,\nCJA_TOKEN|16|31|NL|13,10,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nVarDecl {\n  -keyword: Token {\n    value: \"let\"\n    kind: LET\n  }\n  -identifier: Token {\n    value: \"first\"\n    kind: IDENTIFIER\n  }\n  -assign: Token {\n    value: \"=\"\n    kind: ASSIGN\n  }\n  -expr: SubscriptExpr {\n    -baseExpr: RefExpr {\n      -identifier: Token {\n        value: \"changes\"\n        kind: IDENTIFIER\n      }\n    }\n    -indexList: 0, LitConstExpr {\n      -literal: Token {\n        value: \"0\"\n        kind: INTEGER_LITERAL\n      }\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_NODE|7|MACRO:Assert\nCJA_TOKEN|17|9|AT|64,\nCJA_TOKEN|17|10|IDENTIFIER|65,115,115,101,114,116,\nCJA_TOKEN|17|16|LPAREN|40,\nCJA_TOKEN|17|17|IDENTIFIER|102,105,114,115,116,\nCJA_TOKEN|17|23|IS|105,115,\nCJA_TOKEN|17|26|IDENTIFIER|73,110,115,101,114,116,68,101,108,116,97,\nCJA_TOKEN|17|37|LT|60,\nCJA_TOKEN|17|38|IDENTIFIER|83,116,114,105,110,103,\nCJA_TOKEN|17|44|GT|62,\nCJA_TOKEN|17|45|RPAREN|41,\nCJA_AST\nPMTOOL_CJ_AST_1_2\nProgram {\nCallExpr {\n  -callFunc: RefExpr {\n    -identifier: Token {\n      value: \"__assert_args\"\n      kind: IDENTIFIER\n    }\n  }\n  -arguments: 0, Argument {\n    -expr: IsExpr {\n      -expr: RefExpr {\n        -identifier: Token {\n          value: \"first\"\n          kind: IDENTIFIER\n        }\n      }\n      -keyword: Token {\n        value: \"is\"\n        kind: IS\n      }\n      -shiftType: RefType {\n        -identifier: Token {\n          value: \"InsertDelta\"\n          kind: IDENTIFIER\n        }\n        -typeArguments: 0, RefType {\n          -identifier: Token {\n            value: \"String\"\n            kind: IDENTIFIER\n          }\n        }\n      }\n    }\n  }\n}\n}\nCJA_END_NODE\nCJA_END_FUNCTION\n"
+}

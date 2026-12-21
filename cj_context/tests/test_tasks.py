@@ -104,6 +104,18 @@ class TaskTests(unittest.TestCase):
         registry = t.load(self.registry); registry['apis'][0]['javaDeclarationHash'] = 'old'; t.save(self.registry, registry)
         with self.assertRaisesRegex(ValueError, 'STALE_JAVA_API'): self.select()
 
+    def test_missing_library_observation_adapter_blocks_dispatch(self):
+        registry = t.load(self.registry)
+        registry['operations'] = [r for r in registry['operations'] if r['operation'] != 'count']
+        t.save(self.registry, registry)
+        bundle, result = self.select()
+        self.assertFalse(result['autoDispatch'])
+        self.assertIn('REQUIRED_VALUE_ADAPTATION_UNKNOWN', [g['code'] for g in t.load(bundle / 'lookup/task-plan.json')['gaps']])
+
+    def test_receiver_mode_is_not_silently_reinterpreted(self):
+        registry = t.load(self.registry); registry['apis'][1]['callMode'] = 'static'; t.save(self.registry, registry)
+        with self.assertRaisesRegex(ValueError, 'REVIEWED_RECEIVER_MODE'): self.select()
+
     def test_cross_task_call_and_size_guard(self):
         bundle, _ = self.select()
         with self.assertRaisesRegex(ValueError, 'OUT_OF_SCOPE_TASK'): tasks.read(bundle, EMPTY)
@@ -118,7 +130,20 @@ class TaskTests(unittest.TestCase):
         bundle, _ = self.select(); expected = self.expected(bundle)
         p = bundle / 'lookup/task-plan.json'; plan = t.load(p); plan['calls'][1]['services'] = []; t.save(p, plan)
         tasks.seal(bundle)
-        with self.assertRaisesRegex(ValueError, 'EXPECTED_CALL_USE'): tasks.verify(bundle, FIXTURE / 'java', FIXTURE / 'index/source', expected)
+        with self.assertRaisesRegex(ValueError, 'EXPECTED_CALL_USE|CALL_USE_EVIDENCE_RELATION'): tasks.verify(bundle, FIXTURE / 'java', FIXTURE / 'index/source', expected)
+
+    def test_rehashed_mapping_instance_cannot_point_to_a_different_declaration(self):
+        bundle, _ = self.select()
+        p = bundle / 'lookup/task-plan.json'; plan = t.load(p); plan['calls'][1]['mapping']['cangjieMember'] = DIFF; t.save(p, plan)
+        tasks.seal(bundle)
+        with self.assertRaisesRegex(ValueError, 'CALL_INSTANCE_IDENTITY'): tasks.validate_inputs(bundle, FIXTURE / 'java')
+
+    def test_rehashed_false_cangjie_trust_rejected(self):
+        bundle, _ = self.select(); p = bundle / 'lookup/index/index.json'; doc = t.load(p)
+        doc['members'][GET]['binding'] = 'COMPILER_BOUND'
+        import json
+        doc['factsHash'] = t.sha(json.dumps([doc['members'], doc['gaps']], sort_keys=True).encode()); t.save(p, doc)
+        with self.assertRaisesRegex(ValueError, 'FALSE_CANGJIE_BINDING'): tasks.validate_inputs(bundle, FIXTURE / 'java')
 
     def test_external_identity_uses_range_not_body_guess(self):
         data = task_data(FIXTURE / 'java', NONEMPTY)

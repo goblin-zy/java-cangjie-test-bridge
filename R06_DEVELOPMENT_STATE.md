@@ -66,7 +66,7 @@ NOT_IMPLEMENTED: automatic cross-language assertion-origin verification.
 Final source commit and package verification: D:/JTCC_experiment_artifacts/cj-context-20261221/logs/checkpoint.json
 Artifacts and resume evidence: same root, actual samples and logs. Do not expand projects or integrate coverage in this round.
 
-## 2026-12-21 new feature round — P1 complete, P2 in progress
+## 2026-12-21 new feature round — historical P1 checkpoint
 Baseline: 91234c2. New authorization: task-driven reusable API mappings and bounded assertion lineage.
 P1 implemented: task selection, per-call assertion uses, source deduplication, scoped queries,
 reviewed registry, external range identity and existing slot validator reuse.
@@ -77,3 +77,29 @@ In progress: AST-based Cangjie origin evaluator, positive/negative translated va
 NOT_RUN this round yet: complete variant runtime matrix and optional coverage comparison.
 Artifacts: D:/JTCC_experiment_artifacts/cj-feature-20261221
 Next: finish P2 without pausing; independent expected, SDK/no-SDK tests, real runtime matrix, package replay.
+
+## 2026-12-21 new feature round — bounded feature freeze
+
+Current stage: P1_AND_P2_IMPLEMENTED_VERIFIED; final packaging and unpacked replay tracked in delivery log.
+Baseline: 91234c228e1db46d3093a0abe09f81d8cbda3808.
+P1 commit: 33cdf07e0714fbb51daee371684c8ec036deabfd.
+PASS: reusable reviewed API registry, Java fragment-driven multi-call selection, per-call uses,
+source deduplication, two-layer lookup and complete role input assembly.
+PASS: bounded SDK-AST assertion-origin checking; straight-line aliases, reviewed chains,
+count/first, argument direction, expected values and constant dependency loss.
+PASS: 85 context/feature tests = 62 no-SDK replay + 23 SDK integration; Java regressions 73.
+PASS: fresh local-renamed Java index/extraction reused unchanged API rules.
+PASS: 12 Cangjie compilations/runs (10 passes, 2 expected failures); Java original tests 2/2.
+PASS: offline coverage comparison; same 23 business native-function hits / 109 line hits,
+but constant count assertion independently detected as LOST_DEPENDENCY.
+PARTIAL: syntax-only Cangjie binding; reviewed assertion pairing, non-null/type adaptations;
+no exact runtime-class, complete effects, mutability, identity or general slicing proof.
+UNKNOWN: unknown helpers, reassignment, control flow, unsupported namespace/import/overload cases.
+NOT_RUN: two independent model service calls. Current Codex consumed both roles sequentially.
+BLOCKED: jmustache remains outside the MVP gates.
+Unchanged: original Java production analysis and C03; no formal coverage integration.
+Docs: docs/cangjie/新增功能使用说明.md, 新增功能开发评估.md, 新增功能开发日志.md.
+Artifacts: D:/JTCC_experiment_artifacts/cj-feature-20261221.
+Next actions: independently unpack final source, replay selection/fill/audit/runtime,
+write actual package verification and final commit into delivery logs, then STOP expansion.
+The source manifest records the actual release SHA; do not substitute an old package.

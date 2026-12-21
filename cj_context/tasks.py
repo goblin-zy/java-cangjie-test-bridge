@@ -6,7 +6,7 @@ import json
 import shutil
 from pathlib import Path
 from . import tool as t
-from .java_tasks import task_data, JavaOrigins, external_identity
+from .java_tasks import task_data, JavaOrigins, external_identity, walk_value
 
 
 def registry_data(path, doc):
@@ -15,6 +15,8 @@ def registry_data(path, doc):
         raise ValueError('REGISTRY_SCHEMA')
     if registry['cangjieSnapshot'] != doc['snapshot']:
         raise ValueError('STALE_REGISTRY_TARGET_SNAPSHOT')
+    if any(m.get('binding') != 'SYNTAX_ONLY' for m in doc['members'].values()):
+        raise ValueError('FALSE_CANGJIE_BINDING_STATUS')
     keys = set()
     for rule in [*registry['apis'], *registry.get('types', [])]:
         identity = rule.get('javaElementKey') or ('type:' + rule['javaSyntax'])
@@ -33,9 +35,13 @@ def registry_data(path, doc):
                 raise ValueError('UNSUPPORTED_PARAMETER_ADAPTATION')
             if rule['returnAdaptation']['syntax'] != target['returnType']:
                 raise ValueError('REVIEWED_RETURN_TYPE_CHANGED')
+            if rule['callMode'] != ('static' if 'static' in target['modifiers'] else 'instance'):
+                raise ValueError('REVIEWED_RECEIVER_MODE_CHANGED')
         else:
             if target['kind'] not in ('ClassDecl', 'StructDecl', 'EnumDecl', 'InterfaceDecl'):
                 raise ValueError('TYPE_MAPPING_REQUIRES_TYPE_DECLARATION')
+            if rule['strength'] not in ('PARTIAL_TYPE_COMPARISON', 'TYPE_ADAPTED'):
+                raise ValueError('UNSUPPORTED_TYPE_PROOF_STRENGTH')
             evidence = rule['javaDeclaration']
             if t.sha(t.safe(Path(path).parent, evidence['path']).read_bytes()) != evidence['sourceHash']:
                 raise ValueError('TYPE_REVIEW_SOURCE_HASH')
@@ -87,6 +93,7 @@ def guard(bundle):
 
 
 def render(bundle, doc, ctx, plan):
+    from .presentation import member_priority
     root = bundle / 'lookup/index'
     def source(mid):
         m = doc['members'][mid]
@@ -97,17 +104,18 @@ def render(bundle, doc, ctx, plan):
     entries = list(dict.fromkeys(c['targetMember'] for c in plan['calls']))
     types = list(dict.fromkeys(x['targetMember'] for x in plan['types']))
     lines = ['# Task business context', '## Source']
+    ordinals = {a['assertionId']: i + 1 for i, a in enumerate(plan['assertions'])}
     for mid in entries:
         m = doc['members'][mid]
         uses = [c for c in plan['calls'] if c['targetMember'] == mid]
-        reasons = [f"call {i + 1}: " + ', '.join(s['kind'] + ':' + s['assertionId'][:8] for s in c['services'])
+        reasons = [f"call {i + 1}: " + ', '.join('assertion ' + str(ordinals[s['assertionId']]) + ' (' + s['kind'] + ')' for s in c['services'])
                    for i, c in enumerate(uses)]
         lines += ['### ' + m['owner'] + '.' + m['signature'],
                   f'{len(uses)} current Java call site(s); reviewed declaration correspondence, not runtime equivalence.\n'
                   + '\n'.join(reasons), source(mid)]
     lines += ['## Required source context',
               'Direct syntax candidates remain unbound; each member is displayed once. More distant members are queryable.']
-    for mid in ctx['defaultMembers']:
+    for mid in sorted(ctx['defaultMembers'], key=lambda key: member_priority(doc, key, [doc['members'][x] for x in entries])):
         if mid in entries or mid in types:
             continue
         m = doc['members'][mid]
@@ -122,7 +130,8 @@ def render(bundle, doc, ctx, plan):
         skeleton += [m['owner'], '```cangjie\n' + declaration + '\n```']
     lines += ['## Additional semantics',
               'Current Java assertions: ' + str(len(plan['assertions'])) + '. Mapping rules are reused by full declaration identity.',
-              *[c['parameterAdaptation'] + '\nReturn: ' + json.dumps(c['returnAdaptation'], ensure_ascii=False)
+              *[c['parameterAdaptation'] + '\nReturn declaration: ' + c['returnAdaptation']['syntax']
+                + '; ' + c['returnAdaptation']['shape'] + '. Static type adaptation, not a runtime effects proof.'
                 for i, c in enumerate(plan['calls']) if c['targetMember'] not in {x['targetMember'] for x in plan['calls'][:i]}],
               '## Gaps and lookup', 'Binding: SYNTAX_ONLY. Initialization, effects, and runtime results are not proved.',
               'Dispatch: ' + ('READY_WITH_GAPS' if plan['autoDispatch'] else 'BLOCKED_REQUIRED_REVIEW'),
@@ -139,6 +148,8 @@ def select(java, task, index, registry_path, extraction, output):
     java, index, output = Path(java), Path(index), Path(output)
     if output.exists():
         raise ValueError('NEW_TASK_OUTPUT_REQUIRED')
+    if output.resolve().is_relative_to(index.resolve()):
+        raise ValueError('TASK_OUTPUT_MUST_BE_OUTSIDE_INDEX')
     doc = t.load(index / 'index.json')
     t.check_sources(index, doc)
     registry = registry_data(registry_path, doc)
@@ -166,6 +177,8 @@ def select(java, task, index, registry_path, extraction, output):
             raise ValueError('JAVA_DECLARATION_SIGNATURE_CHANGED')
         if len(rule['argumentOrder']) != len(target['parameters']):
             raise ValueError('ARGUMENT_ADAPTATION_ARITY')
+        if rule['callMode'] != ('static' if 'static' in target['modifiers'] else 'instance'):
+            raise ValueError('JAVA_TARGET_RECEIVER_ADAPTATION_UNSUPPORTED')
         value_id, value = graph.call_value(bid)
         if value is None:
             gaps.append({'code': 'CALL_VALUE_RELATION_UNKNOWN', 'detail': bid})
@@ -187,17 +200,20 @@ def select(java, task, index, registry_path, extraction, output):
                           evidenceIndex=len(proofs) - 1, mapping=mapping))
     types = []
     for assertion in data['assertions']:
-        expected = data['values'].get(assertion.get('expectedValueId'), {})
-        if expected.get('kind') != 'CLASS_LITERAL':
+        for role in ('actualValueId', 'expectedValueId'):
+            if assertion.get(role) and any(v.get('op') == 'unknown' for v in walk_value(graph.value(assertion[role]))):
+                gaps.append({'code': 'REQUIRED_VALUE_ADAPTATION_UNKNOWN', 'detail': assertion['assertionId'] + ':' + role})
+        expected = graph.value(assertion['expectedValueId']) if assertion.get('expectedValueId') else {}
+        if expected.get('op') != 'javaType':
             continue
-        matches = [r for r in registry.get('types', []) if r['javaSyntax'] == expected.get('typeSyntax')
+        matches = [r for r in registry.get('types', []) if r['javaSyntax'] == expected.get('syntax')
                    and data['fragment']['sourceHash'] in r['applicableJavaSourceHashes']]
         if len(matches) != 1:
-            gaps.append({'code': 'TYPE_MAPPING_REVIEW_REQUIRED', 'detail': str(expected.get('typeSyntax'))})
+            gaps.append({'code': 'TYPE_MAPPING_REVIEW_REQUIRED', 'detail': str(expected.get('syntax'))})
             continue
         rule = matches[0]
         types.append(dict(targetMember=rule['targetMember'], assertionId=assertion['assertionId'],
-                          javaSyntax=expected['typeSyntax'], evidence='MANUAL_TYPE_REVIEW_NOT_CALL_BINDING',
+                          javaSyntax=expected['syntax'], evidence='MANUAL_TYPE_REVIEW_NOT_CALL_BINDING',
                           strength=rule['strength'], review=rule['review']))
     plan = dict(schema='jtcc-task-plan-v1', task=task, javaSnapshot=data['index']['snapshot'],
                 cangjieSnapshot=doc['snapshot'], registryHash=t.sha(Path(registry_path).read_bytes()),
@@ -253,13 +269,48 @@ def validate_inputs(bundle, java):
         if source_calls != {c['bindingId'] for c in plan['calls']} or len(source_calls) != len(plan['calls']):
             raise ValueError('REQUIRED_CALL_SET_CHANGED')
     rules = {r['javaElementKey']: r for r in registry['apis']}
+    if doc['snapshot'] != ctx['snapshot']:
+        raise ValueError('TASK_INDEX_SNAPSHOT_MISMATCH')
+    required_members = {c['targetMember'] for c in plan['calls']} | {x['targetMember'] for x in plan['types']}
+    if not required_members <= set(ctx['allowedMembers']) & set(ctx['defaultMembers']):
+        raise ValueError('REQUIRED_TASK_MEMBER_SCOPE')
     for c in plan['calls']:
         rule = rules[c['javaElementKey']]
         if (c['targetMember'] != rule['targetMember'] or c['parameterAdaptation'] != rule['parameterAdaptation']
                 or c['returnAdaptation'] != rule['returnAdaptation']
                 or not {s['kind'] for s in c['services']} <= set(rule['assertionKinds'])):
             raise ValueError('TASK_MAPPING_RULE_OR_PURPOSE')
+        mapping = c['mapping']
+        if mapping['parameterAdaptation'] != rule['parameterAdaptation'] or mapping['confirmation'] != 'MANUAL_REVIEWED':
+            raise ValueError('CALL_INSTANCE_REVIEW_ADAPTATION')
+        identity = (mapping['javaTask'], mapping['javaSnapshot'], mapping['javaBindingId'],
+                    mapping['javaElementKey'], mapping['cangjieSnapshot'], mapping['cangjieMember'])
+        if identity != (plan['task'], plan['javaSnapshot'], c['bindingId'], c['javaElementKey'], ctx['snapshot'], c['targetMember']):
+            raise ValueError('CALL_INSTANCE_IDENTITY')
+        value = data['values'].get(c['valueId'], {})
+        binding = data['bindings'].get(c['bindingId'], {})
+        if (c['bindingId'] not in value.get('referenceEvidenceIds', []) or c['span'] != binding.get('byteSpan')
+                or c['arguments'] != value.get('inputs', {}).get('arguments')
+                or c['receiver'] != value.get('inputs', {}).get('receiver')):
+            raise ValueError('CALL_VALUE_EVIDENCE_RELATION')
+        uses = [dict(assertionId=a['assertionId'], kind=a['kind'], observation=a.get('observation'))
+                for a in data['assertions'] if c['valueId'] in a.get('actualOriginClosureIds', [])]
+        if uses != c['services']:
+            raise ValueError('CALL_USE_EVIDENCE_RELATION')
         t.validate_mapping(c['mapping'], java, plan['task'])
+    graph = JavaOrigins(data, registry)
+    type_assertions = {a['assertionId']: graph.value(a['expectedValueId']) for a in data['assertions']
+                       if a.get('expectedValueId') and graph.value(a['expectedValueId']).get('op') == 'javaType'}
+    if plan['autoDispatch'] and set(type_assertions) != {x['assertionId'] for x in plan['types']}:
+        raise ValueError('REQUIRED_TYPE_USE_SET')
+    for item in plan['types']:
+        expected = type_assertions.get(item['assertionId'], {})
+        rules_for_type = [r for r in registry.get('types', []) if r['javaSyntax'] == expected.get('syntax')
+                          and data['fragment']['sourceHash'] in r['applicableJavaSourceHashes']]
+        if (len(rules_for_type) != 1 or item['targetMember'] != rules_for_type[0]['targetMember']
+                or item['strength'] != rules_for_type[0]['strength']
+                or item['evidence'] != 'MANUAL_TYPE_REVIEW_NOT_CALL_BINDING'):
+            raise ValueError('TYPE_USE_REVIEW_EVIDENCE')
     return ctx, plan
 
 
