@@ -241,3 +241,13 @@ PARTIAL:10 assertions contain unknown nodes across9 tests; variants05/06/14 UNKN
 NOT_RUN: new coverage collection, model/translation-benefit experiment, coverage sorting.
 Next: package current commit with final-packets (never delivery-packets), independently extract and rebuild7/22 and35/101, run17 negatives and constant/alias comparisons; record actual outcome in final delivery logs and stop feature work.
 Artifacts: D:/JTCC_experiment_artifacts/night-20261222. Last code checkpoint before this commit: b995221. Actual final commit is release manifest commit, not a placeholder self-hash.
+
+## Night clean-source replay completed — frozen stage delivery
+
+Current stage: FROZEN / PARTIAL_SEMANTICS.
+Independent code replay checkpoint:1c2f7e9 (source unzipped to release-1c2f7e9/unpacked-source).
+PASS: fresh SDK reference7/22 plus --cjc rebuild; expanded24/35/101; external accept.py both exit0; original17 negatives UNEXPECTED0; new constant MISMATCH and alias NO_FALSE_POSITIVE; unified after DIFFERENCES;141/232 brief reads. replay.py exit0.
+PASS: final-freeze-tests.log133/0skip in37.036s; original Java73 regression.
+No production code changes after that replay: final commit updates delivery documentation only. Source RELEASE_MANIFEST.json contains the actual final Git commit. Final outer-package/source/sample hash verification is recorded in delivery logs; portable before inputs are freshly assembled in the exported sample directory.
+PARTIAL:9 expanded tests with gaps,10 assertions with unknown value nodes;05/06/14 variant UNKNOWN. Historical dynamic imports4 PARTIAL; new collection NOT_RUN. Model benefit NOT_RUN.
+No further feature work scheduled. Next actions: independently review five-part delivery; choose next semantic gaps based on real consumption, do not restart D0-D7 or broaden projects.
