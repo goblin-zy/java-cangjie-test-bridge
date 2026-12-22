@@ -231,3 +231,13 @@ type compatibility even for a single candidate; legacy profile2 remains readable
 Prior131 suite passed; the two added focused SDK tests pass separately. Final combined
 collection expected133, actual result must be read from final-suite.log before delivery.
 Current package work must use post-profile3 generated packets, not old cached snapshots.
+
+## Night final source checkpoint
+
+Current stage: E / final independent export replay.
+Completed: A reference7/22 and17 negatives; B24/35/101 inventory; C14 real source variant compile/runtime; D native/before/after integration; focused V3 packets.
+Verified: final-render-tests.log133 PASS,0 skipped; java-tests.log73 PASS. Modern material hash positive and resealed negative PASS. Optional archive4 PARTIAL, damaged evidence UNAVAILABLE, static comparison unchanged.
+PARTIAL:10 assertions contain unknown nodes across9 tests; variants05/06/14 UNKNOWN, not counted as proven mismatch. Full semantic equivalence not claimed.
+NOT_RUN: new coverage collection, model/translation-benefit experiment, coverage sorting.
+Next: package current commit with final-packets (never delivery-packets), independently extract and rebuild7/22 and35/101, run17 negatives and constant/alias comparisons; record actual outcome in final delivery logs and stop feature work.
+Artifacts: D:/JTCC_experiment_artifacts/night-20261222. Last code checkpoint before this commit: b995221. Actual final commit is release manifest commit, not a placeholder self-hash.

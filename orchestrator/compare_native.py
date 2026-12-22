@@ -18,6 +18,7 @@ def compare(java,native,review):
         if prior['review']!='MANUAL_REVIEWED' or prior['apis']!=r['apis'] or prior['operations']!=r['operations']:raise ValueError('REVIEW_RULES_CHANGED')
     native_idx=validate_archive(native)
     if modern and (r['nativeTestSnapshot']!=native_idx['snapshot'] or r['nativeTestSources']!=native_idx['fingerprint']['tests']):raise ValueError('STALE_NATIVE_TEST_REVIEW')
+    if modern and r.get('nativeMaterialHash')!=t.sha((Path(native)/'material-manifest.json').read_bytes()):raise ValueError('REVIEWED_NATIVE_MATERIAL_CHANGED')
     if modern:
         expected_versions=dict(apis=t.sha(json.dumps(r['apis'],sort_keys=True).encode()),operations=t.sha(json.dumps(r['operations'],sort_keys=True).encode()))
         if r.get('ruleVersions')!=expected_versions:raise ValueError('REVIEW_RULE_VERSION_MISMATCH')
