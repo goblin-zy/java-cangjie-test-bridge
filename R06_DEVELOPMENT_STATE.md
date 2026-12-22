@@ -279,3 +279,10 @@ StageB PASS: same schema/reader/ref validator independent5/20 each; golden4tests
 StageC PASS_BOUNDED: freshJava5/20 via compatiblePython3.12+JDK17; freshSDK extraction; helper/fixture original-source preparation and overload negativePASS; Levenshtein9/56 frozen static exportPASS. One class skeleton1625bytes reused across5tasks. No live coverage/new model: archived replay only. Python3.13/rpds ABI initial failure retained with readable failure artifact.
 Final146 regression PASS58.892s,0skip. Initial error-code ordering test failure retained; moved actual translated-source identity check earlier, no relaxed checks. Native compile/runtime currently verified separately; inspect runtime-result.json before final report.
 Next: final commit, five-part package; independently unpack both source/details,run original45 and16 checks again; preserve kit/oracle and original234d251 read-only. No further scope expansion.
+
+
+## FROZEN — reliability and common-detail delivery
+StageA PASS, StageB PASS, StageC PASS_BOUNDED. Production checkpoint09a6313 independently unpacked:470 source files,818 sample files hash-complete; externalreference/static/accept35 and10 extra requestsPASS; check_fixes16/16PASS against unchanged234d251 sample; isolated common-detail golden4/4PASS again. Native actual compile/runtime5/5PASS. Regression146/146PASS,0skip.
+This final commit changes recovery documentation only. Final export must bind its actual Git SHA and prove production files byte-identical to independently tested09a6313; outer CRC/source/sample/query verification recorded in FINAL_DELIVERY_VERIFICATION.json.
+No further development scheduled. PARTIAL general semantics; Levenshtein is bounded frozen-static9/56, not a newly rebuilt full project. CoverageARCHIVE_REPLAY_ONLY; model/new live collectionNOT_RUN. No remote push or paid model.
+Resume only for a new user task; do not restartD0-D7 or expand projects.
