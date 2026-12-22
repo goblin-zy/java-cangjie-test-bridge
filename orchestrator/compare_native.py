@@ -7,7 +7,7 @@ from cj_native.tool import task,validate_archive
 from cj_native.origins import type_name
 
 
-def compare(java,native,review):
+def compare(java,native,review,task_id=None):
     r=t.load(review)
     modern=r.get('schema')=='jtcc-comparison-v2'
     if r['review']!='MANUAL_REVIEWED':
@@ -165,14 +165,22 @@ def compare(java,native,review):
         entry=dict(java=pair['java'],native=test['id'],assertions=rows,gaps=facts['gaps'])
         if modern:entry['denominator']=dict(java=len(data['assertions']),native=len(facts['assertions']))
         results.append(entry)
-    return dict(status='PARTIAL_STATIC_COMPARISON',tests=results,assertions=sum(len(x['assertions']) for x in results),runtimeEquivalence='NOT_PROVED',coverage='DISABLED',pairing='MANUAL_REVIEWED')
+    reviewed_count=len(results)
+    if task_id is not None:
+        results=[row for row in results if row['java']==task_id]
+        if len(results)!=1:raise ValueError('UNIQUE_REVIEWED_JAVA_TASK_REQUIRED')
+    result=dict(status='PARTIAL_STATIC_COMPARISON',tests=results,assertions=sum(len(x['assertions']) for x in results),runtimeEquivalence='NOT_PROVED',coverage='DISABLED',pairing=r['review'])
+    # Preserve the byte-equivalent legacy full-review result used by archived controls.
+    if modern or task_id is not None:
+        result['scope']=dict(kind='SINGLE_TASK_VIEW' if task_id is not None else 'COMPLETE_REVIEW',reviewedTests=reviewed_count,selectedTests=len(results),completeReviewValidated=True)
+    return result
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--java',required=True);p.add_argument('--native',required=True);p.add_argument('--review',required=True);p.add_argument('--output',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--java',required=True);p.add_argument('--native',required=True);p.add_argument('--review',required=True);p.add_argument('--output',required=True);p.add_argument('--task');a=p.parse_args()
     try:
         if Path(a.output).exists():raise ValueError('NEW_COMPARISON_OUTPUT_REQUIRED')
-        result=compare(a.java,a.native,a.review);t.save(a.output,result);print(result['status']);return 0
+        result=compare(a.java,a.native,a.review,a.task);t.save(a.output,result);print(result['status']);return 0
     except Exception as e:print(str(e));return 2
 
 

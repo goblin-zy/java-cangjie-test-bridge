@@ -251,3 +251,14 @@ PASS: final-freeze-tests.log133/0skip in37.036s; original Java73 regression.
 No production code changes after that replay: final commit updates delivery documentation only. Source RELEASE_MANIFEST.json contains the actual final Git commit. Final outer-package/source/sample hash verification is recorded in delivery logs; portable before inputs are freshly assembled in the exported sample directory.
 PARTIAL:9 expanded tests with gaps,10 assertions with unknown value nodes;05/06/14 variant UNKNOWN. Historical dynamic imports4 PARTIAL; new collection NOT_RUN. Model benefit NOT_RUN.
 No further feature work scheduled. Next actions: independently review five-part delivery; choose next semantic gaps based on real consumption, do not restart D0-D7 or broaden projects.
+
+## Architecture MVP checkpoint — current development
+
+Baseline51dd80e, branchcodex/jtcc-java-before-20261222. Prioritize module wiring, defer general semantics.
+Implemented: bad captured SHA shape -> UNAVAILABLE; actual review label; shared materials navigation; prepare_java reuses existing source tools; lookup dispatches existing queries; after task view validates full review; optional explicit assembly/translated source handoff.
+Verified:139 related tests PASS after legacy output compatibility correction. Original exact17-negative control retained.35 archived CLI requests PASS. Fresh DiffTest source preparation5/20; shared5-slot skeleton and reused translations; native extraction and comparison; compile/runtime5/5 with coverage off. Final source flow logs in D:/JTCC_experiment_artifacts/architecture-20261222.
+Known initial failures: first demo wrote CRCRLF body fixtures via Windows text newline conversion (fixed fixture byte writing); first regression added a legacy output field breaking archived exact control (fixed legacy-compatible response, rerun139PASS). Neither original frozen input nor oracle changed.
+PARTIAL: source/type/effect semantics unchanged; sparse review remains unsupported, selected task view requires complete reviewed plan. Model generation/benefit NOT_RUN, prior translations explicitly reused. General propagation,fixture/inherited effects,module/encoding generality,cache/new coverage collection deferred.
+Next: final targeted handoff/query verification, independent extraction and versioned five-part delivery; stop feature expansion.
+
+Architecture final gate: fresh flow-final source preparation5/20 and shared5-slot fill PASS; native extraction and actual compile/runtime5/5 PASS, coverageDISABLED. Five after requests verify source/slot/final-file identity.139 regression PASS plus6 final architecture tests PASS (3 overlap, do not add as145 unique).35 archived production requests PASS. No r06 algorithm changes; prior73 regression explicitly reused. Packaging-only work remains; final Git commit and independent archive verification recorded in RELEASE_MANIFEST and delivery logs. General semantics/sparse review remainPARTIAL/DEFERRED.

@@ -30,10 +30,14 @@ def run(request,output):
             if not native:
                 from cj_native.tool import generate
                 generate(path(r['project']),stage/'native',r['tests'],str(path(r['cjc'])),r.get('support',[]));native=stage/'native'
-            result=compare(path(r['java']),native,path(r['review']));t.save(stage/'comparison.json',result);entry='comparison.json';denominator=dict(tests=len(result['tests']),assertions=result['assertions'],javaAssertions=sum(t0.get('denominator',{}).get('java',len(t0['assertions'])) for t0 in result['tests']),nativeAssertions=sum(t0.get('denominator',{}).get('native',len(t0['assertions'])) for t0 in result['tests']))
-            counts={s:sum(a['status']==s for test in result['tests'] for a in test['assertions']) for s in ['PRESERVED','PRESERVED_WITH_ADAPTATION','MISMATCH','UNKNOWN','MISSING','EXTRA']}
+            comparison=compare(path(r['java']),native,path(r['review']),r.get('task'));t.save(stage/'comparison.json',comparison);entry='comparison.json';denominator=dict(tests=len(comparison['tests']),assertions=comparison['assertions'],javaAssertions=sum(t0.get('denominator',{}).get('java',len(t0['assertions'])) for t0 in comparison['tests']),nativeAssertions=sum(t0.get('denominator',{}).get('native',len(t0['assertions'])) for t0 in comparison['tests']))
+            if r.get('assembly'):
+                from .handoff import verify_after
+                comparison['handoff']=verify_after(path(r['assembly']),path(r['java']),native,comparison,path(r.get('translatedSource')))
+                t.save(stage/'comparison.json',comparison)
+            counts={s:sum(a['status']==s for test in comparison['tests'] for a in test['assertions']) for s in ['PRESERVED','PRESERVED_WITH_ADAPTATION','MISMATCH','UNKNOWN','MISSING','EXTRA']}
             status='DIFFERENCES' if any(counts[s] for s in ('MISMATCH','MISSING','EXTRA')) else 'PARTIAL_STATIC'
-            result=dict(status=status,counts=counts)
+            result=dict(status=status,counts=counts,pairing=comparison['pairing'],scope=comparison.get('scope',dict(kind='COMPLETE_REVIEW',selectedTests=len(comparison['tests']),completeReviewValidated=True)))
         response=dict(status=status,mode=r['mode'],denominator=denominator,result=result,entry=entry,
                       evidence='DISABLED' if not r.get('dynamicJava') else 'OPTIONAL',unresolved=['STATIC_STRUCTURE_IS_NOT_RUNTIME_EQUIVALENCE'])
         if r.get('dynamicEvidence'):
@@ -55,6 +59,17 @@ def run(request,output):
                     if doc['provenance']=='SYNTHETIC':raise ValueError('SYNTHETIC_NOT_FOR_AGENT')
                     response['evidence'][language]=dict(status=doc['status'],scope=doc['scope'],testId=doc['testId'])
                 except Exception as exc:response['evidence'][language]=dict(status='UNAVAILABLE',reason=str(exc))
+        from .consumption import describe
+        if r['mode']=='native':
+            response['materials']=describe('native',stage,native=stage/'native')
+            response['entry']=response['materials']['primary']['native'][0]
+        elif r['mode']=='before':
+            response['materials']=describe('before',output,path(r['java']),r['task'])
+            response['materials']['primary']['fragment']=['inputs/fragment-agent-input.md'] if (stage/'inputs/fragment-agent-input.md').is_file() else []
+        else:
+            published_native=output/'native' if native==stage/'native' else native
+            response['materials']=describe('after',output,path(r['java']),native=published_native,comparison=comparison)
+            if comparison.get('handoff'):response['handoff']=comparison['handoff']
         t.save(stage/'result.json',response)
         if not stage.resolve().is_relative_to(output.parent.resolve()) or output.exists():raise ValueError('PUBLICATION_CONFLICT')
         stage.rename(output)

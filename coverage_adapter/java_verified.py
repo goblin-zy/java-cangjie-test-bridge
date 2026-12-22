@@ -26,6 +26,8 @@ def verified(bundle,data,project):
     require(all(isinstance(v,str) for v in run['businessSources'].values()),'INVALID_BUSINESS_DIGESTS')
     require(all(isinstance(v,dict) for v in run['buildSources'].values()),'INVALID_BUILD_SOURCES')
     object_(run['build'].get('compiler'),'COMPILER')
+    object_(run['build'].get('testInput'),'BUILD_TEST_INPUT')
+    require(all(isinstance(x,str) for x in execution['actualTests']),'INVALID_ACTUAL_TEST_ID')
     test=data['test']['className']+'#'+data['test']['name']
     doc,_=read(bundle,run['runId'],test_id=test,test_sha=data['fragment']['sourceHash'],snapshot=data['index']['snapshot'])
     for key,value in dict(language='JAVA',provenance='LIVE',scope='SINGLE_TEST',status='AVAILABLE',outcome='PASSED').items():
@@ -35,6 +37,9 @@ def verified(bundle,data,project):
     require(all(run[k]==doc[k] for k in ('runId','language','provenance','scope','snapshot')),'RUN_EVIDENCE_CONFLICT')
     require(run['snapshot']==data['index']['snapshot'],'STALE_STATIC_SNAPSHOT')
     def captured(record):
+        object_(record,'CAPTURED_INPUT')
+        digest=record.get('sha256')
+        require(isinstance(digest,str) and len(digest)==64 and all(c in '0123456789abcdef' for c in digest),'INVALID_CAPTURED_SHA256')
         raw=safe(bundle,'lookup/inputs/'+record['sha256']).read_bytes()
         require(sha(raw)==record['sha256'],'IDENTITY_INPUT_HASH')
         return raw

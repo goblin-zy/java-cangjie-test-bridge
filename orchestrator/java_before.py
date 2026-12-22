@@ -80,7 +80,12 @@ def run(request, root, output):
         if selection is not None:
             response['selection']='lookup/selection.json'
             t.save(stage/'lookup/selection.json',selection)
-        t.save(stage/'assembly-manifest.json',dict(task=request['task'],javaSnapshot=data['index']['snapshot'],files={k:t.sha(v) for k,v in payload.items()},selectionSha256=t.sha((stage/'lookup/selection.json').read_bytes()) if selection is not None else None,modelInvocation='NOT_RUN'))
+        from .consumption import describe
+        # Resolve external roots against the final directory, not the temporary stage.
+        response['materials']=describe('java_before',output,java,request['task'])
+        response['materials']['primary']['fragment']=['inputs/fragment-agent-input.md'] if slot else []
+        t.save(stage/'assembly-manifest.json',dict(task=request['task'],javaSnapshot=data['index']['snapshot'],sourceMember=member['id'],sourceHash=fragment['sourceHash'],targetSlot=slot,
+            targetSkeletonSha256=t.sha(path('skeleton').read_bytes()) if slot else None,files={k:t.sha(v) for k,v in payload.items()},selectionSha256=t.sha((stage/'lookup/selection.json').read_bytes()) if selection is not None else None,modelInvocation='NOT_RUN'))
         t.save(stage/'result.json',response)
         if output.exists():raise ValueError('PUBLICATION_CONFLICT')
         stage.rename(output)
