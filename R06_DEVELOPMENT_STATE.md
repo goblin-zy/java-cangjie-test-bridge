@@ -262,3 +262,12 @@ PARTIAL: source/type/effect semantics unchanged; sparse review remains unsupport
 Next: final targeted handoff/query verification, independent extraction and versioned five-part delivery; stop feature expansion.
 
 Architecture final gate: fresh flow-final source preparation5/20 and shared5-slot fill PASS; native extraction and actual compile/runtime5/5 PASS, coverageDISABLED. Five after requests verify source/slot/final-file identity.139 regression PASS plus6 final architecture tests PASS (3 overlap, do not add as145 unique).35 archived production requests PASS. No r06 algorithm changes; prior73 regression explicitly reused. Packaging-only work remains; final Git commit and independent archive verification recorded in RELEASE_MANIFEST and delivery logs. General semantics/sparse review remainPARTIAL/DEFERRED.
+
+
+## Reliability/shared detail checkpoint (234d251 follow-up)
+Baseline234d251; branchcodex/jtcc-java-before-20261222; raw release and review kit read-only.
+ArtifactsD:/JTCC_experiment_artifacts/reliable-detail-20261223. PythonConda3.13.13,jsonschema; JDK17 C:/Program Files/Java/jdk-17; SDK1.2 E:/cangjie.
+StageA: original13 boundary failures reproduced; all16 check_fixes controls nowPASS; five original after handoffs remainVERIFIED. Original45 reviewPASS via external in-memory Windows path-key adapter (raw hashes verified; kit unchanged). Candidate45 review running against independently copied code.
+Implemented exact dynamic flag/types validation, source re-extraction checks, slot source range types, protected raw target+slot records, legacy independent reconstruction, paired after inputs, strict scoped queries and CWD-independent launcher.
+StageB: jtcc-detail-v1 same schema/validator/reader, independent export5JAVA/20 and5CANGJIE/20. Four golden testsPASS incl byte spans,exact class vs subtype,explicit equals direction,resealed missing field/cross-task/source/duplicate negatives,shuffled routing,isolated consumer without native modules,static export determinism. Original native formats retained. No comparison/review inputs required.
+Next: candidate45+16 validation, finish bounds tests; only then StageC bounded fresh source/SDK and second-project trial. No model,remote push,CJ coverage or general slicing.

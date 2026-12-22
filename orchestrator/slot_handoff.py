@@ -21,6 +21,11 @@ def validate(member, mapping, target):
     if len(rows) != 1 or rows[0].get('source_member_id') != member['id']:
         raise ValueError('SLOT_MEMBER_MISMATCH')
     row = rows[0]
+    if row.get('source_location') is not None and row['source_location']!=member['source_location']:
+        raise ValueError('SLOT_SOURCE_RANGE_MISMATCH')
+    if row.get('source_location') is not None and any(type(row['source_location'].get(k)) is not type(v) for k,v in member['source_location'].items()):raise ValueError('SLOT_SOURCE_RANGE_TYPE')
+    if row.get('source_members_file') is not None and row['source_members_file']!='members.json':
+        raise ValueError('SLOT_SOURCE_CATALOG_MISMATCH')
     if row.get('fill_slot') != 'body' or row.get('status') != 'mapped':
         raise ValueError('BODY_SLOT_REQUIRED')
     source = checker().TargetSource(Path(target))

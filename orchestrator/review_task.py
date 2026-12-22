@@ -26,6 +26,7 @@ def run(request,output):
                 path(r.get('dynamicJava')),None,None,published_output=output/'inputs');entry='inputs/skeleton-agent-input.md';denominator=dict(tests=1,assertions=None);status='PARTIAL_STATIC'
         else:
             from .compare_native import compare
+            if bool(r.get('assembly'))!=bool(r.get('translatedSource')):raise ValueError('ASSEMBLY_AND_TRANSLATED_SOURCE_TOGETHER')
             native=path(r.get('native'))
             if not native:
                 from cj_native.tool import generate

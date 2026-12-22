@@ -14,6 +14,8 @@ def run(request, root, output):
     def path(name):
         return (root/request[name]).resolve() if request.get(name) else None
     java, extraction = path('java'), path('extraction')
+    from .source_handoff import verify_extraction
+    extraction_proof=verify_extraction(extraction)
     data = task_data(java, request['task'])
     member = external_identity(data, extraction)
     fragment = data['fragment']
@@ -33,7 +35,7 @@ def run(request, root, output):
                          if f['original_file']==member['source_location']['file'])
     header = 'Current task: '+request['task']+'\nCurrent source member: '+member['id']+'\n'
     header += 'Java material root: '+material_path(java,output/'inputs')+'\n'
-    query = 'python -m r06 query --output "'+material_path(java,output/'inputs')+'" --resource "contract:'+request['task']+'"'
+    query = 'python "'+str(Path(__file__).with_name('query_run.py').resolve())+'" --run ".." --language JAVA --test "'+request['task']+'" --view summary'
     boundary = '\nPreserve assertion direction, fixtures, fields, helpers, exceptions and deferred Lambda execution. Static gaps remain unknown. Runtime observations do not establish assertion causality, order, counts, parameters, final values, complete branches or translation correctness.\n'
     support = primary.decode().split('## Required source context',1)[-1]
     sk = header+'\nTranslate declarations only; preserve the external skeleton. Do not translate test bodies. No target slots exist until supplied by the upstream skeleton agent.\n'
@@ -55,7 +57,10 @@ def run(request, root, output):
                 if not path('project'):raise EvidenceError('PROJECT_REQUIRED_FOR_DYNAMIC_SELECTION')
                 data['_java']=java
                 run,hits=verified(path('dynamicJava'),data,path('project'))
-                declarations=index(path('project'),list(run['businessSources']),request.get('analysis',{}))
+                from coverage_adapter.common import object_,require
+                analysis=object_(request.get('analysis',{}),'ANALYSIS')
+                require(isinstance(analysis.get('classpath',[]),list) and all(isinstance(x,str) for x in analysis.get('classpath',[])),'INVALID_ANALYSIS_CLASSPATH')
+                declarations=index(path('project'),list(run['businessSources']),analysis)
                 if any(v['sourceSha256']!=run['businessSources'][v['file']] for v in declarations.values()):
                     raise EvidenceError('BUSINESS_SOURCE_CHANGED_DURING_INDEX')
                 selection,extra=choose(data,path('project'),declarations,hits,primary.decode(),run)
@@ -63,20 +68,27 @@ def run(request, root, output):
                               promoted={k:v['reason'] for k,v in selection['mapped'].items() if v['dynamicPromoted']},
                               trustBoundary='Unsigned captured build chain; coordinated replacement of all original artifacts is not authenticated.')
                 text+=extra
-                text+='\nObserved declaration query: python -m orchestrator.java_member --run ".." --project "'+material_path(path('project'),output/'inputs')+'" --member "FULL_JVM_MEMBER_KEY"\n'
+                promoted=[k for k,v in selection['mapped'].items() if v['dynamicPromoted']]
+                if promoted:
+                    text+='\nObserved declaration query: python -m orchestrator.java_member --run ".." --project "'+material_path(path('project'),output/'inputs')+'" --member "'+promoted[0]+'"\n'
             except (EvidenceError,OSError,KeyError,ValueError,ET.ParseError) as exc:
                 evidence=dict(status='UNAVAILABLE',reason=str(exc))
         # The query command is stable for disabled and unavailable evidence.
         text+='\nQuery one static contract or member at a time; do not read an entire index.\n'
         payload['inputs/fragment-agent-input.md'] = text.encode('utf-8')
     response = dict(mode='java_before',status='PARTIAL_STATIC',denominator=dict(tests=1,assertions=len(data['assertions'])),
-                    entry='inputs/skeleton-agent-input.md',result=dict(task=request['task'],sourceMember=member['id'],fragmentInput=bool(slot),
+                    entry='inputs/fragment-agent-input.md' if slot else 'inputs/skeleton-agent-input.md',result=dict(task=request['task'],sourceMember=member['id'],fragmentInput=bool(slot),
                     skeletonEntry='inputs/skeleton-agent-input.md',fragmentEntry='inputs/fragment-agent-input.md' if slot else None),evidence=evidence)
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.java-before-',dir=output.parent) as temporary:
         stage = Path(temporary)/'ready';stage.mkdir()
         for name,raw in payload.items():
             dest=stage/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+        protected={}
+        if slot:
+            protected={'lookup/handoff-slot.json':t.encode_response(slot),'lookup/handoff-target.cj':path('skeleton').read_bytes()}
+            for name,raw in protected.items():
+                dest=stage/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
         if selection is not None:
             response['selection']='lookup/selection.json'
             t.save(stage/'lookup/selection.json',selection)
@@ -84,8 +96,8 @@ def run(request, root, output):
         # Resolve external roots against the final directory, not the temporary stage.
         response['materials']=describe('java_before',output,java,request['task'])
         response['materials']['primary']['fragment']=['inputs/fragment-agent-input.md'] if slot else []
-        t.save(stage/'assembly-manifest.json',dict(task=request['task'],javaSnapshot=data['index']['snapshot'],sourceMember=member['id'],sourceHash=fragment['sourceHash'],targetSlot=slot,
-            targetSkeletonSha256=t.sha(path('skeleton').read_bytes()) if slot else None,files={k:t.sha(v) for k,v in payload.items()},selectionSha256=t.sha((stage/'lookup/selection.json').read_bytes()) if selection is not None else None,modelInvocation='NOT_RUN'))
+        t.save(stage/'assembly-manifest.json',dict(handoffVersion=2,extractionProof=extraction_proof,task=request['task'],javaSnapshot=data['index']['snapshot'],sourceMember=member['id'],sourceHash=fragment['sourceHash'],targetSlot=slot,
+            targetSkeletonSha256=t.sha(path('skeleton').read_bytes()) if slot else None,files={k:t.sha(v) for k,v in {**payload,**protected}.items()},selectionSha256=t.sha((stage/'lookup/selection.json').read_bytes()) if selection is not None else None,modelInvocation='NOT_RUN'))
         t.save(stage/'result.json',response)
         if output.exists():raise ValueError('PUBLICATION_CONFLICT')
         stage.rename(output)

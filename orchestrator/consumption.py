@@ -1,5 +1,6 @@
 """Shared pointers to existing two-layer materials; no duplicated source or facts."""
 from pathlib import Path
+import sys
 from cj_context import tool as t
 from .task_context import material_path
 
@@ -28,5 +29,6 @@ def describe(mode, output, java=None, task_id=None, native=None, comparison=None
         for row in comparison['tests']:
             queries.append(dict(language='CANGJIE',argv=['-m','cj_native','read','--bundle',material_path(native,output),'--test',row['native'],'--view','contract']))
             queries.append(dict(language='JAVA',argv=['-m','r06','query','--output',material_path(java,output),'--resource','contract:'+row['java']]))
-    return dict(schema='jtcc-consumption-v1',tasks=tasks,primary=roles,lookup=dict(runFrom='RUN_DIRECTORY',pythonArgv=queries),
+    launcher=dict(python=sys.executable,script=str(Path(__file__).with_name('query_run.py').resolve()),runDirectory=str(output.resolve()),moduleRoot=str(Path(__file__).resolve().parents[1]),defaultView='summary')
+    return dict(schema='jtcc-consumption-v1',tasks=tasks,primary=roles,lookup=dict(runFrom='RUN_DIRECTORY',pythonArgv=queries,launcher=launcher),
                 layers=2,unknownPolicy='Keep source and explicit gaps; comparison is not equivalence.')

@@ -27,6 +27,17 @@ def verified(bundle,data,project):
     require(all(isinstance(v,dict) for v in run['buildSources'].values()),'INVALID_BUILD_SOURCES')
     object_(run['build'].get('compiler'),'COMPILER')
     object_(run['build'].get('testInput'),'BUILD_TEST_INPUT')
+    require(type(execution.get('isolated')) is bool and execution['isolated'],'INVALID_ISOLATED_FLAG')
+    require(type(run['collection'].get('clean')) is bool and run['collection']['clean'],'INVALID_CLEAN_FLAG')
+    require(type(run['collection'].get('exitCode')) is int,'INVALID_COLLECTION_EXIT_CODE')
+    require(all(isinstance(k,str) and isinstance(v,str) for k,v in run['sourceMap'].items()),'INVALID_SOURCE_MAP')
+    require(all(isinstance(k,str) and isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v) for k,v in run['businessSources'].items()),'INVALID_BUSINESS_DIGESTS')
+    for record in [*run['reports'],*execution['identityReports'],run['test']['source'],run['build']['testInput'],*run['buildSources'].values()]:
+        object_(record,'INPUT_RECORD')
+        digest=record.get('sha256')
+        require(isinstance(digest,str) and len(digest)==64 and all(c in '0123456789abcdef' for c in digest),'INVALID_CAPTURED_SHA256')
+    require(isinstance(run['build'].get('artifacts'),list) and all(isinstance(x,dict) for x in run['build']['artifacts']),'INVALID_BUILD_ARTIFACTS')
+    require(isinstance(run['build'].get('tools'),list) and all(isinstance(x,dict) for x in run['build']['tools']),'INVALID_BUILD_TOOLS')
     require(all(isinstance(x,str) for x in execution['actualTests']),'INVALID_ACTUAL_TEST_ID')
     test=data['test']['className']+'#'+data['test']['name']
     doc,_=read(bundle,run['runId'],test_id=test,test_sha=data['fragment']['sourceHash'],snapshot=data['index']['snapshot'])
@@ -44,7 +55,14 @@ def verified(bundle,data,project):
         require(sha(raw)==record['sha256'],'IDENTITY_INPUT_HASH')
         return raw
     require(sha(captured(run['test']['source']))==data['fragment']['sourceHash'],'TEST_SOURCE_MISMATCH')
-    e=run['execution'];execution_identity(bundle,e,captured)
+    e=run['execution']
+    require(e.get('format')=='JUNIT_XML','UNSUPPORTED_JAVA_IDENTITY_FORMAT')
+    for record in e['identityReports']:
+        raw=captured(record)
+        require(b'<!ENTITY' not in raw.upper(),'XML_ENTITY_NOT_SUPPORTED')
+        cases=ET.fromstring(raw).findall('.//testcase')
+        require(all(isinstance(x.get('classname'),str) and isinstance(x.get('name'),str) for x in cases),'INVALID_JUNIT_TEST_IDENTITY')
+    execution_identity(bundle,e,captured)
     require(e['actualTests']==[test] and e['requestedTest']==test and e['isolated'] and
             e['executed']==e['discovered']==1 and e['skipped']==e['failed']==e['exitCode']==0,'NOT_ONE_PASSED_TEST')
     # Parameterized names cannot be collapsed to an apparently unique method.

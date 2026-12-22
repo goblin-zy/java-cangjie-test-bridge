@@ -19,6 +19,7 @@ def key(value):
 
 
 def relative(value):
+    require(isinstance(value,str) and bool(value),'INVALID_RESOURCE_PATH_TYPE','MISMATCH')
     p = PurePosixPath(key(value))
     require(bool(value) and not p.is_absolute() and not PureWindowsPath(value).drive
             and '..' not in p.parts and '.' != str(p), 'UNSAFE_RESOURCE_PATH', 'MISMATCH')
