@@ -37,9 +37,13 @@ def run(request, root, output):
     header += 'Java material root: '+material_path(java,output/'inputs')+'\n'
     query = 'python "'+str(Path(__file__).with_name('query_run.py').resolve())+'" --run ".." --language JAVA --test "'+request['task']+'" --view summary'
     boundary = '\nPreserve assertion direction, fixtures, fields, helpers, exceptions and deferred Lambda execution. Static gaps remain unknown. Runtime observations do not establish assertion causality, order, counts, parameters, final values, complete branches or translation correctness.\n'
-    support = primary.decode().split('## Required source context',1)[-1]
-    sk = header+'\nTranslate declarations only; preserve the external skeleton. Do not translate test bodies. No target slots exist until supplied by the upstream skeleton agent.\n'
-    sk += t.safe(extraction,skeleton_file).read_text(encoding='utf-8')+'\nJava declaration context:\n'+support+boundary+'\nQuery from this input directory:\n'+query+'\n'
+    class_identity=member['owner'];reuse_key=t.sha((fragment['sourceHash']+'\0'+class_identity).encode())
+    sk='Source class: '+class_identity+'\nClass material key: '+reuse_key+'\n'
+    sk+='Translate declarations only; preserve all members and create mapped body slots. Reuse this class input across its test tasks.\n'
+    sk+=t.safe(extraction,skeleton_file).read_text(encoding='utf-8')+'\nMember roles:\n'
+    for item in metadata['members']:
+        if item['owner']==class_identity:sk+='- '+item['name']+': '+item['role']+'; '+(item.get('signature_source') or item.get('declaration') or item['kind']).strip()+'\n'
+    sk+='\nOriginal type, generic, annotation and field syntax is retained. External annotation identity, inherited fixture behavior and initialization effects may remain unresolved. Query detailed material through the run metadata when needed.\n'
     payload = {'inputs/skeleton-agent-input.md':sk.encode('utf-8')}
     evidence = {'status':'DISABLED'}
     selection = None
@@ -78,7 +82,7 @@ def run(request, root, output):
         payload['inputs/fragment-agent-input.md'] = text.encode('utf-8')
     response = dict(mode='java_before',status='PARTIAL_STATIC',denominator=dict(tests=1,assertions=len(data['assertions'])),
                     entry='inputs/fragment-agent-input.md' if slot else 'inputs/skeleton-agent-input.md',result=dict(task=request['task'],sourceMember=member['id'],fragmentInput=bool(slot),
-                    skeletonEntry='inputs/skeleton-agent-input.md',fragmentEntry='inputs/fragment-agent-input.md' if slot else None),evidence=evidence)
+                    skeletonEntry='inputs/skeleton-agent-input.md',skeletonReuseKey=reuse_key,fragmentEntry='inputs/fragment-agent-input.md' if slot else None),evidence=evidence)
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.java-before-',dir=output.parent) as temporary:
         stage = Path(temporary)/'ready';stage.mkdir()

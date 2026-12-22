@@ -22,7 +22,10 @@ def prepare(request,output):
             q=subprocess.run(argv,cwd=repo,env=env,capture_output=True)
             (stage/(label+'.stdout.log')).write_bytes(q.stdout);(stage/(label+'.stderr.log')).write_bytes(q.stderr)
             commands.append(dict(argv=argv,exitCode=q.returncode))
-            if q.returncode:raise ValueError(label.upper()+'_FAILED:'+q.stdout.decode('utf-8',errors='replace')[-1500:]+q.stderr.decode('utf-8',errors='replace')[-1500:])
+            if q.returncode:
+                failure=output.with_name(output.name+'.failure.json')
+                if not failure.exists():t.save(failure,dict(stage=label,argv=argv,exitCode=q.returncode,stdout=q.stdout.decode('utf-8',errors='replace'),stderr=q.stderr.decode('utf-8',errors='replace'),analysis=analysis,javaHome=env.get('JAVA_HOME'),cwd=str(repo)))
+                raise ValueError(label.upper()+'_FAILED:'+str(failure)+':'+q.stdout.decode('utf-8',errors='replace')[-1500:]+q.stderr.decode('utf-8',errors='replace')[-1500:])
         cmd=[sys.executable,'-m','r06','generate','--project',str(project),'--output',str(stage/'java'),
              '--source-encoding',analysis.get('encoding','UTF-8')]
         if 'release' in analysis:cmd+=['--release',str(analysis['release'])]

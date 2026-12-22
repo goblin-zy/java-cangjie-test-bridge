@@ -271,3 +271,11 @@ StageA: original13 boundary failures reproduced; all16 check_fixes controls nowP
 Implemented exact dynamic flag/types validation, source re-extraction checks, slot source range types, protected raw target+slot records, legacy independent reconstruction, paired after inputs, strict scoped queries and CWD-independent launcher.
 StageB: jtcc-detail-v1 same schema/validator/reader, independent export5JAVA/20 and5CANGJIE/20. Four golden testsPASS incl byte spans,exact class vs subtype,explicit equals direction,resealed missing field/cross-task/source/duplicate negatives,shuffled routing,isolated consumer without native modules,static export determinism. Original native formats retained. No comparison/review inputs required.
 Next: candidate45+16 validation, finish bounds tests; only then StageC bounded fresh source/SDK and second-project trial. No model,remote push,CJ coverage or general slicing.
+
+
+## Reliable detail final candidate
+StageA PASS: external16 all green; original35+10 via read-only Windows adapter PASS; original5 legacy and5 new protected handoffsVERIFIED. Exact flag types and fourteen malformed flag-shape trialsPASS; valid127/107/7 unchanged; clean-CWD real-member,wrong/conflicting/bounded queriesPASS.
+StageB PASS: same schema/reader/ref validator independent5/20 each; golden4testsPASS incl reordered tasks,isolated reader,resealed field/cross-task/source/duplicate negatives,static determinism. Ordered argument multiplicity retained.
+StageC PASS_BOUNDED: freshJava5/20 via compatiblePython3.12+JDK17; freshSDK extraction; helper/fixture original-source preparation and overload negativePASS; Levenshtein9/56 frozen static exportPASS. One class skeleton1625bytes reused across5tasks. No live coverage/new model: archived replay only. Python3.13/rpds ABI initial failure retained with readable failure artifact.
+Final146 regression PASS58.892s,0skip. Initial error-code ordering test failure retained; moved actual translated-source identity check earlier, no relaxed checks. Native compile/runtime currently verified separately; inspect runtime-result.json before final report.
+Next: final commit, five-part package; independently unpack both source/details,run original45 and16 checks again; preserve kit/oracle and original234d251 read-only. No further scope expansion.

@@ -7,6 +7,7 @@ from cj_context import tool as t
 def query(run,language,resource=None,test=None,assertion=None,member=None,call=None,max_bytes=2000000,view=None,gap=None):
     if max_bytes<1:raise ValueError('POSITIVE_QUERY_LIMIT_REQUIRED')
     if language not in ('JAVA','CANGJIE'):raise ValueError('LANGUAGE_NOT_AVAILABLE')
+    if any(x is not None and (not isinstance(x,str) or not x) for x in [resource,test,assertion,member,call]):raise ValueError('EMPTY_OR_INVALID_QUERY_SELECTOR')
     if sum(x is not None for x in [resource,assertion,member,call,gap])>1:raise ValueError('CONFLICTING_QUERY_SELECTORS')
     if view not in (None,'summary','contract','gaps','assertions'):raise ValueError('UNKNOWN_QUERY_VIEW')
     run=Path(run).resolve();result=t.load(run/'result.json')
@@ -63,10 +64,13 @@ def query(run,language,resource=None,test=None,assertion=None,member=None,call=N
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',required=True);p.add_argument('--language',required=True)
+    class Parser(argparse.ArgumentParser):
+        def error(self,message):raise ValueError('INVALID_QUERY_ARGUMENT:'+message)
+    p=Parser(description=__doc__);p.add_argument('--run',required=True);p.add_argument('--language',required=True)
     for key in ('resource','test','assertion','member','call','gap','view'):p.add_argument('--'+key)
-    p.add_argument('--max-bytes',type=int,default=2000000);a=p.parse_args()
+    p.add_argument('--max-bytes',type=int,default=2000000)
     try:
+        a=p.parse_args()
         data=query(a.run,a.language,a.resource,a.test,a.assertion,a.member,a.call,a.max_bytes,a.view,a.gap);wire=t.encode_response(data)
         if len(wire)>a.max_bytes:raise ValueError('QUERY_TOO_LARGE')
         sys.stdout.buffer.write(wire);return 0
