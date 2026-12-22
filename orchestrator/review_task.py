@@ -7,7 +7,10 @@ from cj_context import tool as t
 def run(request,output):
     request=Path(request).resolve();root=request.parent;r=t.load(request);output=Path(output).resolve()
     if output.exists():raise ValueError('NEW_REVIEW_OUTPUT_REQUIRED')
-    if not isinstance(r,dict) or r.get('mode') not in ('native','before','after'):raise ValueError('INVALID_REVIEW_MODE')
+    if not isinstance(r,dict) or r.get('mode') not in ('native','before','after','java_before'):raise ValueError('INVALID_REVIEW_MODE')
+    if r['mode']=='java_before':
+        from .java_before import run as java_before
+        return java_before(r,root,output)
     def path(value):return (root/value).resolve() if value else None
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.review-',dir=output.parent) as temporary:

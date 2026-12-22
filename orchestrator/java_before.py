@@ -1,0 +1,87 @@
+"""Java-only initial translation assembly. No target business material is required."""
+import json
+import tempfile
+from pathlib import Path
+from cj_context import tool as t
+from cj_context.java_tasks import task_data, external_identity
+from .slot_handoff import validate
+from .task_context import material_path
+
+
+def run(request, root, output):
+    if any(not isinstance(request.get(k),str) or not request[k] for k in ('java','task','extraction')):
+        raise ValueError('JAVA_TASK_EXTRACTION_REQUIRED')
+    def path(name):
+        return (root/request[name]).resolve() if request.get(name) else None
+    java, extraction = path('java'), path('extraction')
+    data = task_data(java, request['task'])
+    member = external_identity(data, extraction)
+    fragment = data['fragment']
+    body = data['source'][fragment['byteSpan']['start']:fragment['byteSpan']['end']].decode('utf-8')
+    if member['original_body'] != body:
+        raise ValueError('EXTERNAL_BODY_HASH_MISMATCH')
+    if bool(path('slotMap')) != bool(path('skeleton')):
+        raise ValueError('SLOT_AND_SKELETON_TOGETHER')
+    slot = validate(member, path('slotMap'), path('skeleton')) if path('slotMap') else None
+    primary = t.safe(java, fragment['primary']).read_bytes()
+    if t.sha(primary) != fragment['primaryHash']:
+        raise ValueError('JAVA_PRIMARY_HASH')
+    if primary.decode().count(body) != 1:
+        raise ValueError('COMPLETE_BODY_ONCE_REQUIRED')
+    metadata = t.load(extraction/'members.json')
+    skeleton_file = next(f['skeleton_file'] for f in metadata['files']
+                         if f['original_file']==member['source_location']['file'])
+    header = 'Current task: '+request['task']+'\nCurrent source member: '+member['id']+'\n'
+    header += 'Java material root: '+material_path(java,output/'inputs')+'\n'
+    query = 'python -m r06 query --output "'+material_path(java,output/'inputs')+'" --resource "contract:'+request['task']+'"'
+    boundary = '\nPreserve assertion direction, fixtures, fields, helpers, exceptions and deferred Lambda execution. Static gaps remain unknown. Runtime observations do not establish assertion causality, order, counts, parameters, final values, complete branches or translation correctness.\n'
+    support = primary.decode().split('## Required source context',1)[-1]
+    sk = header+'\nTranslate declarations only; preserve the external skeleton. Do not translate test bodies. No target slots exist until supplied by the upstream skeleton agent.\n'
+    sk += t.safe(extraction,skeleton_file).read_text(encoding='utf-8')+'\nJava declaration context:\n'+support+boundary+'\nQuery from this input directory:\n'+query+'\n'
+    payload = {'inputs/skeleton-agent-input.md':sk.encode('utf-8')}
+    evidence = {'status':'DISABLED'}
+    selection = None
+    if slot:
+        text = header+'\nTranslate the complete current Java test into the validated target slot.\nSlot:\n'+json.dumps(slot,ensure_ascii=False,indent=2)
+        text += '\nTarget test skeleton:\n'+path('skeleton').read_text(encoding='utf-8')
+        text += '\nJava primary:\n'+primary.decode()+boundary+'\nQuery from this input directory:\n'+query+'\n'
+        if path('dynamicJava'):
+            from coverage_adapter.java_verified import verified
+            from coverage_adapter.java_source import index
+            from coverage_adapter.java_selection import choose
+            from coverage_adapter.common import EvidenceError
+            import xml.etree.ElementTree as ET
+            try:
+                if not path('project'):raise EvidenceError('PROJECT_REQUIRED_FOR_DYNAMIC_SELECTION')
+                data['_java']=java
+                run,hits=verified(path('dynamicJava'),data,path('project'))
+                declarations=index(path('project'),list(run['businessSources']),request.get('analysis',{}))
+                if any(v['sourceSha256']!=run['businessSources'][v['file']] for v in declarations.values()):
+                    raise EvidenceError('BUSINESS_SOURCE_CHANGED_DURING_INDEX')
+                selection,extra=choose(data,path('project'),declarations,hits,primary.decode(),run)
+                evidence=dict(status='AVAILABLE',hit=len(hits),mapped=len(selection['mapped']),unmapped=len(selection['unmapped']),
+                              promoted={k:v['reason'] for k,v in selection['mapped'].items() if v['dynamicPromoted']},
+                              trustBoundary='Unsigned captured build chain; coordinated replacement of all original artifacts is not authenticated.')
+                text+=extra
+                text+='\nObserved declaration query: python -m orchestrator.java_member --run ".." --project "'+material_path(path('project'),output/'inputs')+'" --member "FULL_JVM_MEMBER_KEY"\n'
+            except (EvidenceError,OSError,KeyError,ValueError,ET.ParseError) as exc:
+                evidence=dict(status='UNAVAILABLE',reason=str(exc))
+        # The query command is stable for disabled and unavailable evidence.
+        text+='\nQuery one static contract or member at a time; do not read an entire index.\n'
+        payload['inputs/fragment-agent-input.md'] = text.encode('utf-8')
+    response = dict(mode='java_before',status='PARTIAL_STATIC',denominator=dict(tests=1,assertions=len(data['assertions'])),
+                    entry='inputs/skeleton-agent-input.md',result=dict(task=request['task'],sourceMember=member['id'],fragmentInput=bool(slot),
+                    skeletonEntry='inputs/skeleton-agent-input.md',fragmentEntry='inputs/fragment-agent-input.md' if slot else None),evidence=evidence)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.java-before-',dir=output.parent) as temporary:
+        stage = Path(temporary)/'ready';stage.mkdir()
+        for name,raw in payload.items():
+            dest=stage/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+        if selection is not None:
+            response['selection']='lookup/selection.json'
+            t.save(stage/'lookup/selection.json',selection)
+        t.save(stage/'assembly-manifest.json',dict(task=request['task'],javaSnapshot=data['index']['snapshot'],files={k:t.sha(v) for k,v in payload.items()},selectionSha256=t.sha((stage/'lookup/selection.json').read_bytes()) if selection is not None else None,modelInvocation='NOT_RUN'))
+        t.save(stage/'result.json',response)
+        if output.exists():raise ValueError('PUBLICATION_CONFLICT')
+        stage.rename(output)
+    return response
