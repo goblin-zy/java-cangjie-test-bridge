@@ -71,6 +71,10 @@ python -m source_context query --root tests-out --file src/main/java/demo/Exampl
 
 正文永不按支撑预算截断；超预算支撑通过第二层查询。当前实现仍扫描工程源码目录，不承诺增量续跑或最优首份材料延迟。完整后端异常留在增强日志；编译辅助器失败保存在输出旁的 `.failure.json`。CPU 与 Java 堆占用可查，进程峰值内存尚未测量。
 
+Windows 自动增强先将等待启动许可的 worker 加入 Job Object，再允许它启动完整后端。超时、异常或父进程先退出时，终止并核验整个 Job，防止遗漏 Python/Java 后代进程。管理方式依据 [Windows Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects)。Job 不可建立时停止增强，源码材料仍可用，不退回未经核验的 taskkill。
+
+增强工作目录使用输出目录旁的独立 `.enhance-*`，不放入待发布目录。完整后端成功、进程树退出且源快照一致后，才复制 `full/`；失败时只保存诊断到 `lookup/enhancement/`。`enhancement-log.json` 分别记录增强状态、进程树停止状态和清理状态。暂时占用最多重试 3 秒；无法清理时显式记为 `RETAINED` 并保留路径，不抹掉错误，也不因此删除可用轻量材料。停止进程树最多额外等待 5 秒；这部分是退出清理预算。
+
 `sourceReady/skeletonReady/fragmentReady/detailReady` 分别表示源码、骨架、槽位装配及详细语义可用性。缺目标槽位时 fragmentReady=false，属于等待交接。SOURCE/LIGHT 不表示翻译正确，BLOCKED 不派发。CLI 成功为 0，阻断或查询错误为 2；部分任务可用时返回 0 并逐项列出缺口。
 
-运行 `python -m unittest source_context.test_source -v` 可验证源码、编码、坏文件、重载、继承、槽位、真实增强超时和变形用例。真实工程范围及未完成项见交付评估报告。
+运行 `python -m unittest source_context.test_source source_context.test_process_tree -v` 可验证源码、编码、坏文件、重载、继承、槽位、真实增强超时、Windows 文件锁和变形用例。真实工程范围及未完成项见交付评估报告。POSIX 进程组实现保留，本轮只验收 Windows。

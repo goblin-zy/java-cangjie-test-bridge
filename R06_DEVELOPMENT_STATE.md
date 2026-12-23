@@ -320,3 +320,17 @@ Code checkpoint7ffc62e independently tested; this final documentation-only commi
 
 ## 2026-12-23 general Java phase delivery
 P0-B PASS; P0-C PARTIAL (Windows enhancement cleanup/fault matrix). New source tests 25 PASS; original regression baseline157 PASS; combined181 FAIL at teardown WinError32. Five existing projects79 selected tests readable; three NOT_PRESENT. Unfamiliar Commons CLI14/14 and relocated-root trial14. Fresh FULL Diff5/20. Source-first slot assembly5/5 after CRLF fix. See docs/general_java_assessment.md and D:/JTCC_experiment_artifacts/general-java-20261223. No push/models/coverage. Stop scope expansion; recovery checkpoint is the commit containing this entry.
+
+## 2026-12-23 Windows lifecycle repair — latest active state
+Baseline974d204; current branch codex/jtcc-java-before-20261222.
+PASS: gated Windows Job Object, descendant drain verification, separate enhancement workspace,
+confirmed FULL publication, bounded sharing-violation retry and explicit retained work.
+PASS: 30 targeted tests;187 combined regressions;50 repeated process tests (overlap noted).
+PASS: actual fresh LIGHT/source/assembly/query on3 projects,56 selected tests;
+3 actual2-second enhancement timeouts each leave0 active processes and REMOVED workspace.
+PASS: fresh DiffTest AUTO->FULL,5tests/20assertions,normal tree exit and REMOVED work.
+NOT_PRESENT:04-chardet,06-caverphone,08-base32 unchanged.
+NOT_RUN: model effects,POSIX acceptance,remote fetch/push/merge. No scope expansion.
+Artifacts:D:/JTCC_experiment_artifacts/windows-cleanup-20261223.
+Recovery:docs/windows_cleanup_assessment.md,enhancement-results.json,combined-regression.log,
+stress-result.json,final delivery-result.json. Source commit is the commit containing this entry.

@@ -158,6 +158,8 @@ class SourceTests(unittest.TestCase):
         r=dict(self.request,strategy='auto',files=['tests/p/T.java'],enhancementBudgetSeconds=0.001,totalBudgetSeconds=30)
         save(self.base/'auto.json',r);out=self.base/'auto';result=prepare(self.base/'auto.json',out)
         self.assertEqual(result['fullEnhancement'],'TIMED_OUT');self.assertTrue(load(out/'enhancement-log.json')['argv'])
+        lifecycle=load(out/'enhancement-log.json');self.assertTrue(lifecycle['process']['treeStopped']);self.assertEqual(lifecycle['cleanup']['status'],'REMOVED')
+        self.assertFalse(list(self.base.glob('.enhance-*')));self.assertFalse(list(out.rglob('*.db')));self.assertFalse(list(out.glob('.prepare-*')))
         self.assertTrue(any(t['name']=='good' and t['skeletonReady'] for t in result['tasks']));self.assertFalse(checked(out)['detailExport']['available'])
 
     def test_package_rename_root_relocation_and_order_metamorphism(self):

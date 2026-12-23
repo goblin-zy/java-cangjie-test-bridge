@@ -1,5 +1,5 @@
 from pathlib import Path
-import os,sys,json,tempfile,subprocess,time,fnmatch
+import os,sys,json,tempfile,subprocess,time,fnmatch,shutil
 from jtcc_detail.core import load,save,sha,safe,wire
 SCRIPTS=Path(__file__).resolve().parents[1]/'tools/jtcc/prototypes/jtcc/scripts'
 sys.path.insert(0,str(SCRIPTS))
@@ -195,20 +195,29 @@ def prepare(request,output):
         usable=any(not v['blocked'] and v['file'] in expected for v in members.values())
         result=dict(status='SOURCE_READY' if mode=='business' and usable else 'WITH_GAPS' if any(t['skeletonReady'] for t in index['tasks']) else 'BLOCKED',schema=index['schema'],mode=mode,strategy=strategy,snapshot=snapshot,files=len(scope),selectedFiles=len(expected),tasks=index['tasks'],failedFiles=[f for f,v in file_rows.items() if v['status']=='BLOCKED'],missing=missing,seconds=time.perf_counter()-started,fullEnhancement='NOT_RUN',modelInvocation='NOT_RUN',coverage='DISABLED')
         if strategy=='auto' and selected and time.perf_counter()-started<total_budget:
-            original=dict(r);original.pop('strategy',None);original.pop('mode',None);save(tmp/'full.json',original);original['project']=str(project);save(tmp/'full.json',original)
+            from .process_tree import run as run_tree,cleanup
+            work=Path(tempfile.mkdtemp(prefix='.enhance-',dir=output.parent))
+            original=dict(r);original.pop('strategy',None);original.pop('mode',None);original['project']=str(project)
             original['analysis']=dict(config)
             if home:original['analysis']['javaHome']=home
             original['analysis']['classpath']=[str((base/cp).resolve()) for cp in config.get('classpath',[])]
-            save(tmp/'full.json',original)
-            cmd=[sys.executable,'-m','orchestrator.prepare_java','--request',str(tmp/'full.json'),'--output',str(stage/'full')]
-            proc=subprocess.Popen(cmd,cwd=Path(__file__).resolve().parents[1],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-            try:out,err=proc.communicate(timeout=remaining(r.get('enhancementBudgetSeconds',5)));state='COMPLETED' if proc.returncode==0 else 'FAILED'
-            except subprocess.TimeoutExpired:
-                subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],capture_output=True) if os.name=='nt' else proc.kill();out,err=proc.communicate();state='TIMED_OUT'
+            save(work/'request.json',original)
+            cmd=[sys.executable,'-m','orchestrator.prepare_java','--request',str(work/'request.json'),'--output',str(work/'full')]
+            lifecycle=run_tree(cmd,Path(__file__).resolve().parents[1],remaining(r.get('enhancementBudgetSeconds',5)),work/'process-logs')
+            state=lifecycle['status'];out=(work/'process-logs/stdout.log').read_bytes() if (work/'process-logs/stdout.log').exists() else b'';err=(work/'process-logs/stderr.log').read_bytes() if (work/'process-logs/stderr.log').exists() else b''
             if state=='COMPLETED':
-                full_index=load(stage/'full/java/context-index.json')
-                if any(f['sourcePath'] not in file_rows or f['sourceHash']!=file_rows[f['sourcePath']]['sha256'] for f in full_index['fragments']):state='REJECTED_SNAPSHOT_MISMATCH'
-            result['fullEnhancement']=state;save(stage/'enhancement-log.json',dict(argv=cmd,status=state,exitCode=proc.returncode,stdout=out.decode('utf-8',errors='replace'),stderr=err.decode('utf-8',errors='replace'),publication='SEPARATE_FULL_BUNDLE_NOT_PROMOTED'))
+                try:
+                    full_index=load(work/'full/java/context-index.json')
+                    if any(f['sourcePath'] not in file_rows or f['sourceHash']!=file_rows[f['sourcePath']]['sha256'] for f in full_index['fragments']):state='REJECTED_SNAPSHOT_MISMATCH'
+                    elif lifecycle['treeStopped']:shutil.copytree(work/'full',stage/'full')
+                except (OSError,KeyError,ValueError) as exc:state='REJECTED_FULL_OUTPUT';lifecycle['validationError']=str(exc)
+            if not lifecycle['treeStopped']:state='CONTROL_FAILED'
+            # Failure evidence survives; incomplete work/SQLite files never enter the sealed bundle.
+            for file in work.rglob('*'):
+                if file.is_file() and file.suffix in ('.json','.jsonl','.log') and not file.is_relative_to(work/'full'):
+                    dest=stage/'lookup/enhancement'/file.relative_to(work);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,dest)
+            removal=cleanup(work,output.parent) if lifecycle['treeStopped'] else dict(status='RETAINED',path=str(work),reason='PROCESS_TREE_NOT_CONFIRMED_STOPPED')
+            result['fullEnhancement']=state;save(stage/'enhancement-log.json',dict(argv=cmd,status=state,exitCode=lifecycle['exitCode'],process=lifecycle,cleanup=removal,stdout=out.decode('utf-8',errors='replace'),stderr=err.decode('utf-8',errors='replace'),publication='SEPARATE_FULL_BUNDLE_NOT_PROMOTED'))
             # An enhancement is separate; no SOURCE candidate is relabelled TRUSTED.
         elif strategy=='auto':
             result['fullEnhancement']='SKIPPED_BUDGET_OR_EXPLICIT_FILES_REQUIRED';save(stage/'enhancement-log.json',dict(status=result['fullEnhancement']))
