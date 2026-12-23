@@ -185,7 +185,7 @@ def prepare(request,output):
                 text+='Enclosing type: '+row['owner']+('; extends '+row['parent'] if row['parent'] else '')+'. Import/type identities are syntax only.\n```java\n'+('package '+row['package']+';\n' if row['package'] else '')+'\n'.join('import '+x+';' for x in row['imports'])+'\n```\n'
                 for item in support:text+=item['reason']+'\n```java\n'+source_text(stage,members[item['id']])+'\n```\n'
                 text+='\n## Additional semantics\nDeclarations are parsed without type resolution. Candidate calls are not bindings.\n\n## Gaps and lookup\n'+'\n'.join('- '+GAP_TEXT[x] for x in gaps)+'\nDeferred members: '+', '.join(x['id'] for x in deferred)+'\n'
-                text+='\nQuery complete declaration or file from the tool directory:\n```powershell\npython -m source_context query --root "'+str(output)+'" --member "'+mid+'"\npython -m source_context query --root "'+str(output)+'" --file "'+row['file']+'"\n```\nUse the same member command with any support/deferred identifier. Catalog and facts are queried on demand; no full index reading is required.\n'
+                text+='\nQuery complete declaration or file from the tool directory:\n```powershell\npython -m jtcc query --root "'+str(output)+'" --task "'+mid+'" --member "'+mid+'"\npython -m jtcc query --root "'+str(output)+'" --task "'+mid+'" --file "'+row['file']+'"\n```\nUse the same member command with any support/deferred identifier. Catalog and facts are queried on demand; no full index reading is required.\n'
                 p=safe(stage,role['primary']);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(text.encode())
         if r.get('tests') is not None:
             for selector,hits in external:

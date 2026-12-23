@@ -38,7 +38,7 @@ def run(request,base,output):
         if m['file']==row['file']:
             role='test syntax candidate' if m['discovery']!='NON_TEST' else 'fixture candidate' if m['fixture'] else m['kind'].lower()
             text+='- '+m['owner']+'.'+m['signature']+': '+role+'\n'
-    text+='\n## Gaps and lookup\nNo trusted type bindings, assertion directions or runtime effects. Use the source query command in the fragment material for original declarations and files. Detailed semantic contract: unavailable in SOURCE/LIGHT; use a separate FULL run when needed.\n'
+    text+='\n## Gaps and lookup\nNo trusted type bindings, assertion directions or runtime effects. Detailed semantic contract: unavailable in SOURCE/LIGHT; use a separate FULL run when needed.\n\npython -m jtcc query --root "'+str(output)+'" --view summary\n'
     payload={'inputs/skeleton-agent-input.md':text.encode('utf-8')}
     if slot:
         primary=safe(root,task['primary']).read_bytes().decode('utf-8')
@@ -48,6 +48,8 @@ def run(request,base,output):
         payload['lookup/handoff-target.cj']=target.read_bytes()
         payload['lookup/handoff-slot.json']=mapping.read_bytes()
     result=dict(mode='java_before',status=task['status'],denominator=dict(tests=1,assertions=None),entry='inputs/fragment-agent-input.md' if slot else 'inputs/skeleton-agent-input.md',result=dict(task=task['id'],sourceMember=row['id'],fragmentInput=bool(slot),skeletonReuseKey=sha((index['snapshot']+'\0'+row['file']).encode()),skeletonEntry='inputs/skeleton-agent-input.md',fragmentEntry='inputs/fragment-agent-input.md' if slot else None),sourceReady=True,skeletonReady=True,fragmentReady=bool(slot),detailReady=False,reasonCodes=task['reasonCodes'],evidence=dict(status='DISABLED'),materials=dict(layers=2,primary=dict(skeleton=['inputs/skeleton-agent-input.md'],fragment=['inputs/fragment-agent-input.md'] if slot else []),lookup=dict(root=os.path.relpath(root,output),command='python -m source_context query --root "'+str(root)+'" --task "'+task['id']+'"',detail='UNAVAILABLE_SOURCE_LIGHT')))
+    result['materials']['lookup']['command']='python -m jtcc query --root "'+str(output)+'" --task "'+task['id']+'"'
+    result['materials']['lookup']['publicPythonArgv']=[dict(language='JAVA',argv=['-m','jtcc','query','--root','.', '--task',task['id']])]
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.source-before-',dir=output.parent) as tmp:
         stage=Path(tmp)/'ready';stage.mkdir()

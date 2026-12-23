@@ -30,5 +30,11 @@ def describe(mode, output, java=None, task_id=None, native=None, comparison=None
             queries.append(dict(language='CANGJIE',argv=['-m','cj_native','read','--bundle',material_path(native,output),'--test',row['native'],'--view','contract']))
             queries.append(dict(language='JAVA',argv=['-m','r06','query','--output',material_path(java,output),'--resource','contract:'+row['java']]))
     launcher=dict(python=sys.executable,script=str(Path(__file__).with_name('query_run.py').resolve()),runDirectory=str(output.resolve()),moduleRoot=str(Path(__file__).resolve().parents[1]),defaultView='summary')
-    return dict(schema='jtcc-consumption-v1',tasks=tasks,primary=roles,lookup=dict(runFrom='RUN_DIRECTORY',pythonArgv=queries,launcher=launcher),
+    public=[]
+    for row in queries:
+        args=row['argv'];flag='--resource' if row['language']=='JAVA' else '--test' if '--test' in args else '--task'
+        identity=args[args.index(flag)+1]
+        if flag=='--resource':identity=identity.split(':',1)[1]
+        public.append(dict(language=row['language'],argv=['-m','jtcc','query','--root','.', '--language',row['language'],'--task',identity]))
+    return dict(schema='jtcc-consumption-v1',tasks=tasks,primary=roles,lookup=dict(runFrom='RUN_DIRECTORY',pythonArgv=queries,publicPythonArgv=public,launcher=launcher),
                 layers=2,unknownPolicy='Keep source and explicit gaps; comparison is not equivalence.')

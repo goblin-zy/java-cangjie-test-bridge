@@ -21,8 +21,8 @@
 ```powershell
 python -m orchestrator.prepare_java --request business.json --output business-out
 python -m orchestrator.prepare_java --request tests.json --output tests-out
-python -m source_context query --root business-out --owner demo.Example --module core
-python -m source_context query --root business-out --owner demo.Example --module core --member "calculate(int)"
+python -m jtcc query --root business-out --owner demo.Example --module core
+python -m jtcc query --root business-out --owner demo.Example --module core --member "calculate(int)"
 ```
 
 `project`、`javaHome`、classpath 路径相对请求文件解析。源码根必须是工程内相对路径；根重叠拒绝处理。源集 `main/test/unknown`、模块和路径均进入身份。未配置根时扫描工程内 Java 文件，排除常见构建输出；不承诺恢复自定义构建逻辑。`encodingOverrides` 可按项目相对文件路径覆盖编码；BOM 冲突只阻断受影响文件。
@@ -55,9 +55,9 @@ python -m orchestrator.review_task --request tests-out/requests/<source-id>.json
 片段 Agent 消费新目录的 `inputs/fragment-agent-input.md`：完整当前 Java 测试、必要支撑、未知项、已校验的目标骨架及查询入口。源码成员身份绑定整个快照；新快照不能复用旧成员 ID 或错误范围。槽位错误只阻断这次装配，不删除源码包。
 
 ```powershell
-python -m source_context query --root tests-out --member <source-id>
-python -m source_context query --root tests-out --task <source-id>
-python -m source_context query --root tests-out --file src/main/java/demo/Example.java
+python -m jtcc query --root tests-out --member <source-id>
+python -m jtcc query --root tests-out --task <source-id>
+python -m jtcc query --root tests-out --file src/main/java/demo/Example.java
 ```
 
 成员查询返回全文和候选支撑；任务查询返回当前方法、已提供及延后的成员和语法调用事实。按模块、类、签名或 ID 消歧，裸名称多义时拒绝任选。默认响应上限 1 MB，可显式修改 `--max-bytes`；超限报错，不截断正文。完整语义协议在 SOURCE/LIGHT 为不可用，不生成空断言契约；需要详细语义时另跑 FULL。

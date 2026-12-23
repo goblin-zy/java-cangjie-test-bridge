@@ -4,13 +4,13 @@ from pathlib import Path
 from cj_context import tool as t
 
 
-def query(run,language,resource=None,test=None,assertion=None,member=None,call=None,max_bytes=2000000,view=None,gap=None):
+def _legacy_query(run,language,resource=None,test=None,assertion=None,member=None,call=None,max_bytes=2000000,view=None,gap=None,_navigation=None):
     if max_bytes<1:raise ValueError('POSITIVE_QUERY_LIMIT_REQUIRED')
     if language not in ('JAVA','CANGJIE'):raise ValueError('LANGUAGE_NOT_AVAILABLE')
     if any(x is not None and (not isinstance(x,str) or not x) for x in [resource,test,assertion,member,call]):raise ValueError('EMPTY_OR_INVALID_QUERY_SELECTOR')
     if sum(x is not None for x in [resource,assertion,member,call,gap])>1:raise ValueError('CONFLICTING_QUERY_SELECTORS')
     if view not in (None,'summary','contract','gaps','assertions'):raise ValueError('UNKNOWN_QUERY_VIEW')
-    run=Path(run).resolve();result=t.load(run/'result.json')
+    run=Path(run).resolve();result=_navigation if _navigation is not None else t.load(run/'result.json')
     options=[x['argv'] for x in result['materials']['lookup']['pythonArgv'] if x['language']==language]
     if not options:raise ValueError('LANGUAGE_NOT_AVAILABLE')
     flag='--resource' if language=='JAVA' else '--test' if '--test' in options[0] else '--task'
@@ -61,6 +61,15 @@ def query(run,language,resource=None,test=None,assertion=None,member=None,call=N
             gaps=[gaps[int(gap)-1]]
         return dict(task=chosen,gaps=gaps)
     return read(root,chosen,assertion,member=member,call=call,view='summary' if view in ('summary','assertions') or assertion or member or call else 'contract',max_bytes=max_bytes)[0]
+
+
+def query(run,language,resource=None,test=None,assertion=None,member=None,call=None,max_bytes=2000000,view=None,gap=None):
+    # Preserve existing defaults on old runs; source-first runs join the public router.
+    root=Path(run).resolve()
+    if (root/'result.json').is_file() and t.load(root/'result.json').get('materials',{}).get('lookup',{}).get('detail')!='UNAVAILABLE_SOURCE_LIGHT':
+        return _legacy_query(run,language,resource,test,assertion,member,call,max_bytes,view,gap)
+    from jtcc.query import query as unified
+    return unified(run,language,test,view or 'summary',member=member,assertion=assertion,call=call,gap=gap,resource=resource,max_bytes=max_bytes)
 
 
 def main():

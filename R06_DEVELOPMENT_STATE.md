@@ -334,3 +334,16 @@ NOT_RUN: model effects,POSIX acceptance,remote fetch/push/merge. No scope expans
 Artifacts:D:/JTCC_experiment_artifacts/windows-cleanup-20261223.
 Recovery:docs/windows_cleanup_assessment.md,enhancement-results.json,combined-regression.log,
 stress-result.json,final delivery-result.json. Source commit is the commit containing this entry.
+
+## Latest: final static-tool boundary convergence — 2026-12-23
+Baseline d2c441c. Unified jtcc query PASS across seven direct/run material forms;
+old static readers/CLIs and response schemas retained. New publicPythonArgv navigation.
+527 historical files moved out; collector replaced with disabled compatibility stub.
+Full original d2c441c archive outside repo, hash in docs/legacy_migration.md.
+196 combined tests PASS;3 real Java projects56 selected tests PASS;fresh FULL Diff5/20.
+Failures retained: first query fixture setup; first regression missing load import, fixed.
+NOT_PRESENT3 unchanged; no new semantics, model/runtime dispatch,coverage collection or push.
+Artifacts D:/JTCC_experiment_artifacts/final-convergence-20261223.
+Recovery docs/convergence_assessment.md, regression-final.log, legacy-archive.json,
+query-samples-latest.json, enhancement-results.json and final delivery-result.json.
+Source checkpoint is the commit containing this entry. Independent package check follows.

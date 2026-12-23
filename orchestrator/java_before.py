@@ -44,7 +44,7 @@ def run(request, root, output):
                          if f['original_file']==member['source_location']['file'])
     header = 'Current task: '+request['task']+'\nCurrent source member: '+member['id']+'\n'
     header += 'Java material root: '+material_path(java,output/'inputs')+'\n'
-    query = 'python "'+str(Path(__file__).with_name('query_run.py').resolve())+'" --run ".." --language JAVA --test "'+request['task']+'" --view summary'
+    query = 'python -m jtcc query --root ".." --language JAVA --task "'+request['task']+'" --view summary'
     boundary = '\nPreserve assertion direction, fixtures, fields, helpers, exceptions and deferred Lambda execution. Static gaps remain unknown. Runtime observations do not establish assertion causality, order, counts, parameters, final values, complete branches or translation correctness.\n'
     class_identity=member['owner'];reuse_key=t.sha((fragment['sourceHash']+'\0'+class_identity).encode())
     sk='Source class: '+class_identity+'\nClass material key: '+reuse_key+'\n'
