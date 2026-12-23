@@ -2,6 +2,7 @@
 
 输入Java或仓颉工程，各自独立交付两层材料：默认阅读的当前源码、必要支撑和语义补充；按需查询的完整源码、事实与证据。工具不调用模型，不负责翻译和执行测试。
 
+- [参数位置修订与外部消费](docs/parameter_fidelity.md)
 - [可靠装配与共同详细协议（当前入口）](docs/reliability_detail.md)
 - [架构MVP历史兼容说明](docs/architecture_mvp.md)：源码准备、骨架与槽位、片段装配、仓颉独立分析、双端核查、统一查询。
 - [Java独立静态工具](r06/README.md)：保留原Java MVP接口。

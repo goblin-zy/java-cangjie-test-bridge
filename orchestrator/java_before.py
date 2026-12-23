@@ -1,6 +1,7 @@
 """Java-only initial translation assembly. No target business material is required."""
 import json
 import tempfile
+import time
 from pathlib import Path
 from cj_context import tool as t
 from cj_context.java_tasks import task_data, external_identity
@@ -9,13 +10,18 @@ from .task_context import material_path
 
 
 def run(request, root, output):
+    started=time.perf_counter();timings={}
+    def measured(label,function,*args):
+        begin=time.perf_counter()
+        try:return function(*args)
+        finally:timings[label]=timings.get(label,0.0)+time.perf_counter()-begin
     if any(not isinstance(request.get(k),str) or not request[k] for k in ('java','task','extraction')):
         raise ValueError('JAVA_TASK_EXTRACTION_REQUIRED')
     def path(name):
         return (root/request[name]).resolve() if request.get(name) else None
     java, extraction = path('java'), path('extraction')
     from .source_handoff import verify_extraction
-    extraction_proof=verify_extraction(extraction)
+    extraction_proof=measured('sourceVerification',verify_extraction,extraction)
     data = task_data(java, request['task'])
     member = external_identity(data, extraction)
     fragment = data['fragment']
@@ -60,14 +66,14 @@ def run(request, root, output):
             try:
                 if not path('project'):raise EvidenceError('PROJECT_REQUIRED_FOR_DYNAMIC_SELECTION')
                 data['_java']=java
-                run,hits=verified(path('dynamicJava'),data,path('project'))
+                run,hits=measured('evidenceVerification',verified,path('dynamicJava'),data,path('project'))
                 from coverage_adapter.common import object_,require
                 analysis=object_(request.get('analysis',{}),'ANALYSIS')
                 require(isinstance(analysis.get('classpath',[]),list) and all(isinstance(x,str) for x in analysis.get('classpath',[])),'INVALID_ANALYSIS_CLASSPATH')
-                declarations=index(path('project'),list(run['businessSources']),analysis)
+                declarations=measured('hitMapping',index,path('project'),list(run['businessSources']),analysis)
                 if any(v['sourceSha256']!=run['businessSources'][v['file']] for v in declarations.values()):
                     raise EvidenceError('BUSINESS_SOURCE_CHANGED_DURING_INDEX')
-                selection,extra=choose(data,path('project'),declarations,hits,primary.decode(),run)
+                selection,extra=measured('selection',choose,data,path('project'),declarations,hits,primary.decode(),run)
                 evidence=dict(status='AVAILABLE',hit=len(hits),mapped=len(selection['mapped']),unmapped=len(selection['unmapped']),
                               promoted={k:v['reason'] for k,v in selection['mapped'].items() if v['dynamicPromoted']},
                               trustBoundary='Unsigned captured build chain; coordinated replacement of all original artifacts is not authenticated.')
@@ -102,6 +108,9 @@ def run(request, root, output):
         response['materials']['primary']['fragment']=['inputs/fragment-agent-input.md'] if slot else []
         t.save(stage/'assembly-manifest.json',dict(handoffVersion=2,extractionProof=extraction_proof,task=request['task'],javaSnapshot=data['index']['snapshot'],sourceMember=member['id'],sourceHash=fragment['sourceHash'],targetSlot=slot,
             targetSkeletonSha256=t.sha(path('skeleton').read_bytes()) if slot else None,files={k:t.sha(v) for k,v in {**payload,**protected}.items()},selectionSha256=t.sha((stage/'lookup/selection.json').read_bytes()) if selection is not None else None,modelInvocation='NOT_RUN'))
+        timings['total']=time.perf_counter()-started
+        timings['assembly']=max(0,timings['total']-sum(v for k,v in timings.items() if k!='total'))
+        response['timingsSeconds']=timings
         t.save(stage/'result.json',response)
         if output.exists():raise ValueError('PUBLICATION_CONFLICT')
         stage.rename(output)

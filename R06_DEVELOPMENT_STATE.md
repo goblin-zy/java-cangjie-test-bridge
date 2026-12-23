@@ -286,3 +286,10 @@ StageA PASS, StageB PASS, StageC PASS_BOUNDED. Production checkpoint09a6313 inde
 This final commit changes recovery documentation only. Final export must bind its actual Git SHA and prove production files byte-identical to independently tested09a6313; outer CRC/source/sample/query verification recorded in FINAL_DELIVERY_VERIFICATION.json.
 No further development scheduled. PARTIAL general semantics; Levenshtein is bounded frozen-static9/56, not a newly rebuilt full project. CoverageARCHIVE_REPLAY_ONLY; model/new live collectionNOT_RUN. No remote push or paid model.
 Resume only for a new user task; do not restartD0-D7 or expand projects.
+
+
+## Parameter fidelity revision
+Baseline34102e9, sourcepatch check/applyPASS, no --source substitution. Candidate15 protocol testsPASS; related157 testsPASS,0skip. FreshDiffTest5/20,helper1/1,CJ5/20 independently rebuilt/reexported; duplicate selector/source negatives retained. Reader observation gained precise expression availability status. Timing fields only machine result, never static detail.
+P1PARTIAL: independent consumer and compiled layouts4tests/3supported assertions; actual chain explicitly unsupported. Levenshtein full-source buildBLOCKED after host runtime interruption/negative-timeout log (40110.58 wall seconds, not claimed active CPU); frozen9/56 remains read-only reference.
+P2PASS_MEASUREMENT_ONLY:80 runs,cold+3 repeats in4conditions,127/107/7 valid; actual display changes; static detail byte-identical. No new cache. Failed first cost run retained; successful cost2 results authoritative.
+ArtifactsD:/JTCC_experiment_artifacts/revision-34102e9. Next final regression/independent45+16 and five-part source release; no model,remote push,CJ coverage,translation/equivalence algorithm.

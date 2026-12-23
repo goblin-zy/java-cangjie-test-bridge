@@ -11,6 +11,8 @@ def validate_document(root,doc):
         rows=doc[kind];ids=[x['id'] for x in rows]
         if len(ids)!=len(set(ids)):raise ValueError('DETAIL_DUPLICATE_ID:'+kind)
         registries[kind]={x['id']:x for x in rows}
+        if kind == 'spans' and any(not key.startswith(tid + ':span:') for key in ids):
+            raise ValueError('DETAIL_CROSS_TASK_SPAN')
         if kind not in ('sources','spans') and any(x['task']!=tid or not x['id'].startswith(tid+':') for x in rows):raise ValueError('DETAIL_CROSS_TASK_ID')
     all_ids={key for table in registries.values() for key in table}
     def ref(key,kind):
@@ -20,6 +22,10 @@ def validate_document(root,doc):
         safe(root,source['path'])
         blob=safe(root,source['storage']).read_bytes()
         if sha(blob)!=source['sha256'] or len(blob)!=source['bytes']:raise ValueError('DETAIL_SOURCE_HASH')
+        if source['id'] != 'S:' + sha(source['path'].encode() + b'\0' + blob):
+            raise ValueError('DETAIL_SOURCE_IDENTITY')
+        if source['storage'] != 'source/' + source['sha256'] + '.bin':
+            raise ValueError('DETAIL_SOURCE_STORAGE')
         blob.decode(source['encoding']);raw[source['id']]=blob
     for span in doc['spans']:
         ref(span['source'],'sources');blob=raw[span['source']]
@@ -50,7 +56,20 @@ def validate_document(root,doc):
         elif e['kind']=='SOURCE':raise ValueError('DETAIL_SOURCE_EVIDENCE_LOCATION_REQUIRED')
     if len(doc['assertions'])!=doc['task']['assertionCount'] or [x['order'] for x in doc['assertions']]!=list(range(len(doc['assertions']))):raise ValueError('DETAIL_ASSERTION_COUNT_OR_ORDER')
     for a in doc['assertions']:
-        for param in a['parameters']:ref(param['value'],'values')
+        observed = []
+        for n, param in enumerate(a['parameters']):
+            ref(param['value'], 'values')
+            if type(param['position']) is not int or param['position'] != n:
+                raise ValueError('DETAIL_PARAMETER_POSITION')
+            if doc['language'] == 'JAVA':
+                owner = registries['spans'][a['location']]
+                value = registries['values'][param['value']]
+                region = registries['spans'].get(value['location'])
+                if (region and region['source'] == owner['source'] and
+                    owner['start'] <= region['start'] < region['end'] <= owner['end']):
+                    observed.append(region['start'])
+        if observed != sorted(observed):
+            raise ValueError('DETAIL_PARAMETER_SOURCE_ORDER_REEXPORT_REQUIRED')
         if doc['language']=='CANGJIE' and a['exactness']=='EXACT_RUNTIME_CLASS':raise ValueError('DETAIL_FALSE_EXACT_CLASS_CLAIM')
     for gap in doc['gaps']:
         if any(key not in all_ids for key in gap['affects']):raise ValueError('DETAIL_GAP_REFERENCE')
@@ -66,22 +85,72 @@ def catalog(root):
         if sha(safe(root,name).read_bytes())!=digest:raise ValueError('DETAIL_BUNDLE_HASH')
     ids=[x['task'] for x in index['tasks']]
     if not ids or len(ids)!=len(set(ids)):raise ValueError('DETAIL_DUPLICATE_OR_EMPTY_TASKS')
+    routed = {'index.json'}
     for entry in index['tasks']:
+        if entry['path'] != 'tasks/' + sha(entry['task'].encode()) + '.json':
+            raise ValueError('DETAIL_TASK_PATH')
+        routed.add(entry['path'])
         doc=validate_document(root,load(safe(root,entry['path'])))
         if (doc['task']['id'],doc['language'],doc['snapshot'])!=(entry['task'],index['language'],index['snapshot']):raise ValueError('DETAIL_TASK_IDENTITY')
+        if entry.get('name') != doc['task']['name']:
+            raise ValueError('DETAIL_TASK_NAME')
+        routed.update(s['storage'] for s in doc['sources'])
+    if actual != routed:
+        raise ValueError('DETAIL_UNROUTED_FILES')
     return index
 
 
+def observation(root, doc, node):
+    """Return a bounded one-assertion view. No cross-language alignment or verdict."""
+    match = next((a for a in doc['assertions'] if a['id'] == node), None)
+    if match is None:
+        raise ValueError('DETAIL_UNKNOWN_OR_CROSS_TASK_NODE')
+    sources = {s['id']: s for s in doc['sources']}
+    spans = {s['id']: s for s in doc['spans']}
+    values = {v['id']: v for v in doc['values']}
+    def excerpt(location):
+        if location is None:
+            return None, None
+        span = spans[location]
+        source = sources[span['source']]
+        raw = safe(root, source['storage']).read_bytes()[span['start']:span['end']]
+        if sha(raw) != span['sha256']:
+            raise ValueError('DETAIL_SOURCE_CHANGED')
+        return raw.decode(source['encoding']), span['precision']
+
+    expression, precision = excerpt(match['location'])
+    params = []
+    for param in match['parameters']:
+        val = values[param['value']]
+        text, kind = excerpt(val['location'])
+        owner=spans[match['location']]
+        region=spans.get(val['location'])
+        within=bool(region and region['source']==owner['source'] and owner['start']<=region['start']<region['end']<=owner['end'])
+        # A statement anchor does not locate an individual argument.
+        params.append(dict(param, operation=val['operation'], binding=val['binding'],
+                           location=val['location'], precision=kind,
+                           expression=text if kind == 'EXPRESSION' and within else None,
+                           expressionStatus='LOCATED_ARGUMENT' if kind=='EXPRESSION' and within else 'VALUE_DEFINITION_OUTSIDE_ASSERTION' if kind=='EXPRESSION' else 'STATEMENT_ONLY' if kind=='STATEMENT' else 'LOCATION_UNAVAILABLE'))
+    return dict(task=doc['task']['id'], language=doc['language'], snapshot=doc['snapshot'],
+                assertion=match, expression=expression, precision=precision, parameters=params)
+
+
 def read(root,task=None,view='summary',node=None,max_bytes=2000000):
+    if task is None and (node is not None or view != 'summary'):
+        raise ValueError('DETAIL_TASK_REQUIRED')
+    if node is not None and view in ('summary', 'contract'):
+        raise ValueError('DETAIL_ID_NOT_APPLICABLE')
+    if view == 'observation' and not node:
+        raise ValueError('DETAIL_ASSERTION_ID_REQUIRED')
     index=catalog(root)
     if task is None:
-        if node:raise ValueError('DETAIL_TASK_REQUIRED')
         result=index
     else:
         matches=[x for x in index['tasks'] if x['task']==task]
         if len(matches)!=1:raise ValueError('DETAIL_UNKNOWN_TASK')
         doc=load(safe(root,matches[0]['path']))
-        if view=='contract':result=doc
+        if view=='observation':result=observation(root,doc,node)
+        elif view=='contract':result=doc
         elif view=='summary':result={k:doc[k] for k in ['schema','language','snapshot','task','gaps']}
         elif view in ['assertions','values','dependencies','declarations','gaps','evidence','sources','spans']:
             rows=doc[view]

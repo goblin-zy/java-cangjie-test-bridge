@@ -4,6 +4,38 @@ import tempfile
 from .core import Document,load,save,sha,safe
 
 
+def java_parameters(assertion, native):
+    """Position means source order across the role-bearing expressions, including chains."""
+    roles = {k: v for k, v in assertion['roleValueIds'].items() if v}
+    rule = native['rule']
+    if rule.get('roleSources'):
+        # In assertThat(actual).isEqualTo(expected) both calls have an argument 0.
+        positions = {role: native['roles'][role]['anchor']['byteSpan']['start']
+                     for role in roles}
+    else:
+        positions = rule['parameterRoles']
+    order = [positions.get(role) for role in roles]
+    if any(type(x) is not int or x < 0 for x in order) or len(set(order)) != len(order):
+        raise ValueError('DETAIL_AMBIGUOUS_PARAMETER_POSITION')
+    return [(role, roles[role]) for role in sorted(roles, key=positions.get)]
+
+
+def check_java_inputs(root, index):
+    # Use the native freeze, never silently bless modified source with a fresh digest.
+    sealed = load(root / 'manifest.json')['artifacts']
+    needed = {'context-index.json'}
+    needed.update(entry['path'] for name, entry in index['resources'].items()
+                  if name.startswith('contract:'))
+    source_files = {p.relative_to(root).as_posix() for p in (root / 'lookup/source').rglob('*')
+                    if p.is_file()}
+    if source_files != {k for k in sealed if k.startswith('lookup/source/')}:
+        raise ValueError('DETAIL_NATIVE_SOURCE_SET')
+    needed.update(source_files)
+    for name in sorted(needed):
+        if sha(safe(root, name).read_bytes()) != sealed.get(name):
+            raise ValueError('DETAIL_NATIVE_INPUT_HASH:' + name)
+
+
 def java_document(root,tid,out):
     from cj_context.java_tasks import task_data
     d=task_data(root,tid);b=Document('JAVA',d['index']['snapshot'],tid,out);f=d['fragment']
@@ -25,7 +57,7 @@ def java_document(root,tid,out):
         did=b.identity('declaration',sha(identity.encode())[:24]);declared[identity]=did
         origin=target.get('origin',{}).get('declaration');loc=None
         if origin:
-            loc=location(dict(path=origin['file'],sourceHash=None,byteSpan=dict(start=origin['byteStart'],end=origin['byteEnd']),span=dict(unit='utf16',start=origin['start'],end=origin['end'])))
+            loc=location(dict(path=origin['file'],sourceHash=origin.get('sourceHash'),byteSpan=dict(start=origin['byteStart'],end=origin['byteEnd']),span=dict(unit='utf16',start=origin['start'],end=origin['end'])))
         ev=b.evidence(identity,loc,'Native compiler declaration identity.','SOURCE' if loc else 'EXTERNAL_BINDING')
         b.doc['declarations'].append(dict(id=did,task=tid,identity=identity,owner=target.get('binaryOwner') or target.get('owner') or 'UNKNOWN',name=target.get('name') or identity,kind=target.get('kind','UNKNOWN'),location=loc,binding=binding,evidence=[ev]))
         if not loc:b.gap(did,'DECLARATION_SOURCE_UNAVAILABLE','Declaration identity is available but its source range is not delivered.',[did],[ev],'UNAVAILABLE')
@@ -40,9 +72,17 @@ def java_document(root,tid,out):
     for key,v in sorted(d['bindings'].items()):
         loc=location(dict(path=f['sourcePath'],byteSpan=v['byteSpan'],span=v.get('span',{})));ev=b.evidence(key,loc,'Native compiler binding.');binding='TRUSTED' if v.get('trusted') is True else 'UNRESOLVED'
         b.doc['dependencies'].append(dict(id=b.identity('dependency',key),task=tid,fromValue=None,declarations=declaration(v.get('target'),binding),receiver=None,arguments=[],binding=binding,evidence=[ev]))
+    native = {}
+    for fact in d['facts']['assertions']['assertions']:
+        if fact['testId'] != d['test']['testId']:
+            continue
+        if fact['assertionId'] in native:
+            raise ValueError('DETAIL_DUPLICATE_NATIVE_ASSERTION')
+        native[fact['assertionId']] = fact
     for i,a in enumerate(d['assertions']):
-        anchor=d['facts']['evidenceMap']['entries'][a['sourceAnchorRef']]['anchor'];loc=location(anchor);ev=b.evidence(a['sourceAnchorRef'],loc,'Native assertion expression.');roles=a.get('roleValueIds',{})
-        params=[dict(role=k,position=j,value=b.identity('value',v)) for j,(k,v) in enumerate(roles.items()) if v]
+        anchor=d['facts']['evidenceMap']['entries'][a['sourceAnchorRef']]['anchor'];loc=location(anchor);ev=b.evidence(a['sourceAnchorRef'],loc,'Native assertion expression.')
+        roles = java_parameters(a, native[a['assertionId']])
+        params=[dict(role=k,position=j,value=b.identity('value',v)) for j,(k,v) in enumerate(roles)]
         exact=a.get('observation')=='EXACT_RUNTIME_CLASS';expected=d['values'].get(a.get('expectedValueId'),{})
         b.doc['assertions'].append(dict(id=b.identity('assertion',a['assertionId']),task=tid,order=i,observation=a['observation'] if a.get('observation')!='NONE' else a['kind'],direction='EXPECTED_TO_ACTUAL' if a.get('expectedValueId') else 'PREDICATE',exactness='EXACT_RUNTIME_CLASS' if exact else 'NOT_APPLICABLE',targetType=expected.get('typeSyntax') if exact else None,location=loc,parameters=params,receiver=None,arguments=[],confidence='TRUSTED',evidence=[ev]))
     gaps=d['test'].get('coverageGaps',[])
@@ -92,8 +132,10 @@ def cangjie_document(root,tid,out):
 def export(language,root,output):
     root=Path(root);output=Path(output).resolve()
     if output.exists():raise ValueError('DETAIL_NEW_OUTPUT_REQUIRED')
+    if output.is_relative_to(root.resolve()):raise ValueError('DETAIL_OUTPUT_INSIDE_INPUT')
     index=load(root/'context-index.json')
     if language=='JAVA':
+        check_java_inputs(root, index)
         from cj_context.java_tasks import task_data
         tasks=[]
         for f in index['fragments']:
