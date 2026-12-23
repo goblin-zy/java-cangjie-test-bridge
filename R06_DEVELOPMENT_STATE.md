@@ -293,3 +293,10 @@ Baseline34102e9, sourcepatch check/applyPASS, no --source substitution. Candidat
 P1PARTIAL: independent consumer and compiled layouts4tests/3supported assertions; actual chain explicitly unsupported. Levenshtein full-source buildBLOCKED after host runtime interruption/negative-timeout log (40110.58 wall seconds, not claimed active CPU); frozen9/56 remains read-only reference.
 P2PASS_MEASUREMENT_ONLY:80 runs,cold+3 repeats in4conditions,127/107/7 valid; actual display changes; static detail byte-identical. No new cache. Failed first cost run retained; successful cost2 results authoritative.
 ArtifactsD:/JTCC_experiment_artifacts/revision-34102e9. Next final regression/independent45+16 and five-part source release; no model,remote push,CJ coverage,translation/equivalence algorithm.
+
+
+## FROZEN parameter-fidelity release
+P0PASS: protocol15/15, related157/157(0skip,69.982s), independently unpacked old45 and16 boundariesPASS; immutable native sources rebuilt5JAVA/20,1helper/1,5CJ/20; fixed-snapshot proof15+1 position repairs and zero unrelated semantic changes. Standalone packaged consumerPASS. Static-detail equality is tied to actual valid/off assembly routes, valid evidence and changed primary.
+P1PARTIAL: compiled layouts4tasks,3supported assertions; fluent terminal explicitly unsupported. Levenshtein full-sourceBLOCKED with negative-timeout/host-interruption evidence, no false frozen-replay promotion.
+P2MEASUREMENT_COMPLETE:80 runs,phase medians/raw cold and3 repeats,4conditions; mapping dominates (about3.30s),verify about0.079s; no new caching. Archive replay only, model/CJ coverage NOT_RUN.
+Code checkpoint7ffc62e independently tested; this final documentation-only commit must retain identical production bytes. Final SHA in RELEASE_MANIFEST; independent final archive proof in D:/JTCC_experiment_artifacts/revision-34102e9/FINAL_DELIVERY_VERIFICATION.json. Stop expanding scope; next task may revisit Levenshtein environment/timing independently.
