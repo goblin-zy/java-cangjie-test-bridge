@@ -1,16 +1,16 @@
 # 仓颉上下文限定试用版
 
-输入 Java 冻结上下文、仓颉业务工程和外部骨架成员表。静态工具交付两层材料后结束；总控装配、模型调用和运行器保持职责独立。
+业务提取可以只输入仓颉工程。首次操作请读[仓颉使用指南](../docs/cangjie_usage.md)，无需Java材料或JDK。将目标业务补充给Java翻译任务时，再提供Java冻结上下文、审核映射和外部骨架成员表。工具完成两层材料交付后结束。
 
-Java片段驱动的多API选材和有限断言来源核查继续保留。统一查询见[公共入口](../docs/unified_query.md)，历史实验资料见[归档说明](../docs/legacy_migration.md)。需要Python3.11+、JDK17、仓颉SDK1.2.0。
+Java片段驱动的多API选材和有限断言来源核查继续保留。统一查询见[公共入口](../docs/unified_query.md)，历史实验资料见[归档说明](../docs/legacy_migration.md)。独立提取需要Python3.11+和仓颉SDK1.2.0；JDK17用于需要Java骨架核验的映射流程。
 
-以下保留上一轮单入口试用流程，旧命令仍可使用；最新交付应优先阅读上面的说明。
+以下保留已有接口与历史试用说明。Git仓库不包含下述历史实验目录；当前生成流程以仓颉指南为准。
 
-## 先看哪些文件
+## 历史试用包的文件
 
 - 实际样例/agent-inputs/skeleton-agent-input.md：骨架角色的完整输入，包括外部 Java 骨架、当前成员身份和目标业务声明。
 - 实际样例/agent-inputs/fragment-agent-input.md：片段角色的完整输入，包括当前槽位、完整当前 Java 测试及其默认材料、仓颉业务材料和 getDeltas 独立映射。当前测试正文只注入一次。
-- 实际样例/skeleton-output/：本轮生成的目标骨架和测试成员—槽位映射。该映射不同于 business-mapping.json 的业务 API 对应。
+- 实际样例/skeleton-output/：本轮生成的目标骨架和测试成员与槽位的映射。该映射不同于 business-mapping.json 的业务 API 对应。
 - 实际样例/translation/：本轮译文、人工断言来源核查及常量断言负例。两个输入由当前 Codex 会话按顺序读取并分角色处理，没有自动调用两个独立模型会话。
 - 实际样例/cangjie-context/ 和 assertion-context/：同一测试的两个业务入口上下文，分别覆盖 diff 和 getDeltas。各自仍为 primary + lookup 两层，未新增第三层。
 
@@ -51,11 +51,11 @@ python -m unittest cj_context.tests.test_context -v
 python -m orchestrator.assemble_cj_context --help
 ```
 
-该离线适配器先验证材料，再核对外部提取成员、源码快照和槽位。支持独立的断言业务映射及查询上下文。不会调用模型、编译测试或采集覆盖率。完整本机命令见实际样例/logs/commands.json。
+该离线适配器先验证材料，再核对外部提取成员、源码快照和槽位。支持独立的断言业务映射及查询上下文。不会调用模型、编译测试或采集覆盖率。历史运行命令在外部试用包的实际样例/logs/commands.json中。
 
 ## 完整回放
 
-将工具源码.zip 解压到 D:/jtcc-tool。使用新的 ASCII 输出目录运行：
+本节仅适用于带有 `实际样例/reproduce.py` 的历史试用包。该脚本已经归档，不在当前Git仓库内。将历史工具源码.zip 解压到 D:/jtcc-tool，并使用新的ASCII输出目录：
 
 ```powershell
 python 实际样例/reproduce.py --tool-root D:/jtcc-tool --out D:/jtcc-trial-replay --cjc E:/cangjie/bin/cjc.exe --java-home 'C:/Program Files/Java/jdk-17'

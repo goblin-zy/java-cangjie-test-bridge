@@ -347,3 +347,14 @@ Artifacts D:/JTCC_experiment_artifacts/final-convergence-20261223.
 Recovery docs/convergence_assessment.md, regression-final.log, legacy-archive.json,
 query-samples-latest.json, enhancement-results.json and final delivery-result.json.
 Source checkpoint is the commit containing this entry. Independent package check follows.
+
+## Week15 Git delivery
+User authorized publication to 蒋逸舟week15 after final convergence fb3effa.
+Documentation-only update: separate Java/Cangjie usage guides; reader navigation;
+humanizer review of8files/32sections, no uncovered sections; original executable blocks preserved.
+PASS: both guide workflows actually run, Java preparation/query/slot assembly/business mode;
+Cangjie business/native/source/detail queries;24relative links and5JSON examples checked.
+Production Python/Java/Cangjie bytes unchanged; prior196regression remains applicable.
+Only README, source/dependencies/tests and current docs are tracked; no output ZIP/logs/old controller.
+Publication checkpoint is the commit containing this entry. Remote hash verification and push result:
+D:/JTCC_experiment_artifacts/week15-git-release/git-release.json.
