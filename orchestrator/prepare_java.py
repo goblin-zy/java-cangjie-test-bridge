@@ -6,6 +6,10 @@ from cj_context import tool as t
 
 def prepare(request,output):
     request=Path(request).resolve();root=request.parent;r=t.load(request);output=Path(output).resolve()
+    if r.get('strategy') in ('source','light','auto') or r.get('mode')=='business':
+        from source_context.tool import prepare as source_prepare
+        return source_prepare(request,output)
+    if 'strategy' in r and r['strategy']!='full':raise ValueError('INVALID_ANALYSIS_STRATEGY')
     if output.exists():raise ValueError('NEW_PREPARATION_OUTPUT_REQUIRED')
     def path(key):return (root/r[key]).resolve()
     project=path('project');files=r.get('files')

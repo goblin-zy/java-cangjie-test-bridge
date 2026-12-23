@@ -10,6 +10,9 @@ from .task_context import material_path
 
 
 def run(request, root, output):
+    if request.get('java') and t.load((root/request['java']).resolve()/'context-index.json').get('schema')=='jtcc-source-context-v1':
+        from source_context.assembly import run as source_run
+        return source_run(request,root,output)
     started=time.perf_counter();timings={}
     def measured(label,function,*args):
         begin=time.perf_counter()

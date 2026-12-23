@@ -1,5 +1,22 @@
 # R06 Development State
 
+## Active checkpoint: general Java source access (2026-12-23)
+
+Baseline: 8a6b5d25f8992685cb389bd3753612deb00f09df.
+Current branch: codex/jtcc-java-before-20261222. Original R05 workspace untouched.
+P0-A: three original failure fixtures saved; old business/custom requests rejected;
+old broken-source request reproduced UNKNOWN_SOURCE_FILE from an isolated baseline checkout.
+P0-B: independent JDK17 parse-only source catalog, original byte/UTF16 mapping,
+business queries, JUnit syntax discovery and java_before role/slot assembly implemented.
+Verified: 22 new source tests; 157 original Java/Cangjie/protocol/evidence tests passed.
+Full semantics are explicitly unavailable on SOURCE/LIGHT; no invented detail-v1 contracts.
+Artifacts: D:/JTCC_experiment_artifacts/general-java-20261223.
+In progress: P0-C budget/failure controls and metamorphic checks, followed by actual
+project CLI runs and an unfamiliar real-project trial. Eight-project acceptance NOT_RUN yet.
+Remote push, models, coverage optimization: NOT_RUN.
+Recovery: read source_context/, source-tests-p0b.log, baseline-regression.log,
+red.json and broken-baseline-result.json. Historical sections below are prior rounds.
+
 Updated: 2026-12-15 (Asia/Shanghai)
 Current stage: R06-MVP frozen
 Release status: MVP_READY (bounded support only)
