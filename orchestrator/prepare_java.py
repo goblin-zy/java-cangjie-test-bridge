@@ -69,7 +69,7 @@ def prepare(request,output):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--request',required=True);p.add_argument('--output',required=True);a=p.parse_args()
-    try:result=prepare(a.request,a.output);code=0
+    try:result=prepare(a.request,a.output);code=2 if result.get('status')=='BLOCKED' else 0
     except (ValueError,OSError,KeyError) as e:result=dict(status='BLOCKED',reason=str(e));code=2
     sys.stdout.buffer.write(t.encode_response(result));return code
 

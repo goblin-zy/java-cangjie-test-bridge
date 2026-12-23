@@ -5,6 +5,12 @@ SCRIPTS=Path(__file__).resolve().parents[1]/'tools/jtcc/prototypes/jtcc/scripts'
 sys.path.insert(0,str(SCRIPTS))
 from source_text import SourceText
 
+GAP_TEXT={
+    'NO_SYMBOL_RESOLUTION_OR_ASSERTION_SEMANTICS':'Types, overload targets and assertion argument roles have not been resolved.',
+    'INITIALIZATION_AND_DEFERRED_EXECUTION_UNKNOWN':'Initialization effects and the execution of lambdas or callbacks have not been proven.',
+    'BUSINESS_SOURCE_MISSING_OR_UNCLASSIFIED':'Business source is absent or its source set is unclassified; local test support alone is not business context.',
+    'CROSS_MODULE_AND_REFLECTION_DEPENDENCIES_UNRESOLVED':'Cross-module links, reflection and dependencies outside the bounded candidate set may require additional lookup.'}
+
 
 def files(root,roots):
     result={}
@@ -113,6 +119,8 @@ def prepare(request,output):
     expected=sorted(f for f in scope if not selected or any(fnmatch.fnmatch(f,x) for x in selected))
     config=r.get('analysis',{});home=config.get('javaHome') or os.environ.get('JAVA_HOME');home=str((base/home).resolve()) if home else None;java=str(Path(home)/'bin/java.exe') if home and os.name=='nt' else str(Path(home)/'bin/java') if home else 'java';javac=str(Path(java).with_name('javac.exe' if os.name=='nt' else 'javac')) if home else 'javac'
     limits=dict(depth=2,nodes=24,bytes=48000);limits.update(r.get('context',{}));started=time.perf_counter();output.parent.mkdir(parents=True,exist_ok=True)
+    total_budget=float(r.get('totalBudgetSeconds',180))
+    def remaining(maximum):return max(0.001,min(float(maximum),total_budget-(time.perf_counter()-started)))
     if any(type(v) is not int or v<0 for v in limits.values()):raise ValueError('INVALID_CONTEXT_LIMITS')
     # Frozen before any parser or full backend is run. Never infer a denominator from successes.
     expectation=dict(files=expected,missing=missing,tests=r.get('tests'),sourceFiles={f:sha(safe(project,f).read_bytes()) for f in scope},denominator='EXTERNAL_TEST_LIST' if 'tests' in r else 'FILE_SCOPE_AND_DISCOVERED_CANDIDATES')
@@ -127,10 +135,14 @@ def prepare(request,output):
             except (ValueError,LookupError) as e:
                 reason=getattr(e,'code',type(e).__name__)+':'+str(e);file_rows[f].update(status='BLOCKED',reasonCodes=[reason]);errors.append(dict(file=f,reason=reason))
         listing=tmp/'files.txt';listing.write_bytes(('\n'.join(decoded)+'\n').encode('utf-8'));helper=Path(__file__).with_name('ParseCatalog.java')
-        compile_cmd=[javac,'-encoding','UTF-8','-d',str(tmp),str(helper)];p=subprocess.run(compile_cmd,capture_output=True,timeout=60)
-        if p.returncode:raise ValueError('CATALOG_JDK_FAILED:'+p.stderr.decode('utf-8',errors='replace'))
+        compile_cmd=[javac,'-encoding','UTF-8','-d',str(tmp),str(helper)]
+        try:p=subprocess.run(compile_cmd,capture_output=True,timeout=remaining(60))
+        except (OSError,subprocess.TimeoutExpired) as exc:
+            save(output.with_name(output.name+'.failure.json'),dict(stage='CATALOG_COMPILATION',command=compile_cmd,reason=str(exc)));raise ValueError('CATALOG_JDK_UNAVAILABLE_OR_TIMEOUT') from exc
+        if p.returncode:
+            save(output.with_name(output.name+'.failure.json'),dict(stage='CATALOG_COMPILATION',command=compile_cmd,stderr=p.stderr.decode('utf-8',errors='replace'),exitCode=p.returncode));raise ValueError('CATALOG_JDK_FAILED')
         command=[java,'-Xmx768m','-cp',str(tmp),'ParseCatalog',str(normalized),str(listing),str(config.get('release',17))];timed=False
-        try:p=subprocess.run(command,capture_output=True,timeout=float(r.get('parseBudgetSeconds',90)));raw=p.stdout;stderr=p.stderr
+        try:p=subprocess.run(command,capture_output=True,timeout=remaining(r.get('parseBudgetSeconds',90)));raw=p.stdout;stderr=p.stderr
         except subprocess.TimeoutExpired as e:raw=e.stdout or b'';stderr=e.stderr or b'';timed=True
         save(stage/'parse-log.json',dict(argv=command,compiler=compile_cmd,timedOut=timed,exitCode=None if timed else p.returncode,stderr=stderr.decode('utf-8',errors='replace'),analysis=config,peakProcessMemory='NOT_MEASURED',classPathUsed=False,attributionRun=False))
         snapshot=sha(wire(dict(files={f:v['sha256'] for f,v in file_rows.items()},roots=scope,analysis=config)))
@@ -165,14 +177,14 @@ def prepare(request,output):
             if row['file'] not in expected or row['discovery']=='NON_TEST' or mode=='business':continue
             if r.get('tests') is not None and not any(len(hits)==1 and hits[0]['id']==mid for _,hits in external):continue
             blocked=row['blocked'] or row['discovery'] not in ('CONFIRMED_SYNTAX','CONFIRMED_EXTERNAL');support,deferred=candidates(row,index,limits) if strategy!='source' else ([],[])
-            gaps=['NO_SYMBOL_RESOLUTION_OR_ASSERTION_SEMANTICS','INITIALIZATION_AND_DEFERRED_EXECUTION_UNKNOWN']+(['BUSINESS_SOURCE_MISSING_OR_UNCLASSIFIED'] if not business else [])
+            gaps=['NO_SYMBOL_RESOLUTION_OR_ASSERTION_SEMANTICS','INITIALIZATION_AND_DEFERRED_EXECUTION_UNKNOWN','CROSS_MODULE_AND_REFLECTION_DEPENDENCIES_UNRESOLVED']+(['BUSINESS_SOURCE_MISSING_OR_UNCLASSIFIED'] if not business else [])
             role=dict(id=mid,name=row['name'],member=mid,status='BLOCKED' if blocked else 'SOURCE' if strategy=='source' else 'LIGHT',sourceReady=not row['blocked'],businessContext='CANDIDATES' if any(members[x['id']]['sourceSet']=='main' for x in support) else 'LOCAL_SUPPORT_ONLY' if support else 'UNAVAILABLE',skeletonReady=not blocked,fragmentReady=False,detailReady=False,reasonCodes=gaps+(['UNCONFIRMED_OR_BLOCKED_TEST_IDENTITY'] if blocked else ['WAITING_TARGET_SLOTS']),support=support,deferred=deferred,primary='primary/tests/'+mid+'.md')
             index['tasks'].append(role)
             if not blocked:
                 text='# '+row['owner']+'.'+row['signature']+'\n\n## Source\n```java\n'+source_text(stage,row)+'\n```\n\n## Required source context\n'
                 text+='Enclosing type: '+row['owner']+('; extends '+row['parent'] if row['parent'] else '')+'. Import/type identities are syntax only.\n```java\n'+('package '+row['package']+';\n' if row['package'] else '')+'\n'.join('import '+x+';' for x in row['imports'])+'\n```\n'
                 for item in support:text+=item['reason']+'\n```java\n'+source_text(stage,members[item['id']])+'\n```\n'
-                text+='\n## Additional semantics\nDeclarations are parsed without type resolution. Candidate calls are not bindings. Assertion direction, deferred Lambda execution and initialization effects remain unknown.\n\n## Gaps and lookup\n'+'\n'.join(gaps)+'\nDeferred members: '+', '.join(x['id'] for x in deferred)+'\n'
+                text+='\n## Additional semantics\nDeclarations are parsed without type resolution. Candidate calls are not bindings.\n\n## Gaps and lookup\n'+'\n'.join('- '+GAP_TEXT[x] for x in gaps)+'\nDeferred members: '+', '.join(x['id'] for x in deferred)+'\n'
                 text+='\nQuery complete declaration or file from the tool directory:\n```powershell\npython -m source_context query --root "'+str(output)+'" --member "'+mid+'"\npython -m source_context query --root "'+str(output)+'" --file "'+row['file']+'"\n```\nUse the same member command with any support/deferred identifier. Catalog and facts are queried on demand; no full index reading is required.\n'
                 p=safe(stage,role['primary']);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(text.encode())
         if r.get('tests') is not None:
@@ -182,7 +194,7 @@ def prepare(request,output):
         save(stage/'context-index.json',index)
         usable=any(not v['blocked'] and v['file'] in expected for v in members.values())
         result=dict(status='SOURCE_READY' if mode=='business' and usable else 'WITH_GAPS' if any(t['skeletonReady'] for t in index['tasks']) else 'BLOCKED',schema=index['schema'],mode=mode,strategy=strategy,snapshot=snapshot,files=len(scope),selectedFiles=len(expected),tasks=index['tasks'],failedFiles=[f for f,v in file_rows.items() if v['status']=='BLOCKED'],missing=missing,seconds=time.perf_counter()-started,fullEnhancement='NOT_RUN',modelInvocation='NOT_RUN',coverage='DISABLED')
-        if strategy=='auto' and selected:
+        if strategy=='auto' and selected and time.perf_counter()-started<total_budget:
             original=dict(r);original.pop('strategy',None);original.pop('mode',None);save(tmp/'full.json',original);original['project']=str(project);save(tmp/'full.json',original)
             original['analysis']=dict(config)
             if home:original['analysis']['javaHome']=home
@@ -190,11 +202,25 @@ def prepare(request,output):
             save(tmp/'full.json',original)
             cmd=[sys.executable,'-m','orchestrator.prepare_java','--request',str(tmp/'full.json'),'--output',str(stage/'full')]
             proc=subprocess.Popen(cmd,cwd=Path(__file__).resolve().parents[1],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-            try:out,err=proc.communicate(timeout=float(r.get('enhancementBudgetSeconds',5)));state='COMPLETED' if proc.returncode==0 else 'FAILED'
+            try:out,err=proc.communicate(timeout=remaining(r.get('enhancementBudgetSeconds',5)));state='COMPLETED' if proc.returncode==0 else 'FAILED'
             except subprocess.TimeoutExpired:
                 subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],capture_output=True) if os.name=='nt' else proc.kill();out,err=proc.communicate();state='TIMED_OUT'
-            result['fullEnhancement']=state;save(stage/'enhancement-log.json',dict(argv=cmd,status=state,stdout=out.decode('utf-8',errors='replace'),stderr=err.decode('utf-8',errors='replace')))
+            if state=='COMPLETED':
+                full_index=load(stage/'full/java/context-index.json')
+                if any(f['sourcePath'] not in file_rows or f['sourceHash']!=file_rows[f['sourcePath']]['sha256'] for f in full_index['fragments']):state='REJECTED_SNAPSHOT_MISMATCH'
+            result['fullEnhancement']=state;save(stage/'enhancement-log.json',dict(argv=cmd,status=state,exitCode=proc.returncode,stdout=out.decode('utf-8',errors='replace'),stderr=err.decode('utf-8',errors='replace'),publication='SEPARATE_FULL_BUNDLE_NOT_PROMOTED'))
             # An enhancement is separate; no SOURCE candidate is relabelled TRUSTED.
+        elif strategy=='auto':
+            result['fullEnhancement']='SKIPPED_BUDGET_OR_EXPLICIT_FILES_REQUIRED';save(stage/'enhancement-log.json',dict(status=result['fullEnhancement']))
+        changed={f for f in scope if expectation['sourceFiles'][f]!=file_rows[f]['sha256'] or not safe(project,f).is_file() or sha(safe(project,f).read_bytes())!=file_rows[f]['sha256']}
+        for f in changed:file_rows[f].update(status='BLOCKED',reasonCodes=['SOURCE_CHANGED_BEFORE_PUBLICATION'])
+        for row in members.values():
+            if row['file'] in changed:row['blocked']=True
+        for task in index['tasks']:
+            involved=[task['member']]+[x['id'] for x in task['support']]
+            if any(mid and members[mid]['file'] in changed for mid in involved):task.update(status='BLOCKED',sourceReady=False,skeletonReady=False,reasonCodes=['SOURCE_CHANGED_BEFORE_PUBLICATION'])
+        result['failedFiles']=[f for f,v in file_rows.items() if v['status']=='BLOCKED']
+        if result['status']=='WITH_GAPS' and not any(t['skeletonReady'] for t in index['tasks']):result['status']='BLOCKED'
         for task in index['tasks']:
             if task['skeletonReady']:
                 task['request']='requests/'+task['id']+'.json';save(stage/task['request'],dict(mode='java_before',java='..',task=task['id']))

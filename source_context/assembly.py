@@ -41,7 +41,7 @@ def run(request,base,output):
     text+='\n## Gaps and lookup\nNo trusted type bindings, assertion directions or runtime effects. Use the source query command in the fragment material for original declarations and files. Detailed semantic contract: unavailable in SOURCE/LIGHT; use a separate FULL run when needed.\n'
     payload={'inputs/skeleton-agent-input.md':text.encode('utf-8')}
     if slot:
-        primary=safe(root,task['primary']).read_text(encoding='utf-8')
+        primary=safe(root,task['primary']).read_bytes().decode('utf-8')
         if primary.count(source)!=1:raise ValueError('COMPLETE_CURRENT_SOURCE_ONCE_REQUIRED')
         text='# Current test translation\n\nFill only the validated target body slot. Preserve all calls, assertions and deferred expressions. Candidate support is not proof of dispatch or assertion roles.\n\n## Target skeleton\n```cangjie\n'+target.read_text(encoding='utf-8')+'\n```\n\n'+primary
         payload['inputs/fragment-agent-input.md']=text.encode('utf-8')

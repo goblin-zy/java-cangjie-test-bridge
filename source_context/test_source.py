@@ -154,5 +154,33 @@ class SourceTests(unittest.TestCase):
         save(self.base/'old.json',dict(project=str(self.project),files=[]))
         with self.assertRaisesRegex(ValueError,'EXPLICIT_UNIQUE_FILES'):old(self.base/'old.json',self.base/'old')
 
+    def test_real_full_child_timeout_keeps_readable_source_and_logs(self):
+        r=dict(self.request,strategy='auto',files=['tests/p/T.java'],enhancementBudgetSeconds=0.001,totalBudgetSeconds=30)
+        save(self.base/'auto.json',r);out=self.base/'auto';result=prepare(self.base/'auto.json',out)
+        self.assertEqual(result['fullEnhancement'],'TIMED_OUT');self.assertTrue(load(out/'enhancement-log.json')['argv'])
+        self.assertTrue(any(t['name']=='good' and t['skeletonReady'] for t in result['tasks']));self.assertFalse(checked(out)['detailExport']['available'])
+
+    def test_package_rename_root_relocation_and_order_metamorphism(self):
+        project=self.base/'metamorphic';shutil.copytree(self.project,project)
+        for p in project.rglob('*.java'):p.write_bytes(p.read_bytes().replace(b'package p;',b'package moved;'))
+        r=dict(self.request,project=str(project),sourceRoots=list(reversed(self.request['sourceRoots'])))
+        save(self.base/'metamorphic.json',r);out=self.base/'metamorphic-output';prepare(self.base/'metamorphic.json',out);idx=checked(out)
+        old={(m['file'],m['kind'],m['signature']) for m in self.index['members'].values()}
+        new={(m['file'],m['kind'],m['signature']) for m in idx['members'].values()};self.assertEqual(old,new)
+        self.assertIn('return x+value;',query(out,'f(int)',owner='moved.A',module='one')['source'])
+        self.assertNotEqual(idx['snapshot'],self.index['snapshot'])
+
+    def test_crlf_primary_is_not_normalized_before_handoff(self):
+        from source_context.assembly import run as assemble
+        project=self.base/'crlf-project';shutil.copytree(self.project,project)
+        p=project/'tests/p/T.java';p.write_bytes(p.read_bytes().replace(b'good(){',b'good(){\r\n'))
+        save(self.base/'crlf-request.json',dict(self.request,project=str(project)));dest=self.base/'crlf-bundle';prepare(self.base/'crlf-request.json',dest)
+        row=next(m for m in checked(dest)['members'].values() if m['owner']=='p.T' and m['name']=='good')
+        target=self.base/'crlf-target.cj';target.write_bytes(b'class Target { func translated(): Unit { /* FRAGMENT_BEGIN:CRLF */ 0 /* FRAGMENT_END:CRLF */ } }')
+        location=dict(file=row['file'],start_offset_utf16=row['start'],end_offset_utf16=row['end'],byte_start=row['byteStart'],byte_end=row['byteEnd'])
+        save(self.base/'crlf-slot.json',[dict(source_member_id=row['id'],source_location=location,target_class='Target',target_member='translated',target_signature='func translated(): Unit',fill_slot='body',status='mapped',slot_id='CRLF')])
+        result=assemble(dict(java=str(dest),task=row['id'],slotMap='crlf-slot.json',skeleton='crlf-target.cj'),self.base,self.base/'crlf-run')
+        self.assertTrue(result['fragmentReady']);self.assertIn(source_text(dest,row).encode(),(self.base/'crlf-run/inputs/fragment-agent-input.md').read_bytes())
+
 
 if __name__=='__main__':unittest.main()
