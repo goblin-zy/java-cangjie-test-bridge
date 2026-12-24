@@ -12,11 +12,17 @@ import typing_extensions
 root = Path(__file__).resolve().parent
 config = root / 'repo/configs/env_profile.json'
 profile = json.loads(config.read_text(encoding='utf-8'))
+OPTIONAL_COVERAGE_KEYS = {'jacoco_agent_jar', 'jacoco_cli_jar'}
 for name, value in profile.items():
     if name in {'schema_version', 'codex_bin'} or not isinstance(value, str):
         continue
     path = (config.parent / value).resolve()
     if not path.exists():
+        if name in OPTIONAL_COVERAGE_KEYS:
+            # 默认关闭动态覆盖率，缺失 JaCoCo JAR 时仅提示不阻断主流程。
+            print(f'[optional] Missing coverage tool {name}: {path} (only required when policy.coverage_mode=on_demand)')
+            profile[name] = str(path)
+            continue
         raise SystemExit(f'Missing {name}: {path}')
     profile[name] = str(path)
 for name in ['java', 'javac']:

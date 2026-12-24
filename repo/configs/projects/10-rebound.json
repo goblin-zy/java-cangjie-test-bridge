@@ -1,0 +1,10 @@
+{
+  "scope": {
+    "java_main_dirs": [
+      "rebound-core/src/main/java"
+    ],
+    "java_test_dirs": [
+      "rebound-core/src/test/java"
+    ]
+  }
+}

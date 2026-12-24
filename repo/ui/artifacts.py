@@ -3,13 +3,27 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, replace
+from datetime import datetime
 from functools import lru_cache
 import json
 from pathlib import Path
 import re
+import sys
 
 
 REPO = Path(__file__).resolve().parents[1]
+ORCHESTRATOR_DIR = REPO / "orchestrator"
+if str(ORCHESTRATOR_DIR) not in sys.path:
+    sys.path.insert(0, str(ORCHESTRATOR_DIR))
+
+from common import (
+    _AUTO_RUN_RE,
+    _SAFE_RUN_NAME_RE,
+    discover_benchmark_projects,
+    find_latest_run,
+    resolve_task_config,
+)
+
 WORKSPACE = REPO.parent
 RUNS = (WORKSPACE / "runs").resolve()
 BENCHMARKS = (
@@ -40,7 +54,8 @@ LOG_FILES = {
 }
 ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[()][A-Za-z0-9]|[@-_]|[78])")
 IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}")
-RUN_NAME = re.compile(r"run-(\d{2,8})")
+# 与 common.normalize_run_name 对齐，同时兼容 run-001 编号轮次与自定义轮次名（如 trial-* / run-optimized）。
+RUN_NAME = _SAFE_RUN_NAME_RE
 STEP_INFO = (
     ("测试发现", "program", "01_test_scope", "识别 Java 测试与辅助文件"),
     ("Java 骨架", "program", "02_java_skeleton", "提取 Java 成员、测试入口与源位置"),
@@ -100,19 +115,37 @@ def file_count(root: Path, extension: str) -> int:
 @dataclass(frozen=True)
 class Project:
     id: str
-    config: Path
+    config: Path | None
     task: dict
     run: Path
     java: Path
     cangjie: Path
+    defaults_path: Path | None = None
+    projects_dir: Path | None = None
+    benchmarks_dir: Path | None = None
 
     def run_names(self):
         root = self.run.parent
-        return sorted(
-            (path.name for path in root.glob("run-*") if RUN_NAME.fullmatch(path.name)
-             and path.is_dir() and path.resolve().parent == root),
-            key=lambda name: int(name[4:]),
-        )
+        if not root.is_dir():
+            return []
+        candidates = []
+        for path in root.iterdir():
+            if not path.is_dir() or path.name.startswith(".") or path.name == "_ui_cache":
+                continue
+            if not RUN_NAME.fullmatch(path.name) or path.resolve().parent != root.resolve():
+                continue
+            match = _AUTO_RUN_RE.fullmatch(path.name)
+            if match:
+                # 编号轮次按序号升序排在后面，确保默认最新轮次优先选编号递增轮次。
+                candidates.append(((1, int(match.group(1)), path.name), path.name))
+            else:
+                try:
+                    mtime = path.stat().st_mtime_ns
+                except OSError:
+                    mtime = 0
+                candidates.append(((0, mtime, path.name), path.name))
+        candidates.sort(key=lambda item: item[0])
+        return [name for _, name in candidates]
 
     def with_run(self, name):
         if not RUN_NAME.fullmatch(name) or name not in self.run_names():
@@ -192,6 +225,212 @@ class Project:
             result.append(row)
         return result
 
+    def summary_data(self):
+        return self.report("summary") or {}
+
+    def precheck_report(self):
+        return self.read("work/00-precheck/precheck_report.json", {}) or {}
+
+    def latest_diagnosis(self):
+        ver = self.report("verification") or {}
+        if isinstance(ver.get("diagnosis"), dict) and ver["diagnosis"]:
+            return ver["diagnosis"]
+        history = self.read("work/08-runtime-build/verification_history.json", {}).get("attempts", [])
+        for entry in reversed(history):
+            if isinstance(entry.get("diagnosis"), dict) and entry["diagnosis"]:
+                return entry["diagnosis"]
+        base = bounded(self.run, "work/08-runtime-build")
+        if base.is_dir():
+            files = sorted(base.glob("review-*/round_*/diagnosis.json"), key=lambda p: p.stat().st_mtime_ns)
+            if files:
+                return read_json(files[-1].parent, files[-1].name, {}) or {}
+        return {}
+
+    def stage_metrics(self, metrics=None):
+        metrics = self.metrics() if metrics is None else metrics
+        summary = self.summary_data()
+        rows = summary.get("timing_and_cost", {}).get("by_stage_and_attempt")
+        grouped = {}
+        order = ("project_materials", "05_skeleton", "07_batch", "09_fix", "other")
+        labels = {
+            "project_materials": "材料整理",
+            "05_skeleton": "仓颉骨架",
+            "07_batch": "片段翻译",
+            "09_fix": "反馈修复",
+            "other": "其他调用",
+        }
+        def bucket(stage_name: str) -> str:
+            if stage_name == "project_materials":
+                return "project_materials"
+            if stage_name == "05_skeleton":
+                return "05_skeleton"
+            if stage_name.startswith("07_batch"):
+                return "07_batch"
+            if stage_name.startswith("09_fix"):
+                return "09_fix"
+            return "other"
+
+        source_rows = rows if isinstance(rows, list) and rows else [
+            {
+                "stage": r.get("stage", "other"),
+                "calls": 1,
+                "ok_calls": 1 if str(r.get("status", "")).startswith("ok") else 0,
+                "cumulative_elapsed_sec": r.get("elapsed_sec") or 0.0,
+                "tokens_used": r.get("tokens_used") or 0,
+                "models": [r["model"]] if r.get("model") else [],
+            }
+            for r in metrics
+        ]
+        for row in source_rows:
+            key = bucket(str(row.get("stage", "other")))
+            slot = grouped.setdefault(key, {
+                "key": key, "label": labels[key], "calls": 0, "ok_calls": 0,
+                "elapsed_sec": 0.0, "tokens_used": 0, "models": [],
+            })
+            slot["calls"] += int(row.get("calls") or 0)
+            slot["ok_calls"] += int(row.get("ok_calls") or 0)
+            slot["elapsed_sec"] = round(slot["elapsed_sec"] + float(row.get("cumulative_elapsed_sec") or 0.0), 2)
+            slot["tokens_used"] += int(row.get("tokens_used") or 0)
+            for m in row.get("models") or []:
+                if m and m not in slot["models"]:
+                    slot["models"].append(m)
+        return [grouped[k] for k in order if k in grouped]
+
+    def audit_summaries(self):
+        candidate = self.read("work/01-test-scope/candidate_audit.json", {}) or {}
+        member_audit = self.read("work/05-cangjie-skeleton/member_audit.json", {}) or {}
+        skeleton_check = self.read("work/05-cangjie-skeleton/skeleton_check.json", {}) or {}
+        delivery = self.read("work/07-fragment-translation/delivery_manifest.json", {}) or {}
+        symbol_lookup = self.read("work/07-fragment-translation/symbol_lookup_audit.json", {}) or {}
+
+        shared = delivery.get("shared_materials") or {}
+        shared_items = list(shared.values()) if isinstance(shared, dict) else []
+        delivery_batches = delivery.get("batches")
+        delivery_summary = {}
+        if delivery:
+            delivery_summary = {
+                "shared_materials": len(shared_items),
+                "conflict_materials": sum(1 for item in shared_items if isinstance(item, dict) and item.get("has_conflict")),
+                "needs_confirmation": sum(1 for item in shared_items if isinstance(item, dict) and item.get("needs_confirmation")),
+                "batches": len(delivery_batches) if isinstance(delivery_batches, (list, dict)) else 0,
+            }
+
+        return {
+            "candidate_audit": {
+                "present": bool(candidate),
+                "counts": candidate.get("counts", {}),
+                "audit_summary": candidate.get("audit_summary", {}),
+                "candidates_total": len(candidate.get("candidates", []) or []),
+            },
+            "member_audit": {
+                "present": bool(member_audit) or bool(skeleton_check),
+                "summary": member_audit.get("summary", {}),
+                "warning_samples": (member_audit.get("warnings") or [])[:15],
+                "skeleton_check": {
+                    "status": skeleton_check.get("status"),
+                    "slots": skeleton_check.get("slots"),
+                    "errors": len(skeleton_check.get("errors") or []),
+                    "blocked": len(skeleton_check.get("blocked") or []),
+                } if skeleton_check else {},
+            },
+            "delivery_manifest": {
+                "present": bool(delivery),
+                "summary": delivery_summary,
+            },
+            "symbol_lookup_audit": {
+                "present": bool(symbol_lookup),
+                "summary": symbol_lookup.get("summary", {}),
+            },
+        }
+
+    def step_timings(self, summary=None, min_sec: float = 5.0):
+        """提取每步真实墙钟耗时（自动忽略过短的 < min_sec 步骤），优先读 summary.json，运行中回退解析 events.jsonl。"""
+        summary = self.summary_data() if summary is None else summary
+        stage_meta = (
+            ("00_precheck", "01_test_scope", "预检查"),
+            ("01_test_scope", "01_test_scope", "测试发现"),
+            ("02_java_skeleton", "02_java_skeleton", "Java骨架"),
+            ("03_context", "03_context", "上下文"),
+            ("prepare", "context", "材料整理"),
+            ("05_cangjie_skeleton", "05_cangjie_skeleton", "仓颉骨架"),
+            ("06_batch_translation", "06_batch_translation", "片段翻译"),
+            ("07_fragment_translation", "07_fragment_translation", "译文装配"),
+            ("verification", "08_runtime_validation", "编译实跑"),
+        )
+        raw_timing = (summary.get("timing_and_cost") or {}).get("stages_timing") or {}
+        by_stage = {}
+        for k, row in raw_timing.items():
+            if isinstance(row, dict) and isinstance(row.get("wall_clock_sec"), (int, float)):
+                by_stage[k] = round(float(row["wall_clock_sec"]), 2)
+
+        wall_from_events = None
+        if not by_stage or (summary.get("timing_and_cost") or {}).get("wall_clock_sec") is None:
+            events_text = read_text(self.run, "logs/events.jsonl")
+            if events_text:
+                starts = {}
+                first_ts = last_ts = None
+                for line in events_text.splitlines():
+                    try:
+                        ev = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    ts_raw = ev.get("timestamp")
+                    if not ts_raw:
+                        continue
+                    try:
+                        ts = datetime.fromisoformat(ts_raw)
+                    except ValueError:
+                        continue
+                    if first_ts is None:
+                        first_ts = ts
+                    last_ts = ts
+                    stg = ev.get("stage")
+                    et = ev.get("type")
+                    if stg and et == "stage_start":
+                        starts[stg] = ts
+                    elif stg and et in {"stage_done", "stage_failed"} and stg in starts and stg not in by_stage:
+                        by_stage[stg] = round(max(0.0, (ts - starts[stg]).total_seconds()), 2)
+                if first_ts and last_ts:
+                    wall_from_events = round(max(0.0, (last_ts - first_ts).total_seconds()), 2)
+
+        # 若存在 prepare 整体耗时，则不重复列出嵌套在其内的子步骤（除非单独存在）。
+        items = []
+        for raw_key, step_key, label in stage_meta:
+            if raw_key in {"02_java_skeleton", "03_context"} and "prepare" in by_stage:
+                continue
+            sec = by_stage.get(raw_key)
+            if sec is not None and sec >= min_sec:
+                items.append({"stage": raw_key, "step_key": step_key, "label": label, "wall_clock_sec": sec})
+        return items, wall_from_events
+
+    def live_progress(self, metrics=None, batches=None):
+        metrics = self.metrics() if metrics is None else metrics
+        batches = self.batches() if batches is None else batches
+        pm_dir = bounded(self.run, "work/project_materials")
+        pm_packets = len(list(pm_dir.glob("analysis_*.md"))) if pm_dir.is_dir() else 0
+        pm_done = sum(1 for m in metrics if m.get("stage") == "project_materials" and str(m.get("status", "")).startswith("ok"))
+        skel_dir = bounded(self.run, "work/05-cangjie-skeleton/packets")
+        skel_parts = len([p for p in skel_dir.glob("*_skeleton_packet.md")]) if skel_dir.is_dir() else 0
+        last_metric = metrics[-1] if metrics else None
+        return {
+            "pm_shards_done": pm_done,
+            "pm_shards_total": pm_packets,
+            "skeleton_parts": skel_parts,
+            "batches_done": sum(1 for b in batches if b.get("has_response")),
+            "batches_total": len(batches),
+            "total_calls": len(metrics),
+            "total_tokens": sum(int(m.get("tokens_used") or 0) for m in metrics),
+            "last_call": {
+                "stage": last_metric.get("stage"),
+                "packet": last_metric.get("packet"),
+                "model": last_metric.get("model"),
+                "elapsed_sec": last_metric.get("elapsed_sec"),
+                "tokens_used": last_metric.get("tokens_used"),
+                "status": last_metric.get("status"),
+                "timestamp": last_metric.get("timestamp"),
+            } if last_metric else None,
+        }
+
     def rollup(self):
         comparison = self.report("comparison_report")
         java = self.report("java_baseline")
@@ -199,6 +438,13 @@ class Project:
         compilation = self.report("compile_report")
         selection = self.read("work/01-test-scope/selected_tests.json", {}).get("counts", {})
         mutation = self.report("mutation_report")
+        summary = self.summary_data()
+        precheck = self.precheck_report()
+        diagnosis = self.latest_diagnosis()
+        state = self.read("work/state.json", {})
+        assembly = self.read("work/07-fragment-translation/assembly_report.json", {})
+        metrics = self.metrics()
+
         distribution = dict.fromkeys(TIERS, 0)
         distribution.update(comparison.get("tier_counts", {}))
         normalized = self.case_rows(comparison) if comparison and "BLOCKED_UNSUPPORTED" not in comparison.get("tier_counts", {}) else []
@@ -208,17 +454,90 @@ class Project:
         passed = distribution["PASS_VERIFIED"] + distribution["PASS_WEAK_WARNING"]
         eligible = len(java.get("cases", {})) - distribution["BLOCKED_UNSUPPORTED"] if comparison else None
         rate = comparison.get("migratable_pass_rate", {})
+
+        cj_passed = sum(value == "passed" for value in cj.get("cases", {}).values()) if cj else None
+        cj_total = cj.get("discovered_cases")
+        compile_status = compilation.get("status")
+        compile_errors = sum(d.get("severity") == "error" for d in compilation.get("diagnostics", [])) if compilation else None
+        executed_all_passed = bool(
+            compile_status == "ok"
+            and cj_total and cj_total > 0
+            and cj_passed == cj_total
+            and not (
+                distribution.get("COMPILE_FAIL")
+                or distribution.get("EXEC_MISMATCH")
+                or distribution.get("ENV_OR_CRASH")
+            )
+        )
+
+        timing = summary.get("timing_and_cost", {})
+        pc = summary.get("pipeline_counts", {})
+        ver_summary = summary.get("verification", {})
+        recon = ver_summary.get("reconciliation", {})
+        full_scope_total = recon.get("total_selected_scope") or pc.get("execution_entries") or (len(java.get("cases", {})) or None)
+        full_scope_pass_rate = (passed / full_scope_total) if (comparison and full_scope_total and full_scope_total > 0) else None
+        total_tokens = timing.get("total_tokens")
+        if total_tokens is None and metrics:
+            total_tokens = sum(int(m.get("tokens_used") or 0) for m in metrics)
+        step_timings, wall_from_events = self.step_timings(summary)
+        wall_clock_sec = timing.get("wall_clock_sec")
+        if wall_clock_sec is None:
+            wall_clock_sec = wall_from_events
+        agent_calls = timing.get("agent_calls") if timing.get("agent_calls") is not None else (len(metrics) if metrics else None)
+        agent_seconds = timing.get("agent_cumulative_elapsed_sec")
+        if agent_seconds is None and metrics:
+            agent_seconds = round(sum(float(m.get("elapsed_sec") or 0) for m in metrics), 2)
+
+        stages = state.get("stages", {})
+        precheck_status = precheck.get("status") or stages.get("00_precheck", {}).get("status")
+        precheck_failed = precheck.get("failed_checks") or stages.get("00_precheck", {}).get("failed_checks") or []
+        verification_status = stages.get("verification", {}).get("status") or ver_summary.get("overall_status")
+        slot_counts = pc.get("slot_status_counts")
+        if not slot_counts and state.get("slots"):
+            slot_counts = dict(Counter(row.get("status", "unknown") for row in state.get("slots", {}).values()))
+        isolated_slots = len(assembly.get("isolated_slots", [])) if isinstance(assembly.get("isolated_slots"), list) else pc.get("isolated_slots")
+
+        if precheck_status == "failed":
+            run_badge = "precheck_failed"
+        elif executed_all_passed and verification_status in {"passed", "done"}:
+            run_badge = "passed"
+        elif executed_all_passed:
+            run_badge = "partial_pass"
+        elif compile_status == "compile_failed":
+            run_badge = "compile_failed"
+        elif any(isinstance(s, dict) and s.get("status") == "running" for s in stages.values()):
+            run_badge = "running"
+        elif comparison:
+            run_badge = "ran"
+        elif state:
+            run_badge = "partial"
+        else:
+            run_badge = "new"
+
         return {
             "has_comparison": bool(comparison), "distribution": distribution,
             "reported_distribution": comparison.get("tier_counts", {}), "legacy_blocked_reclassified": converted,
             "eligible": rate.get("eligible_methods", eligible), "passing_methods": rate.get("passed_methods", passed),
             "pass_rate": rate.get("rate", passed / eligible if eligible and eligible > 0 else None),
+            "full_scope_total": full_scope_total, "full_scope_pass_rate": full_scope_pass_rate,
             "java_passed": java.get("counts", {}).get("passed"), "java_counts": java.get("counts", {}),
-            "cj_passed": sum(value == "passed" for value in cj.get("cases", {}).values()) if cj else None,
-            "cj_total": cj.get("discovered_cases"), "compile_status": compilation.get("status"),
-            "test_classes": selection.get("selected_tests"),
-            "support_files": selection.get("support_files"), "mutation_score": mutation.get("mutation_score"),
+            "cj_passed": cj_passed, "cj_total": cj_total,
+            "compile_status": compile_status, "compile_final_errors": compile_errors,
+            "executed_all_passed": executed_all_passed, "run_badge": run_badge,
+            "test_classes": selection.get("selected_tests") or pc.get("selected_test_files"),
+            "support_files": selection.get("support_files") or pc.get("support_files"),
+            "mutation_score": mutation.get("mutation_score"),
             "mutation_killed": mutation.get("killed"), "mutation_valid": mutation.get("valid_mutants"),
+            "total_tokens": total_tokens, "wall_clock_sec": wall_clock_sec,
+            "agent_calls": agent_calls, "agent_seconds": agent_seconds,
+            "precheck_status": precheck_status, "precheck_failed": precheck_failed,
+            "verification_status": verification_status,
+            "diagnosis_action": (diagnosis.get("action") if diagnosis else None) or stages.get("verification", {}).get("diagnosis_action"),
+            "diagnosis_reason": diagnosis.get("reason") if diagnosis else None,
+            "slot_status_counts": slot_counts or {}, "isolated_slots": isolated_slots,
+            "code_version": summary.get("identity", {}).get("code_version"),
+            "configured_models": summary.get("identity", {}).get("configured_models") or {},
+            "cost_scope": timing.get("cost_scope"),
         }
 
     def listing(self):
@@ -255,10 +574,12 @@ class Project:
         for entry in evidence:
             outcome = entry.get("outcome", {})
             report = outcome.get("compile", {})
+            diag = entry.get("diagnosis") or {}
             rounds.append({"round": entry["round"], "status": report.get("status"),
                            "errors": sum(d.get("severity") == "error" for d in report.get("diagnostics", [])),
                            "failed_slots": report.get("failed_slots", []),
-                           "distribution": (outcome.get("comparison") or {}).get("tier_counts", {})})
+                           "distribution": (outcome.get("comparison") or {}).get("tier_counts", {}),
+                           "diagnosis_action": diag.get("action"), "diagnosis_reason": diag.get("reason")})
         compile_report = reports["compile_report"]
         final_errors = sum(d.get("severity") == "error" for d in compile_report.get("diagnostics", [])) if compile_report else None
         responses = self.fix_responses()
@@ -267,33 +588,146 @@ class Project:
         kpi.update(batch_count=len(batches) if batches or assembly else None,
                    batch_slots=sum(len(batch.get("slot_ids") or []) for batch in batches),
                    compile_first_errors=rounds[0]["errors"] if rounds else None, compile_final_errors=final_errors,
-                   agent_calls=len(metrics) if metrics else None,
-                   agent_seconds=round(sum(row.get("elapsed_sec") or 0 for row in metrics), 2) if metrics else None,
+                   agent_calls=len(metrics) if metrics else kpi.get("agent_calls"),
+                   agent_seconds=round(sum(row.get("elapsed_sec") or 0 for row in metrics), 2) if metrics else kpi.get("agent_seconds"),
                    feedback_fixed=fixed, target_diffs=diffs)
+        summary_json = self.summary_data()
+        precheck = self.precheck_report()
+        diagnosis = self.latest_diagnosis()
+        audits = self.audit_summaries()
+        stage_metrics = self.stage_metrics(metrics)
+        step_timings, _ = self.step_timings(summary_json)
+        step_sec_by_key = {row["step_key"]: row["wall_clock_sec"] for row in step_timings}
+        live_progress = self.live_progress(metrics, batches)
+        stage_by_key = {row["key"]: row for row in stage_metrics}
+        pm_items = self.read("materials/project_materials.json", {}) or {}
+        pm_item_list = pm_items.get("items") if isinstance(pm_items, dict) else []
+        pm_issue_list = pm_items.get("issues") if isinstance(pm_items, dict) else []
+
         statuses = state.get("stages", {})
         skeleton_plan = self.read("work/05-cangjie-skeleton/skeleton_manifest.json", {})
         skeleton_parts = skeleton_plan.get("parts", [])
+        precheck_state = statuses.get("00_precheck", {})
+        prepare_state = statuses.get("prepare", {})
+        verify_state = statuses.get("verification", {})
+        skel_state = statuses.get("05_cangjie_skeleton", {})
+        skel_check = audits["member_audit"]["skeleton_check"]
+        skel_blocked = skel_state.get("blocked")
+        skel_blocked_count = len(skel_blocked) if isinstance(skel_blocked, list) else (
+            skel_check.get("blocked") if skel_check else (skel_blocked if isinstance(skel_blocked, int) else 0)
+        )
+        pm_metric = stage_by_key.get("project_materials", {})
+        skel_metric = stage_by_key.get("05_skeleton", {})
+        batch_metric = stage_by_key.get("07_batch", {})
+        fix_metric = stage_by_key.get("09_fix", {})
+
         grouped = {
-            0: {"counts": selection.get("counts", {}), "symbols": len(symbols.get("types", [])) + len(symbols.get("callables", []))},
+            0: {
+                "counts": selection.get("counts", {}),
+                "symbols": len(symbols.get("types", [])) + len(symbols.get("callables", [])),
+                "precheck": precheck or precheck_state,
+                "candidate_audit": audits["candidate_audit"],
+            },
             1: members,
-            2: statuses.get("03_context", {}).get("coverage", {}),
-            3: {"project_materials": statuses.get("project_materials", {}), "context": statuses.get("context", {})},
-            4: {**statuses.get("05_cangjie_skeleton", {}), "parts": skeleton_parts},
+            2: {
+                **(statuses.get("03_context", {}).get("coverage") or {}),
+                "static_index": self.read("work/03-context/index/context_manifest.json", {}).get("summary"),
+            },
+            3: {
+                "project_materials": statuses.get("project_materials", {}),
+                "context": statuses.get("context", {}),
+                "prepare": prepare_state,
+                "shards": pm_metric.get("calls") or live_progress["pm_shards_total"],
+                "items": len(pm_item_list) if isinstance(pm_item_list, list) else 0,
+                "issues": len(pm_issue_list) if isinstance(pm_issue_list, list) else 0,
+                "signatures": len(symbols.get("types", [])) + len(symbols.get("callables", [])),
+                "tokens_used": pm_metric.get("tokens_used"),
+                "elapsed_sec": pm_metric.get("elapsed_sec"),
+            },
+            4: {
+                **skel_state,
+                "parts": skeleton_parts,
+                "parts_count": len(skeleton_parts) or live_progress["skeleton_parts"],
+                "slots": skel_check.get("slots") or audits["member_audit"]["summary"].get("disposition_counts", {}).get("slot"),
+                "blocked_count": skel_blocked_count,
+                "errors": skel_check.get("errors", 0),
+                "member_audit": audits["member_audit"],
+                "tokens_used": skel_metric.get("tokens_used"),
+                "elapsed_sec": skel_metric.get("elapsed_sec"),
+            },
             5: {"batches": len(batches), "slots": kpi["batch_slots"]},
-            6: {"batches_with_response": sum(row["has_response"] for row in batches), "agent_calls": kpi["agent_calls"]},
-            7: {"published_tests": assembly.get("generated_files", []), "slot_lines": assembly.get("mapped_slot_lines")},
-            8: {"discovered": kpi["cj_total"], "passed": kpi["cj_passed"], "mutation_score": kpi["mutation_score"]},
-            9: {"fixed": fixed, "target_behavior_diff": diffs, "rounds": len(rounds)},
+            6: {
+                "batches_with_response": sum(row["has_response"] for row in batches),
+                "batches_total": len(batches),
+                "agent_calls": kpi["agent_calls"],
+                "tokens_used": batch_metric.get("tokens_used") or kpi["total_tokens"],
+                "elapsed_sec": batch_metric.get("elapsed_sec"),
+                "delivery_manifest": audits["delivery_manifest"],
+                "symbol_lookup_audit": audits["symbol_lookup_audit"],
+            },
+            7: {
+                "published_tests": assembly.get("generated_files", []),
+                "slot_lines": assembly.get("mapped_slot_lines"),
+                "isolated_slots": assembly.get("isolated_slots", []),
+            },
+            8: {
+                "discovered": kpi["cj_total"],
+                "passed": kpi["cj_passed"],
+                "java_counts": kpi["java_counts"],
+                "compile_status": kpi["compile_status"],
+                "compile_errors": kpi["compile_final_errors"],
+                "executed_all_passed": kpi["executed_all_passed"],
+                "mutation_score": kpi["mutation_score"],
+                "verification": verify_state,
+                "diagnosis": diagnosis,
+            },
+            9: {
+                "fixed": fixed,
+                "target_behavior_diff": diffs,
+                "rounds": len(rounds),
+                "verification": verify_state,
+                "diagnosis": diagnosis,
+                "tokens_used": fix_metric.get("tokens_used"),
+                "elapsed_sec": fix_metric.get("elapsed_sec"),
+            },
         }
         derived = {5: bool(batches), 6: bool(batches) and all(b["has_response"] for b in batches), 9: bool(responses)}
+
+        def _stage_status(index: int, key: str) -> str:
+            if key == "01_test_scope" and key not in statuses and precheck_state.get("status") == "failed":
+                return "failed"
+            if key in statuses and statuses[key].get("status"):
+                return statuses[key]["status"]
+            # 对齐新版总控阶段键名 prepare / verification。
+            if key == "context" and prepare_state.get("status"):
+                return prepare_state["status"]
+            if key == "08_runtime_validation" and verify_state.get("status"):
+                if verify_state.get("runtime") == "passed":
+                    return "done"
+                if kpi["executed_all_passed"]:
+                    return "partial"
+                return verify_state["status"]
+            if key == "09_feedback" and verify_state.get("status"):
+                if responses or (verify_state.get("rounds") or 0) > 0:
+                    if verify_state.get("status") in {"passed", "incomplete", "done"}:
+                        return "done"
+                    if kpi["executed_all_passed"]:
+                        return "partial"
+                    return verify_state["status"]
+            return "done" if derived.get(index) else "pending"
+
         steps = [{"step": i, "key": key, "name": name, "kind": kind, "description": desc,
-                  "status": statuses.get(key, {}).get("status", "done" if derived.get(i) else "pending"),
+                  "status": _stage_status(i, key),
+                  "wall_clock_sec": step_sec_by_key.get(key),
                   "details": grouped[i]}
                  for i, (name, kind, key, desc) in enumerate(STEP_INFO)]
         return {"project": kpi, "steps": steps, "batches": batches, "metrics": metrics, "rounds": rounds,
                 "selection": selection, "symbols": symbols, "mutation": reports["mutation_report"],
                 "reports": reports, "state": state, "logs": self.logs(),
-                "summary": read_text(self.run, "results/summary_report.md")}
+                "summary": read_text(self.run, "results/summary_report.md"),
+                "summary_json": summary_json, "precheck": precheck, "diagnosis": diagnosis,
+                "audits": audits, "stage_metrics": stage_metrics, "step_timings": step_timings,
+                "live_progress": live_progress}
 
     def cases(self):
         source_dir = bounded(self.run, "work/02-java-skeleton")
@@ -335,17 +769,38 @@ class Project:
             row.update(java=java, cangjie=cj)
         return output
 
+    def _fix_response_records(self):
+        """同时兼容旧版 fix_packets/ 与新版 review-*/round_*/fix_packets/。"""
+        base = bounded(self.run, "work/08-runtime-build")
+        directories = []
+        legacy = base / "fix_packets"
+        if legacy.is_dir():
+            directories.append(legacy)
+        for folder in sorted(base.glob("review-*/round_*/fix_packets")):
+            if folder.is_dir() and folder.resolve().is_relative_to(base):
+                directories.append(folder)
+        records = []
+        seen = set()
+        for directory in directories:
+            for file in sorted(directory.glob("R*_response.json")):
+                key = file.name.removesuffix("_response.json")
+                data = read_json(directory, file.name)
+                if not data:
+                    continue
+                unique = (directory.relative_to(base).as_posix(), key)
+                if unique in seen:
+                    continue
+                seen.add(unique)
+                records.append((key, data, directory))
+        return records
+
     def fix_responses(self):
-        directory = bounded(self.run, "work/08-runtime-build/fix_packets")
-        return [(file.name.removesuffix("_response.json"), data)
-                for file in sorted(directory.glob("R*_response.json"))
-                if (data := read_json(directory, file.name))]
+        return [(key, data) for key, data, _ in self._fix_response_records()]
 
     def highlights(self):
-        directory = bounded(self.run, "work/08-runtime-build/fix_packets")
         cases = {row.get("slot_id"): row for row in self.case_rows() if row.get("slot_id")}
         findings = {"fixed": [], "target_behavior_diff": []}
-        for key, response in self.fix_responses():
+        for key, response, directory in self._fix_response_records():
             verdict = response.get("verdict")
             if verdict not in findings:
                 continue
@@ -354,8 +809,9 @@ class Project:
             trigger = re.search(r"Trigger:\s*\x60([^\x60]+)\x60", packet)
             slot_case = cases.get(sid, {})
             explanation = response.get("explanation") or ""
+            round_match = re.match(r"R(\d+)_", key)
             findings[verdict].append({
-                "id": key, "round": int(key[1:].split("_", 1)[0]), "slot_id": sid,
+                "id": key, "round": int(round_match.group(1)) if round_match else 0, "slot_id": sid,
                 "case": slot_case.get("java_case"), "trigger": trigger[1] if trigger else None,
                 "evidence": section_code(packet, "验证反馈证据"), "before": section_code(packet, "当前仓颉译文"),
                 "after": response.get("code") or "", "explanation": explanation,
@@ -405,23 +861,54 @@ def source_refs(cangjie: Path, explanation: str):
     return result
 
 
-def discover(runs: Path) -> dict[str, Project]:
+def discover(
+    runs: Path,
+    *,
+    benchmarks_dir: Path | None = None,
+    projects_dir: Path | None = None,
+    defaults_path: Path | None = None,
+) -> dict[str, Project]:
+    """与 CLI 复用 02 的项目发现与纯配置解析，不扫描旧 task_*.json 也不创建运行目录。"""
+    bdir = (benchmarks_dir or BENCHMARKS).resolve()
+    pdir = (projects_dir or (CONFIGS / "projects")).resolve()
+    dpath = (defaults_path or (CONFIGS / "defaults.json")).resolve()
+    runs_root = runs.resolve()
     projects = {}
-    for config in sorted(CONFIGS.glob("task_*.json")):
-        task = read_json(CONFIGS, config.name, {})
-        pid = task.get("project_id", "")
-        if not IDENTIFIER.fullmatch(pid):
+    for row in discover_benchmark_projects(benchmarks_dir=bdir, projects_dir=pdir):
+        pid = row["project_id"]
+        if not row["complete"] or not IDENTIFIER.fullmatch(pid):
             continue
-        paths = task["paths"]
         try:
-            java = bounded(BENCHMARKS, CONFIGS / paths["java_project"])
-            cj = bounded(BENCHMARKS, CONFIGS / paths["cangjie_business"])
-            configured_run = (CONFIGS / paths["run_dir"]).resolve()
-            suffix = configured_run.relative_to(RUNS) if configured_run.is_relative_to(RUNS) else Path(pid, "run-01")
-            run = bounded(runs, suffix)
-        except ValueError:
+            task, _ = resolve_task_config(
+                pid,
+                defaults_path=dpath,
+                projects_dir=pdir,
+                benchmarks_dir=bdir,
+                runs_dir=runs_root,
+            )
+            java = bounded(bdir, task["paths"]["java_project"])
+            cj = bounded(bdir, task["paths"]["cangjie_business"])
+            latest = find_latest_run(pid, runs_dir=runs_root)
+            default_run = bounded(runs_root, latest if latest is not None else Path(pid, "run-001"))
+        except (ValueError, OSError, KeyError):
             continue
-        project = Project(pid, config, task, run, java, cj)
+        override_path = Path(row["override_file"]) if row.get("override_file") else None
+        project = Project(
+            pid,
+            override_path,
+            task,
+            default_run,
+            java,
+            cj,
+            defaults_path=dpath,
+            projects_dir=pdir,
+            benchmarks_dir=bdir,
+        )
         names = project.run_names()
-        projects[pid] = project.with_run(names[-1]) if names else project
+        if latest is not None and latest.name in names:
+            projects[pid] = project.with_run(latest.name)
+        elif names:
+            projects[pid] = project.with_run(names[-1])
+        else:
+            projects[pid] = project
     return projects

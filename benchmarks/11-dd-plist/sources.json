@@ -1,0 +1,14 @@
+{
+  "java": {
+    "url": "https://github.com/3breadt/dd-plist.git",
+    "commit": "b252cccb3f0b44f04aa26fba86330fee0717379e",
+    "files": 129,
+    "sparse": []
+  },
+  "cangjie": {
+    "url": "https://gitcode.com/Cangjie-TPC/dd-plist.git",
+    "commit": "96d82de5e114f5119d0c329e9361f7af515fbf52",
+    "files": 130,
+    "sparse": []
+  }
+}

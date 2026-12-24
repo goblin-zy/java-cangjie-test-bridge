@@ -1,0 +1,9 @@
+{
+  "scope": {
+    "java_release": 8,
+    "exclude_add": [
+      "**/*Benchmark*.java",
+      "**/BuildEntities.java"
+    ]
+  }
+}

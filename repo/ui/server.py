@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -11,10 +12,13 @@ import shutil
 import subprocess
 import sys
 from urllib.parse import parse_qs, unquote, urlsplit
+from uuid import uuid4
 
 from artifacts import CONFIGS, ENV, IDENTIFIER, LOG_FILES, REPO, RUN_NAME, RUNS, WORKSPACE
 from artifacts import bounded, discover, read_json, tail_log
+from common import load_existing_run, resolve_task_config
 from live_jobs import Jobs
+import tool_adapters as tools
 from workbench import files_for_stage, preview_file, snapshot
 
 
@@ -22,7 +26,7 @@ STATIC = (Path(__file__).resolve().parent / "static").resolve()
 ASSETS = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
           "/styles.css": ("styles.css", "text/css"), "/app.js": ("app.js", "application/javascript"),
           "/workbench.js": ("workbench.js", "application/javascript")}
-COMMANDS = frozenset({"run", "discover", "prepare", "skeleton", "translate", "verify", "mutate"})
+COMMANDS = frozenset({"check", "run", "discover", "prepare", "skeleton", "translate", "assemble", "verify", "mutate"})
 PYTHON = ENV / "python" / "python.exe"
 ORCHESTRATOR = REPO / "orchestrator" / "orchestrator.py"
 WINDOWS_TARGET = "windows_x86_64_cjnative"
@@ -52,43 +56,73 @@ def local_sdk(runs: Path, original: Path) -> Path:
     return sdk
 
 
-def prepare_job(runs, project, command, batch_max_methods):
-    task = dict(project.task)
-    profile = bounded(CONFIGS, task["env_profile"])
-    raw = read_json(CONFIGS, profile.name, {})
-    resolved = {
-        key: str((profile.parent / value).resolve()) if isinstance(value, str) and key not in {"schema_version", "codex_bin"}
-        else value for key, value in raw.items()
-    }
-    sdk = Path(resolved["cangjie_home"]).resolve()
-    if not (sdk.is_relative_to(ENV) or sdk.is_relative_to(WORKSPACE)):
-        raise ValueError("SDK 路径超出工作区及只读环境")
-    previous = project.read("work/task_config.snapshot.json", {})
-    task["codex"] = {**task.get("codex", {}), **previous.get("codex", {})}
-    if command in {"run", "prepare", "skeleton", "translate"}:
-        task["codex"]["mode"] = "cli"
-    task["codex"]["reasoning_effort"] = "medium"
-    task["batching"] = {**task.get("batching", {}), **previous.get("batching", {})}
-    task["batching"]["max_methods"] = batch_max_methods or task["batching"].get("max_methods", 12)
-    paths = dict(task["paths"])
-    paths.update(java_project=str(project.java), cangjie_business=str(project.cangjie), run_dir=str(project.run))
-    for key in ("cangjie_extra_deps", "java_extra_jars"):
-        paths[key] = [str((CONFIGS / item).resolve()) for item in paths.get(key, [])]
-    task["paths"] = paths
-    ui_dir = bounded(project.run, "work/ui")
-    scratch = bounded(ui_dir, "temp")
-    scratch.mkdir(parents=True, exist_ok=True)
-    resolved["cangjie_home"] = str(local_sdk(runs, sdk) if command in {"run", "verify", "mutate"} else sdk)
-    profile_path = bounded(ui_dir, "env_profile.json")
-    task["env_profile"] = str(profile_path)
-    config_path = bounded(ui_dir, "task_config.json")
-    for path, document in ((profile_path, resolved), (config_path, task)):
-        path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def prepare_job(runs, project, command, batch_max_methods, *, is_new_run=False, job_id=None):
+    """复用 02/03 配置解析与快照语义准备执行配置；临时配置写到独立暂存区，严禁提前写入新运行目录。"""
+    runs_root = Path(runs).resolve()
+    explicit_overrides = {}
+    if batch_max_methods is not None:
+        explicit_overrides["batching"] = {"max_methods": batch_max_methods}
 
-    history = bounded(project.run, "work/08-runtime-build/verification_history.json")
-    archive = bounded(ui_dir, "original_verification_history.json")
-    if history.is_file() and not archive.exists():
-        shutil.copy2(history, archive)
+    snapshot_file = project.run / "work/task_config.snapshot.json"
+    continuing = (not is_new_run) and command not in {"run", "check"} and snapshot_file.is_file()
+
+    if continuing:
+        # 继续已有轮次时严格沿用冻结原快照，禁止静默套用新的全局模型配置。
+        task, resolved, _ = load_existing_run(
+            project.run,
+            expected_project_id=project.id,
+            readonly=False,
+        )
+        task = json.loads(json.dumps(task))
+        if batch_max_methods is not None:
+            task.setdefault("batching", {})["max_methods"] = batch_max_methods
+    else:
+        # 新任务或预检查统一复用 02 的纯配置合并，绝不继承过期历史快照参数。
+        if command != "check":
+            explicit_overrides.setdefault("paths", {})["run_dir"] = str(project.run)
+        task, resolved = resolve_task_config(
+            project.id,
+            overrides=explicit_overrides or None,
+            defaults_path=project.defaults_path,
+            projects_dir=project.projects_dir,
+            benchmarks_dir=project.benchmarks_dir,
+            runs_dir=runs_root,
+        )
+
+    sdk = Path(resolved["cangjie_home"]).resolve()
+    allowed_sdk_roots = [ENV, WORKSPACE]
+    env_cj = ENV / "cangjie"
+    if env_cj.exists():
+        # 兼容 Windows 下 env/cangjie 通过目录联接复用共享工具链目录的场景。
+        allowed_sdk_roots.append(env_cj.resolve())
+    if not any(sdk.is_relative_to(root) for root in allowed_sdk_roots):
+        raise ValueError("SDK 路径超出工作区及只读环境")
+
+    staging = bounded(runs_root, f"_ui_cache/jobs/{job_id or uuid4().hex}")
+    scratch = bounded(staging, "temp")
+    scratch.mkdir(parents=True, exist_ok=True)
+
+    isolated = local_sdk(runs_root, sdk) if command in {"run", "verify", "mutate", "check"} else sdk
+    if isolated != sdk:
+        # 仅在 Windows 需要隔离 SDK 副本时生成独立的 env_profile，并落在持久缓存中保证后续续跑可用。
+        isolated_env = dict(resolved)
+        isolated_env["cangjie_home"] = str(isolated)
+        profile_path = bounded(runs_root, "_ui_cache/env_profile.json")
+        profile_path.parent.mkdir(parents=True, exist_ok=True)
+        profile_path.write_text(json.dumps(isolated_env, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        task["env_profile"] = str(profile_path)
+        resolved = isolated_env
+
+    config_path = bounded(staging, "task_config.json")
+    config_path.write_text(json.dumps(task, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # 仅在继续已有轮次时保留原始验证历史，新轮次保持完全为空以通过空目录检查。
+    if continuing:
+        history = bounded(project.run, "work/08-runtime-build/verification_history.json")
+        archive = bounded(project.run, "work/ui/original_verification_history.json")
+        if history.is_file() and not archive.exists():
+            archive.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(history, archive)
 
     env = os.environ.copy()
     java, cj, stdx = (Path(resolved[key]) for key in ("java_home", "cangjie_home", "cangjie_stdx_path"))
@@ -101,6 +135,72 @@ def prepare_job(runs, project, command, batch_max_methods):
             stdx / WINDOWS_TARGET / "dynamic/stdx")
     env["PATH"] = os.pathsep.join([*(str(p) for p in dirs if p.is_dir()), env.get("PATH", "")])
     return config_path, env
+
+
+# 全未运行时的初始展示优先级：已验证可端到端全通过 → 预检通过适合跨项目试跑 → 其他新项目 → 大体量/失衡项目 → 当前缺依赖/旧SDK项目。
+INITIAL_PROJECT_PRIORITY = {
+    "03-jmustache": 10,
+    "05-diff-utils": 11,
+    "02-aho-corasick": 20,
+    "10-rebound": 21,
+    "11-dd-plist": 22,
+    "01-jsoup": 60,
+    "08-base32": 61,
+    "13-priorityblockingqueue": 62,
+    "14-concurrentlinkeddeque": 63,
+    "12-threeten-extra": 80,
+    "09-thumbnailator": 81,
+    "04-chardet": 82,
+    "07-levenshtein": 83,
+    "06-caverphone": 84,
+}
+
+
+def project_sort_key(row: dict) -> tuple:
+    """按通过状态优先排序：全量通过 > 实跑全过 > 已对账 > 运行中 > 待修复/部分 > 预检未过 > 未运行；未运行时按可通性优先。"""
+    rank = {
+        "passed": 0,
+        "partial_pass": 1,
+        "ran": 2,
+        "running": 3,
+        "compile_failed": 4,
+        "partial": 4,
+        "precheck_failed": 5,
+        "new": 6,
+    }.get(row.get("run_badge"), 6)
+    rate = row.get("pass_rate")
+    pid = row.get("id", "")
+    init_order = INITIAL_PROJECT_PRIORITY.get(pid, 40)
+    return (rank, -(rate if isinstance(rate, (int, float)) else -1.0), init_order, pid)
+
+
+def trash_run_dir(runs_root: Path, project_id: str, run_name: str) -> Path:
+    """安全删除运行轮次：移入 runs/.trash/ 回收站，不触碰 _ui_cache 或基准源码。"""
+    root = Path(runs_root).resolve()
+    if not IDENTIFIER.fullmatch(project_id):
+        raise ValueError("项目标识不合法")
+    if not RUN_NAME.fullmatch(run_name) or run_name in {"new", "_ui_cache"} or run_name.startswith("."):
+        raise ValueError("轮次名不合法")
+    target = bounded(root, Path(project_id) / run_name)
+    if not target.is_dir():
+        raise ValueError("运行轮次不存在")
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    trash_parent = bounded(root, Path(".trash") / project_id)
+    trash_parent.mkdir(parents=True, exist_ok=True)
+    dest = bounded(trash_parent, f"{run_name}_{stamp}")
+    suffix = 1
+    while dest.exists():
+        dest = bounded(trash_parent, f"{run_name}_{stamp}_{suffix}")
+        suffix += 1
+    shutil.move(str(target), str(dest))
+    # 若该项目下已无剩余轮次目录，顺手清理空目录使其恢复干净的“未运行”状态。
+    proj_dir = target.parent
+    try:
+        if proj_dir.is_dir() and not any(proj_dir.iterdir()):
+            proj_dir.rmdir()
+    except OSError:
+        pass
+    return dest
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -156,9 +256,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if route == "/api/projects":
             data = [project.listing() for project in discover(self.server.runs).values()]
-            data.sort(key=lambda row: (row["status"] != "ran", row["status"] == "new", row["id"]))
-            default = next((row["id"] for row in data if row["id"] == "02-aho-corasick"),
-                           data[0]["id"] if data else None)
+            data.sort(key=project_sort_key)
+            default = data[0]["id"] if data else None
             self.respond(200, {"projects": data, "default_project": default})
             return
         query = parse_qs(urlsplit(self.path).query)
@@ -184,6 +283,16 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 if len(segments) == 5 and action == "file":
                     self.respond(200, preview_file(project, query.get("path", [""])[0]))
+                    return
+                if len(segments) == 5 and action == "precheck":
+                    task, env_cfg = resolve_task_config(
+                        project.id,
+                        defaults_path=project.defaults_path,
+                        projects_dir=project.projects_dir,
+                        benchmarks_dir=project.benchmarks_dir,
+                        runs_dir=self.server.runs,
+                    )
+                    self.respond(200, tools.run_project_precheck(task, env_cfg))
                     return
                 if len(segments) == 5 and action in {"overview", "cases", "highlights"}:
                     self.respond(200, getattr(project, action)())
@@ -217,6 +326,34 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.respond(202 if result else 409, {"stopping": result, "job_id": segments[3]})
             return
+        if len(segments) == 7 and segments[:3] == ["", "api", "projects"] and segments[4] == "runs" and segments[6] == "delete":
+            project_id, run_name = segments[3], segments[5]
+            try:
+                project = self.project(project_id, run_name)
+            except ValueError as exc:
+                self.respond(404, {"error": str(exc)})
+                return
+            if not project:
+                self.respond(404, {"error": "项目或轮次不存在"})
+                return
+            if self.server.jobs.active_for(project):
+                self.respond(409, {"error": "该轮次正在运行，请先停止任务后再删除"})
+                return
+            try:
+                dest = trash_run_dir(self.server.runs, project.id, project.run.name)
+            except ValueError as exc:
+                self.respond(400, {"error": str(exc)})
+                return
+            except OSError as exc:
+                self.respond(500, {"error": f"移入回收站失败：{exc}"})
+                return
+            self.respond(200, {
+                "deleted": True,
+                "project_id": project.id,
+                "run_name": run_name,
+                "trash_path": dest.relative_to(self.server.runs).as_posix(),
+            })
+            return
         if len(segments) != 5 or segments[:3] != ["", "api", "projects"] or segments[4] != "run":
             self.respond(404, {"error": "资源不存在"})
             return
@@ -234,15 +371,23 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("请求应为 JSON 对象")
             command = data.get("cmd")
             run_name = data.get("run_name")
+            custom_run_name = data.get("custom_run_name")
             batch = data.get("batch_max_methods")
             if not isinstance(command, str) or command not in COMMANDS:
                 raise ValueError("命令不在允许列表")
             if run_name is not None and (not isinstance(run_name, str) or
                     (run_name != "new" and not RUN_NAME.fullmatch(run_name))):
-                raise ValueError("轮次应为 run-NN 或 new")
-            if batch is not None and (type(batch) is not int or batch not in {1, 3, 12}):
-                raise ValueError("批量粒度应为 1、3 或 12")
-            job, accepted = self.server.jobs.submit(project, command, run_name, batch)
+                raise ValueError("轮次名不合法，应为已有轮次名或 new")
+            if custom_run_name is not None:
+                if not isinstance(custom_run_name, str):
+                    raise ValueError("自定义轮次名应为字符串")
+                custom_run_name = custom_run_name.strip() or None
+                if custom_run_name is not None:
+                    if custom_run_name in {"new", "_ui_cache"} or custom_run_name.startswith(".") or not RUN_NAME.fullmatch(custom_run_name):
+                        raise ValueError("自定义轮次名不合法：仅允许字母/数字开头，包含字母、数字、点、下划线或短横线")
+            if batch is not None and (type(batch) is not int or not 1 <= batch <= 100):
+                raise ValueError("批量粒度应为 1 至 100 的整数")
+            job, accepted = self.server.jobs.submit(project, command, run_name, batch, custom_run_name=custom_run_name)
         except (ValueError, UnicodeError) as exc:
             self.respond(400, {"error": str(exc)})
             return

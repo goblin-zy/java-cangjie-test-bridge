@@ -1,0 +1,7 @@
+{
+  "scope": {
+    "exclude_add": [
+      "**/*PerformanceTest.java"
+    ]
+  }
+}

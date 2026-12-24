@@ -1,0 +1,14 @@
+{
+  "java": {
+    "url": "https://github.com/ThreeTen/threeten-extra.git",
+    "commit": "53a10269c91f844e5b1c5e24de0f20de629dad46",
+    "files": 159,
+    "sparse": []
+  },
+  "cangjie": {
+    "url": "https://gitcode.com/Cangjie-TPC/threeten4cj.git",
+    "commit": "7a7f08e03b31242f75bd493c62abdcfcec8923b6",
+    "files": 107,
+    "sparse": []
+  }
+}

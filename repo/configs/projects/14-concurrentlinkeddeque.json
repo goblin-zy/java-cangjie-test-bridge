@@ -1,0 +1,11 @@
+{
+  "scope": {
+    "java_main_dirs": [],
+    "test_files": [
+      "test/jdk/java/util/concurrent/tck/ConcurrentLinkedDequeTest.java"
+    ],
+    "java_test_dirs": [
+      "test/jdk/java/util/concurrent/tck"
+    ]
+  }
+}

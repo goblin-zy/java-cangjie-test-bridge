@@ -1,0 +1,14 @@
+{
+  "java": {
+    "url": "https://github.com/facebookarchive/rebound.git",
+    "commit": "c32d7375fbcf9916dc83a63f5d9db6d9c509c412",
+    "files": 124,
+    "sparse": []
+  },
+  "cangjie": {
+    "url": "https://gitcode.com/Cangjie-TPC/rebound4cj.git",
+    "commit": "3867917f87532318972c3355359141c4fbce12d2",
+    "files": 88,
+    "sparse": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "java": {
+    "url": "https://github.com/openjdk/jdk.git",
+    "commit": "dfacda488bfbe2e11e8d607a6d08527710286982",
+    "files": 461,
+    "sparse": [
+      "src/java.base/share/classes/java/util/concurrent",
+      "test/jdk/java/util/concurrent"
+    ]
+  },
+  "cangjie": {
+    "url": "https://gitcode.com/Cangjie-TPC/priorityblockingqueue4cj.git",
+    "commit": "0ee26ad3fb36f9f796950c6e505c3aff0cede8af",
+    "files": 58,
+    "sparse": []
+  }
+}

@@ -24,16 +24,29 @@ JAVA_ASSERT_RE = re.compile(
 
 
 def callback_adapters(index):
-    """为简单测试回调生成实现。只处理参数和返回值均为简单类型的单参数抽象方法。"""
+    """为简单测试回调生成实现。支持无父接口或仅继承 Hashable/Equatable<Self> 的公开单参数抽象接口。"""
     result = {}
     types = index.get("types", [])
     for interface in types:
         if interface.get("kind") != "interface" or "public" not in interface.get("modifiers", []):
             continue
         owner = interface["qualified_name"]
-        cls = "TestAdapter" + interface["name"]
+        iface_name = interface["name"]
+        cls = "TestAdapter" + iface_name
         if any(x["name"] == cls for x in types):
             continue
+        header = (interface.get("header") or interface.get("signature") or "").split("{", 1)[0]
+        supers: list[str] = []
+        if "<:" in header:
+            raw_supers = header.split("<:", 1)[1]
+            supers = [re.sub(r"\s+", "", part) for part in raw_supers.split("&") if part.strip()]
+        supported_supers = {"Hashable", f"Equatable<{iface_name}>"}
+        if any(sup not in supported_supers for sup in supers):
+            # 存在其他父接口约束（未知抽象方法）时，不生成残缺适配器避免引入编译错误。
+            continue
+        need_hash = "Hashable" in supers
+        need_eq = f"Equatable<{iface_name}>" in supers
+
         methods = sorted((m for m in index.get("callables", []) if m.get("owner") == owner),
                          key=lambda m: m.get("line", 0))
         handlers, bodies, names = [], [], set()
@@ -54,9 +67,24 @@ def callback_adapters(index):
             bodies.append(f"    public func {name}({arg}: {param}): {ret} {{ return this.{callback}({arg}) }}")
         else:
             if handlers:
-                result[owner] = (cls, "\n".join([
-                    f"class {cls} <: {interface['name']} {{",
-                    f"    public {cls}({', '.join(handlers)}) {{}}", *bodies, "}"]))
+                lines = [f"class {cls} <: {iface_name} {{"]
+                if need_hash or need_eq:
+                    lines.append("    private static var _nextAdapterId: Int64 = 0")
+                    lines.append("    private var _adapterId: Int64 = 0")
+                    lines.append(
+                        f"    public {cls}({', '.join(handlers)}) {{ _nextAdapterId += 1; this._adapterId = _nextAdapterId }}"
+                    )
+                else:
+                    lines.append(f"    public {cls}({', '.join(handlers)}) {{}}")
+                lines.extend(bodies)
+                if need_hash:
+                    lines.append("    public func hashCode(): Int64 { return this._adapterId }")
+                if need_eq:
+                    lines.append(
+                        f"    public operator func ==(other: {iface_name}): Bool {{ match (other) {{ case rhs: {cls} => this._adapterId == rhs._adapterId; case _ => false }} }}"
+                    )
+                lines.append("}")
+                result[owner] = (cls, "\n".join(lines))
     return result
 
 
@@ -348,8 +376,15 @@ def assemble_cangjie_tests(run_dir: Path) -> dict[str, Any]:
                 wrapped = f"/* __SLOT_START__:{sid} */{indented}/* __SLOT_END__:{sid} */"
                 edits.append((a, b, wrapped))
             else:
+                # 隔离未完成槽位时必须连同前置测试/生命周期宏一并移除，避免遗留 @BeforeEach 等宏粘连到下一方法。
+                macro_prefix = (
+                    r"(?:@(?:TestCase|BeforeEach|AfterEach|BeforeAll|AfterAll|Skip|Tag|Configure|Timeout|Types|Strategy)"
+                    r"(?:\s*(?:\[[^\]]*\]|\([^)]*\)))?(?:[ \t]*\r?\n[ \t]*|[ \t]+))"
+                )
                 method_pat = re.compile(
-                    r"(?m)^[ \t]*(?:@TestCase\s*\r?\n[ \t]*)?(?:public\s+|private\s+|protected\s+)?func\s+"
+                    r"(?m)^[ \t]*"
+                    + macro_prefix + r"*"
+                    + r"(?:(?:public|private|protected|internal|open|override|static)\s+)*func\s+"
                     + re.escape(row.get("target_member", ""))
                     + r"\s*\([^)]*\)[^{]*\{[^}]*"
                     + re.escape(start_mk)

@@ -1,0 +1,10 @@
+{
+  "paths": {
+    "cangjie_extra_deps": [
+      "../../../benchmarks/projects/04-chardet/input/dependencies/charset4cj"
+    ]
+  },
+  "scope": {
+    "java_release": 8
+  }
+}

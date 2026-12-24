@@ -1,5 +1,13 @@
+---
+library: stdx.serialization.serialization
+compatible_cangjie_versions: 1.2.x
+compatible_stdx_versions: 1.2.0.1, 1.2.x
+qualified_types: stdx.serialization.serialization.DataModel, stdx.serialization.serialization.DataModelStruct, stdx.serialization.serialization.DataModelSeq, stdx.serialization.serialization.DataModelString, stdx.serialization.serialization.DataModelInt, stdx.serialization.serialization.DataModelBool, stdx.serialization.serialization.DataModelNull, stdx.serialization.serialization.Field, stdx.serialization.serialization.Serializable
+short_types: DataModel, DataModelStruct, DataModelSeq, DataModelString, DataModelInt, DataModelBool, DataModelNull, Serializable
+verification_basis: 本地仓颉编译器 1.2.0 (cjnative) + Windows stdx 1.2.0.1 离线编译运行验证通过
+---
 ## SDK 实测示例
-仓颉 1.2.0、Windows stdx 1.2.0.1，导入 stdx.serialization.serialization.*。以下代码已编译运行，按需使用。
+仓颉 1.2.0、Windows stdx 1.2.0.1，导入 `stdx.serialization.serialization.*`。以下代码已编译运行，按需使用。
 ```cangjie
 let obj = DataModelStruct().add(field<String>("s", "abc")).add(field<Int64>("n", 1)).add(field<Bool>("b", true))
 let s = DataModelString("foo")

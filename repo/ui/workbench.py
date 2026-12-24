@@ -9,30 +9,65 @@ from artifacts import bounded, excerpt, read_text, strip_ansi
 
 
 STAGE_FILES = {
-    "01_test_scope": ("work/01-test-scope", "work/translation_config.json"),
+    "01_test_scope": ("work/00-precheck", "work/01-test-scope", "work/translation_config.json"),
     "02_java_skeleton": ("work/02-java-skeleton", "logs/java_skeleton.log", "logs/02-java-skeleton.log"),
     "03_context": ("work/03-context", "logs/context*.log"),
     "08_java_baseline": ("work/08-runtime-build/java", "results/reports/java_baseline.json", "logs/java_*.log"),
-    "context": ("materials", "work/material_agents", "work/handoff_prompts/context*", "work/handoff_prompts/project_materials*"),
+    "context": ("materials", "work/project_materials", "work/material_agents", "work/handoff_prompts/context*",
+                "work/handoff_prompts/project_materials*", "logs/codex/contribution*.codex.log"),
     "05_cangjie_skeleton": ("work/05-cangjie-skeleton", "work/handoff_prompts/05*", "logs/check_skeleton.log",
-                            "logs/codex/*_skeleton_response.codex.log"),
+                            "logs/codex/*skeleton*.codex.log"),
     "05_batch_packing": ("work/07-fragment-translation/batches", "work/07-fragment-translation/batch_manifest.json",
                          "work/07-fragment-translation/batch_history.json"),
-    "06_batch_translation": ("work/07-fragment-translation/responses", "work/07-fragment-translation/results",
+    "06_batch_translation": ("work/07-fragment-translation/delivery_manifest.json",
+                             "work/07-fragment-translation/symbol_lookup_audit.json",
+                             "work/07-fragment-translation/responses", "work/07-fragment-translation/results",
                              "work/07-fragment-translation/extra_context.json", "work/handoff_prompts/07*",
                              "logs/codex/B*.codex.log", "logs/agent_metrics.jsonl"),
     "07_fragment_translation": ("results/tests", "work/07-fragment-translation/test",
                                 "work/07-fragment-translation/slot_lines.json", "work/07-fragment-translation/assembly_report.json",
                                 "results/reports/slot_status.json"),
-    "08_runtime_validation": ("results/reports/compile_report.json", "results/reports/comparison_report.json",
+    "08_runtime_validation": ("results/summary_report.md", "results/reports/summary.json",
+                             "results/reports/compile_report.json", "results/reports/comparison_report.json",
                              "results/reports/cangjie_run.json", "results/reports/mutation_report.json",
-                             "results/summary_report.md", "work/08-runtime-build/build",
+                             "results/reports/verification.json", "results/reports/java_baseline.json",
+                             "work/08-runtime-build/verification_history.json",
+                             "work/08-runtime-build/review-*/round_*/diagnosis.json",
+                             "work/08-runtime-build/build", "work/08-runtime-build/review-*",
                              "work/08-runtime-build/mutants", "logs/cjc_compile.log", "logs/cangjie_run.log",
                              "logs/mutants"),
-    "09_feedback": ("work/08-runtime-build/fix_packets", "work/08-runtime-build/*verification_history.json",
-                    "work/handoff_prompts/09*", "logs/codex/R*.codex.log", "logs/verification"),
+    "09_feedback": ("work/08-runtime-build/verification_history.json",
+                    "work/08-runtime-build/review-*/round_*/diagnosis.json",
+                    "work/08-runtime-build/fix_packets", "work/08-runtime-build/review-*/round_*/fix_packets",
+                    "work/08-runtime-build/*verification_history.json",
+                    "work/handoff_prompts/09*", "logs/codex/R*.codex.log", "logs/codex/09_fix*.codex.log",
+                    "logs/verification"),
 }
 STAGE_FILES["08b_mutation"] = ("results/reports/mutation_report.json", "work/08-runtime-build/mutants", "logs/mutants")
+
+FEATURED_NAMES = frozenset({
+    "precheck_report.json", "selected_tests.json", "candidate_audit.json",
+    "members.json", "context_manifest.json",
+    "project_materials.json", "target_signatures.json", "context_summary.json",
+    "skeleton_check.json", "member_audit.json", "member_mapping.json", "05_skeleton_group.json",
+    "batch_manifest.json", "batch_history.json",
+    "delivery_manifest.json", "symbol_lookup_audit.json", "agent_metrics.jsonl",
+    "assembly_report.json", "slot_status.json",
+    "summary_report.md", "summary.json", "diagnosis.json", "verification.json",
+    "verification_history.json", "compile_report.json", "comparison_report.json",
+    "cangjie_run.json", "java_baseline.json", "cjc_compile.log", "cangjie_run.log",
+})
+
+
+def _is_featured(rel_posix: str) -> bool:
+    name = rel_posix.rsplit("/", 1)[-1]
+    if name in FEATURED_NAMES:
+        return True
+    if rel_posix.startswith("results/tests/") and name.endswith("_test.cj"):
+        return True
+    if name.startswith("R") and name.endswith("_response.json"):
+        return True
+    return False
 
 
 def files_for_stage(project, stage):
@@ -52,18 +87,22 @@ def files_for_stage(project, stage):
                     stat = file.stat()
                 except FileNotFoundError:
                     continue
-                result[rel.as_posix()] = {"path": rel.as_posix(), "size": stat.st_size,
-                                          "mtime": datetime.fromtimestamp(stat.st_mtime).astimezone().isoformat(),
-                                          "partition": rel.parts[0]}
-    return [result[key] for key in sorted(result)]
+                posix = rel.as_posix()
+                result[posix] = {
+                    "path": posix, "size": stat.st_size,
+                    "mtime": datetime.fromtimestamp(stat.st_mtime).astimezone().isoformat(),
+                    "partition": rel.parts[0],
+                    "featured": _is_featured(posix),
+                }
+    return [result[key] for key in sorted(result, key=lambda k: (not result[k]["featured"], k))]
 
 
 def preview_file(project, requested, limit=256 * 1024):
     rel = PurePosixPath(requested.replace("\\", "/"))
-    if not rel.parts or rel.parts[0] not in {"results", "work", "logs"} or ".." in rel.parts or ":" in requested:
-        raise ValueError("文件必须位于本轮 results、work 或 logs 内")
-    # Controller SDK copies are runtime dependencies, not migration evidence.
-    if ".tool_cache" in rel.parts or "ui" in rel.parts:
+    if not rel.parts or rel.parts[0] not in {"results", "work", "logs", "materials"} or ".." in rel.parts or ":" in requested:
+        raise ValueError("文件必须位于本轮 results、work、logs 或 materials 内")
+    # 屏蔽运行依赖缓存与 UI 内部目录，避免将内部启动配置混入迁移证据。
+    if ".tool_cache" in rel.parts or (len(rel.parts) >= 2 and rel.parts[0] == "work" and rel.parts[1] == "ui"):
         raise ValueError("该目录保存运行依赖或启动配置")
     file = bounded(project.run, rel.as_posix())
     if not file.is_file():
@@ -205,4 +244,8 @@ def snapshot(project, active_job=None):
         "cases": workbench_cases(project, highlights, overview["reports"], overview["state"]),
         "counts": overview["project"]["distribution"], "mutation": overview["mutation"],
         "rounds": overview["rounds"], "batch_count": len(overview["batches"]), "last_job": last,
+        "summary_json": overview["summary_json"], "precheck": overview["precheck"],
+        "diagnosis": overview["diagnosis"], "audits": overview["audits"],
+        "stage_metrics": overview["stage_metrics"], "step_timings": overview["step_timings"],
+        "live_progress": overview["live_progress"],
     }

@@ -290,7 +290,7 @@ assert rc in (0, 2), json.loads(report_path.read_text(encoding="utf-8"))["errors
 | 报错信息 | 原因 | 解决方法 |
 | --- | --- | --- |
 | `FileNotFoundError: .../02-java-skeleton/members.json` | 传给 `--run` 的目录不对，或还没跑 Java 骨架提取器 | 确认目录下存在 `02-java-skeleton/members.json`（或 `<RUN_DIR>/work/02-java-skeleton/members.json`） |
-| `骨架分片缺少 package 声明` | 分片响应里的 `cangjie_skeleton` 漏写了顶部的 `package xxx` | 要求模型每片均在开头保留相同的 `package` 行 |
+| `骨架分片缺少 package 声明` | 第 1 片（基座分片）的 `cangjie_skeleton` 漏写了顶部的 `package xxx`；增量分片可省略 `package`，若写了必须与基座一致 | 要求模型在第 1 片开头保留 `package` 行 |
 | `的源成员超出分片范围或不完整` / `槽位编号与预分配不一致` | 模型改动了分片请求的成员列表或擅自重编了 `slot_id` | 必须启用 `--output-schema schemas/skeleton_response.schema.json` 并按请求包里预分配的 `slot_id` 原样输出 |
 | `check_skeleton.py` 报找不到 `translation_config.json` | 单独运行 `--action check` 时工作目录缺配置文件 | 按第 2.2 节在 `<WORK_DIR>/translation_config.json` 补上 `project_root` 和 `test_files` |
 | `check_skeleton.py` 退出码 `1` | 存在结构错误（如槽位标记拼错、`blocked` 项未写 `adaptation`、遗漏必选测试方法） | 查看 `<WORK_DIR>/05-cangjie-skeleton/skeleton_check.json` 里的 `errors` 逐条修正 |

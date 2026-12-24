@@ -7,7 +7,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $workspace = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
-$runtime = Join-Path (Split-Path -Parent $workspace) 'cj-platform\env'
+$localEnv = Join-Path $workspace 'env'
+$runtime = if (Test-Path -LiteralPath (Join-Path $localEnv 'python\python.exe') -PathType Leaf) {
+    $localEnv
+} else {
+    Join-Path (Split-Path -Parent $workspace) 'cj-platform\env'
+}
 $python = Join-Path $runtime 'python\python.exe'
 if (!(Test-Path -LiteralPath $python -PathType Leaf)) {
     throw "Cannot find the platform Python: $python"

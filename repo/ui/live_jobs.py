@@ -13,23 +13,27 @@ import time
 from uuid import uuid4
 
 from artifacts import REPO, bounded, read_json, strip_ansi
+from common import allocate_run_dir
 
 
 WATCH = (
-    "materials", "work/state.json", "work/02-java-skeleton/members.json",
+    "materials", "work/00-precheck/precheck_report.json", "work/state.json",
+    "work/02-java-skeleton/members.json", "work/05-cangjie-skeleton/packets",
     "work/05-cangjie-skeleton/member_mapping.json", "work/07-fragment-translation/results",
     "work/07-fragment-translation/batch_history.json", "work/07-fragment-translation/slot_lines.json",
+    "work/08-runtime-build/verification_history.json", "logs/agent_metrics.jsonl",
     "results/tests", "results/reports/compile_report.json", "results/reports/comparison_report.json",
-    "results/reports/mutation_report.json",
+    "results/reports/mutation_report.json", "results/reports/summary.json",
 )
 
 
 class Job:
-    def __init__(self, project, command, batch):
+    def __init__(self, project, command, batch, *, is_new_run=False):
         self.id = uuid4().hex
         self.project = project
         self.command = command
         self.batch = batch
+        self.is_new_run = is_new_run
         self.started = time.monotonic()
         self.events = deque(maxlen=8000)
         self.condition = threading.Condition()
@@ -136,24 +140,34 @@ class Jobs:
         self.active = None
         self.lock = threading.Lock()
 
-    def submit(self, project, command, run_name, batch):
+    def submit(self, project, command, run_name, batch, *, custom_run_name=None):
         with self.lock:
             if self.active:
                 return self.active, False
-            if run_name == "new":
-                index = max((int(name[4:]) for name in project.run_names()), default=0) + 1
-                project.run.parent.mkdir(parents=True, exist_ok=True)
-                while True:
-                    run = bounded(project.run.parent, f"run-{index:02d}")
+            is_new_run = False
+            if command == "check":
+                # 预检查不占用正式轮次目录。
+                is_new_run = False
+            elif command == "run" or run_name == "new":
+                if custom_run_name:
+                    run = bounded(self.runs, Path(project.id) / custom_run_name)
+                    run.parent.mkdir(parents=True, exist_ok=True)
                     try:
-                        run.mkdir()
-                        break
-                    except FileExistsError:
-                        index += 1
+                        run.mkdir(parents=False, exist_ok=False)
+                    except FileExistsError as exc:
+                        raise ValueError(f"轮次名称已存在：{custom_run_name}，请换一个名称") from exc
+                else:
+                    # 与 CLI 复用 03 的原子递增轮次分配（run-001），保持目录为空。
+                    run = bounded(self.runs, allocate_run_dir(project.id, runs_dir=self.runs))
                 project = replace(project, run=run)
+                is_new_run = True
             elif run_name:
                 project = project.with_run(run_name)
-            job = Job(project, command, batch)
+            elif not project.run.is_dir():
+                run = bounded(self.runs, allocate_run_dir(project.id, runs_dir=self.runs))
+                project = replace(project, run=run)
+                is_new_run = True
+            job = Job(project, command, batch, is_new_run=is_new_run)
             self.jobs[job.id] = self.active = job
             if len(self.jobs) > 30:
                 del self.jobs[next(iter(self.jobs))]
@@ -192,7 +206,8 @@ class Jobs:
         tail = None
         job.publish("start", job.summary())
         try:
-            cfg, env = self.prepare(self.runs, project, job.command, job.batch)
+            cfg, env = self.prepare(self.runs, project, job.command, job.batch,
+                                    is_new_run=job.is_new_run, job_id=job.id)
             events = bounded(project.run, "logs/events.jsonl")
             offset = events.stat().st_size if events.is_file() else 0
             cmd = [str(self.python), "-u", str(self.orchestrator), job.command, "--config", str(cfg)]
@@ -225,14 +240,15 @@ class Jobs:
                         job.publish("stage_failed", {"stage": stage, "status": "stopped" if job.stopping else "failed"})
             result = {**job.summary(), "exit_code": rc, "stopped": job.stopping,
                       "handoff_pending": any('"mode": "chat_handoff"' in line for line in lines)}
-            try:
-                record = bounded(project.run, "work/ui/last_job.json")
-                record.parent.mkdir(parents=True, exist_ok=True)
-                staged = record.with_name(f"last_job.{job.id}.tmp")
-                staged.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
-                staged.replace(record)
-            except OSError as exc:
-                job.publish("output", {"line": f"作业状态落盘失败 · {exc}"})
+            if job.command != "check" and project.run.is_dir():
+                try:
+                    record = bounded(project.run, "work/ui/last_job.json")
+                    record.parent.mkdir(parents=True, exist_ok=True)
+                    staged = record.with_name(f"last_job.{job.id}.tmp")
+                    staged.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+                    staged.replace(record)
+                except OSError as exc:
+                    job.publish("output", {"line": f"作业状态落盘失败 · {exc}"})
             with self.lock:
                 self.active = None
                 job.publish("done", result)

@@ -1,0 +1,15 @@
+[package]
+  cjc-version = "1.3.0"
+  name = "priorityblockingqueue4cj"
+  organization = ""
+  description = "A Cangjie port of OpenJDK PriorityBlockingQueue core behavior"
+  version = "0.1.0"
+  target-dir = ""
+  script-dir = ""
+  output-type = "static"
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+
+[dependencies]

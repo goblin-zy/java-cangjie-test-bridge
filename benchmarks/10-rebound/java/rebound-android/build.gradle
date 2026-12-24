@@ -1,0 +1,16 @@
+apply plugin: 'com.android.library'
+
+dependencies {
+    compile project(':rebound-core')
+}
+
+android {
+    compileSdkVersion 19
+    buildToolsVersion "19.1.0"
+
+    defaultConfig {
+        minSdkVersion 11
+        targetSdkVersion 19
+    }
+}
+

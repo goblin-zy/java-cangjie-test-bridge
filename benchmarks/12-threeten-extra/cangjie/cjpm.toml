@@ -1,0 +1,18 @@
+[package]
+name = "threeten4cj"
+version = "1.10.1"
+cjc-version = "1.1.3"
+output-type = "static"
+description = "Additional date-time classes for Cangjie, adapted from ThreeTen-Extra v1.10.0, including amounts, ranges, extended dates, 11 calendar systems and UTC/TAI time scales."
+license = ["BSD-3-Clause"]
+repository = "https://atomgit.com/jfyygtmff/threeten4cj"
+tag = ["cangjie", "datetime", "calendar", "threeten", "time"]
+exclude = [
+    "src/*_test.cj",
+    "examples/",
+    "cangjie-repo.toml.example",
+]
+
+[dependencies]
+
+[target.x86_64-w64-mingw32]

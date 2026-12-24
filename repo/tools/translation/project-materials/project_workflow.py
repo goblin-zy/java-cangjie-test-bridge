@@ -14,14 +14,19 @@ OUTPUTS = ("project_materials.json", "project_materials.md", "target_signatures.
 def _config(task, env, selected):
     paths = task["paths"]
     java = Path(paths["java_project"])
+    scope = task.get("scope", {})
     tests = selected["selected_test_files"] + selected["test_support_files"]
+    # 仅在显式指定了非空 java_main_dirs（如多模块工程）时收窄业务扫描范围；空列表或未配置保持原行为。
+    main_dirs = [Path(rel).as_posix().rstrip("/") for rel in (scope.get("java_main_dirs") or []) if rel]
+    business_include = [f"{rel}/**/*.java" for rel in main_dirs] if main_dirs else ["**/*.java"]
     sources = [dict(name="business", language="java", path=str(java), role="business",
-                    include=["**/*.java"], exclude=["**/test/**", "**/tests/**", *tests,
-                                                   *task.get("scope", {}).get("exclude", [])]),
+                    include=business_include, exclude=["**/test/**", "**/tests/**", *tests,
+                                                       *scope.get("exclude", [])]),
                dict(name="tests", language="java", path=str(java), role="test", include=tests)]
     for i, root in enumerate([paths["cangjie_business"], *paths.get("cangjie_extra_deps", [])]):
         sources.append(dict(name=f"cj{i}", language="cangjie", role="business", path=root,
-                            include=["**/*.cj"], exclude=["**/test/**", "**/tests/**"]))
+                            include=["**/*.cj"], exclude=["**/test/**", "**/tests/**",
+                                                          "**/*_test.cj", "**/*Test.cj"]))
     java_bin = Path(env["java_home"]) / "bin"
     suffix = ".exe" if sys.platform == "win32" else ""
     return dict(project_name=task["project_id"], sources=sources,
@@ -31,24 +36,55 @@ def _config(task, env, selected):
 
 
 def _resolve_citation(source, members):
-    """未知 ID 仅在长前缀唯一且同文件完整覆盖行范围时校正。其他情况留给原生校验拒绝。"""
+    """仅在同文件且行范围完整覆盖的唯一证据下校正成员 ID，无法确定时原样交由原生校验拒绝。"""
     key = source.get("member_id")
-    if not key or key in members or not (source.get("quote") or "").strip():
+    if not key or not (source.get("quote") or "").strip():
         return key
-    # PM 成员键为 M- 加 24 个十六进制字符，至少保留一半且键长不变。
-    if not re.fullmatch(r"M-[0-9a-fA-F]{24}", key):
+    file_id = source.get("file_id")
+    start, end = source.get("start_line"), source.get("end_line")
+    if not file_id or start is None or end is None:
         return key
-    matches = [mid for mid in members if len(mid) == len(key) and mid.startswith(key[:14])]
-    if len(matches) == 1:
-        fid, first, last, _ = members[matches[0]]
-        if fid == source["file_id"] and first <= source["start_line"] <= source["end_line"] <= last:
+
+    # 1. 已存在的成员若位于同文件但行范围完全不相交，常见于同名重载错标，仅按同名唯一覆盖成员校正。
+    if key in members:
+        fid, first, last, name = members[key]
+        if fid == file_id and max(start, first) > min(end, last) and name:
+            same_name = [
+                mid for mid, (m_fid, m_first, m_last, m_name) in members.items()
+                if m_fid == file_id and m_name == name and m_first <= start <= end <= m_last
+            ]
+            if same_name:
+                narrowest = min(members[mid][2] - members[mid][1] for mid in same_name)
+                best = [mid for mid in same_name if members[mid][2] - members[mid][1] == narrowest]
+                if len(best) == 1:
+                    return best[0]
+        return key
+
+    # 2. 未知哈希 ID（允许 22~26 位十六进制以兼容漏抄/多抄 1~2 位），仅在同文件完整覆盖且长前缀唯一时校正。
+    if not re.fullmatch(r"M-[0-9a-fA-F]{22,26}", key):
+        return key
+    covering = [
+        mid for mid, (fid, first, last, _) in members.items()
+        if fid == file_id and first <= start <= end <= last
+    ]
+    for prefix_len in (14, 10):
+        matches = [mid for mid in covering if mid.startswith(key[:prefix_len])]
+        if len(matches) == 1:
             return matches[0]
+        if len(matches) > 1:
+            return key
     return key
 
 
 def merge_inputs(work, draft, jobs):
-    """保留原始响应和原问题。对同号不同内容的补充说明另存新编号。"""
-    issues = {issue["id"]: issue for issue in draft["issues"]}
+    """保留原始响应和原问题。还原成员短编号，对跨分片同号或同定位条目/问题去重与消歧。"""
+    issues = {issue["id"]: issue for issue in draft.get("issues", [])}
+    items_by_id = {item["id"]: item for item in draft.get("items", []) if "id" in item}
+    semantic_keys = {
+        (item["category"], item["subject"], item["title"])
+        for item in draft.get("items", [])
+        if all(k in item for k in ("category", "subject", "title"))
+    }
     paths = []
     for number, job in enumerate(jobs, 1):
         path = job["response"]
@@ -56,24 +92,35 @@ def merge_inputs(work, draft, jobs):
         if set(data["reviewed_file_ids"]) != set(job["files"]):
             raise ValueError(f"模块审阅范围不完整或越界：{path}")
         changed = False
+        alias_map = job.get("member_aliases") or {}
+        members = job.get("members", {})
         # 只取所报行范围与同文件成员范围的交集。引文不变，仍由 PMTool 逐条核验。
         for entry in data["items"] + data["issues"]:
+            if alias_map and entry.get("related_members"):
+                decoded = [alias_map.get(k, k) for k in entry["related_members"]]
+                if decoded != entry["related_members"]:
+                    entry["related_members"] = decoded
+                    changed = True
             # 仅处理选填关联，保留原始响应并逐条记录；引文定位仍须通过原工具校验。
-            if job.get("members") and entry.get("sources") and entry.get("related_members"):
-                invalid = [key for key in entry["related_members"] if key not in job["members"]]
+            if members and entry.get("sources") and entry.get("related_members"):
+                invalid = [key for key in entry["related_members"] if key not in members]
                 if invalid:
                     entry["related_members"] = [k for k in entry["related_members"] if k not in invalid]
-                    data["analysis_notes"].append(f"{entry['id']} 未匹配的可选成员引用 {invalid} 已隔离，保留原引文。")
+                    data.setdefault("analysis_notes", []).append(
+                        f"{entry['id']} 未匹配的可选成员引用 {invalid} 已隔离，保留原引文。")
                     changed = True
             for source in entry.get("sources", []):
-                members = job.get("members", {})
                 original = source.get("member_id")
+                if original in alias_map:
+                    source["member_id"] = alias_map[original]
+                    original = source["member_id"]
+                    changed = True
                 resolved = _resolve_citation(source, members)
                 if resolved != original:
                     source["member_id"] = resolved
-                    data["analysis_notes"].append(
+                    data.setdefault("analysis_notes", []).append(
                         f"{entry['id']} 引文 {source['file_id']}:{source['start_line']} "
-                        f"按唯一前缀与成员范围校正 {original} → {resolved}")
+                        f"按位置与成员证据校正 {original} → {resolved}")
                     changed = True
                 member = members.get(resolved)
                 if not member or member[0] != source["file_id"]:
@@ -83,13 +130,80 @@ def merge_inputs(work, draft, jobs):
                 if lo <= hi and (lo, hi) != (start, end):
                     source.update(start_line=lo, end_line=hi)
                     changed = True
+        # 多分片合并时防条目 ID 与 (category, subject, title) 语义定位冲突，原响应保持只读。
+        id_remap: dict[str, str] = {}
+        deduped_items = []
+        for item in data["items"]:
+            # 对模型偶发的跨字段标签组合笔误仅做保守降级（→ pending），绝不自动升级为 confirmed，也不改引文内容。
+            basis = item.get("basis")
+            status = item.get("status")
+            downgrade_reason = None
+            if basis == "ai_analysis" and status == "extracted":
+                downgrade_reason = "basis=ai_analysis 不可标 extracted"
+            elif basis == "heuristic_candidate" and status not in (None, "pending"):
+                downgrade_reason = f"basis=heuristic_candidate 仅可标 pending（原 {status}）"
+            elif status == "confirmed" and not (item.get("confirmation_note") or "").strip():
+                downgrade_reason = "status=confirmed 缺少 confirmation_note"
+            elif status not in (None, "pending", "missing") and not item.get("sources"):
+                downgrade_reason = f"status={status} 缺少 sources 来源"
+            if downgrade_reason:
+                item["status"] = "pending"
+                data.setdefault("analysis_notes", []).append(
+                    f"条目 {item.get('id')} 状态保守降级为 pending（{downgrade_reason}），原响应只读保留。")
+                changed = True
+            item_id = item.get("id")
+            if item_id and item_id in items_by_id:
+                if items_by_id[item_id] == item:
+                    data.setdefault("analysis_notes", []).append(f"分片 {number} 重复条目 {item_id} 已去重。")
+                    changed = True
+                    continue
+                new_id = f"review-{number}-{item_id}"
+                seq = 2
+                while new_id in items_by_id:
+                    new_id = f"review-{number}-{seq}-{item_id}"
+                    seq += 1
+                id_remap[item_id] = new_id
+                item["id"] = new_id
+                data.setdefault("analysis_notes", []).append(
+                    f"条目 {item_id} 的跨分片补充说明另存为 {new_id}，原记录保留。")
+                changed = True
+            if all(k in item for k in ("category", "subject", "title")):
+                skey = (item["category"], item["subject"], item["title"])
+                if skey in semantic_keys:
+                    base_title = item["title"]
+                    cand_title = f"{base_title}（分片 {number}）"
+                    seq = 2
+                    while (item["category"], item["subject"], cand_title) in semantic_keys:
+                        cand_title = f"{base_title}（分片 {number}-{seq}）"
+                        seq += 1
+                    item["title"] = cand_title
+                    data.setdefault("analysis_notes", []).append(
+                        f"条目 {item.get('id')} 标题补充为「{cand_title}」以避免跨分片语义定位冲突。")
+                    changed = True
+                semantic_keys.add((item["category"], item["subject"], item["title"]))
+            if item.get("id"):
+                items_by_id[item["id"]] = item
+            deduped_items.append(item)
+        if len(deduped_items) != len(data["items"]):
+            data["items"] = deduped_items
         for issue in data["issues"]:
             if issue["kind"] == "read_failure":
                 raise RuntimeError(f"项目约定子代理报告证据读取失败：{path}")
+            if id_remap and issue.get("related_items"):
+                remapped = [id_remap.get(iid, iid) for iid in issue["related_items"]]
+                if remapped != issue["related_items"]:
+                    issue["related_items"] = remapped
+                    changed = True
             key = issue["id"]
             if key in issues and issues[key] != issue:
-                issue["id"] = f"review-{number}-{key}"
-                data["analysis_notes"].append(f"问题 {key} 的补充说明另存为 {issue['id']}，原记录保留。")
+                new_key = f"review-{number}-{key}"
+                seq = 2
+                while new_key in issues:
+                    new_key = f"review-{number}-{seq}-{key}"
+                    seq += 1
+                issue["id"] = new_key
+                data.setdefault("analysis_notes", []).append(
+                    f"问题 {key} 的补充说明另存为 {issue['id']}，原记录保留。")
                 changed = True
             issues[issue["id"]] = issue
         if changed:
@@ -162,7 +276,13 @@ def generate_project(layout, task, env, selected, channel, run_pmtool):
         if page["next_offset"] is None:
             break
     run_pmtool(env, work, "packet", "--index", index, "--output", work / "packets")
-    jobs = channel.request_material("project_packets", files=files, prompt_file=PM_ROOT / "prompts/ANALYSIS.md")
+    packet_limit = task.get("batching", {}).get("project_packet_max_chars")
+    jobs = channel.request_material(
+        "project_packets",
+        files=files,
+        prompt_file=PM_ROOT / "prompts/ANALYSIS.md",
+        **({"max_chars": packet_limit} if packet_limit is not None else {}),
+    )
     channel.request_agents(STAGE, jobs, schema)
     export_review(layout, env, jobs, run_pmtool)
 
@@ -200,7 +320,9 @@ def _attach_excerpts(work, path):
     if manifest["snapshot_id"] != view["snapshot_id"]:
         raise ValueError("签名与审阅包快照不一致")
     allowed = set(read_json(work / "draft.json")["read_scope"]["reviewable_file_ids"])
-    wanted = {m["member_id"]: m for m in view["callables"]}
+    wanted_callables = {m["member_id"]: m for m in view.get("callables", [])}
+    wanted_types = {m["member_id"]: m for m in view.get("types", [])}
+    wanted_ids = set(wanted_callables) | set(wanted_types)
     lines, spans = {}, {}
     for part in manifest["parts"]:
         for rec in read_json(directory / part["file"])["records"]:
@@ -208,14 +330,17 @@ def _attach_excerpts(work, path):
             fid = row.get("file_id")
             if fid not in allowed:
                 continue
-            if rec["record_type"] == "members" and row["id"] in wanted:
+            if rec["record_type"] == "members" and row["id"] in wanted_ids:
                 spans[row["id"]] = (fid, row["start_line"], row["end_line"])
             elif rec["record_type"] == "source":
                 lines.setdefault(fid, {}).update(enumerate(row["content"].splitlines(), row["start_line"]))
     for mid, (fid, start, end) in spans.items():
         content = lines.get(fid, {})
-        if end - start < 40 and all(i in content for i in range(start, end + 1)):
-            wanted[mid]["excerpt"] = "\n".join(content[i] for i in range(start, end + 1)).strip()
+        if mid in wanted_callables and end - start < 40 and all(i in content for i in range(start, end + 1)):
+            wanted_callables[mid]["excerpt"] = "\n".join(content[i] for i in range(start, end + 1)).strip()
+        if mid in wanted_types and start in content:
+            # 保留类型声明首行（含 <: 父接口/父类约束），供回调适配器与翻译阶段准确核对继承要求。
+            wanted_types[mid]["header"] = content[start].strip()
     write_json(path, view)
 
 

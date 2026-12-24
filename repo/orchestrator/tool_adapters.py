@@ -22,9 +22,15 @@ ensure_repo_import_paths()
 from skeleton_translator import build_skeleton_packets, apply_skeleton_responses, render_plain_test_parts
 from batch_slicer import assemble_cangjie_tests
 from fragment_workflow import translate_fragments
-from feedback_retranslator import apply_fix_responses, build_fix_packets
+from feedback_retranslator import (
+    apply_fix_responses,
+    build_fix_packets,
+    diagnose_verification_failure,
+    recover_slots_from_raw_responses,
+)
 from runtime_verifier import compile_and_run_cangjie, run_java_baseline, run_lightweight_mutation_check
-from test_scope import discover_tests
+from test_scope import discover_junit_instances, discover_tests
+from project_precheck import run_project_precheck
 from project_workflow import generate_project
 from context_workflow import match_symbols, summarize_context
 
@@ -100,6 +106,7 @@ def run_context_tool(
     run_dir: Path,
     members_ready: Path | None = None,
     *, classpath: list[str],
+    scope: dict[str, Any] | None = None,
 ) -> Path:
     """Invoke `tools/translation/context-tool/context_tool.py` (`build` + per-selected-class `suite`)."""
     ctx_py = Path(env_profile["context_tool_v2_py"])
@@ -124,6 +131,14 @@ def run_context_tool(
         "--java-members", str(members_json),
         *(["--members-ready", str(members_ready)] if members_ready else []),
     ]
+    # 仅在显式配置了非空目录时透传给 context_tool，未配置项目保持原命令零变化。
+    if scope:
+        for rel in scope.get("java_main_dirs") or []:
+            if rel:
+                cmd += ["--business-root", Path(rel).as_posix()]
+        for rel in scope.get("java_test_dirs") or []:
+            if rel:
+                cmd += ["--test-root", Path(rel).as_posix()]
     for rel in selected["selected_test_files"] + selected["test_support_files"]:
         cmd += ["--test-scope", rel]
 
@@ -161,15 +176,16 @@ def run_context_tool(
 
 
 def enrich_context_with_coverage(selected, task_config, env_profile, run_dir):
-    """Add coverage evidence to the context output when enabled."""
-    from dynamic_coverage import collect_on_demand_coverage, find_unresolved_selectors
-
+    """Add coverage evidence to the context output when enabled (lazy-import when disabled)."""
     mode = task_config.get("policy", {}).get("coverage_mode", "off")
     if mode != "on_demand":
         context_dir = RunLayout(run_dir).context_dir
         (context_dir / "coverage_index.json").unlink(missing_ok=True)
         (context_dir / "coverage.jsonl").unlink(missing_ok=True)
         return {"requested": 0, "collected": 0, "reason": "disabled"}
+    # 仅在显式开启按需覆盖率时延迟导入 dynamic_coverage，关闭态零额外导入与依赖耦合。
+    from dynamic_coverage import collect_on_demand_coverage, find_unresolved_selectors
+
     report = collect_on_demand_coverage(find_unresolved_selectors(run_dir), selected,
                                         task_config, env_profile, run_dir)
     return {key: report[key] for key in ("requested", "collected", "reason") if key in report}

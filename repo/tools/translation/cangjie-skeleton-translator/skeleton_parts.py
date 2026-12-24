@@ -75,20 +75,25 @@ def _import_spans(source: str):
             depth -= 1
 
 
-def _package(source: str) -> str:
+def _package(source: str, *, required: bool = True) -> str | None:
     match = re.search(r"(?m)^[ \t]*package[ \t]+([\w.:]+)[ \t]*;?[ \t]*$", source)
     if not match:
-        raise ValueError("骨架分片缺少 package 声明")
+        if required:
+            raise ValueError("骨架分片缺少 package 声明")
+        return None
     return match[1]
 
 
 def merge_class_parts(parts: list[str], name: str) -> str:
     bodies = [class_body(part, name) for part in parts]
     base, boundary = parts[0], bodies[0]
-    package = _package(base)
+    package = _package(base, required=True)
     newline = "\n"
     for part, body in zip(parts[1:], bodies[1:]):
-        if _package(part) != package:
+        # 增量分片按提示只输出同名测试类外壳与本片成员，允许省略重复 package 声明；
+        # 若增量片显式声明了 package，仍强制要求与基座分片一致。
+        part_package = _package(part, required=False)
+        if part_package is not None and part_package != package:
             raise ValueError(f"骨架分片的 package 不一致: {name}")
         if _tokens(part[body.closing+1:]):
             raise ValueError(f"增量骨架分片包含类外声明: {name}")

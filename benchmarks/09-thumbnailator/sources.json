@@ -1,0 +1,14 @@
+{
+  "java": {
+    "url": "https://github.com/coobird/thumbnailator.git",
+    "commit": "c9d99613878bbbf1f4d9369585b4cb5352c3b474",
+    "files": 182,
+    "sparse": []
+  },
+  "cangjie": {
+    "url": "https://gitcode.com/wangeek/thumbnail4cj.git",
+    "commit": "f9d3930eaeadd0f8d79873cf7233d1a7e95a39fe",
+    "files": 50,
+    "sparse": []
+  }
+}

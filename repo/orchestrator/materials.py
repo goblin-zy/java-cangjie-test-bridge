@@ -7,9 +7,11 @@ from common import RunLayout, read_json, write_json
 class Materials:
     def __init__(self, root, env):
         self.layout = layout = RunLayout(root)
+        self.env = dict(env or {})
         self.index = layout.materials / "index.json"
         self.paths = {
             "scope": layout.scope_dir / "selected_tests.json",
+            "candidate_audit": layout.scope_dir / "candidate_audit.json",
             "members": layout.java_skeleton_dir / "members.json",
             "project": layout.materials / "project_materials.json",
             "signatures": layout.materials / "target_signatures.json",
@@ -19,6 +21,9 @@ class Materials:
             "suites": layout.context_dir / "suites",
             "context": layout.materials / "context.json",
             "mapping": layout.cangjie_skeleton_dir / "member_mapping.json",
+            "member_audit": layout.cangjie_skeleton_dir / "member_audit.json",
+            "delivery_manifest": layout.fragment_dir / "delivery_manifest.json",
+            "symbol_lookup_audit": layout.fragment_dir / "symbol_lookup_audit.json",
             "extra_context": layout.fragment_dir / "extra_context.json",
             "slots": layout.fragment_dir / "results",
             "tests": layout.results_tests,

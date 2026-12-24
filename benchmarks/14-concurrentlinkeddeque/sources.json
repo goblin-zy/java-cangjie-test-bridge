@@ -1,0 +1,17 @@
+{
+  "java": {
+    "url": "https://github.com/openjdk/jdk.git",
+    "commit": "dfacda488bfbe2e11e8d607a6d08527710286982",
+    "files": 461,
+    "sparse": [
+      "src/java.base/share/classes/java/util/concurrent",
+      "test/jdk/java/util/concurrent"
+    ]
+  },
+  "cangjie": {
+    "url": "https://gitcode.com/guzhangMVP/concurrentlinkeddeque4cj.git",
+    "commit": "2a4b15fb9c3156c18c7ad465ebed05abe04c0231",
+    "files": 14,
+    "sparse": []
+  }
+}
